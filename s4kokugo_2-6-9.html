@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小4 国語（下巻）第6回〜第9回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #fef2f2;
+            background-image: radial-gradient(#fecaca 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #7f1d1d;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（国語＝赤系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #fecaca;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #991b1b;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(220, 38, 38, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #991b1b;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #fef2f2;
+            border: 1.5px solid #fecaca;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #fca5a5;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7f1d1d;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #fee2e2;
+            border-color: #dc2626;
+        }
+        .unit-count-tag {
+            background-color: #dc2626;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #fecaca;
+            color: #dc2626;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #fee2e2;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #fecaca;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #991b1b;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
+            color: #7f1d1d;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #dc2626;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #fee2e2;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #dc2626;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #dc2626;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(220, 38, 38, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #7f1d1d;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #fecaca;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #7f1d1d;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #fef2f2;
+            border-color: #dc2626;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #fee2e2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #dc2626;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(127, 29, 29, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #991b1b;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #fecaca;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #991b1b;
+        }
+        .score-box {
+            background-color: #fef2f2;
+            border: 2px solid #fca5a5;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #dc2626;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #7f1d1d;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #7f1d1d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（国語＝赤系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s4.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>4 <ruby>国語<rt>こくご</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>6〜9<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    📕 <ruby>小<rt>しょう</rt></ruby>4 <ruby>国語<rt>こくご</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>漢字<rt>かんじ</rt></ruby>・<ruby>和語<rt>わご</rt></ruby>・<ruby>慣用句<rt>かんようく</rt></ruby>・<ruby>同音<rt>どうおん</rt></ruby>・<ruby>同訓異字<rt>どうくんいじ</rt></ruby>
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>160<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく80<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲80問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll80Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>80<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(6)">
+                    <span><ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑤・<ruby>和語<rt>わご</rt></ruby>②</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(7)">
+                    <span><ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑥・<ruby>慣用句<rt>かんようく</rt></ruby>②</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(8)">
+                    <span><ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑦・<ruby>同音異字<rt>どうおんいじ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(9)">
+                    <span><ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑧・<ruby>同訓異字<rt>どうくんいじ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 80</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 80</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小4 国語 下巻 第6回〜第9回）
+        const STORAGE_KEY = 's4kokugo_2_6_9_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            6: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑤・<ruby>和語<rt>わご</rt></ruby>②',
+            7: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑥・<ruby>慣用句<rt>かんようく</rt></ruby>②',
+            8: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑦・<ruby>同音異字<rt>どうおんいじ</rt></ruby>',
+            9: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑧・<ruby>同訓異字<rt>どうくんいじ</rt></ruby>'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            6: '<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑤・<ruby>和語<rt>わご</rt></ruby>②',
+            7: '<ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑥・<ruby>慣用句<rt>かんようく</rt></ruby>②',
+            8: '<ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑦・<ruby>同音異字<rt>どうおんいじ</rt></ruby>',
+            9: '<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>漢字<rt>かんじ</rt></ruby>⑧・<ruby>同訓異字<rt>どうくんいじ</rt></ruby>'
+        };
+
+        /**
+         * 全160問データベース（各回40問 × 4回 ＝ 160問）
+         * id: 1〜40 (第6回), 41〜80 (第7回), 81〜120 (第8回), 121〜160 (第9回)
+         */
+        const QUESTION_POOL = [
+            // ================= 第6回：漢字⑤・和語②（id: 1〜40） =================
+            { id: 1, unit: 6, q: '「<ruby>労働<rt>ろうどう</rt></ruby>」や「<ruby>苦労<rt>くろう</rt></ruby>」の「<ruby>労<rt>ろう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ちから・7<ruby>画<rt>かく</rt></ruby>', 'かねへん・16<ruby>画<rt>かく</rt></ruby>', 'つち・5<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・7<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>労<rt>ろう</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ちから」、<ruby>総画数<rt>そうかくすう</rt></ruby>は7<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 2, unit: 6, q: '「<ruby>記録<rt>きろく</rt></ruby>」や「<ruby>録音<rt>ろくおん</rt></ruby>」の「<ruby>録<rt>ろく</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ちから・7<ruby>画<rt>かく</rt></ruby>', 'かねへん・16<ruby>画<rt>かく</rt></ruby>', 'のぎへん・11<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・6<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>録<rt>ろく</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「かねへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は16<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 3, unit: 6, q: '「<ruby>圧力<rt>あつりょく</rt></ruby>」や「<ruby>血圧<rt>けつあつ</rt></ruby>」の「<ruby>圧<rt>あつ</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['くにがまえ・7<ruby>画<rt>かく</rt></ruby>', 'のぎへん・11<ruby>画<rt>かく</rt></ruby>', 'つち・5<ruby>画<rt>かく</rt></ruby>', 'みず・5<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>圧<rt>あつ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「つち」、<ruby>総画数<rt>そうかくすう</rt></ruby>は5<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 4, unit: 6, q: '「<ruby>周囲<rt>しゅうい</rt></ruby>」や「<ruby>範囲<rt>はんい</rt></ruby>」の「<ruby>囲<rt>かこ・い</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['つち・5<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・6<ruby>画<rt>かく</rt></ruby>', 'つかんむり・12<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・7<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>囲<rt>かこ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「くにがまえ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は7<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 5, unit: 6, q: '「<ruby>移動<rt>いどう</rt></ruby>」や「<ruby>移住<rt>いじゅう</rt></ruby>」の「<ruby>移<rt>うつ・い</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['のぎへん・11<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・6<ruby>画<rt>かく</rt></ruby>', 'みず・5<ruby>画<rt>かく</rt></ruby>', 'ぎょうがまえ・16<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>移<rt>うつ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「のぎへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 6, unit: 6, q: '「<ruby>原因<rt>げんいん</rt></ruby>」や「<ruby>因果<rt>いんが</rt></ruby>」の「<ruby>因<rt>いん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['くにがまえ・7<ruby>画<rt>かく</rt></ruby>', 'くにがまえ・6<ruby>画<rt>かく</rt></ruby>', 'つかんむり・12<ruby>画<rt>かく</rt></ruby>', 'ひ・8<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>因<rt>いん</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「くにがまえ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は6<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 7, unit: 6, q: '「<ruby>永遠<rt>えいえん</rt></ruby>」や「<ruby>永久<rt>えいきゅう</rt></ruby>」の「<ruby>永<rt>なが・えい</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['つかんむり・12<ruby>画<rt>かく</rt></ruby>', 'ぎょうがまえ・16<ruby>画<rt>かく</rt></ruby>', 'みず・5<ruby>画<rt>かく</rt></ruby>', 'ひ・8<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>永<rt>なが</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「みず」、<ruby>総画数<rt>そうかくすう</rt></ruby>は5<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 8, unit: 6, q: '「<ruby>営業<rt>えいぎょう</rt></ruby>」や「<ruby>経営<rt>けいえい</rt></ruby>」の「<ruby>営<rt>いとな・えい</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうがまえ・16<ruby>画<rt>かく</rt></ruby>', 'ひ・8<ruby>画<rt>かく</rt></ruby>', 'ちから・7<ruby>画<rt>かく</rt></ruby>', 'つかんむり・12<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>営<rt>いとな</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「つかんむり」、<ruby>総画数<rt>そうかくすう</rt></ruby>は12<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 9, unit: 6, q: '「<ruby>衛生<rt>えいせい</rt></ruby>」や「<ruby>自衛隊<rt>じえいたい</rt></ruby>」の「<ruby>衛<rt>えい</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうがまえ・16<ruby>画<rt>かく</rt></ruby>', 'ひ・8<ruby>画<rt>かく</rt></ruby>', 'つかんむり・12<ruby>画<rt>かく</rt></ruby>', 'かねへん・16<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>衛<rt>えい</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ぎょうがまえ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は16<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 10, unit: 6, q: '「<ruby>貿易<rt>ぼうえき</rt></ruby>」や「<ruby>容易<rt>ようい</rt></ruby>」の「<ruby>易<rt>やさ・えき・い</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうがまえ・16<ruby>画<rt>かく</rt></ruby>', 'ひ・8<ruby>画<rt>かく</rt></ruby>', 'みず・5<ruby>画<rt>かく</rt></ruby>', 'つち・5<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>易<rt>やさ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ひ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は8<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 11, unit: 6, q: '「<ruby>手足<rt>てあし</rt></ruby>をばたばた<ruby>動<rt>うご</rt></ruby>かしてもがく。<ruby>困難<rt>こんなん</rt></ruby>な<ruby>状況<rt>じょうきょう</rt></ruby>を<ruby>逃<rt>のが</rt></ruby>れようとして<ruby>必死<rt>ひっし</rt></ruby>になる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['あとずさり', 'ういういしい', 'あがく', 'いまわしい'], answer: 2, exp: '「あがく」は、じタバタしたり<ruby>必死<rt>ひっし</rt></ruby>に<ruby>努力<rt>どりょく</rt></ruby>したりする<ruby>意味<rt>いみ</rt></ruby>です。' },
+            { id: 12, unit: 6, q: '「<ruby>前<rt>まえ</rt></ruby>を<ruby>向<rt>む</rt></ruby>いたまま<ruby>後<rt>うし</rt></ruby>ろへさがること」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['かえりみる', 'ささやか', 'しのぐ', 'あとずさり'], answer: 3, exp: '「あとずさり」は<ruby>恐<rt>おそ</rt></ruby>れたり<ruby>驚<rt>おどろ</rt></ruby>いたりして<ruby>後<rt>うし</rt></ruby>ろへさがることです。' },
+            { id: 13, unit: 6, q: '「いやである。よくない。<ruby>縁起<rt>えんぎ</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>い」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['いまわしい', 'ういういしい', 'むつまじい', 'つたない'], answer: 0, exp: '「いまわしい」といいます。' },
+            { id: 14, unit: 6, q: '「<ruby>年<rt>とし</rt></ruby>が<ruby>若<rt>わか</rt></ruby>く、まだもの<ruby>慣<rt>な</rt></ruby>れない<ruby>感<rt>かん</rt></ruby>じがする。いかにも<ruby>純真<rt>じゅんしん</rt></ruby>なさま」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['なみなみならぬ', 'ういういしい', 'ささやか', 'なげく'], answer: 1, exp: '「<ruby>初々<rt>ういうい</rt></ruby>しい」といいます。' },
+            { id: 15, unit: 6, q: '「<ruby>自分<rt>じぶん</rt></ruby>のしたことの<ruby>善<rt>よ</rt></ruby>し<ruby>悪<rt>あ</rt></ruby>しを<ruby>考<rt>かんが</rt></ruby>えてみる。<ruby>反省<rt>はんせい</rt></ruby>する」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['そそのかす', 'とがめる', '<ruby>省<rt>かえり</rt></ruby>みる（かえりみる）', 'ひがむ'], answer: 2, exp: '「<ruby>省<rt>かえり</rt></ruby>みる」は<ruby>反省<rt>はんせい</rt></ruby>する、<ruby>顧<rt>かえり</rt></ruby>みるは<ruby>過去<rt>かこ</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>す・<ruby>後<rt>うし</rt></ruby>ろをふりむく<ruby>意味<rt>いみ</rt></ruby>です。' },
+            { id: 16, unit: 6, q: '「<ruby>小<rt>ちい</rt></ruby>さく、ちょっとしたさま。<ruby>控<rt>ひか</rt></ruby>えめなさま」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['なみなみならぬ', 'むつまじい', 'すくむ', 'ささやか'], answer: 3, exp: '「ささやか」といいます。' },
+            { id: 17, unit: 6, q: '「<ruby>苦<rt>くる</rt></ruby>しさやつらさなどに<ruby>耐<rt>た</rt></ruby>えて<ruby>切<rt>き</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>ける。また、<ruby>他<rt>た</rt></ruby>よりすぐれる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['しのぐ', 'あがく', 'なげく', 'はばかる'], answer: 0, exp: '「しのぐ（<ruby>凌<rt>しの</rt></ruby>ぐ）」といいます。' },
+            { id: 18, unit: 6, q: '「<ruby>緊張<rt>きんちょう</rt></ruby>・<ruby>恐怖<rt>きょうふ</rt></ruby>のあまり<ruby>体<rt>からだ</rt></ruby>が<ruby>自由<rt>じゆう</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かなくなる。<ruby>小<rt>ちい</rt></ruby>さくなる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['ひしめく', 'すくむ', 'またたく', 'とがめる'], answer: 1, exp: '「すくむ」といいます。' },
+            { id: 19, unit: 6, q: '「<ruby>良<rt>よ</rt></ruby>くないことをさせるように、<ruby>仕向<rt>しむ</rt></ruby>ける。おだててすすめる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['なおざり', 'つたない', 'そそのかす', 'かえりみる'], answer: 2, exp: '「そそのかす」といいます。' },
+            { id: 20, unit: 6, q: '「<ruby>下手<rt>へた</rt></ruby>である。<ruby>事<rt>こと</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うのにうまいやり<ruby>方<rt>かた</rt></ruby>ではない」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['ういういしい', 'むつまじい', 'ささやか', 'つたない'], answer: 3, exp: '「つたない（<ruby>拙<rt>つたな</rt></ruby>い）」といいます。' },
+            { id: 21, unit: 6, q: '「あやまちや<ruby>罪<rt>つみ</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>立<rt>た</rt></ruby>てて<ruby>責<rt>せ</rt></ruby>める。<ruby>非難<rt>ひなん</rt></ruby>する」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['とがめる', 'ひがむ', 'しのぐ', 'またたく'], answer: 0, exp: '「とがめる（<ruby>咎<rt>とが</rt></ruby>める）」といいます。' },
+            { id: 22, unit: 6, q: '「<ruby>気<rt>き</rt></ruby>にもとめずものごとをいいかげんにしておくさま。おろそかにする」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['ひしめく', 'なおざり', 'あとずさり', 'すくむ'], answer: 1, exp: '「なおざり（<ruby>等閑<rt>なおざり</rt></ruby>）」といいます。' },
+            { id: 23, unit: 6, q: '「ひどく<ruby>悲<rt>かな</rt></ruby>しむ。<ruby>泣<rt>な</rt></ruby>く。<ruby>悲<rt>かな</rt></ruby>しみや<ruby>不満<rt>ふまん</rt></ruby>を<ruby>口<rt>くち</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>言<rt>い</rt></ruby>う」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['はばかる', 'そそのかす', 'なげく', 'あがく'], answer: 2, exp: '「なげく（<ruby>嘆<rt>なげ</rt></ruby>く）」といいます。' },
+            { id: 24, unit: 6, q: '「なみひととおりのことではない。ふつうの<ruby>程度<rt>ていど</rt></ruby>ではない」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['ささやか', 'つたない', 'いまわしい', 'なみなみならぬ'], answer: 3, exp: '「なみなみならぬ」といいます。' },
+            { id: 25, unit: 6, q: '「<ruby>遠慮<rt>えんりょ</rt></ruby>する。<ruby>気兼<rt>きが</rt></ruby>ねする。ひかえめにする」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['はばかる', 'ひがむ', 'しのぐ', 'とがめる'], answer: 0, exp: '「はばかる（<ruby>憚<rt>はばか</rt></ruby>る）」といいます。' },
+            { id: 26, unit: 6, q: '「<ruby>他人<rt>たにん</rt></ruby>の<ruby>言<rt>い</rt></ruby>うことやすることを<ruby>素直<rt>すなお</rt></ruby>に<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>らないで、<ruby>自分<rt>じぶん</rt></ruby>だけひどい<ruby>扱<rt>あつか</rt></ruby>いをされたように<ruby>思<rt>おも</rt></ruby>いこむ」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['なおざり', 'ひがむ', 'むつまじい', 'またたく'], answer: 1, exp: '「ひがむ（<ruby>僻<rt>ひが</rt></ruby>む）」といいます。' },
+            { id: 27, unit: 6, q: '「<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>一カ所<rt>いっかしょ</rt></ruby>にすきまなく<ruby>集<rt>あつ</rt></ruby>まって、<ruby>押<rt>お</rt></ruby>し<ruby>合<rt>あ</rt></ruby>いへし<ruby>合<rt>あ</rt></ruby>いして<ruby>騒<rt>さわ</rt></ruby>ぐ」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['すくむ', 'なげく', 'ひしめく', 'かえりみる'], answer: 2, exp: '「ひしめく」といいます。' },
+            { id: 28, unit: 6, q: '「<ruby>家族<rt>かぞく</rt></ruby>や<ruby>男女<rt>だんじょ</rt></ruby><ruby>同士<rt>どうし</rt></ruby>が、よく<ruby>気<rt>き</rt></ruby>が<ruby>合<rt>あ</rt></ruby>って、<ruby>仲<rt>なか</rt></ruby>がよい」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['いまわしい', 'つたない', 'ささやか', 'むつまじい'], answer: 3, exp: '「むつまじい（<ruby>睦<rt>むつ</rt></ruby>まじい）」といいます。' },
+            { id: 29, unit: 6, q: '「<ruby>都会<rt>とかい</rt></ruby>から<ruby>田舎<rt>いなか</rt></ruby>に<ruby>移住<rt>いじゅう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている」の「<ruby>移住<rt>いじゅう</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['ちがう<ruby>土地<rt>とち</rt></ruby>へうつり<ruby>住<rt>す</rt></ruby>むこと', '<ruby>植物<rt>しょくぶつ</rt></ruby>を<ruby>他<rt>ほか</rt></ruby>の<ruby>場所<rt>ばしょ</rt></ruby>へ<ruby>植<rt>う</rt></ruby>えかえること', '<ruby>時間<rt>じかん</rt></ruby>がすぎていくこと', '<ruby>病気<rt>びょうき</rt></ruby>がうつること'], answer: 0, exp: '「<ruby>移住<rt>いじゅう</rt></ruby>」はちがう<ruby>土地<rt>とち</rt></ruby>へうつり<ruby>住<rt>す</rt></ruby>むことです。' },
+            { id: 30, unit: 6, q: '「<ruby>校長先生<rt>こうちょうせんせい</rt></ruby>に<ruby>卒業記念品<rt>そつぎょうきねんひん</rt></ruby>の<ruby>目録<rt>もくろく</rt></ruby>を<ruby>手渡<rt>てわた</rt></ruby>す」の「<ruby>目録<rt>もくろく</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>音<rt>おと</rt></ruby>を<ruby>写<rt>うつ</rt></ruby>し<ruby>取<rt>と</rt></ruby>っておくこと', '<ruby>書物<rt>しょもつ</rt></ruby>や<ruby>品物<rt>しなもの</rt></ruby>の<ruby>名<rt>な</rt></ruby>を<ruby>書<rt>か</rt></ruby>きしるしたもの', '<ruby>住所<rt>じゅうしょ</rt></ruby>を<ruby>書<rt>か</rt></ruby>きしるしたもの', '<ruby>届<rt>とど</rt></ruby>け<ruby>出<rt>で</rt></ruby>て<ruby>公<rt>おおやけ</rt></ruby>にみとめてもらうこと'], answer: 1, exp: '「<ruby>目録<rt>もくろく</rt></ruby>」は<ruby>品物<rt>しなもの</rt></ruby>や<ruby>書物<rt>しょもつ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて<ruby>書<rt>か</rt></ruby>きしるしたものです。' },
+            { id: 31, unit: 6, q: '「<ruby>国営<rt>こくえい</rt></ruby>の<ruby>施設<rt>しせつ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>試合<rt>しあい</rt></ruby>をする」の「<ruby>国営<rt>こくえい</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>利益<rt>りえき</rt></ruby>を<ruby>得<rt>え</rt></ruby>るために<ruby>事業<rt>じぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うこと', '<ruby>野<rt>の</rt></ruby>や<ruby>山<rt>やま</rt></ruby>で<ruby>軍隊<rt>ぐんたい</rt></ruby>が<ruby>宿泊<rt>しゅくはく</rt></ruby>すること', '<ruby>国<rt>くに</rt></ruby>が<ruby>事業<rt>じぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>うこと。<ruby>国<rt>くに</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>う<ruby>事業<rt>じぎょう</rt></ruby>', '<ruby>建物<rt>たてもの</rt></ruby>などをつくること'], answer: 2, exp: '「<ruby>国営<rt>こくえい</rt></ruby>」は<ruby>国<rt>くに</rt></ruby>が<ruby>経営<rt>けいえい</rt></ruby>・<ruby>運営<rt>うんえい</rt></ruby>することです。' },
+            { id: 32, unit: 6, q: '「<ruby>村<rt>むら</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>は<ruby>古<rt>ふる</rt></ruby>くからの<ruby>因習<rt>いんしゅう</rt></ruby>にしばられている」の「<ruby>因習<rt>いんしゅう</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>負<rt>ま</rt></ruby>けた<ruby>原因<rt>げんいん</rt></ruby>', '<ruby>勝<rt>か</rt></ruby>った<ruby>原因<rt>げんいん</rt></ruby>', '<ruby>人<rt>ひと</rt></ruby>の<ruby>死<rt>し</rt></ruby>んだ<ruby>原因<rt>げんいん</rt></ruby>', '<ruby>古<rt>ふる</rt></ruby>くからのしきたり'], answer: 3, exp: '「<ruby>因習<rt>いんしゅう</rt></ruby>」は<ruby>昔<rt>むかし</rt></ruby>からうけつがれてきたしきたりのことです。' },
+            { id: 33, unit: 6, q: '「<ruby>惑星<rt>わくせい</rt></ruby>のまわりを<ruby>回<rt>まわ</rt></ruby>る<ruby>天体<rt>てんたい</rt></ruby>」を何といいますか。', choices: ['<ruby>衛星<rt>えいせい</rt></ruby>', '<ruby>衛兵<rt>えいへい</rt></ruby>', '<ruby>防衛<rt>ぼうえい</rt></ruby>', '<ruby>衛生<rt>えいせい</rt></ruby>'], answer: 0, exp: '<ruby>地球<rt>ちきゅう</rt></ruby>のまわりを<ruby>回<rt>まわ</rt></ruby>る<ruby>月<rt>つき</rt></ruby>などは「<ruby>衛星<rt>えいせい</rt></ruby>」です。' },
+            { id: 34, unit: 6, q: '「<ruby>外国<rt>がいこく</rt></ruby>と<ruby>商品<rt>しょうひん</rt></ruby>の<ruby>取引<rt>とりひき</rt></ruby>をすること」を何といいますか。', choices: ['<ruby>交易<rt>こうえき</rt></ruby>', '<ruby>貿易<rt>ぼうえき</rt></ruby>', '<ruby>安易<rt>あんい</rt></ruby>', '<ruby>平易<rt>へいい</rt></ruby>'], answer: 1, exp: '「<ruby>貿易<rt>ぼうえき</rt></ruby>」といいます。' },
+            { id: 35, unit: 6, q: '「もよおしものや<ruby>書物<rt>しょもつ</rt></ruby>で<ruby>特<rt>とく</rt></ruby>にすぐれた<ruby>部分<rt>ぶぶん</rt></ruby>」を何といいますか。', choices: ['<ruby>重圧<rt>じゅうあつ</rt></ruby>', '<ruby>気圧<rt>きあつ</rt></ruby>', '<ruby>圧巻<rt>あっかん</rt></ruby>', '<ruby>水圧<rt>すいあつ</rt></ruby>'], answer: 2, exp: '「<ruby>圧巻<rt>あっかん</rt></ruby>」といいます。' },
+            { id: 36, unit: 6, q: '「<ruby>苦労<rt>くろう</rt></ruby>やほねおりをねぎらうこと」を何といいますか。', choices: ['<ruby>過労<rt>かろう</rt></ruby>', '<ruby>心労<rt>しんろう</rt></ruby>', '<ruby>徒労<rt>とろう</rt></ruby>', '<ruby>慰労<rt>いろう</rt></ruby>'], answer: 3, exp: '「<ruby>慰労<rt>いろう</rt></ruby>」といいます。' },
+            { id: 37, unit: 6, q: '「<ruby>暗い<rt>くらい</rt></ruby><ruby>海<rt>うみ</rt></ruby>に<ruby>漁船<rt>ぎょせん</rt></ruby>の<ruby>灯<rt>あか</rt></ruby>りが（　）。（<ruby>光<rt>ひかり</rt></ruby>がちらちらと<ruby>強<rt>つよ</rt></ruby>くなったり<ruby>弱<rt>よわ</rt></ruby>くなったりする）」の（　）にあてはまる<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['またたく', 'ひしめく', 'すくむ', 'あがく'], answer: 0, exp: '「<ruby>瞬<rt>またた</rt></ruby>く」は<ruby>星<rt>ほし</rt></ruby>や<ruby>灯<rt>あか</rt></ruby>りがちらちら<ruby>光<rt>ひか</rt></ruby>ることや、まばたきをすることです。' },
+            { id: 38, unit: 6, q: '「<ruby>川<rt>かわ</rt></ruby>や<ruby>池<rt>いけ</rt></ruby>、<ruby>湖<rt>みずうみ</rt></ruby>などの<ruby>水<rt>みず</rt></ruby>のあるところのすぐそば。きわ」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>和語<rt>わご</rt></ruby>はどれですか。', choices: ['<ruby>麓<rt>ふもと</rt></ruby>', 'ほとり', '<ruby>頂<rt>いただき</rt></ruby>', '<ruby>岬<rt>みさき</rt></ruby>'], answer: 1, exp: '「<ruby>畔<rt>ほとり</rt></ruby>（<ruby>湖<rt>みずうみ</rt></ruby>のほとりなど）」といいます。' },
+            { id: 39, unit: 6, q: '「<ruby>中学入試<rt>ちゅうがくにゅうし</rt></ruby>を<ruby>安易<rt>あんい</rt></ruby>に<ruby>考<rt>かんが</rt></ruby>えてはいけない」の「<ruby>安易<rt>あんい</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>分<rt>わ</rt></ruby>かりやすく、やさしいこと', 'むずかしさとやさしさ', '<ruby>努力<rt>どりょく</rt></ruby>せずにすませること。いいかげんなこと', 'うらないをすること'], answer: 2, exp: '「<ruby>安易<rt>あんい</rt></ruby>」は<ruby>深<rt>ふか</rt></ruby>く<ruby>考<rt>かんが</rt></ruby>えずいいかげんにすませる<ruby>様子<rt>ようす</rt></ruby>です。' },
+            { id: 40, unit: 6, q: '「<ruby>学業<rt>がくぎょう</rt></ruby>を<ruby>なおざり<rt>なおざり</rt></ruby>にして<ruby>遊<rt>あそ</rt></ruby>んでばかりいると<ruby>後<rt>あと</rt></ruby>で<ruby>困<rt>こま</rt></ruby>るよ」の「<ruby>なおざり<rt>なおざり</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby>やること', '<ruby>大切<rt>たいせつ</rt></ruby>にすること', '<ruby>自慢<rt>じまん</rt></ruby>すること', 'ものごとをいいかげんにしておくさま。おろそかにすること'], answer: 3, exp: '「<ruby>なおざりにする<rt>なおざりにする</rt></ruby>」は、おろそかにすることです。' },
+
+            // ================= 第7回：漢字⑥・慣用句②（id: 41〜80） =================
+            { id: 41, unit: 7, q: '「<ruby>利益<rt>りえき</rt></ruby>」や「<ruby>有益<rt>ゆうえき</rt></ruby>」の「<ruby>益<rt>えき・やく</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['さら・10<ruby>画<rt>かく</rt></ruby>', 'さんずい・11<ruby>画<rt>かく</rt></ruby>', 'さんずい・14<ruby>画<rt>かく</rt></ruby>', 'こころ・7<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>益<rt>えき</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「さら」、<ruby>総画数<rt>そうかくすう</rt></ruby>は10<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 42, unit: 7, q: '「<ruby>液体<rt>えきたい</rt></ruby>」や「<ruby>血液<rt>けつえき</rt></ruby>」の「<ruby>液<rt>えき</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['さら・10<ruby>画<rt>かく</rt></ruby>', 'さんずい・11<ruby>画<rt>かく</rt></ruby>', 'さんずい・14<ruby>画<rt>かく</rt></ruby>', 'ぎょうにんべん・8<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>液<rt>えき</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「さんずい」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 43, unit: 7, q: '「<ruby>演説<rt>えんぜつ</rt></ruby>」や「<ruby>公演<rt>こうえん</rt></ruby>」の「<ruby>演<rt>えん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['さんずい・11<ruby>画<rt>かく</rt></ruby>', 'こころ・7<ruby>画<rt>かく</rt></ruby>', 'さんずい・14<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>演<rt>えん</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「さんずい」、<ruby>総画数<rt>そうかくすう</rt></ruby>は14<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 44, unit: 7, q: '「<ruby>応援<rt>おうえん</rt></ruby>」や「<ruby>反応<rt>はんのう</rt></ruby>」の「<ruby>応<rt>こた・おう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうにんべん・8<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>', 'くち・5<ruby>画<rt>かく</rt></ruby>', 'こころ・7<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>応<rt>おう</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「こころ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は7<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 45, unit: 7, q: '「<ruby>往復<rt>おうふく</rt></ruby>」や「<ruby>往来<rt>おうらい</rt></ruby>」の「<ruby>往<rt>おう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうにんべん・8<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>', 'くち・5<ruby>画<rt>かく</rt></ruby>', 'にんべん・6<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>往<rt>おう</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ぎょうにんべん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は8<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 46, unit: 7, q: '「<ruby>桜前線<rt>さくらぜんせん</rt></ruby>」や「<ruby>夜桜<rt>よざくら</rt></ruby>」の「<ruby>桜<rt>さくら・おう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ぎょうにんべん・8<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>', 'にんべん・8<ruby>画<rt>かく</rt></ruby>', 'さんずい・8<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>桜<rt>さくら</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「きへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は10<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 47, unit: 7, q: '「<ruby>可能<rt>かのう</rt></ruby>」や「<ruby>許可<rt>きょか</rt></ruby>」の「<ruby>可<rt>か</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['にんべん・6<ruby>画<rt>かく</rt></ruby>', 'にんべん・8<ruby>画<rt>かく</rt></ruby>', 'くち・5<ruby>画<rt>かく</rt></ruby>', 'さんずい・8<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>可<rt>か</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「くち」、<ruby>総画数<rt>そうかくすう</rt></ruby>は5<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 48, unit: 7, q: '「<ruby>仮面<rt>かめん</rt></ruby>」や「<ruby>仮説<rt>かせつ</rt></ruby>」の「<ruby>仮<rt>かり・か</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['にんべん・8<ruby>画<rt>かく</rt></ruby>', 'くち・5<ruby>画<rt>かく</rt></ruby>', 'さんずい・8<ruby>画<rt>かく</rt></ruby>', 'にんべん・6<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>仮<rt>かり</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「にんべん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は6<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 49, unit: 7, q: '「<ruby>物価<rt>ぶっか</rt></ruby>」や「<ruby>定価<rt>ていか</rt></ruby>」の「<ruby>価<rt>あたい・か</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['にんべん・8<ruby>画<rt>かく</rt></ruby>', 'にんべん・6<ruby>画<rt>かく</rt></ruby>', 'さんずい・8<ruby>画<rt>かく</rt></ruby>', 'さら・10<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>価<rt>あたい</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「にんべん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は8<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 50, unit: 7, q: '「<ruby>大河<rt>たいが</rt></ruby>」や「<ruby>銀河<rt>ぎんが</rt></ruby>」の「<ruby>河<rt>かわ・か</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['にんべん・8<ruby>画<rt>かく</rt></ruby>', 'さんずい・8<ruby>画<rt>かく</rt></ruby>', 'こころ・7<ruby>画<rt>かく</rt></ruby>', 'ぎょうにんべん・8<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>河<rt>かわ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「さんずい」、<ruby>総画数<rt>そうかくすう</rt></ruby>は8<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 51, unit: 7, q: '「<ruby>腹<rt>はら</rt></ruby>を<ruby>立<rt>た</rt></ruby>てて、かんかんに<ruby>怒<rt>おこ</rt></ruby>る」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>が<ruby>重<rt>おも</rt></ruby>い', '<ruby>気<rt>き</rt></ruby>が<ruby>利<rt>き</rt></ruby>く', '<ruby>青筋<rt>あおすじ</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる', '<ruby>息<rt>いき</rt></ruby>が<ruby>合<rt>あ</rt></ruby>う'], answer: 2, exp: '「<ruby>青筋<rt>あおすじ</rt></ruby>を<ruby>立<rt>た</rt></ruby>てる」といいます。' },
+            { id: 52, unit: 7, q: '「<ruby>一度<rt>いちど</rt></ruby>うまくいったので<ruby>次<rt>つぎ</rt></ruby>も<ruby>期待<rt>きたい</rt></ruby>する」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>息<rt>いき</rt></ruby>を<ruby>殺<rt>ころ</rt></ruby>す', '<ruby>息<rt>いき</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>く', '<ruby>息<rt>いき</rt></ruby>を<ruby>呑<rt>の</rt></ruby>む', '<ruby>味<rt>あじ</rt></ruby>を<ruby>占<rt>し</rt></ruby>める'], answer: 3, exp: '「<ruby>味<rt>あじ</rt></ruby>を<ruby>占<rt>し</rt></ruby>める」といいます。' },
+            { id: 53, unit: 7, q: '「<ruby>緊張<rt>きんちょう</rt></ruby>のため<ruby>相手<rt>あいて</rt></ruby>にさとられないようにするために、<ruby>呼吸<rt>こきゅう</rt></ruby>をおさえ、じっとしている」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>息<rt>いき</rt></ruby>を<ruby>殺<rt>ころ</rt></ruby>す', '<ruby>一息<rt>ひといき</rt></ruby><ruby>入<rt>い</rt></ruby>れる', '<ruby>息<rt>いき</rt></ruby>を<ruby>吹<rt>ふ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>す', '<ruby>気<rt>き</rt></ruby>を<ruby>吐<rt>は</rt></ruby>く'], answer: 0, exp: '「<ruby>息<rt>いき</rt></ruby>を<ruby>殺<rt>ころ</rt></ruby>す」といいます。' },
+            { id: 54, unit: 7, q: '「おとろえていたものが、<ruby>再<rt>ふたた</rt></ruby>び<ruby>盛<rt>さか</rt></ruby>んになる。<ruby>死<rt>し</rt></ruby>にそうであったものが<ruby>生<rt>い</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>る」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>色<rt>いろ</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>う', '<ruby>息<rt>いき</rt></ruby>を<ruby>吹<rt>ふ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>す', '<ruby>音<rt>ね</rt></ruby>をあげる', '<ruby>気<rt>き</rt></ruby>を<ruby>落<rt>お</rt></ruby>とす'], answer: 1, exp: '「<ruby>息<rt>いき</rt></ruby>を<ruby>吹<rt>ふ</rt></ruby>き<ruby>返<rt>かえ</rt></ruby>す」といいます。' },
+            { id: 55, unit: 7, q: '「<ruby>驚<rt>おどろ</rt></ruby>きや<ruby>恐<rt>おそ</rt></ruby>れで<ruby>顔色<rt>かおいろ</rt></ruby>が<ruby>青<rt>あお</rt></ruby>ざめる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>が<ruby>済<rt>す</rt></ruby>む', '<ruby>気<rt>き</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>ける', '<ruby>色<rt>いろ</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>う', '<ruby>心<rt>こころ</rt></ruby>が<ruby>洗<rt>あら</rt></ruby>われる'], answer: 2, exp: '「<ruby>色<rt>いろ</rt></ruby>を<ruby>失<rt>うしな</rt></ruby>う」といいます。' },
+            { id: 56, unit: 7, q: '「どうなることかと<ruby>息<rt>いき</rt></ruby>をこらえて、ことのなりゆきを<ruby>見守<rt>みまも</rt></ruby>る」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>を<ruby>揉<rt>も</rt></ruby>む', '<ruby>気<rt>き</rt></ruby>を<ruby>許<rt>ゆる</rt></ruby>す', '<ruby>気<rt>き</rt></ruby>に<ruby>食<rt>く</rt></ruby>わない', 'かたずを<ruby>呑<rt>の</rt></ruby>む'], answer: 3, exp: '「かたずを<ruby>呑<rt>の</rt></ruby>む」といいます。' },
+            { id: 57, unit: 7, q: '「<ruby>親<rt>した</rt></ruby>しい<ruby>間柄<rt>あいだがら</rt></ruby>だ。<ruby>遠慮<rt>えんりょ</rt></ruby>する<ruby>必要<rt>ひつよう</rt></ruby>がなく<ruby>気楽<rt>きらく</rt></ruby>につき<ruby>合<rt>あ</rt></ruby>える<ruby>間柄<rt>あいだがら</rt></ruby>だ」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>が<ruby>置<rt>お</rt></ruby>けない', '<ruby>気<rt>き</rt></ruby>が<ruby>重<rt>おも</rt></ruby>い', '<ruby>気<rt>き</rt></ruby>が<ruby>滅入<rt>めい</rt></ruby>る', '<ruby>気<rt>き</rt></ruby>に<ruby>障<rt>さわ</rt></ruby>る'], answer: 0, exp: '「<ruby>気<rt>き</rt></ruby>が<ruby>置<rt>お</rt></ruby>けない」は<ruby>遠慮<rt>えんりょ</rt></ruby>がいらない<ruby>親<rt>した</rt></ruby>しい<ruby>関係<rt>かんけい</rt></ruby>のことです（<ruby>油断<rt>ゆだん</rt></ruby>できないという<ruby>意味<rt>いみ</rt></ruby>ではありません）。' },
+            { id: 58, unit: 7, q: '「<ruby>自分<rt>じぶん</rt></ruby>にも<ruby>弱<rt>よわ</rt></ruby>みがあるので、なんとなく<ruby>遠慮<rt>えんりょ</rt></ruby>したい<ruby>気持<rt>きも</rt></ruby>ちになる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>が<ruby>立<rt>た</rt></ruby>つ', '<ruby>気<rt>き</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>ける', '<ruby>気<rt>き</rt></ruby>を<ruby>配<rt>くば</rt></ruby>る', '<ruby>気<rt>き</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>直<rt>なお</rt></ruby>す'], answer: 1, exp: '「<ruby>気<rt>き</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>ける」といいます。' },
+            { id: 59, unit: 7, q: '「<ruby>心配<rt>しんぱい</rt></ruby>してあせる。ものごとのなりゆきが<ruby>心配<rt>しんぱい</rt></ruby>で、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>かずにやきもきする」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>心<rt>こころ</rt></ruby>が<ruby>洗<rt>あら</rt></ruby>われる', '<ruby>腑<rt>ふ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちない', '<ruby>気<rt>き</rt></ruby>を<ruby>揉<rt>も</rt></ruby>む', '<ruby>精<rt>せい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す'], answer: 2, exp: '「<ruby>気<rt>き</rt></ruby>を<ruby>揉<rt>も</rt></ruby>む」といいます。' },
+            { id: 60, unit: 7, q: '「<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>の<ruby>雑念<rt>ざつねん</rt></ruby>がすっかりなくなり、さわやかですがすがしい<ruby>気持<rt>きも</rt></ruby>ちになる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>血<rt>ち</rt></ruby>が<ruby>騒<rt>さわ</rt></ruby>ぐ', '<ruby>涙<rt>なみだ</rt></ruby>をのむ', '<ruby>音<rt>ね</rt></ruby>をあげる', '<ruby>心<rt>こころ</rt></ruby>が<ruby>洗<rt>あら</rt></ruby>われる'], answer: 3, exp: '「<ruby>心<rt>こころ</rt></ruby>が<ruby>洗<rt>あら</rt></ruby>われる」といいます。' },
+            { id: 61, unit: 7, q: '「どうにも<ruby>納得<rt>なっとく</rt></ruby>できない」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>腑<rt>ふ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちない', '<ruby>我<rt>われ</rt></ruby>に<ruby>返<rt>かえ</rt></ruby>る', '<ruby>我<rt>われ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れる', '<ruby>心血<rt>しんけつ</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぐ'], answer: 0, exp: '「<ruby>腑<rt>ふ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちない」といいます。' },
+            { id: 62, unit: 7, q: '「もうだめだ、と<ruby>弱音<rt>よわね</rt></ruby>をはく。<ruby>降参<rt>こうさん</rt></ruby>する。まいってしまう」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['しびれをきらす', '<ruby>音<rt>ね</rt></ruby>をあげる', '<ruby>精<rt>せい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す', '<ruby>血<rt>ち</rt></ruby>も<ruby>涙<rt>なみだ</rt></ruby>もない'], answer: 1, exp: '「<ruby>音<rt>ね</rt></ruby>をあげる」といいます。' },
+            { id: 63, unit: 7, q: '「<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby>に<ruby>努力<rt>どりょく</rt></ruby>する。<ruby>熱心<rt>ねっしん</rt></ruby>に<ruby>働<rt>はたら</rt></ruby>く」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>が<ruby>短<rt>みじか</rt></ruby>い', '<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>る', '<ruby>精<rt>せい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す', '<ruby>心<rt>こころ</rt></ruby>にもない'], answer: 2, exp: '「<ruby>精<rt>せい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す」といいます。' },
+            { id: 64, unit: 7, q: '「<ruby>自分<rt>じぶん</rt></ruby>のありったけの<ruby>力<rt>ちから</rt></ruby>を<ruby>尽<rt>つ</rt></ruby>くして<ruby>行<rt>おこな</rt></ruby>う」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>に<ruby>病<rt>や</rt></ruby>む', '<ruby>気<rt>き</rt></ruby>がとがめる', '<ruby>一息<rt>ひといき</rt></ruby><ruby>入<rt>い</rt></ruby>れる', '<ruby>心血<rt>しんけつ</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぐ'], answer: 3, exp: '「<ruby>心血<rt>しんけつ</rt></ruby>を<ruby>注<rt>そそ</rt></ruby>ぐ」といいます。' },
+            { id: 65, unit: 7, q: '「<ruby>泣<rt>な</rt></ruby>きたい<ruby>気持<rt>きも</rt></ruby>ちをこらえる。くやしさを<ruby>我慢<rt>がまん</rt></ruby>する」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>涙<rt>なみだ</rt></ruby>をのむ', '<ruby>血<rt>ち</rt></ruby>が<ruby>騒<rt>さわ</rt></ruby>ぐ', '<ruby>息<rt>いき</rt></ruby>が<ruby>長<rt>なが</rt></ruby>い', '<ruby>気<rt>き</rt></ruby>が<ruby>済<rt>す</rt></ruby>む'], answer: 0, exp: '「<ruby>涙<rt>なみだ</rt></ruby>をのむ」といいます。' },
+            { id: 66, unit: 7, q: '「<ruby>一人<rt>ひとり</rt></ruby>だけ<ruby>遅<rt>おく</rt></ruby>れて<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るのは、どうも（　）」の（　）にあてはまる<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>息<rt>いき</rt></ruby>が<ruby>合<rt>あ</rt></ruby>う', '<ruby>気<rt>き</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>ける', '<ruby>心<rt>こころ</rt></ruby>が<ruby>洗<rt>あら</rt></ruby>われる', '<ruby>精<rt>せい</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す'], answer: 1, exp: '<ruby>弱<rt>よわ</rt></ruby>みがあって<ruby>遠慮<rt>えんりょ</rt></ruby>したい<ruby>気持<rt>きも</rt></ruby>ちになるのは「<ruby>気<rt>き</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>ける」です。' },
+            { id: 67, unit: 7, q: '「<ruby>彼<rt>かれ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>は、<ruby>何度<rt>なんど</rt></ruby><ruby>聞<rt>き</rt></ruby>いても（　）」の（　）にあてはまる<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>味<rt>あじ</rt></ruby>を<ruby>占<rt>し</rt></ruby>める', '<ruby>気<rt>き</rt></ruby>を<ruby>許<rt>ゆる</rt></ruby>す', '<ruby>腑<rt>ふ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちない', '<ruby>息<rt>いき</rt></ruby>が<ruby>合<rt>あ</rt></ruby>う'], answer: 2, exp: 'どうにも<ruby>納得<rt>なっとく</rt></ruby>できないさまは「<ruby>腑<rt>ふ</rt></ruby>に<ruby>落<rt>お</rt></ruby>ちない」です。' },
+            { id: 68, unit: 7, q: '「<ruby>収入<rt>しゅうにゅう</rt></ruby>から<ruby>支出<rt>ししゅつ</rt></ruby>を<ruby>差<rt>さ</rt></ruby>し<ruby>引<rt>ひ</rt></ruby>いて<ruby>出<rt>で</rt></ruby>た<ruby>利益<rt>りえき</rt></ruby>」を何といいますか。', choices: ['<ruby>損益<rt>そんえき</rt></ruby>', '<ruby>無益<rt>むえき</rt></ruby>', '<ruby>有益<rt>ゆうえき</rt></ruby>', '<ruby>差益<rt>さえき</rt></ruby>'], answer: 3, exp: '「<ruby>差益<rt>さえき</rt></ruby>（<ruby>反対<rt>はんたい</rt></ruby>は<ruby>差損<rt>さそん</rt></ruby>）」といいます。' },
+            { id: 69, unit: 7, q: '「<ruby>ある事実<rt>あるじじつ</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめるためにかりに<ruby>立<rt>た</rt></ruby>てた<ruby>考<rt>かんが</rt></ruby>え」を何といいますか。', choices: ['<ruby>仮説<rt>かせつ</rt></ruby>', '<ruby>仮定<rt>かてい</rt></ruby>', '<ruby>仮設<rt>かせつ</rt></ruby>', '<ruby>仮病<rt>けびょう</rt></ruby>'], answer: 0, exp: '<ruby>実験<rt>じっけん</rt></ruby>などで<ruby>証明<rt>しょうめい</rt></ruby>するために<ruby>立<rt>た</rt></ruby>てる「<ruby>仮説<rt>かせつ</rt></ruby>」です。' },
+            { id: 70, unit: 7, q: '「<ruby>夜空<rt>よぞら</rt></ruby>に<ruby>光<rt>ひかり</rt></ruby>の<ruby>川<rt>かわ</rt></ruby>のように<ruby>見<rt>み</rt></ruby>える<ruby>星<rt>ほし</rt></ruby>の<ruby>集団<rt>しゅうだん</rt></ruby>。<ruby>天<rt>てん</rt></ruby>の<ruby>川<rt>かわ</rt></ruby>」を<ruby>漢字<rt>かんじ</rt></ruby>2<ruby>字<rt>じ</rt></ruby>で何といいますか。', choices: ['<ruby>大河<rt>たいが</rt></ruby>', '<ruby>銀河<rt>ぎんが</rt></ruby>', '<ruby>氷河<rt>ひょうが</rt></ruby>', '<ruby>河口<rt>かこう</rt></ruby>'], answer: 1, exp: '「<ruby>銀河<rt>ぎんが</rt></ruby>」といいます。' },
+            { id: 71, unit: 7, q: '「<ruby>さしせまった場合<rt>さしせまったばあい</rt></ruby>のまにあわせ」を何といいますか。', choices: ['<ruby>応答<rt>おうとう</rt></ruby>', '<ruby>応対<rt>おうたい</rt></ruby>', '<ruby>応急<rt>おうきゅう</rt></ruby>', '<ruby>応分<rt>おうぶん</rt></ruby>'], answer: 2, exp: '「<ruby>応急<rt>おうきゅう</rt></ruby>（<ruby>応急処置<rt>おうきゅうしょち</rt></ruby>など）」といいます。' },
+            { id: 72, unit: 7, q: '「<ruby>医師<rt>いし</rt></ruby>が<ruby>患者<rt>かんじゃ</rt></ruby>の<ruby>家<rt>いえ</rt></ruby>に<ruby>行<rt>い</rt></ruby>って<ruby>診察<rt>しんさつ</rt></ruby>すること」を何といいますか。', choices: ['<ruby>往来<rt>おうらい</rt></ruby>', '<ruby>往信<rt>おうしん</rt></ruby>', '<ruby>往復<rt>おうふく</rt></ruby>', '<ruby>往診<rt>おうしん</rt></ruby>'], answer: 3, exp: '「<ruby>往診<rt>おうしん</rt></ruby>」といいます。' },
+            { id: 73, unit: 7, q: '「<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>の<ruby>開花日<rt>かいかび</rt></ruby>を<ruby>地図上<rt>ちずじょう</rt></ruby>で<ruby>結<rt>むす</rt></ruby>んだ<ruby>線<rt>せん</rt></ruby>」を何といいますか。', choices: ['<ruby>桜前線<rt>さくらぜんせん</rt></ruby>', '<ruby>夜桜<rt>よざくら</rt></ruby>', '<ruby>葉桜<rt>はざくら</rt></ruby>', '<ruby>山桜<rt>やまざくら</rt></ruby>'], answer: 0, exp: '「<ruby>桜前線<rt>さくらぜんせん</rt></ruby>」といいます。' },
+            { id: 74, unit: 7, q: '「<ruby>提案<rt>ていあん</rt></ruby>がよいものとして<ruby>認<rt>みと</rt></ruby>められること」を何といいますか。', choices: ['<ruby>許可<rt>きょか</rt></ruby>', '<ruby>可決<rt>かけつ</rt></ruby>', '<ruby>可燃<rt>かねん</rt></ruby>', '<ruby>不可<rt>ふか</rt></ruby>'], answer: 1, exp: '「<ruby>可決<rt>かけつ</rt></ruby>（<ruby>反対<rt>はんたい</rt></ruby>は<ruby>否決<rt>ひけつ</rt></ruby>）」といいます。' },
+            { id: 75, unit: 7, q: '「<ruby>どれだけの価値・価格<rt>どれだけのかち・かかく</rt></ruby>かを見きわめること」を何といいますか。', choices: ['<ruby>定価<rt>ていか</rt></ruby>', '<ruby>物価<rt>ぶっか</rt></ruby>', '<ruby>評価<rt>ひょうか</rt></ruby>', '<ruby>真価<rt>しんか</rt></ruby>'], answer: 2, exp: '「<ruby>評価<rt>ひょうか</rt></ruby>」といいます。' },
+            { id: 76, unit: 7, q: '「<ruby>運動会<rt>うんどうかい</rt></ruby>の<ruby>予行演習<rt>よこうえんしゅう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う」の「<ruby>演習<rt>えんしゅう</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>大勢<rt>おおぜい</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>う<ruby>芝居<rt>しばい</rt></ruby>', '<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>自分<rt>じぶん</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>えを<ruby>述<rt>の</rt></ruby>べること', '<ruby>劇<rt>げき</rt></ruby>や<ruby>音楽<rt>おんがく</rt></ruby>を<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>行<rt>おこな</rt></ruby>うこと', '<ruby>実際<rt>じっさい</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じようにけいこしてみること'], answer: 3, exp: '「<ruby>演習<rt>えんしゅう</rt></ruby>」は<ruby>実地<rt>じっち</rt></ruby>にけいこ・<ruby>訓練<rt>くんれん</rt></ruby>することです。' },
+            { id: 77, unit: 7, q: '「<ruby>不快<rt>ふかい</rt></ruby>に<ruby>思<rt>おも</rt></ruby>う。<ruby>感情<rt>かんじょう</rt></ruby>を<ruby>害<rt>がい</rt></ruby>する」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>気<rt>き</rt></ruby>に<ruby>障<rt>さわ</rt></ruby>る', '<ruby>気<rt>き</rt></ruby>が<ruby>利<rt>き</rt></ruby>く', '<ruby>気<rt>き</rt></ruby>が<ruby>済<rt>す</rt></ruby>む', '<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>る'], answer: 0, exp: '「<ruby>気<rt>き</rt></ruby>に<ruby>障<rt>さわ</rt></ruby>る（しゃくにさわる）」といいます。' },
+            { id: 78, unit: 7, q: '「<ruby>気持<rt>きも</rt></ruby>ちが<ruby>高<rt>たか</rt></ruby>ぶって、じっとしていられなくなる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>血<rt>ち</rt></ruby>も<ruby>涙<rt>なみだ</rt></ruby>もない', '<ruby>血<rt>ち</rt></ruby>が<ruby>騒<rt>さわ</rt></ruby>ぐ', '<ruby>涙<rt>なみだ</rt></ruby>をのむ', '<ruby>心<rt>こころ</rt></ruby>にもない'], answer: 1, exp: '「<ruby>血<rt>ち</rt></ruby>が<ruby>騒<rt>さわ</rt></ruby>ぐ」といいます。' },
+            { id: 79, unit: 7, q: '「<ruby>夢中<rt>むちゅう</rt></ruby>になっていた<ruby>状態<rt>じょうたい</rt></ruby>から、<ruby>平静<rt>へいせい</rt></ruby>な<ruby>状態<rt>じょうたい</rt></ruby>にもどる」を<ruby>表<rt>あらわ</rt></ruby>す<ruby>慣用句<rt>かんようく</rt></ruby>はどれですか。', choices: ['<ruby>我<rt>われ</rt></ruby>を<ruby>忘<rt>わす</rt></ruby>れる', '<ruby>気<rt>き</rt></ruby>を<ruby>吐<rt>は</rt></ruby>く', '<ruby>我<rt>われ</rt></ruby>に<ruby>返<rt>かえ</rt></ruby>る', '<ruby>気<rt>き</rt></ruby>を<ruby>落<rt>お</rt></ruby>とす'], answer: 2, exp: '「<ruby>我<rt>われ</rt></ruby>に<ruby>返<rt>かえ</rt></ruby>る」といいます。' },
+            { id: 80, unit: 7, q: '「<ruby>気体<rt>きたい</rt></ruby>や<ruby>固体<rt>こたい</rt></ruby>を<ruby>液体<rt>えきたい</rt></ruby>にすること」を何といいますか。', choices: ['<ruby>溶液<rt>ようえき</rt></ruby>', '<ruby>体液<rt>たいえき</rt></ruby>', '<ruby>液状<rt>えきじょう</rt></ruby>', '<ruby>液化<rt>えきか</rt></ruby>'], answer: 3, exp: '「<ruby>液化<rt>えきか</rt></ruby>」といいます。' },
+
+            // ================= 第8回：漢字⑦・同音異字・同音異義語（id: 81〜120） =================
+            { id: 81, unit: 8, q: '「<ruby>過去<rt>かこ</rt></ruby>」や「<ruby>通過<rt>つうか</rt></ruby>」の「<ruby>過<rt>す・あやま・か</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['しんにょう・12<ruby>画<rt>かく</rt></ruby>', 'りっしんべん・7<ruby>画<rt>かく</rt></ruby>', 'つのへん・13<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>過<rt>す</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「しんにょう」、<ruby>総画数<rt>そうかくすう</rt></ruby>は12<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 82, unit: 8, q: '「<ruby>快適<rt>かいてき</rt></ruby>」や「<ruby>全快<rt>ぜんかい</rt></ruby>」の「<ruby>快<rt>こころよ・かい</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['しんにょう・12<ruby>画<rt>かく</rt></ruby>', 'りっしんべん・7<ruby>画<rt>かく</rt></ruby>', 'いしへん・15<ruby>画<rt>かく</rt></ruby>', 'おおがい・18<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>快<rt>こころよ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「りっしんべん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は7<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 83, unit: 8, q: '「<ruby>解決<rt>かいけつ</rt></ruby>」や「<ruby>解説<rt>かいせつ</rt></ruby>」の「<ruby>解<rt>と・かい・げ</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['きへん・10<ruby>画<rt>かく</rt></ruby>', 'いしへん・15<ruby>画<rt>かく</rt></ruby>', 'つのへん・13<ruby>画<rt>かく</rt></ruby>', 'りっとう・5<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>解<rt>と</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「つのへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は13<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 84, unit: 8, q: '「<ruby>合格<rt>ごうかく</rt></ruby>」や「<ruby>性格<rt>せいかく</rt></ruby>」の「<ruby>格<rt>かく・こう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['つのへん・13<ruby>画<rt>かく</rt></ruby>', 'おおがい・18<ruby>画<rt>かく</rt></ruby>', 'いちじゅう・13<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>格<rt>かく</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「きへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は10<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 85, unit: 8, q: '「<ruby>確実<rt>かくじつ</rt></ruby>」や「<ruby>確認<rt>かくにん</rt></ruby>」の「<ruby>確<rt>たし・かく</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['いしへん・15<ruby>画<rt>かく</rt></ruby>', 'おおがい・18<ruby>画<rt>かく</rt></ruby>', 'りっとう・5<ruby>画<rt>かく</rt></ruby>', 'めへん・11<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>確<rt>たし</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「いしへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は15<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 86, unit: 8, q: '「<ruby>金額<rt>きんがく</rt></ruby>」や「<ruby>半額<rt>はんがく</rt></ruby>」の「<ruby>額<rt>ひたい・がく</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['いしへん・15<ruby>画<rt>かく</rt></ruby>', 'おおがい・18<ruby>画<rt>かく</rt></ruby>', 'いちじゅう・13<ruby>画<rt>かく</rt></ruby>', 'りっしんべん・14<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>額<rt>ひたい</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「おおがい」、<ruby>総画数<rt>そうかくすう</rt></ruby>は18<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 87, unit: 8, q: '「<ruby>新刊<rt>しんかん</rt></ruby>」や「<ruby>朝刊<rt>ちょうかん</rt></ruby>」の「<ruby>刊<rt>かん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['いちじゅう・13<ruby>画<rt>かく</rt></ruby>', 'めへん・11<ruby>画<rt>かく</rt></ruby>', 'りっとう・5<ruby>画<rt>かく</rt></ruby>', 'しんにょう・12<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>刊<rt>かん</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「りっとう」、<ruby>総画数<rt>そうかくすう</rt></ruby>は5<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 88, unit: 8, q: '「<ruby>幹線<rt>かんせん</rt></ruby>」や「<ruby>幹事<rt>かんじ</rt></ruby>」の「<ruby>幹<rt>みき・かん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['りっとう・5<ruby>画<rt>かく</rt></ruby>', 'りっしんべん・14<ruby>画<rt>かく</rt></ruby>', 'めへん・11<ruby>画<rt>かく</rt></ruby>', 'いちじゅう・13<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>幹<rt>みき</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「いちじゅう」、<ruby>総画数<rt>そうかくすう</rt></ruby>は13<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 89, unit: 8, q: '「<ruby>習慣<rt>しゅうかん</rt></ruby>」や「<ruby>慣用句<rt>かんようく</rt></ruby>」の「<ruby>慣<rt>な・かん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['りっしんべん・14<ruby>画<rt>かく</rt></ruby>', 'めへん・11<ruby>画<rt>かく</rt></ruby>', 'きへん・10<ruby>画<rt>かく</rt></ruby>', 'いしへん・15<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>慣<rt>な</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「りっしんべん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は14<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 90, unit: 8, q: '「<ruby>眼中<rt>がんちゅう</rt></ruby>」や「<ruby>眼力<rt>がんりき</rt></ruby>」の「<ruby>眼<rt>まなこ・がん・げん</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['りっしんべん・14<ruby>画<rt>かく</rt></ruby>', 'めへん・11<ruby>画<rt>かく</rt></ruby>', 'おおがい・18<ruby>画<rt>かく</rt></ruby>', 'つのへん・13<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>眼<rt>まなこ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「めへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 91, unit: 8, q: '「<ruby>町田<rt>まちだ</rt></ruby>くんの<ruby>意見<rt>いけん</rt></ruby>にイギを<ruby>唱<rt>とな</rt></ruby>える（<ruby>反対意見<rt>はんたいいけん</rt></ruby>・<ruby>不服<rt>ふふく</rt></ruby>）」の「イギ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>意義<rt>いぎ</rt></ruby>', '<ruby>威儀<rt>いぎ</rt></ruby>', '<ruby>異議<rt>いぎ</rt></ruby>', '<ruby>異義<rt>いぎ</rt></ruby>'], answer: 2, exp: '<ruby>反対<rt>はんたい</rt></ruby>・<ruby>不服<rt>ふふく</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>は「<ruby>異議<rt>いぎ</rt></ruby>」、<ruby>価値<rt>かち</rt></ruby>や<ruby>内容<rt>ないよう</rt></ruby>は「<ruby>意義<rt>いぎ</rt></ruby>」です。' },
+            { id: 92, unit: 8, q: '「<ruby>私立中学<rt>しりつちゅうがく</rt></ruby>を<ruby>受験<rt>じゅけん</rt></ruby>したいというイシを<ruby>両親<rt>りょうしん</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えた（<ruby>心<rt>こころ</rt></ruby>に<ruby>思<rt>おも</rt></ruby>うこと）」の「イシ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>意志<rt>いし</rt></ruby>', '<ruby>医師<rt>いし</rt></ruby>', '<ruby>遺志<rt>いし</rt></ruby>', '<ruby>意思<rt>いし</rt></ruby>'], answer: 3, exp: '何かをしようとする<ruby>気持<rt>きも</rt></ruby>ちは「<ruby>意思<rt>いし</rt></ruby>」、<ruby>考<rt>かんが</rt></ruby>えたことをなしとげようとする<ruby>強<rt>つよ</rt></ruby>い<ruby>心<rt>こころ</rt></ruby>のはたらきは「<ruby>意志<rt>いし</rt></ruby>」です。' },
+            { id: 93, unit: 8, q: '「<ruby>人事<rt>じんじ</rt></ruby>イドウで<ruby>新<rt>あたら</rt></ruby>しい<ruby>部署<rt>ぶしょ</rt></ruby>の<ruby>部長<rt>ぶちょう</rt></ruby>になった（<ruby>勤<rt>つと</rt></ruby>める<ruby>場所<rt>ばしょ</rt></ruby>や<ruby>地位<rt>ちい</rt></ruby>が<ruby>変<rt>か</rt></ruby>わること）」の「イドウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>異動<rt>いどう</rt></ruby>', '<ruby>移動<rt>いどう</rt></ruby>', '<ruby>異同<rt>いどう</rt></ruby>', '<ruby>以同<rt>いどう</rt></ruby>'], answer: 0, exp: '<ruby>地位<rt>ちい</rt></ruby>や<ruby>勤務先<rt>きんむさき</rt></ruby>がかわることは「<ruby>異動<rt>いどう</rt></ruby>」、<ruby>動<rt>うご</rt></ruby>いて<ruby>場所<rt>ばしょ</rt></ruby>がかわることは「<ruby>移動<rt>いどう</rt></ruby>」です。' },
+            { id: 94, unit: 8, q: '「<ruby>戦<rt>たたか</rt></ruby>ってコウミョウを<ruby>立<rt>た</rt></ruby>てる（<ruby>手柄<rt>てがら</rt></ruby>をたてて<ruby>有名<rt>ゆうめい</rt></ruby>になること）」の「コウミョウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>光明<rt>こうみょう</rt></ruby>', '<ruby>功名<rt>こうみょう</rt></ruby>', '<ruby>巧妙<rt>こうみょう</rt></ruby>', '<ruby>高名<rt>こうみょう</rt></ruby>'], answer: 1, exp: '<ruby>手柄<rt>てがら</rt></ruby>をたてることは「<ruby>功名<rt>こうみょう</rt></ruby>」、<ruby>暗闇<rt>くらやみ</rt></ruby>を<ruby>照<rt>て</rt></ruby>らす<ruby>明<rt>あか</rt></ruby>るい<ruby>光<rt>ひかり</rt></ruby>や<ruby>希望<rt>きぼう</rt></ruby>は「<ruby>光明<rt>こうみょう</rt></ruby>」です。' },
+            { id: 95, unit: 8, q: '「<ruby>優勝<rt>ゆうしょう</rt></ruby>できるというセイサンがある（<ruby>成<rt>な</rt></ruby>し<ruby>遂<rt>と</rt></ruby>げることができるという<ruby>見通<rt>みとお</rt></ruby>し）」の「セイサン」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>清算<rt>せいさん</rt></ruby>', '<ruby>精算<rt>せいさん</rt></ruby>', '<ruby>成算<rt>せいさん</rt></ruby>', '<ruby>生産<rt>せいさん</rt></ruby>'], answer: 2, exp: 'うまくいく<ruby>見通<rt>みとお</rt></ruby>しは「<ruby>成算<rt>せいさん</rt></ruby>」、<ruby>貸<rt>か</rt></ruby>し<ruby>借<rt>か</rt></ruby>りや<ruby>過去<rt>かこ</rt></ruby>をかたづけるのは「<ruby>清算<rt>せいさん</rt></ruby>」、<ruby>運賃<rt>うんちん</rt></ruby>などの<ruby>過不足<rt>かふそく</rt></ruby>を<ruby>計算<rt>けいさん</rt></ruby>しなおすのは「<ruby>精算<rt>せいさん</rt></ruby>」です。' },
+            { id: 96, unit: 8, q: '「<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>乗<rt>の</rt></ruby>り<ruby>越<rt>こ</rt></ruby>し<ruby>料金<rt>りょうきん</rt></ruby>をセイサンする」の「セイサン」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>成算<rt>せいさん</rt></ruby>', '<ruby>清算<rt>せいさん</rt></ruby>', '<ruby>生産<rt>せいさん</rt></ruby>', '<ruby>精算<rt>せいさん</rt></ruby>'], answer: 3, exp: '<ruby>金額<rt>きんがく</rt></ruby>を<ruby>細<rt>こま</rt></ruby>かく<ruby>計算<rt>けいさん</rt></ruby>しなおすことは「<ruby>精算<rt>せいさん</rt></ruby>」です。' },
+            { id: 97, unit: 8, q: '「10・45のショウスウを<ruby>切<rt>き</rt></ruby>り<ruby>捨<rt>す</rt></ruby>てると10になる」の「ショウスウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>小数<rt>しょうすう</rt></ruby>', '<ruby>少数<rt>しょうすう</rt></ruby>', '<ruby>正数<rt>せいすう</rt></ruby>', '<ruby>商数<rt>しょうすう</rt></ruby>'], answer: 0, exp: '0より<ruby>大<rt>おお</rt></ruby>きく1より<ruby>小<rt>ちい</rt></ruby>さい<ruby>数<rt>かず</rt></ruby>などは「<ruby>小数<rt>しょうすう</rt></ruby>」、<ruby>数<rt>かず</rt></ruby>が<ruby>少<rt>すく</rt></ruby>ないことは「<ruby>少数<rt>しょうすう</rt></ruby>」です。' },
+            { id: 98, unit: 8, q: '「<ruby>少子高齢化<rt>しょうしこうれいか</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>のジンコウはしだいに<ruby>減<rt>へ</rt></ruby>っていく」の「ジンコウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>人工<rt>じんこう</rt></ruby>', '<ruby>人口<rt>じんこう</rt></ruby>', '<ruby>人功<rt>じんこう</rt></ruby>', '<ruby>人行<rt>じんこう</rt></ruby>'], answer: 1, exp: '<ruby>住民<rt>じゅうみん</rt></ruby>の<ruby>総数<rt>そうすう</rt></ruby>は「<ruby>人口<rt>じんこう</rt></ruby>」、<ruby>人<rt>ひと</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>でつくりだすことは「<ruby>人工<rt>じんこう</rt></ruby>」です。' },
+            { id: 99, unit: 8, q: '「<ruby>努力<rt>どりょく</rt></ruby>がつみかさねてみのった、りっぱなセイカをあげる」の「セイカ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>青果<rt>せいか</rt></ruby>', '<ruby>盛夏<rt>せいか</rt></ruby>', '<ruby>成果<rt>せいか</rt></ruby>', '<ruby>正課<rt>せいか</rt></ruby>'], answer: 2, exp: 'りっぱな<ruby>結果<rt>けっか</rt></ruby>は「<ruby>成果<rt>せいか</rt></ruby>」、<ruby>野菜<rt>やさい</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>は「<ruby>青果<rt>せいか</rt></ruby>」です。' },
+            { id: 100, unit: 8, q: '「<ruby>歴史上<rt>れきしじょう</rt></ruby>の<ruby>偉人<rt>いじん</rt></ruby>のメイゲンを<ruby>集<rt>あつ</rt></ruby>めた<ruby>本<rt>ほん</rt></ruby>」の「メイゲン」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>明言<rt>めいげん</rt></ruby>', '<ruby>迷言<rt>めいげん</rt></ruby>', '<ruby>命言<rt>めいげん</rt></ruby>', '<ruby>名言<rt>めいげん</rt></ruby>'], answer: 3, exp: 'すぐれた<ruby>内容<rt>ないよう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>は「<ruby>名言<rt>めいげん</rt></ruby>」、はっきり<ruby>言<rt>い</rt></ruby>うことは「<ruby>明言<rt>めいげん</rt></ruby>」です。' },
+            { id: 101, unit: 8, q: '「<ruby>高田<rt>たかだ</rt></ruby>くんのいたずらの<ruby>動機<rt>どうき</rt></ruby>をツイキュウする（<ruby>責任<rt>せきにん</rt></ruby>や<ruby>理由<rt>りゆう</rt></ruby>をきびしく<ruby>問<rt>と</rt></ruby>いつめること）」の「ツイキュウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>追及<rt>ついきゅう</rt></ruby>', '<ruby>追求<rt>ついきゅう</rt></ruby>', '<ruby>追究<rt>ついきゅう</rt></ruby>', '<ruby>追急<rt>ついきゅう</rt></ruby>'], answer: 0, exp: '<ruby>責任<rt>せきにん</rt></ruby>を<ruby>問<rt>と</rt></ruby>いつめるのは「<ruby>追及<rt>ついきゅう</rt></ruby>」、<ruby>目的<rt>もくてき</rt></ruby>を<ruby>追<rt>お</rt></ruby>い<ruby>求<rt>もと</rt></ruby>めるのは「<ruby>追求<rt>ついきゅう</rt></ruby>」、<ruby>真理<rt>しんり</rt></ruby>や<ruby>謎<rt>なぞ</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>く<ruby>研究<rt>けんきゅう</rt></ruby>するのは「<ruby>追究<rt>ついきゅう</rt></ruby>」です。' },
+            { id: 102, unit: 8, q: '「<ruby>人生<rt>じんせい</rt></ruby>をかけて<ruby>宇宙<rt>うちゅう</rt></ruby>の<ruby>成<rt>な</rt></ruby>り<ruby>立<rt>た</rt></ruby>ちの<ruby>謎<rt>なぞ</rt></ruby>をツイキュウする（<ruby>深<rt>ふか</rt></ruby>くつきつめて<ruby>研究<rt>けんきゅう</rt></ruby>すること）」の「ツイキュウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>追及<rt>ついきゅう</rt></ruby>', '<ruby>追究<rt>ついきゅう</rt></ruby>', '<ruby>追求<rt>ついきゅう</rt></ruby>', '<ruby>追窮<rt>ついきゅう</rt></ruby>'], answer: 1, exp: '<ruby>学問<rt>がくもん</rt></ruby>や<ruby>真理<rt>しんり</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>く<ruby>研究<rt>けんきゅう</rt></ruby>することは「<ruby>追究<rt>ついきゅう</rt></ruby>」です。' },
+            { id: 103, unit: 8, q: '「サッカー<ruby>部<rt>ぶ</rt></ruby>とテニス<ruby>部<rt>ぶ</rt></ruby>がグラウンドのハンメンずつを<ruby>使<rt>つか</rt></ruby>い<ruby>分<rt>わ</rt></ruby>ける」の「ハンメン」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>反面<rt>はんめん</rt></ruby>', '<ruby>判面<rt>はんめん</rt></ruby>', '<ruby>半面<rt>はんめん</rt></ruby>', '<ruby>板面<rt>はんめん</rt></ruby>'], answer: 2, exp: '<ruby>半分<rt>はんぶん</rt></ruby>の<ruby>面<rt>めん</rt></ruby>は「<ruby>半面<rt>はんめん</rt></ruby>」、<ruby>反対<rt>はんたい</rt></ruby>の<ruby>側<rt>がわ</rt></ruby>・<ruby>裏<rt>うら</rt></ruby>の<ruby>面<rt>めん</rt></ruby>は「<ruby>反面<rt>はんめん</rt></ruby>」です。' },
+            { id: 104, unit: 8, q: '「<ruby>筋道<rt>すじみち</rt></ruby>が<ruby>通<rt>とお</rt></ruby>って、<ruby>内容<rt>ないよう</rt></ruby>がはっきりしていること」を何といいますか。', choices: ['<ruby>快晴<rt>かいせい</rt></ruby>', '<ruby>快挙<rt>かいきょ</rt></ruby>', '<ruby>軽快<rt>けいかい</rt></ruby>', '<ruby>明快<rt>めいかい</rt></ruby>'], answer: 3, exp: '「<ruby>明快<rt>めいかい</rt></ruby>」といいます。' },
+            { id: 105, unit: 8, q: '「<ruby>証券<rt>しょうけん</rt></ruby>や<ruby>貨幣<rt>かへい</rt></ruby>などに<ruby>記<rt>しる</rt></ruby>された<ruby>金額<rt>きんがく</rt></ruby>。<ruby>見<rt>み</rt></ruby>かけ」を何といいますか。', choices: ['<ruby>額面<rt>がくめん</rt></ruby>', '<ruby>差額<rt>さがく</rt></ruby>', '<ruby>半額<rt>はんがく</rt></ruby>', '<ruby>額縁<rt>がくぶち</rt></ruby>'], answer: 0, exp: '「<ruby>額面<rt>がくめん</rt></ruby>」といいます。' },
+            { id: 106, unit: 8, q: '「<ruby>大事<rt>だいじ</rt></ruby>なところだと思って<ruby>目<rt>め</rt></ruby>をつけること」を何といいますか。', choices: ['<ruby>眼力<rt>がんりき</rt></ruby>', '<ruby>着眼<rt>ちゃくがん</rt></ruby>', '<ruby>眼中<rt>がんちゅう</rt></ruby>', '<ruby>眼目<rt>がんもく</rt></ruby>'], answer: 1, exp: '「<ruby>着眼<rt>ちゃくがん</rt></ruby>（<ruby>着眼点<rt>ちゃくがんてん</rt></ruby>など）」といいます。' },
+            { id: 107, unit: 8, q: '「<ruby>他人<rt>たにん</rt></ruby>の<ruby>存在<rt>そんざい</rt></ruby>など、<ruby>全<rt>まった</rt></ruby>く<ruby>眼中<rt>がんちゅう</rt></ruby>にない」の「<ruby>眼中<rt>がんちゅう</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>高<rt>たか</rt></ruby>い<ruby>所<rt>ところ</rt></ruby>から<ruby>下<rt>した</rt></ruby>をながめたときの<ruby>下<rt>した</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>', 'ものを見ぬく<ruby>力<rt>ちから</rt></ruby>', '<ruby>目<rt>め</rt></ruby>の<ruby>中<rt>なか</rt></ruby>。<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>', '<ruby>大切<rt>たいせつ</rt></ruby>なところ'], answer: 2, exp: '「<ruby>眼中<rt>がんちゅう</rt></ruby>にない」は<ruby>心<rt>こころ</rt></ruby>にとめていない・問題にしていないということです。' },
+            { id: 108, unit: 8, q: '「<ruby>道路<rt>どうろ</rt></ruby>や<ruby>鉄道<rt>てつどう</rt></ruby>などの<ruby>主<rt>おも</rt></ruby>な<ruby>地点<rt>ちてん</rt></ruby>を<ruby>結<rt>むす</rt></ruby>ぶ<ruby>線<rt>せん</rt></ruby>」を何といいますか。', choices: ['<ruby>幹事<rt>かんじ</rt></ruby>', '<ruby>幹部<rt>かんぶ</rt></ruby>', '<ruby>根幹<rt>こんかん</rt></ruby>', '<ruby>幹線<rt>かんせん</rt></ruby>'], answer: 3, exp: '「<ruby>幹線<rt>かんせん</rt></ruby>（<ruby>幹線道路<rt>かんせんどうろ</rt></ruby>・<ruby>新幹線<rt>しんかんせん</rt></ruby>など）」といいます。' },
+            { id: 109, unit: 8, q: '「<ruby>人<rt>ひと</rt></ruby>がら。<ruby>個人<rt>こじん</rt></ruby>として<ruby>独立<rt>どくりつ</rt></ruby>している<ruby>資格<rt>しかく</rt></ruby>」を何といいますか。', choices: ['<ruby>人格<rt>じんかく</rt></ruby>', '<ruby>体格<rt>たいかく</rt></ruby>', '<ruby>性格<rt>せいかく</rt></ruby>', '<ruby>資格<rt>しかく</rt></ruby>'], answer: 0, exp: '「<ruby>人格<rt>じんかく</rt></ruby>」といいます。' },
+            { id: 110, unit: 8, q: '「<ruby>不注意<rt>ふちゅうい</rt></ruby>などから<ruby>起<rt>お</rt></ruby>きるあやまち」を何といいますか。', choices: ['<ruby>過程<rt>かてい</rt></ruby>', '<ruby>過失<rt>かしつ</rt></ruby>', '<ruby>経過<rt>けいか</rt></ruby>', '<ruby>過度<rt>かど</rt></ruby>'], answer: 1, exp: '「<ruby>過失<rt>かしつ</rt></ruby>」といいます。' },
+            { id: 111, unit: 8, q: '「<ruby>確固<rt>かっこ</rt></ruby>とした<ruby>信念<rt>しんねん</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ」の「<ruby>確固<rt>かっこ</rt></ruby>」の<ruby>意味<rt>いみ</rt></ruby>はどれですか。', choices: ['<ruby>自分<rt>じぶん</rt></ruby>のものとしてしっかり<ruby>保<rt>たも</rt></ruby>つこと', '<ruby>最終的<rt>さいしゅうてき</rt></ruby>に<ruby>定<rt>さだ</rt></ruby>まること', 'たしかで、しっかりしている<ruby>様子<rt>ようす</rt></ruby>', 'まちがいのない<ruby>証拠<rt>しょうこ</rt></ruby>'], answer: 2, exp: '「<ruby>確固<rt>かっこ</rt></ruby>」は<ruby>動<rt>うご</rt></ruby>かないほどしっかりしているさまです。' },
+            { id: 112, unit: 8, q: '「<ruby>身<rt>み</rt></ruby>の<ruby>丈<rt>たけ</rt></ruby>・<ruby>心身<rt>しんしん</rt></ruby>が<ruby>十分<rt>じゅうぶん</rt></ruby>に<ruby>発達<rt>はったつ</rt></ruby>し、<ruby>一人前<rt>いちにんまえ</rt></ruby>の<ruby>大人<rt>おとな</rt></ruby>と<ruby>認<rt>みと</rt></ruby>められる<ruby>年齢<rt>ねんれい</rt></ruby>」を<ruby>表<rt>あらわ</rt></ruby>す「セイネン」はどれですか。', choices: ['<ruby>青年<rt>せいねん</rt></ruby>', '<ruby>生年<rt>せいねん</rt></ruby>', '<ruby>盛年<rt>せいねん</rt></ruby>', '<ruby>成年<rt>せいねん</rt></ruby>'], answer: 3, exp: '<ruby>一人前<rt>いちにんまえ</rt></ruby>の<ruby>大人<rt>おとな</rt></ruby>は「<ruby>成年<rt>せいねん</rt></ruby>」、<ruby>若者<rt>わかもの</rt></ruby>（<ruby>青春期<rt>せいしゅんき</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>）は「<ruby>青年<rt>せいねん</rt></ruby>」です。' },
+            { id: 113, unit: 8, q: '「<ruby>郵便物<rt>ゆうびんぶつ</rt></ruby>や<ruby>車両<rt>しゃりょう</rt></ruby>などを<ruby>別<rt>べつ</rt></ruby>のところへ<ruby>送<rt>おく</rt></ruby>り返すこと」を何といいますか。', choices: ['<ruby>回送<rt>かいそう</rt></ruby>', '<ruby>回想<rt>かいそう</rt></ruby>', '<ruby>快走<rt>かいそう</rt></ruby>', '<ruby>改装<rt>かいそう</rt></ruby>'], answer: 0, exp: '「<ruby>回送<rt>かいそう</rt></ruby>」、<ruby>過去<rt>かこ</rt></ruby>を<ruby>思<rt>おも</rt></ruby>いおこすことは「<ruby>回想<rt>かいそう</rt></ruby>」、<ruby>気持<rt>きも</rt></ruby>ちよく<ruby>速<rt>はや</rt></ruby>く<ruby>走<rt>はし</rt></ruby>ることは「<ruby>快走<rt>かいそう</rt></ruby>」です。' },
+            { id: 114, unit: 8, q: '「<ruby>細かい<rt>こまかい</rt></ruby>ことと<ruby>大きい<rt>おおきい</rt></ruby>こと（すべて）」を<ruby>表<rt>あらわ</rt></ruby>す「サイダイ」はどれですか。', choices: ['<ruby>最大<rt>さいだい</rt></ruby>', '<ruby>細大<rt>さいだい</rt></ruby>', '<ruby>最代<rt>さいだい</rt></ruby>', '<ruby>再大<rt>さいだい</rt></ruby>'], answer: 1, exp: '「<ruby>細大<rt>さいだい</rt></ruby><ruby>漏<rt>も</rt></ruby>らさず」のように<ruby>使<rt>つか</rt></ruby>います。いちばん<ruby>大<rt>おお</rt></ruby>きいことは「<ruby>最大<rt>さいだい</rt></ruby>」です。' },
+            { id: 115, unit: 8, q: '「<ruby>物事<rt>ものごと</rt></ruby>が<ruby>変化<rt>へんか</rt></ruby>するみちすじ」を何といいますか。', choices: ['<ruby>通過<rt>つうか</rt></ruby>', '<ruby>経過<rt>けいか</rt></ruby>', '<ruby>過程<rt>かてい</rt></ruby>', '<ruby>過大<rt>かだい</rt></ruby>'], answer: 2, exp: '「<ruby>過程<rt>かてい</rt></ruby>」といいます。' },
+            { id: 116, unit: 8, q: '「<ruby>新聞・雑誌<rt>しんぶん・ざっし</rt></ruby>などを<ruby>臨時<rt>りんじ</rt></ruby>に<ruby>刊行<rt>かんこう</rt></ruby>すること」を何といいますか。', choices: ['<ruby>創刊<rt>そうかん</rt></ruby>', '<ruby>発刊<rt>はっかん</rt></ruby>', '<ruby>未刊<rt>みかん</rt></ruby>', '<ruby>増刊<rt>ぞうかん</rt></ruby>'], answer: 3, exp: '「<ruby>増刊<rt>ぞうかん</rt></ruby>（<ruby>増刊号<rt>ぞうかんごう</rt></ruby>）」といいます。' },
+            { id: 117, unit: 8, q: '「<ruby>病気<rt>びょうき</rt></ruby>などで<ruby>高<rt>たか</rt></ruby>くなった<ruby>体温<rt>たいおん</rt></ruby>を<ruby>下<rt>さ</rt></ruby>げること」を何といいますか。', choices: ['<ruby>解熱<rt>げねつ</rt></ruby>', '<ruby>解散<rt>かいさん</rt></ruby>', '<ruby>解体<rt>かいたい</rt></ruby>', '<ruby>解説<rt>かいせつ</rt></ruby>'], answer: 0, exp: '「<ruby>解熱<rt>げねつ</rt></ruby>（<ruby>解熱剤<rt>げねつざい</rt></ruby>など）」といいます。' },
+            { id: 118, unit: 8, q: '「<ruby>ふつうの程度<rt>ふつうのていど</rt></ruby>よりも<ruby>安<rt>やす</rt></ruby>いこと」を何といいますか。', choices: ['<ruby>規格<rt>きかく</rt></ruby>', '<ruby>格安<rt>かくやす</rt></ruby>', '<ruby>資格<rt>しかく</rt></ruby>', '<ruby>合格<rt>ごうかく</rt></ruby>'], answer: 1, exp: '「<ruby>格安<rt>かくやす</rt></ruby>」といいます。' },
+            { id: 119, unit: 8, q: '「<ruby>仏像<rt>ぶつぞう</rt></ruby>や<ruby>仏画<rt>ぶつが</rt></ruby>に<ruby>魂<rt>たましい</rt></ruby>を<ruby>入<rt>い</rt></ruby>れる<ruby>儀式<rt>ぎしき</rt></ruby>」を何といいますか。', choices: ['<ruby>眼下<rt>がんか</rt></ruby>', '<ruby>眼力<rt>がんりき</rt></ruby>', '<ruby>開眼<rt>かいげん</rt></ruby>', '<ruby>着眼<rt>ちゃくがん</rt></ruby>'], answer: 2, exp: '「<ruby>開眼<rt>かいげん</rt></ruby>（<ruby>開眼供養<rt>かいげんくよう</rt></ruby>）」といいます。' },
+            { id: 120, unit: 8, q: '「<ruby>昔<rt>むかし</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>のメイゲンシュウを<ruby>読<rt>よ</rt></ruby>んで、<ruby>前向<rt>まえむ</rt></ruby>きな<ruby>気持<rt>きも</rt></ruby>ちになる」の「メイゲンシュウ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>明言集<rt>めいげんしゅう</rt></ruby>', '<ruby>迷言集<rt>めいげんしゅう</rt></ruby>', '<ruby>命言集<rt>めいげんしゅう</rt></ruby>', '<ruby>名言集<rt>めいげんしゅう</rt></ruby>'], answer: 3, exp: 'すぐれた<ruby>言葉<rt>ことば</rt></ruby>を<ruby>集<rt>あつ</rt></ruby>めたものは「<ruby>名言集<rt>めいげんしゅう</rt></ruby>」です。' },
+
+            // ================= 第9回：漢字⑧・同訓異字（id: 121〜160） =================
+            { id: 121, unit: 9, q: '「<ruby>世紀<rt>せいき</rt></ruby>」や「<ruby>紀行<rt>きこう</rt></ruby>」の「<ruby>紀<rt>き</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['いとへん・9<ruby>画<rt>かく</rt></ruby>', 'つち・11<ruby>画<rt>かく</rt></ruby>', 'うかんむり・11<ruby>画<rt>かく</rt></ruby>', 'みる・11<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>紀<rt>き</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「いとへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は9<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 122, unit: 9, q: '「<ruby>基本<rt>きほん</rt></ruby>」や「<ruby>基準<rt>きじゅん</rt></ruby>」の「<ruby>基<rt>もと・き</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['いとへん・9<ruby>画<rt>かく</rt></ruby>', 'つち・11<ruby>画<rt>かく</rt></ruby>', 'くち・12<ruby>画<rt>かく</rt></ruby>', 'てへん・7<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>基<rt>もと</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「つち」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 123, unit: 9, q: '「<ruby>寄付<rt>きふ</rt></ruby>」や「<ruby>寄宿舎<rt>きしゅくしゃ</rt></ruby>」の「<ruby>寄<rt>よ・き</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['つち・11<ruby>画<rt>かく</rt></ruby>', 'みる・11<ruby>画<rt>かく</rt></ruby>', 'うかんむり・11<ruby>画<rt>かく</rt></ruby>', 'ひつじ・13<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>寄<rt>よ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「うかんむり」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 124, unit: 9, q: '「<ruby>規則<rt>きそく</rt></ruby>」や「<ruby>定規<rt>じょうぎ</rt></ruby>」の「<ruby>規<rt>き</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['うかんむり・11<ruby>画<rt>かく</rt></ruby>', 'くち・12<ruby>画<rt>かく</rt></ruby>', 'てへん・7<ruby>画<rt>かく</rt></ruby>', 'みる・11<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>規<rt>き</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「みる」、<ruby>総画数<rt>そうかくすう</rt></ruby>は11<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 125, unit: 9, q: '「<ruby>歓喜<rt>かんき</rt></ruby>」や「<ruby>喜劇<rt>きげき</rt></ruby>」の「<ruby>喜<rt>よろこ・き</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['くち・12<ruby>画<rt>かく</rt></ruby>', 'てへん・7<ruby>画<rt>かく</rt></ruby>', 'ひつじ・13<ruby>画<rt>かく</rt></ruby>', 'しんにょう・9<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>喜<rt>よろこ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「くち」、<ruby>総画数<rt>そうかくすう</rt></ruby>は12<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 126, unit: 9, q: '「<ruby>技術<rt>ぎじゅつ</rt></ruby>」や「<ruby>演技<rt>えんぎ</rt></ruby>」の「<ruby>技<rt>わざ・ぎ</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['くち・12<ruby>画<rt>かく</rt></ruby>', 'てへん・7<ruby>画<rt>かく</rt></ruby>', 'ひつじ・13<ruby>画<rt>かく</rt></ruby>', 'はらいぼう・3<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>技<rt>わざ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「てへん」、<ruby>総画数<rt>そうかくすう</rt></ruby>は7<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 127, unit: 9, q: '「<ruby>正義<rt>せいぎ</rt></ruby>」や「<ruby>義務<rt>ぎむ</rt></ruby>」の「<ruby>義<rt>ぎ</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['てへん・7<ruby>画<rt>かく</rt></ruby>', 'しんにょう・9<ruby>画<rt>かく</rt></ruby>', 'ひつじ・13<ruby>画<rt>かく</rt></ruby>', 'ひ・5<ruby>画<rt>かく</rt></ruby>'], answer: 2, exp: '「<ruby>義<rt>ぎ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ひつじ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は13<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 128, unit: 9, q: '「<ruby>逆転<rt>ぎゃくてん</rt></ruby>」や「<ruby>逆境<rt>ぎゃっきょう</rt></ruby>」の「<ruby>逆<rt>さか・ぎゃく</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['ひつじ・13<ruby>画<rt>かく</rt></ruby>', 'はらいぼう・3<ruby>画<rt>かく</rt></ruby>', 'ひ・5<ruby>画<rt>かく</rt></ruby>', 'しんにょう・9<ruby>画<rt>かく</rt></ruby>'], answer: 3, exp: '「<ruby>逆<rt>さか</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「しんにょう」、<ruby>総画数<rt>そうかくすう</rt></ruby>は9<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 129, unit: 9, q: '「<ruby>永久<rt>えいきゅう</rt></ruby>」や「<ruby>持久<rt>じきゅう</rt></ruby>」の「<ruby>久<rt>ひさ・きゅう・く</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['はらいぼう・3<ruby>画<rt>かく</rt></ruby>', 'ひ・5<ruby>画<rt>かく</rt></ruby>', 'いとへん・9<ruby>画<rt>かく</rt></ruby>', 'みる・11<ruby>画<rt>かく</rt></ruby>'], answer: 0, exp: '「<ruby>久<rt>ひさ</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「はらいぼう」、<ruby>総画数<rt>そうかくすう</rt></ruby>は3<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 130, unit: 9, q: '「<ruby>新旧<rt>しんきゅう</rt></ruby>」や「<ruby>旧友<rt>きゅうゆう</rt></ruby>」の「<ruby>旧<rt>きゅう</rt></ruby>」の<ruby>部首<rt>ぶしゅ</rt></ruby>と<ruby>総画数<rt>そうかくすう</rt></ruby>はどれですか。', choices: ['はらいぼう・3<ruby>画<rt>かく</rt></ruby>', 'ひ・5<ruby>画<rt>かく</rt></ruby>', 'つち・11<ruby>画<rt>かく</rt></ruby>', 'うかんむり・11<ruby>画<rt>かく</rt></ruby>'], answer: 1, exp: '「<ruby>旧<rt>きゅう</rt></ruby>」は<ruby>部首<rt>ぶしゅ</rt></ruby>が「ひ」、<ruby>総画数<rt>そうかくすう</rt></ruby>は5<ruby>画<rt>かく</rt></ruby>です。' },
+            { id: 131, unit: 9, q: '「<ruby>髪<rt>かみ</rt></ruby>に<ruby>白髪<rt>しらが</rt></ruby>がマジる（まじったものがわかる）」と「<ruby>水<rt>みず</rt></ruby>に<ruby>毒<rt>どく</rt></ruby>がマジる（まじったものがわからない）」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>混<rt>ま</rt></ruby>じる・<ruby>交<rt>ま</rt></ruby>じる', '<ruby>交<rt>ま</rt></ruby>じる・<ruby>雑<rt>ま</rt></ruby>じる', '<ruby>交<rt>ま</rt></ruby>じる・<ruby>混<rt>ま</rt></ruby>じる', '<ruby>混<rt>ま</rt></ruby>じる・<ruby>混<rt>ま</rt></ruby>じる'], answer: 2, exp: 'とけあわずにいっしょになる（<ruby>区別<rt>くべつ</rt></ruby>がつく）のは「<ruby>交<rt>ま</rt></ruby>じる」、とけあって<ruby>区別<rt>くべつ</rt></ruby>がつかなくなるのは「<ruby>混<rt>ま</rt></ruby>じる」です。' },
+            { id: 132, unit: 9, q: '「<ruby>例<rt>れい</rt></ruby>をアげる」「<ruby>結婚式<rt>けっこんしき</rt></ruby>をアげる」の「アげる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>上<rt>あ</rt></ruby>げる', '<ruby>揚<rt>あ</rt></ruby>げる', '<ruby>開<rt>あ</rt></ruby>げる', '<ruby>挙<rt>あ</rt></ruby>げる'], answer: 3, exp: '<ruby>例<rt>れい</rt></ruby>をだす・<ruby>式<rt>しき</rt></ruby>をとりおこなうは「<ruby>挙<rt>あ</rt></ruby>げる」、<ruby>高<rt>たか</rt></ruby>い<ruby>方<rt>ほう</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>すのは「<ruby>上<rt>あ</rt></ruby>げる」、<ruby>天<rt>てん</rt></ruby>ぷらや<ruby>花火<rt>はなび</rt></ruby>・<ruby>名<rt>な</rt></ruby>を<ruby>揚<rt>あ</rt></ruby>げるは「<ruby>揚<rt>あ</rt></ruby>げる」です。' },
+            { id: 133, unit: 9, q: '「<ruby>暴動<rt>ぼうどう</rt></ruby>をオサめる・<ruby>国<rt>くに</rt></ruby>をオサめる」の「オサめる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>治<rt>おさ</rt></ruby>める', '<ruby>修<rt>おさ</rt></ruby>める', '<ruby>収<rt>おさ</rt></ruby>める', '<ruby>納<rt>おさ</rt></ruby>める'], answer: 0, exp: '<ruby>混乱<rt>こんらん</rt></ruby>をしずめて<ruby>平和<rt>へいわ</rt></ruby>にするのは「<ruby>治<rt>おさ</rt></ruby>める」、<ruby>学問<rt>がくもん</rt></ruby>や<ruby>武道<rt>ぶどう</rt></ruby>を<ruby>身<rt>み</rt></ruby>につけるのは「<ruby>修<rt>おさ</rt></ruby>める」、<ruby>税金<rt>ぜいきん</rt></ruby>や<ruby>品物<rt>しなもの</rt></ruby>をおさめるのは「<ruby>納<rt>おさ</rt></ruby>める」です。' },
+            { id: 134, unit: 9, q: '「<ruby>学問<rt>がくもん</rt></ruby>をオサめる・<ruby>武道<rt>ぶどう</rt></ruby>をオサめる」の「オサめる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>治<rt>おさ</rt></ruby>める', '<ruby>修<rt>おさ</rt></ruby>める', '<ruby>納<rt>おさ</rt></ruby>める', '<ruby>収<rt>おさ</rt></ruby>める'], answer: 1, exp: '<ruby>学問<rt>がくもん</rt></ruby>や<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>して<ruby>身<rt>み</rt></ruby>につけるのは「<ruby>修<rt>おさ</rt></ruby>める」です。' },
+            { id: 135, unit: 9, q: '「<ruby>犬<rt>いぬ</rt></ruby>をカう（<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>世話<rt>せわ</rt></ruby>をしてやしなう）」の「カう」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>買<rt>か</rt></ruby>う', '<ruby>交<rt>か</rt></ruby>う', '<ruby>飼<rt>か</rt></ruby>う', '<ruby>支<rt>か</rt></ruby>う'], answer: 2, exp: '<ruby>動物<rt>どうぶつ</rt></ruby>をそだてるのは「<ruby>飼<rt>か</rt></ruby>う」、<ruby>お金<rt>かね</rt></ruby>をはらって<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>い</rt></ruby>れるのは「<ruby>買<rt>か</rt></ruby>う」です。' },
+            { id: 136, unit: 9, q: '「<ruby>薬<rt>くすり</rt></ruby>がキく（<ruby>効果<rt>こうか</rt></ruby>があらわれる）」と「<ruby>音楽<rt>おんがく</rt></ruby>をキく（<ruby>音<rt>おと</rt></ruby>を<ruby>耳<rt>みみ</rt></ruby>で<ruby>感<rt>かん</rt></ruby>じる）」の<ruby>漢字<rt>かんじ</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>利<rt>き</rt></ruby>く・<ruby>聞<rt>き</rt></ruby>く', '<ruby>効<rt>き</rt></ruby>く・<ruby>聴<rt>き</rt></ruby>く', '<ruby>聞<rt>き</rt></ruby>く・<ruby>効<rt>き</rt></ruby>く', '<ruby>効<rt>き</rt></ruby>く・<ruby>聞<rt>き</rt></ruby>く'], answer: 3, exp: '<ruby>効果<rt>こうか</rt></ruby>があらわれるのは「<ruby>効<rt>き</rt></ruby>く」、<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>働<rt>はたら</rt></ruby>きをする（<ruby>左手<rt>ひだりて</rt></ruby>が<ruby>利<rt>き</rt></ruby>く・<ruby>気<rt>き</rt></ruby>が<ruby>利<rt>き</rt></ruby>く）は「<ruby>利<rt>き</rt></ruby>く」、<ruby>耳<rt>みみ</rt></ruby>で<ruby>感<rt>かん</rt></ruby>じるのは「<ruby>聞<rt>き</rt></ruby>く」です。' },
+            { id: 137, unit: 9, q: '「<ruby>山頂<rt>さんちょう</rt></ruby>をキワめる（これ<ruby>以上<rt>いじょう</rt></ruby>はないところまでいきつく）」の「キワめる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>極<rt>きわ</rt></ruby>める', '<ruby>究<rt>きわ</rt></ruby>める', '<ruby>決<rt>き</rt></ruby>める', '<ruby>際<rt>きわ</rt></ruby>める'], answer: 0, exp: '<ruby>頂点<rt>ちょうてん</rt></ruby>や<ruby>限界<rt>げんかい</rt></ruby>までいくのは「<ruby>極<rt>きわ</rt></ruby>める」、<ruby>学問<rt>がくもん</rt></ruby>や<ruby>真理<rt>しんり</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>く<ruby>研究<rt>けんきゅう</rt></ruby>するのは「<ruby>究<rt>きわ</rt></ruby>める」です。' },
+            { id: 138, unit: 9, q: '「<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>補給路<rt>ほきゅうろ</rt></ruby>をタつ（<ruby>途中<rt>とちゅう</rt></ruby>でさえぎる）」と「<ruby>消息<rt>しょうそく</rt></ruby>をタつ（<ruby>続<rt>つづ</rt></ruby>いているものを<ruby>止<rt>と</rt></ruby>めて<ruby>続<rt>つづ</rt></ruby>けない）」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>絶<rt>た</rt></ruby>つ・<ruby>断<rt>た</rt></ruby>つ', '<ruby>断<rt>た</rt></ruby>つ・<ruby>絶<rt>た</rt></ruby>つ', '<ruby>立<rt>た</rt></ruby>つ・<ruby>断<rt>た</rt></ruby>つ', '<ruby>絶<rt>た</rt></ruby>つ・<ruby>絶<rt>た</rt></ruby>つ'], answer: 1, exp: '<ruby>さえぎる<rt>さえぎる</rt></ruby>・<ruby>やめる<rt>やめる</rt></ruby>は「<ruby>断<rt>た</rt></ruby>つ」、<ruby>途絶<rt>とだ</rt></ruby>えさせるのは「<ruby>絶<rt>た</rt></ruby>つ」です。' },
+            { id: 139, unit: 9, q: '「<ruby>ビル<rt>びる</rt></ruby>がタつ（<ruby>建造物<rt>けんぞうぶつ</rt></ruby>が<ruby>築<rt>きず</rt></ruby>かれる）」の「タつ」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>立<rt>た</rt></ruby>つ', '<ruby>断<rt>た</rt></ruby>つ', '<ruby>建<rt>た</rt></ruby>つ', '<ruby>絶<rt>た</rt></ruby>つ'], answer: 2, exp: '<ruby>建物<rt>たてもの</rt></ruby>などができあがるのは「<ruby>建<rt>た</rt></ruby>つ」、<ruby>人<rt>ひと</rt></ruby>や<ruby>看板<rt>かんばん</rt></ruby>がたつ・<ruby>役<rt>やく</rt></ruby>にたつのは「<ruby>立<rt>た</rt></ruby>つ」です。' },
+            { id: 140, unit: 9, q: '「<ruby>計算問題<rt>けいさんもんだい</rt></ruby>をトく（<ruby>答え<rt>こたえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す）」と「<ruby>人<rt>ひと</rt></ruby>の<ruby>道<rt>みち</rt></ruby>をトく（<ruby>納得<rt>なっとく</rt></ruby>させるように<ruby>話<rt>はな</rt></ruby>す）」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>説<rt>と</rt></ruby>く・<ruby>解<rt>と</rt></ruby>く', '<ruby>溶<rt>と</rt></ruby>く・<ruby>説<rt>と</rt></ruby>く', '<ruby>解<rt>と</rt></ruby>く・<ruby>解<rt>と</rt></ruby>く', '<ruby>解<rt>と</rt></ruby>く・<ruby>説<rt>と</rt></ruby>く'], answer: 3, exp: '<ruby>問題<rt>もんだい</rt></ruby>や<ruby>結び目<rt>むすびめ</rt></ruby>・<ruby>緊張<rt>きんちょう</rt></ruby>をほどくのは「<ruby>解<rt>と</rt></ruby>く」、<ruby>道理<rt>どうり</rt></ruby>や<ruby>教え<rt>おしえ</rt></ruby>を<ruby>説明<rt>せつめい</rt></ruby>するのは「<ruby>説<rt>と</rt></ruby>く」です。' },
+            { id: 141, unit: 9, q: '「<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>をトトノえる（きちんとした<ruby>状態<rt>じょうたい</rt></ruby>にする）」と「<ruby>材料<rt>ざいりょう</rt></ruby>をトトノえる（<ruby>不足<rt>ふそく</rt></ruby>しないように<ruby>準備<rt>じゅんび</rt></ruby>する）」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>整<rt>ととの</rt></ruby>える・<ruby>調<rt>ととの</rt></ruby>える', '<ruby>調<rt>ととの</rt></ruby>える・<ruby>整<rt>ととの</rt></ruby>える', '<ruby>整<rt>ととの</rt></ruby>える・<ruby>整<rt>ととの</rt></ruby>える', '<ruby>調<rt>ととの</rt></ruby>える・<ruby>調<rt>ととの</rt></ruby>える'], answer: 0, exp: '<ruby>形<rt>かたち</rt></ruby>や<ruby>列<rt>れつ</rt></ruby>・<ruby>服装<rt>ふくそう</rt></ruby>をきれいにするのは「<ruby>整<rt>ととの</rt></ruby>える」、<ruby>材料<rt>ざいりょう</rt></ruby>や<ruby>談判<rt>だんぱん</rt></ruby>を<ruby>準備<rt>じゅんび</rt></ruby>・<ruby>成立<rt>せいりつ</rt></ruby>させるのは「<ruby>調<rt>ととの</rt></ruby>える」です。' },
+            { id: 142, unit: 9, q: '「<ruby>新人<rt>しんじん</rt></ruby>をトる（<ruby>人<rt>ひと</rt></ruby>をやとう・<ruby>選<rt>えら</rt></ruby>んで<ruby>用<rt>もち</rt></ruby>いる）」の「トる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>取<rt>と</rt></ruby>る', '<ruby>採<rt>と</rt></ruby>る', '<ruby>捕<rt>と</rt></ruby>る', '<ruby>撮<rt>と</rt></ruby>る'], answer: 1, exp: '<ruby>採用<rt>さいよう</rt></ruby>する・<ruby>標本<rt>ひょうほん</rt></ruby>にする<ruby>蝶<rt>ちょう</rt></ruby>や<ruby>血液<rt>けつえき</rt></ruby>をとるのは「<ruby>採<rt>と</rt></ruby>る」、<ruby>手<rt>て</rt></ruby>に<ruby>握<rt>にぎ</rt></ruby>る・<ruby>責任<rt>せきにん</rt></ruby>をとるのは「<ruby>取<rt>と</rt></ruby>る」です。' },
+            { id: 143, unit: 9, q: '「<ruby>山<rt>やま</rt></ruby>にノボる・<ruby>木<rt>き</rt></ruby>にノボる（<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>上<rt>うえ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>する）」の「ノボる」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>上<rt>のぼ</rt></ruby>る', '<ruby>昇<rt>のぼ</rt></ruby>る', '<ruby>登<rt>のぼ</rt></ruby>る', '<ruby>乗<rt>の</rt></ruby>る'], answer: 2, exp: '<ruby>山<rt>やま</rt></ruby>や<ruby>階段<rt>かいだん</rt></ruby>・<ruby>木<rt>き</rt></ruby>をのぼるのは「<ruby>登<rt>のぼ</rt></ruby>る」、<ruby>川<rt>かわ</rt></ruby>を<ruby>上<rt>のぼ</rt></ruby>る・<ruby>都<rt>みやこ</rt></ruby>へ<ruby>上<rt>のぼ</rt></ruby>るのは「<ruby>上<rt>のぼ</rt></ruby>る」です。' },
+            { id: 144, unit: 9, q: '「<ruby>障子<rt>しょうじ</rt></ruby>がヤブれる（<ruby>布<rt>ぬの</rt></ruby>や<ruby>紙<rt>かみ</rt></ruby>が<ruby>裂<rt>さ</rt></ruby>ける）」と「<ruby>試合<rt>しあい</rt></ruby>にヤブれる（<ruby>勝負<rt>しょうぶ</rt></ruby>に<ruby>負<rt>ま</rt></ruby>ける）」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>敗<rt>やぶ</rt></ruby>れる・<ruby>破<rt>やぶ</rt></ruby>れる', '<ruby>破<rt>やぶ</rt></ruby>れる・<ruby>破<rt>やぶ</rt></ruby>れる', '<ruby>敗<rt>やぶ</rt></ruby>れる・<ruby>敗<rt>やぶ</rt></ruby>れる', '<ruby>破<rt>やぶ</rt></ruby>れる・<ruby>敗<rt>やぶ</rt></ruby>れる'], answer: 3, exp: '<ruby>紙<rt>かみ</rt></ruby>や<ruby>夢<rt>ゆめ</rt></ruby>がやぶれるのは「<ruby>破<rt>やぶ</rt></ruby>れる」、<ruby>試合<rt>しあい</rt></ruby>や<ruby>戦<rt>たたか</rt></ruby>いに<ruby>負<rt>ま</rt></ruby>けるのは「<ruby>敗<rt>やぶ</rt></ruby>れる」です。' },
+            { id: 145, unit: 9, q: '「<ruby>社会生活<rt>しゃかいせいかつ</rt></ruby>の<ruby>秩序<rt>ちつじょ</rt></ruby>のため<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>道徳的<rt>どうとくてき</rt></ruby>ありかた」を何といいますか。', choices: ['<ruby>風紀<rt>ふうき</rt></ruby>', '<ruby>紀行<rt>きこう</rt></ruby>', '<ruby>紀要<rt>きよう</rt></ruby>', '<ruby>紀元<rt>きげん</rt></ruby>'], answer: 0, exp: '「<ruby>風紀<rt>ふうき</rt></ruby>（<ruby>風紀委員<rt>ふうきいいん</rt></ruby>など）」といいます。' },
+            { id: 146, unit: 9, q: '「<ruby>目的<rt>もくてき</rt></ruby>のために、<ruby>積<rt>つ</rt></ruby>み<ruby>立<rt>た</rt></ruby>てておくお<ruby>金<rt>かね</rt></ruby>」を何といいますか。', choices: ['<ruby>基本<rt>きほん</rt></ruby>', '<ruby>基金<rt>ききん</rt></ruby>', '<ruby>基幹<rt>きかん</rt></ruby>', '<ruby>基準<rt>きじゅん</rt></ruby>'], answer: 1, exp: '「<ruby>基金<rt>ききん</rt></ruby>」といいます。' },
+            { id: 147, unit: 9, q: '「<ruby>製品<rt>せいひん</rt></ruby>や<ruby>材料<rt>ざいりょう</rt></ruby>の<ruby>標準<rt>ひょうじゅん</rt></ruby>をしめした<ruby>決<rt>き</rt></ruby>まり」を何といいますか。', choices: ['<ruby>定規<rt>じょうぎ</rt></ruby>', '<ruby>法規<rt>ほうき</rt></ruby>', '<ruby>規格<rt>きかく</rt></ruby>', '<ruby>規約<rt>きやく</rt></ruby>'], answer: 2, exp: '「<ruby>規格<rt>きかく</rt></ruby>（<ruby>規格外<rt>きかくがい</rt></ruby>など）」といいます。' },
+            { id: 148, unit: 9, q: '「<ruby>観客<rt>かんきゃく</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>芸<rt>げい</rt></ruby>やわざを<ruby>見<rt>み</rt></ruby>せること」を何といいますか。', choices: ['<ruby>技能<rt>ぎのう</rt></ruby>', '<ruby>特技<rt>とくぎ</rt></ruby>', '<ruby>技量<rt>ぎりょう</rt></ruby>', '<ruby>演技<rt>えんぎ</rt></ruby>'], answer: 3, exp: '「<ruby>演技<rt>えんぎ</rt></ruby>」といいます。' },
+            { id: 149, unit: 9, q: '「<ruby>思い通<rt>おもいどお</rt></ruby>りにならない<ruby>困難<rt>こんなん</rt></ruby>な<ruby>状況<rt>じょうきょう</rt></ruby>」を何といいますか。', choices: ['<ruby>逆境<rt>ぎゃっきょう</rt></ruby>', '<ruby>逆転<rt>ぎゃくてん</rt></ruby>', '<ruby>逆行<rt>ぎゃっこう</rt></ruby>', '<ruby>逆風<rt>ぎゃくふう</rt></ruby>'], answer: 0, exp: '「<ruby>逆境<rt>ぎゃっきょう</rt></ruby>（<ruby>反対<rt>はんたい</rt></ruby>は<ruby>順境<rt>じゅんきょう</rt></ruby>）」といいます。' },
+            { id: 150, unit: 9, q: '「むかしからの<ruby>知<rt>し</rt></ruby>り<ruby>合<rt>あ</rt></ruby>い」を何といいますか。', choices: ['<ruby>旧家<rt>きゅうか</rt></ruby>', '<ruby>旧知<rt>きゅうち</rt></ruby>', '<ruby>旧交<rt>きゅうこう</rt></ruby>', '<ruby>旧来<rt>きゅうらい</rt></ruby>'], answer: 1, exp: '「<ruby>旧知<rt>きゅうち</rt></ruby>」といいます。' },
+            { id: 151, unit: 9, q: '「<ruby>旅行中<rt>りょこうちゅう</rt></ruby>のできごとや<ruby>感想<rt>かんそう</rt></ruby>などを<ruby>書<rt>か</rt></ruby>いた<ruby>文章<rt>ぶんしょう</rt></ruby>」を何といいますか。', choices: ['<ruby>紀要<rt>きよう</rt></ruby>', '<ruby>紀律<rt>きりつ</rt></ruby>', '<ruby>紀行<rt>きこう</rt></ruby>', '<ruby>紀元<rt>きげん</rt></ruby>'], answer: 2, exp: '「<ruby>紀行<rt>きこう</rt></ruby>（<ruby>紀行文<rt>きこうぶん</rt></ruby>）」といいます。' },
+            { id: 152, unit: 9, q: '「<ruby>道<rt>みち</rt></ruby>がワかれる（あるところから2つ<ruby>以上<rt>いじょう</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>になる）」と「<ruby>友達<rt>ともだち</rt></ruby>とワかれる（<ruby>人<rt>ひと</rt></ruby>からはなれて<ruby>別々<rt>べつべつ</rt></ruby>になる）」の<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>別<rt>わか</rt></ruby>れる・<ruby>分<rt>わか</rt></ruby>かれる', '<ruby>分<rt>わか</rt></ruby>かれる・<ruby>分<rt>わか</rt></ruby>かれる', '<ruby>別<rt>わか</rt></ruby>れる・<ruby>別<rt>わか</rt></ruby>れる', '<ruby>分<rt>わか</rt></ruby>かれる・<ruby>別<rt>わか</rt></ruby>れる'], answer: 3, exp: '<ruby>道<rt>みち</rt></ruby>や<ruby>意見<rt>いけん</rt></ruby>がわかれるのは「<ruby>分<rt>わか</rt></ruby>かれる」、<ruby>人<rt>ひと</rt></ruby>とわかれるのは「<ruby>別<rt>わか</rt></ruby>れる」です。' },
+            { id: 153, unit: 9, q: '「<ruby>家<rt>いえ</rt></ruby>のマワリ（そのもののあるところ・<ruby>周辺<rt>しゅうへん</rt></ruby>）」と「<ruby>夜<rt>よる</rt></ruby>マワリ（まわること・<ruby>巡回<rt>じゅんかい</rt></ruby>）」の<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>周<rt>まわ</rt></ruby>り・<ruby>回<rt>まわ</rt></ruby>り', '<ruby>回<rt>まわ</rt></ruby>り・<ruby>周<rt>まわ</rt></ruby>り', '<ruby>周<rt>まわ</rt></ruby>り・<ruby>周<rt>まわ</rt></ruby>り', '<ruby>回<rt>まわ</rt></ruby>り・<ruby>回<rt>まわ</rt></ruby>り'], answer: 0, exp: '<ruby>周囲<rt>しゅうい</rt></ruby>・<ruby>範囲<rt>はんい</rt></ruby>は「<ruby>周<rt>まわ</rt></ruby>り」、まわること・<ruby>胴回<rt>どうまわ</rt></ruby>りは「<ruby>回<rt>まわ</rt></ruby>り」です。' },
+            { id: 154, unit: 9, q: '「<ruby>貯金<rt>ちょきん</rt></ruby>がヘる（<ruby>数量<rt>すうりょう</rt></ruby>・<ruby>程度<rt>ていど</rt></ruby>などが<ruby>少<rt>すく</rt></ruby>なくなる）」の「ヘる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>経<rt>へ</rt></ruby>る', '<ruby>減<rt>へ</rt></ruby>る', '<ruby>変<rt>へ</rt></ruby>る', '<ruby>辺<rt>へ</rt></ruby>る'], answer: 1, exp: '<ruby>少<rt>すく</rt></ruby>なくなるのは「<ruby>減<rt>へ</rt></ruby>る」、<ruby>年月<rt>ねんげつ</rt></ruby>がたつ・<ruby>京都<rt>きょうと</rt></ruby>をへて<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>行<rt>い</rt></ruby>くは「<ruby>経<rt>へ</rt></ruby>る」です。' },
+            { id: 155, unit: 9, q: '「<ruby>年<rt>とし</rt></ruby>をへて、<ruby>京都<rt>きょうと</rt></ruby>をヘて<ruby>大阪<rt>おおさか</rt></ruby>へ<ruby>行<rt>い</rt></ruby>く」の「ヘて」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>減<rt>へ</rt></ruby>て', '<ruby>変<rt>へ</rt></ruby>て', '<ruby>経<rt>へ</rt></ruby>て', '<ruby>辺<rt>へ</rt></ruby>て'], answer: 2, exp: '<ruby>時間<rt>じかん</rt></ruby>がたつ・<ruby>経由<rt>けいゆ</rt></ruby>するは「<ruby>経<rt>へ</rt></ruby>る」です。' },
+            { id: 156, unit: 9, q: '「<ruby>昭和<rt>しょうわ</rt></ruby>のハジめ（ものごとの<ruby>最初<rt>さいしょ</rt></ruby>。<ruby>初期<rt>しょき</rt></ruby>）」の「ハジめ」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>始<rt>はじ</rt></ruby>め', '<ruby>創<rt>はじ</rt></ruby>め', '<ruby>元<rt>はじ</rt></ruby>め', '<ruby>初<rt>はじ</rt></ruby>め'], answer: 3, exp: '<ruby>最初<rt>さいしょ</rt></ruby>・はじめては「<ruby>初<rt>はじ</rt></ruby>め」、<ruby>動作<rt>どうさ</rt></ruby>や<ruby>店<rt>みせ</rt></ruby>をはじめるは「<ruby>始<rt>はじ</rt></ruby>める」です。' },
+            { id: 157, unit: 9, q: '「<ruby>店<rt>みせ</rt></ruby>をハジめる・<ruby>書<rt>か</rt></ruby>きハジめる」の「ハジめる」に<ruby>使<rt>つか</rt></ruby>う<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>始<rt>はじ</rt></ruby>める', '<ruby>初<rt>はじ</rt></ruby>める', '<ruby>元<rt>はじ</rt></ruby>める', '<ruby>創<rt>はじ</rt></ruby>める'], answer: 0, exp: '<ruby>新<rt>あら</rt></ruby>たに<ruby>行動<rt>こうどう</rt></ruby>をおこすときは「<ruby>始<rt>はじ</rt></ruby>める」を<ruby>使<rt>つか</rt></ruby>います。' },
+            { id: 158, unit: 9, q: '「<ruby>カラス<rt>からす</rt></ruby>がナく（<ruby>鳥<rt>とり</rt></ruby>・けもの・<ruby>虫<rt>むし</rt></ruby>などが<ruby>声<rt>こえ</rt></ruby>や<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す）」の「ナく」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>泣<rt>な</rt></ruby>く', '<ruby>鳴<rt>な</rt></ruby>く', '<ruby>無<rt>な</rt></ruby>く', '<ruby>名<rt>な</rt></ruby>く'], answer: 1, exp: '<ruby>動物<rt>どうぶつ</rt></ruby>や<ruby>虫<rt>むし</rt></ruby>が<ruby>声<rt>こえ</rt></ruby>をだすのは「<ruby>鳴<rt>な</rt></ruby>く」、<ruby>人<rt>ひと</rt></ruby>が<ruby>涙<rt>なみだ</rt></ruby>を<ruby>流<rt>なが</rt></ruby>してなくのは「<ruby>泣<rt>な</rt></ruby>く」です。' },
+            { id: 159, unit: 9, q: '「<ruby>同窓会<rt>どうそうかい</rt></ruby>でキュウチの<ruby>友人<rt>ゆうじん</rt></ruby>たちと<ruby>交友<rt>こうゆう</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>める」の「キュウチ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>休止<rt>きゅうし</rt></ruby>', '<ruby>宮中<rt>きゅうちゅう</rt></ruby>', '<ruby>旧知<rt>きゅうち</rt></ruby>', '<ruby>急地<rt>きゅうち</rt></ruby>'], answer: 2, exp: 'むかしからの<ruby>知<rt>し</rt></ruby>り<ruby>合<rt>あ</rt></ruby>いは「<ruby>旧知<rt>きゅうち</rt></ruby>」です。' },
+            { id: 160, unit: 9, q: '「<ruby>先週<rt>せんしゅう</rt></ruby>は<ruby>テスト<rt>てすと</rt></ruby>の<ruby>成績<rt>せいせき</rt></ruby>にイッキ一憂する」の「イッキ」の<ruby>正<rt>ただ</rt></ruby>しい<ruby>漢字<rt>かんじ</rt></ruby>はどれですか。', choices: ['<ruby>一気<rt>いっき</rt></ruby>', '<ruby>一揆<rt>いっき</rt></ruby>', '<ruby>一期<rt>いっき</rt></ruby>', '<ruby>一喜<rt>いっき</rt></ruby>'], answer: 3, exp: 'よろこんだり<ruby>心配<rt>しんぱい</rt></ruby>したりすることは「<ruby>一喜一憂<rt>いっきいちゆう</rt></ruby>」です。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {};
+
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 全範囲80問チャレンジ（第6回〜第9回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+        function startAll80Mode() {
+            let selected = [];
+            for (let unitNum = 6; unitNum <= 9; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        // 単元別40問モード
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        // 間違えた問題の復習モード
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                6: { total: 0, correct: 0 },
+                7: { total: 0, correct: 0 },
+                8: { total: 0, correct: 0 },
+                9: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            document.getElementById('question-text').innerHTML = item.q;
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [6, 7, 8, 9].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'unit-stat-item r-sm';
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>
