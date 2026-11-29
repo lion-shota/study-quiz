@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小4 理科（下巻）第1回〜第4回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fed7aa 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #7c2d12;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（理科＝オレンジ系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #9a3412;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(234, 88, 12, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #9a3412;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #fdba74;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7c2d12;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #ffedd5;
+            border-color: #ea580c;
+        }
+        .unit-count-tag {
+            background-color: #ea580c;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            color: #ea580c;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #ffedd5;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #9a3412;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            color: #7c2d12;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ea580c;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #ffedd5;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #ea580c;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #fff7ed;
+            border-color: #ea580c;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #ffedd5;
+            border: 1.5px solid #fdba74;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(124, 45, 18, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #ea580c;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #9a3412;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #9a3412;
+        }
+        .score-box {
+            background-color: #fff7ed;
+            border: 2px solid #fdba74;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ea580c;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（理科＝オレンジ系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s4.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>4 <ruby>理科<rt>りか</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>1〜4<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    🔬 <ruby>小<rt>しょう</rt></ruby>4 <ruby>理科<rt>りか</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    ヒトのからだ・<ruby>秋<rt>あき</rt></ruby>の<ruby>生物<rt>せいぶつ</rt></ruby>・<ruby>電気<rt>でんき</rt></ruby>(1)・<ruby>電気<rt>でんき</rt></ruby>(2)
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>160<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく80<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲80問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll80Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>80<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(1)">
+                    <span><ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby> ヒトのからだ</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(2)">
+                    <span><ruby>第<rt>だい</rt></ruby>2<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生物<rt>せいぶつ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(3)">
+                    <span><ruby>第<rt>だい</rt></ruby>3<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(1)</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(4)">
+                    <span><ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(2)</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 80</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 80</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小4 理科 下巻 第1回〜第4回）
+        const STORAGE_KEY = 's4rika_2_1_4_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            1: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby> ヒトのからだ',
+            2: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>2<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生物<rt>せいぶつ</rt></ruby>',
+            3: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>3<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(1)',
+            4: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(2)'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            1: '<ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby> ヒトのからだ',
+            2: '<ruby>第<rt>だい</rt></ruby>2<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生物<rt>せいぶつ</rt></ruby>',
+            3: '<ruby>第<rt>だい</rt></ruby>3<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(1)',
+            4: '<ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>(2)'
+        };
+
+        /**
+         * 全160問データベース（各回40問 × 4回 ＝ 160問）
+         * id: 1〜40 (第1回:ヒトのからだ), 41〜80 (第2回:秋の生物), 81〜120 (第3回:電気(1)), 121〜160 (第4回:電気(2))
+         */
+        const QUESTION_POOL = [
+            // ================= 第1回：ヒトのからだ（id: 1〜40） =================
+            { id: 1, unit: 1, q: 'ヒトのように<ruby>背骨<rt>せぼね</rt></ruby>をもつ<ruby>動物<rt>どうぶつ</rt></ruby>を何といいますか。', choices: ['<ruby>セキツイ動物<rt>せきついどうぶつ</rt></ruby>', '<ruby>無セキツイ動物<rt>むせきついどうぶつ</rt></ruby>', '<ruby>植物<rt>しょくぶつ</rt></ruby>', '<ruby>菌類<rt>きんるい</rt></ruby>'], answer: 0, exp: '<ruby>背骨<rt>せぼね</rt></ruby>をもつ<ruby>動物<rt>どうぶつ</rt></ruby>を<ruby>セキツイ動物<rt>せきついどうぶつ</rt></ruby>といい、<ruby>魚類<rt>ぎょるい</rt></ruby>・<ruby>両生類<rt>りょうせいるい</rt></ruby>・<ruby>ハチュウ類<rt>はちゅうるい</rt></ruby>・<ruby>鳥類<rt>ちょうるい</rt></ruby>・<ruby>ホニュウ類<rt>ほにゅうるい</rt></ruby>がふくまれます。' },
+            { id: 2, unit: 1, q: 'ヒトの<ruby>骨格<rt>こっかく</rt></ruby>のうち、<ruby>脳<rt>のう</rt></ruby>をまもっているのはどの<ruby>骨<rt>ほね</rt></ruby>ですか。', choices: ['<ruby>ろっ骨<rt>ろっこつ</rt></ruby>', '<ruby>頭骨<rt>とうこつ</rt></ruby>（<ruby>頭<rt>あたま</rt></ruby>がい<ruby>骨<rt>こつ</rt></ruby>）', '<ruby>骨<rt>こつ</rt></ruby>ばん', '<ruby>背骨<rt>せぼね</rt></ruby>'], answer: 1, exp: '<ruby>頭骨<rt>とうこつ</rt></ruby>は<ruby>脳<rt>のう</rt></ruby>をまもり、<ruby>ろっ骨<rt>ろっこつ</rt></ruby>は<ruby>肺<rt>はい</rt></ruby>や<ruby>心臓<rt>しんぞう</rt></ruby>をまもり、<ruby>骨<rt>こつ</rt></ruby>ばんは<ruby>内臓<rt>ないぞう</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>えています。' },
+            { id: 3, unit: 1, q: 'からだを<ruby>動<rt>うご</rt></ruby>かす<ruby>骨<rt>ほね</rt></ruby>どうしがつながっているつくりを何といいますか。', choices: ['<ruby>けん<rt>けん</rt></ruby>', '<ruby>なん骨<rt>なんこつ</rt></ruby>', '<ruby>関節<rt>かんせつ</rt></ruby>', '<ruby>静脈<rt>じょうみゃく</rt></ruby>'], answer: 2, exp: '<ruby>関節<rt>かんせつ</rt></ruby>は<ruby>先<rt>さき</rt></ruby>が丸くなっている<ruby>骨<rt>ほね</rt></ruby>とくぼんだ<ruby>骨<rt>ほね</rt></ruby>が<ruby>向<rt>む</rt></ruby>かい<ruby>合<rt>あ</rt></ruby>っています。' },
+            { id: 4, unit: 1, q: '<ruby>関節<rt>かんせつ</rt></ruby>で<ruby>向<rt>む</rt></ruby>かい<ruby>合<rt>あ</rt></ruby>う<ruby>骨<rt>ほね</rt></ruby>の<ruby>先<rt>さき</rt></ruby>をおおい、クッションの<ruby>働<rt>はたら</rt></ruby>きをするつくりは何ですか。', choices: ['<ruby>ろっ骨<rt>ろっこつ</rt></ruby>', '<ruby>気管支<rt>きかんし</rt></ruby>', '<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>', '<ruby>なん骨<rt>なんこつ</rt></ruby>'], answer: 3, exp: '<ruby>骨<rt>ほね</rt></ruby>の<ruby>先<rt>さき</rt></ruby>は<ruby>なん骨<rt>なんこつ</rt></ruby>になっており、まわりにはなめらかにする<ruby>液体<rt>えきたい</rt></ruby>があり、じょうぶなまくに<ruby>包<rt>つつ</rt></ruby>まれています。' },
+            { id: 5, unit: 1, q: '<ruby>筋肉<rt>きんにく</rt></ruby>のはしにあり、<ruby>骨<rt>ほね</rt></ruby>とつながっているじょうぶなつくりを何といいますか。', choices: ['<ruby>けん<rt>けん</rt></ruby>', '<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>', '<ruby>気管<rt>きかん</rt></ruby>', '<ruby>弁<rt>べん</rt></ruby>'], answer: 0, exp: '<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>けん<rt>けん</rt></ruby>によって<ruby>関節<rt>かんせつ</rt></ruby>をまたいで<ruby>骨<rt>ほね</rt></ruby>とつながっています。' },
+            { id: 6, unit: 1, q: 'うでを<ruby>曲<rt>ま</rt></ruby>げるときの<ruby>筋肉<rt>きんにく</rt></ruby>のようすとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>も<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>もゆるむ', '<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>縮<rt>ちぢ</rt></ruby>み、<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>はゆるむ', '<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>はゆるみ、<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>縮<rt>ちぢ</rt></ruby>む', '<ruby>内側<rt>うちがわ</rt></ruby>も<ruby>外側<rt>そとがわ</rt></ruby>も<ruby>縮<rt>ちぢ</rt></ruby>む'], answer: 1, exp: 'うでを<ruby>曲<rt>ま</rt></ruby>げるときは<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>が<ruby>縮<rt>ちぢ</rt></ruby>み、<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>はゆるみます。' },
+            { id: 7, unit: 1, q: 'うでをのばすときの<ruby>筋肉<rt>きんにく</rt></ruby>のようすとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>内側<rt>うちがわ</rt></ruby>が<ruby>縮<rt>ちぢ</rt></ruby>み、<ruby>外側<rt>そとがわ</rt></ruby>がゆるむ', 'どちらもまったく<ruby>動<rt>うご</rt></ruby>かない', '<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>が<ruby>縮<rt>ちぢ</rt></ruby>み、<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>がゆるむ', 'どちらも<ruby>縮<rt>ちぢ</rt></ruby>む'], answer: 2, exp: 'うでをのばすときは<ruby>外側<rt>そとがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>が<ruby>縮<rt>ちぢ</rt></ruby>み、<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>筋肉<rt>きんにく</rt></ruby>がゆるみます。' },
+            { id: 8, unit: 1, q: '<ruby>酸素<rt>さんそ</rt></ruby>を<ruby>体内<rt>たいない</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れ、<ruby>養分<rt>ようぶん</rt></ruby>と<ruby>結<rt>むす</rt></ruby>びつけて<ruby>生<rt>い</rt></ruby>きるために<ruby>必要<rt>ひつよう</rt></ruby>なエネルギーをつくり<ruby>出<rt>だ</rt></ruby>すはたらきを何といいますか。', choices: ['<ruby>消化<rt>しょうか</rt></ruby>', '<ruby>吸収<rt>きゅうしゅう</rt></ruby>', '<ruby>反射<rt>はんしゃ</rt></ruby>', '<ruby>呼吸<rt>こきゅう</rt></ruby>'], answer: 3, exp: '<ruby>呼吸<rt>こきゅう</rt></ruby>のとき、<ruby>不要<rt>ふよう</rt></ruby>になった<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>をからだの<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>だ</rt></ruby>します。' },
+            { id: 9, unit: 1, q: 'ヒトの<ruby>鼻<rt>はな</rt></ruby>や<ruby>口<rt>くち</rt></ruby>から<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れられた<ruby>空気<rt>くうき</rt></ruby>が<ruby>肺<rt>はい</rt></ruby>に<ruby>送<rt>おく</rt></ruby>られるまでの<ruby>順<rt>じゅん</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>鼻・口<rt>はな・くち</rt></ruby> → <ruby>気管<rt>きかん</rt></ruby> → <ruby>気管支<rt>きかんし</rt></ruby> → <ruby>肺<rt>はい</rt></ruby>', '<ruby>鼻・口<rt>はな・くち</rt></ruby> → <ruby>食道<rt>しょくどう</rt></ruby> → <ruby>胃<rt>い</rt></ruby> → <ruby>肺<rt>はい</rt></ruby>', '<ruby>気管支<rt>きかんし</rt></ruby> → <ruby>気管<rt>きかん</rt></ruby> → <ruby>鼻・口<rt>はな・くち</rt></ruby> → <ruby>肺<rt>はい</rt></ruby>', '<ruby>肺<rt>はい</rt></ruby> → <ruby>気管<rt>きかん</rt></ruby> → <ruby>胃<rt>い</rt></ruby> → <ruby>小腸<rt>しょうちょう</rt></ruby>'], answer: 0, exp: '<ruby>気管<rt>きかん</rt></ruby>が<ruby>枝分<rt>えだわ</rt></ruby>かれしてできた<ruby>気管支<rt>きかんし</rt></ruby>を<ruby>通<rt>とお</rt></ruby>り、<ruby>左右<rt>さゆう</rt></ruby>1つずつの<ruby>肺<rt>はい</rt></ruby>に<ruby>送<rt>おく</rt></ruby>られます。' },
+            { id: 10, unit: 1, q: '<ruby>吸<rt>す</rt></ruby>う<ruby>息<rt>いき</rt></ruby>と<ruby>はく<rt>はく</rt></ruby><ruby>息<rt>いき</rt></ruby>をくらべたとき、<ruby>はく<rt>はく</rt></ruby><ruby>息<rt>いき</rt></ruby>の<ruby>気体<rt>きたい</rt></ruby>の<ruby>特徴<rt>とくちょう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>が<ruby>吸<rt>す</rt></ruby>う<ruby>息<rt>いき</rt></ruby>より<ruby>多<rt>おお</rt></ruby>く、<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>は0%になる', '<ruby>吸<rt>す</rt></ruby>う<ruby>息<rt>いき</rt></ruby>とくらべて<ruby>酸素<rt>さんそ</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なく、<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くなっている（<ruby>はく<rt>はく</rt></ruby><ruby>息<rt>いき</rt></ruby>にも<ruby>酸素<rt>さんそ</rt></ruby>はふくまれる）', '<ruby>酸素<rt>さんそ</rt></ruby>はまったくふくまれていない', '<ruby>ちっ素<rt>ちっそ</rt></ruby>がすべてなくなる'], answer: 1, exp: '<ruby>空気中<rt>くうきちゅう</rt></ruby>の<ruby>酸素<rt>さんそ</rt></ruby>をすべて<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れることはできないため、<ruby>はく<rt>はく</rt></ruby><ruby>息<rt>いき</rt></ruby>にも<ruby>酸素<rt>さんそ</rt></ruby>がふくまれています。' },
+            { id: 11, unit: 1, q: '<ruby>大人<rt>おとな</rt></ruby>の<ruby>場合<rt>ばあい</rt></ruby>、1<ruby>分間<rt>ぷんかん</rt></ruby>あたりに<ruby>出入<rt>でい</rt></ruby>りする<ruby>空気<rt>くうき</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>寝<rt>ね</rt></ruby>ているとき<ruby>約<rt>やく</rt></ruby>50L、<ruby>運動<rt>うんどう</rt></ruby>しているとき<ruby>約<rt>やく</rt></ruby>8L', 'いつでも<ruby>約<rt>やく</rt></ruby>1L', '<ruby>寝<rt>ね</rt></ruby>ているときは<ruby>約<rt>やく</rt></ruby>8L、<ruby>運動<rt>うんどう</rt></ruby>しているときは<ruby>約<rt>やく</rt></ruby>50L', 'いつでも<ruby>約<rt>やく</rt></ruby>200L'], answer: 2, exp: '<ruby>運動<rt>うんどう</rt></ruby>してエネルギーをたくさんつくるときは、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>酸素<rt>さんそ</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れるため<ruby>空気<rt>くうき</rt></ruby>の<ruby>出入<rt>でい</rt></ruby>りが<ruby>増<rt>ふ</rt></ruby>えます。' },
+            { id: 12, unit: 1, q: '<ruby>口<rt>くち</rt></ruby>から<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れた<ruby>食物<rt>しょくもつ</rt></ruby>を、<ruby>体内<rt>たいない</rt></ruby>に<ruby>吸収<rt>きゅうしゅう</rt></ruby>できる<ruby>別<rt>べつ</rt></ruby>の<ruby>物質<rt>ぶっしつ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えるはたらきを何といいますか。', choices: ['<ruby>呼吸<rt>こきゅう</rt></ruby>', '<ruby>反射<rt>はんしゃ</rt></ruby>', '<ruby>循環<rt>じゅんかん</rt></ruby>', '<ruby>消化<rt>しょうか</rt></ruby>'], answer: 3, exp: '<ruby>食物<rt>しょくもつ</rt></ruby>はそのままでは<ruby>吸収<rt>きゅうしゅう</rt></ruby>できないため、かみくだいたり<ruby>消化液<rt>しょうかえき</rt></ruby>で<ruby>別<rt>べつ</rt></ruby>の<ruby>物質<rt>ぶっしつ</rt></ruby>に<ruby>変<rt>か</rt></ruby>えます。' },
+            { id: 13, unit: 1, q: 'ヒトの<ruby>歯<rt>は</rt></ruby>の4<ruby>種類<rt>しゅるい</rt></ruby>のうち、<ruby>食物<rt>しょくもつ</rt></ruby>を「かみ<ruby>切<rt>き</rt></ruby>る」のに<ruby>都合<rt>つごう</rt></ruby>のよいつくりになっている<ruby>歯<rt>は</rt></ruby>はどれですか。', choices: ['<ruby>門歯<rt>もんし</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>', '<ruby>小きゅう歯<rt>しょうきゅうし</rt></ruby>・<ruby>大きゅう歯<rt>だいきゅうし</rt></ruby>', '<ruby>乳歯<rt>にゅうし</rt></ruby>だけ', '<ruby>奥歯<rt>おくば</rt></ruby>だけ'], answer: 0, exp: '<ruby>門歯<rt>もんし</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>はかみ<ruby>切<rt>き</rt></ruby>るのに、<ruby>小きゅう歯<rt>しょうきゅうし</rt></ruby>・<ruby>大きゅう歯<rt>だいきゅうし</rt></ruby>はすりつぶすのに<ruby>都合<rt>つごう</rt></ruby>のよいつくりです。' },
+            { id: 14, unit: 1, q: 'ヒトの<ruby>大人<rt>おとな</rt></ruby>の<ruby>歯<rt>は</rt></ruby>（<ruby>永久歯<rt>えいきゅうし</rt></ruby>）は<ruby>全部<rt>ぜんぶ</rt></ruby>で<ruby>何本<rt>なんぼん</rt></ruby>ですか（<ruby>大きゅう歯<rt>だいきゅうし</rt></ruby>が4<ruby>本<rt>ほん</rt></ruby><ruby>少<rt>すく</rt></ruby>ない<ruby>場合<rt>ばあい</rt></ruby>もあります）。', choices: ['20<ruby>本<rt>ほん</rt></ruby>', '32<ruby>本<rt>ほん</rt></ruby>', '24<ruby>本<rt>ほん</rt></ruby>', '40<ruby>本<rt>ほん</rt></ruby>'], answer: 1, exp: '<ruby>こどもの歯<rt>こどものは</rt></ruby>（<ruby>乳歯<rt>にゅうし</rt></ruby>）は20<ruby>本<rt>ほん</rt></ruby>、あごの<ruby>成長<rt>せいちょう</rt></ruby>に合わせて<ruby>生<rt>は</rt></ruby>えかわる<ruby>永久歯<rt>えいきゅうし</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>で32<ruby>本<rt>ほん</rt></ruby>です。' },
+            { id: 15, unit: 1, q: '<ruby>消化管<rt>しょうかかん</rt></ruby>の<ruby>食物<rt>しょくもつ</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>として、「<ruby>口<rt>くち</rt></ruby> → ① → ② → ③ → ④ → <ruby>肛門<rt>こうもん</rt></ruby>」の①〜④にあてはまる<ruby>順<rt>じゅん</rt></ruby>はどれですか。', choices: ['<ruby>胃<rt>い</rt></ruby> → <ruby>食道<rt>しょくどう</rt></ruby> → <ruby>大腸<rt>だいちょう</rt></ruby> → <ruby>小腸<rt>しょうちょう</rt></ruby>', '<ruby>気管<rt>きかん</rt></ruby> → <ruby>胃<rt>い</rt></ruby> → <ruby>小腸<rt>しょうちょう</rt></ruby> → <ruby>大腸<rt>だいちょう</rt></ruby>', '<ruby>食道<rt>しょくどう</rt></ruby> → <ruby>胃<rt>い</rt></ruby> → <ruby>小腸<rt>しょうちょう</rt></ruby> → <ruby>大腸<rt>だいちょう</rt></ruby>', '<ruby>食道<rt>しょくどう</rt></ruby> → <ruby>肝臓<rt>かんぞう</rt></ruby> → <ruby>すい臓<rt>すいぞう</rt></ruby> → <ruby>大腸<rt>だいちょう</rt></ruby>'], answer: 2, exp: '<ruby>口<rt>くち</rt></ruby> → <ruby>食道<rt>しょくどう</rt></ruby> → <ruby>胃<rt>い</rt></ruby> → <ruby>小腸<rt>しょうちょう</rt></ruby> → <ruby>大腸<rt>だいちょう</rt></ruby> → <ruby>肛門<rt>こうもん</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>に<ruby>通<rt>とお</rt></ruby>ります。' },
+            { id: 16, unit: 1, q: '<ruby>消化管<rt>しょうかかん</rt></ruby>に、<ruby>消化<rt>しょうか</rt></ruby>に<ruby>関係<rt>かんけい</rt></ruby>する<ruby>臓器<rt>ぞうき</rt></ruby>（<ruby>肝臓<rt>かんぞう</rt></ruby>・<ruby>たんのう<rt>たんのう</rt></ruby>・<ruby>すい臓<rt>すいぞう</rt></ruby>）を<ruby>加<rt>くわ</rt></ruby>えたものをまとめて何といいますか。', choices: ['<ruby>呼吸器<rt>こきゅうき</rt></ruby>', '<ruby>感覚器官<rt>かんかくきかん</rt></ruby>', '<ruby>循環器<rt>じゅんかんき</rt></ruby>', '<ruby>消化器官<rt>しょうかきかん</rt></ruby>（<ruby>消化器<rt>しょうかき</rt></ruby>）'], answer: 3, exp: '<ruby>肝臓<rt>かんぞう</rt></ruby>・<ruby>たんのう<rt>たんのう</rt></ruby>・<ruby>すい臓<rt>すいぞう</rt></ruby>は<ruby>消化液<rt>しょうかえき</rt></ruby>をつくるなどして<ruby>消化<rt>しょうか</rt></ruby>を助けています。' },
+            { id: 17, unit: 1, q: 'ヒトが<ruby>必要<rt>ひつよう</rt></ruby>とする<ruby>栄養素<rt>えいようそ</rt></ruby>の1つ「しぼう」が<ruby>多<rt>おお</rt></ruby>くふくまれている<ruby>食物<rt>しょくもつ</rt></ruby>はどれですか。', choices: ['<ruby>ゴマ<rt>ごま</rt></ruby>や<ruby>肉<rt>にく</rt></ruby>のあぶら', '<ruby>ジャガイモ<rt>じゃがいも</rt></ruby>', '<ruby>米<rt>こめ</rt></ruby>', '<ruby>水<rt>みず</rt></ruby>'], answer: 0, exp: '<ruby>米<rt>こめ</rt></ruby>や<ruby>ジャガイモ<rt>じゃがいも</rt></ruby>には<ruby>炭水化物<rt>たんすいかぶつ</rt></ruby>、<ruby>肉<rt>にく</rt></ruby>や<ruby>魚<rt>さかな</rt></ruby>には<ruby>タンパク質<rt>たんぱくしつ</rt></ruby>、<ruby>肉<rt>にく</rt></ruby>のあぶらや<ruby>ゴマ<rt>ごま</rt></ruby>にはしぼうが<ruby>多<rt>おお</rt></ruby>くふくまれます。' },
+            { id: 18, unit: 1, q: '<ruby>血液<rt>けつえき</rt></ruby>をめぐらせるポンプの<ruby>役割<rt>やくわり</rt></ruby>をしているのはどこですか。', choices: ['<ruby>肺<rt>はい</rt></ruby>', '<ruby>心臓<rt>しんぞう</rt></ruby>', '<ruby>胃<rt>い</rt></ruby>', '<ruby>すい臓<rt>すいぞう</rt></ruby>'], answer: 1, exp: '<ruby>心臓<rt>しんぞう</rt></ruby>は<ruby>胸<rt>むね</rt></ruby>のほぼ<ruby>中央<rt>ちゅうおう</rt></ruby>にあり、にぎりこぶし1<ruby>個分<rt>こぶん</rt></ruby>ほどの<ruby>大<rt>おお</rt></ruby>きさです。' },
+            { id: 19, unit: 1, q: '<ruby>心臓<rt>しんぞう</rt></ruby>から<ruby>送<rt>おく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>される<ruby>血液<rt>けつえき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れる、<ruby>かべ<rt>かべ</rt></ruby>が<ruby>厚<rt>あつ</rt></ruby>くのび<ruby>縮<rt>ちぢ</rt></ruby>みする<ruby>血管<rt>けっかん</rt></ruby>を何といいますか。', choices: ['<ruby>静脈<rt>じょうみゃく</rt></ruby>', '<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>', '<ruby>動脈<rt>どうみゃく</rt></ruby>', '<ruby>気管<rt>きかん</rt></ruby>'], answer: 2, exp: '<ruby>皮ふ<rt>ひふ</rt></ruby>のすぐ<ruby>下<rt>した</rt></ruby>を<ruby>通<rt>とお</rt></ruby>っている<ruby>動脈<rt>どうみゃく</rt></ruby>では、<ruby>脈<rt>みゃく</rt></ruby>をうっているのがわかります。' },
+            { id: 20, unit: 1, q: '<ruby>からだ<rt>からだ</rt></ruby>の<ruby>各部<rt>かくぶ</rt></ruby>から<ruby>心臓<rt>しんぞう</rt></ruby>にもどる<ruby>血液<rt>けつえき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れ、<ruby>逆流<rt>ぎゃくりゅう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>弁<rt>べん</rt></ruby>がある<ruby>血管<rt>けっかん</rt></ruby>を何といいますか。', choices: ['<ruby>動脈<rt>どうみゃく</rt></ruby>', '<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>', '<ruby>食道<rt>しょくどう</rt></ruby>', '<ruby>静脈<rt>じょうみゃく</rt></ruby>'], answer: 3, exp: '<ruby>静脈<rt>じょうみゃく</rt></ruby>のかべはうすく、<ruby>大<rt>おお</rt></ruby>きな<ruby>静脈<rt>じょうみゃく</rt></ruby>には<ruby>血液<rt>けつえき</rt></ruby>の<ruby>逆流<rt>ぎゃくりゅう</rt></ruby>を<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>弁<rt>べん</rt></ruby>があります。' },
+            { id: 21, unit: 1, q: '<ruby>動脈<rt>どうみゃく</rt></ruby>と<ruby>静脈<rt>じょうみゃく</rt></ruby>をつなぎ、<ruby>全身<rt>ぜんしん</rt></ruby>に<ruby>あみ<rt>あみ</rt></ruby>の<ruby>目<rt>め</rt></ruby>のように<ruby>広<rt>ひろ</rt></ruby>がっている<ruby>細<rt>ほそ</rt></ruby>い<ruby>血管<rt>けっかん</rt></ruby>を何といいますか。', choices: ['<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>', '<ruby>大動脈<rt>だいどうみゃく</rt></ruby>', '<ruby>気管支<rt>きかんし</rt></ruby>', '<ruby>聴神経<rt>ちょうしんけい</rt></ruby>'], answer: 0, exp: '<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>をとおして、<ruby>細胞<rt>さいぼう</rt></ruby>と<ruby>養分<rt>ようぶん</rt></ruby>・<ruby>酸素<rt>さんそ</rt></ruby>・<ruby>不要物<rt>ふようぶつ</rt></ruby>のやりとりをしています。' },
+            { id: 22, unit: 1, q: '<ruby>目<rt>め</rt></ruby>のつくりのうち、<ruby>外<rt>そと</rt></ruby>から<ruby>入<rt>はい</rt></ruby>ってきた<ruby>光<rt>ひかり</rt></ruby>が<ruby>像<rt>ぞう</rt></ruby>をつくる<ruby>スクリーン<rt>すくりーん</rt></ruby>の<ruby>役目<rt>やくめ</rt></ruby>をするのはどこですか。', choices: ['<ruby>角膜<rt>かくまく</rt></ruby>', '<ruby>もうまく<rt>もうまく</rt></ruby>', '<ruby>こうさい<rt>こうさい</rt></ruby>', '<ruby>ひとみ<rt>ひとみ</rt></ruby>'], answer: 1, exp: '<ruby>角膜<rt>かくまく</rt></ruby>・<ruby>ひとみ<rt>ひとみ</rt></ruby>・<ruby>レンズ<rt>れんず</rt></ruby>を通った<ruby>光<rt>ひかり</rt></ruby>が<ruby>もうまく<rt>もうまく</rt></ruby>に<ruby>像<rt>ぞう</rt></ruby>をつくり、<ruby>視神経<rt>ししんけい</rt></ruby>を通って<ruby>脳<rt>のう</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>わります。' },
+            { id: 23, unit: 1, q: '<ruby>光<rt>ひかり</rt></ruby>の<ruby>強<rt>つよ</rt></ruby>さによってのび<ruby>縮<rt>ちぢ</rt></ruby>みして<ruby>ひとみ<rt>ひとみ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさを<ruby>変<rt>か</rt></ruby>え、<ruby>目<rt>め</rt></ruby>に<ruby>入<rt>はい</rt></ruby>る<ruby>光<rt>ひかり</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>を<ruby>調節<rt>ちょうせつ</rt></ruby>するつくりはどれですか。', choices: ['<ruby>こまく<rt>こまく</rt></ruby>', '<ruby>うずまき管<rt>うずまきかん</rt></ruby>', '<ruby>こうさい<rt>こうさい</rt></ruby>', '<ruby>レンズ<rt>れんず</rt></ruby>'], answer: 2, exp: '<ruby>明<rt>あか</rt></ruby>るい<ruby>場所<rt>ばしょ</rt></ruby>では<ruby>ひとみ<rt>ひとみ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さくなり、<ruby>暗<rt>くら</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>では<ruby>ひとみ<rt>ひとみ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくなります。' },
+            { id: 24, unit: 1, q: '<ruby>耳<rt>みみ</rt></ruby>にあるつくりで、<ruby>空気<rt>くうき</rt></ruby>のしん<ruby>動<rt>どう</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>るのはどこですか。', choices: ['<ruby>角膜<rt>かくまく</rt></ruby>', '<ruby>もうまく<rt>もうまく</rt></ruby>', '<ruby>ひとみ<rt>ひとみ</rt></ruby>', '<ruby>こまく<rt>こまく</rt></ruby>'], answer: 3, exp: '<ruby>音<rt>おと</rt></ruby>のしん<ruby>動<rt>どう</rt></ruby>により<ruby>こまく<rt>こまく</rt></ruby>がしん<ruby>動<rt>どう</rt></ruby>し、<ruby>耳小骨<rt>じしょうこつ</rt></ruby>・<ruby>うずまき管<rt>うずまきかん</rt></ruby>・<ruby>聴神経<rt>ちょうしんけい</rt></ruby>から<ruby>脳<rt>のう</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>えられます。' },
+            { id: 25, unit: 1, q: '<ruby>うずまき管<rt>うずまきかん</rt></ruby>の<ruby>根元<rt>ねもと</rt></ruby>にあり、からだの<ruby>回転<rt>かいてん</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じてバランスを<ruby>保<rt>たも</rt></ruby>つ<ruby>器官<rt>きかん</rt></ruby>は何ですか。', choices: ['3つの<ruby>半規管<rt>はんきかん</rt></ruby>（<ruby>三半規管<rt>さんはんきかん</rt></ruby>）', '<ruby>こまく<rt>こまく</rt></ruby>', '<ruby>かんせん<rt>かんせん</rt></ruby>', '<ruby>鼻こう<rt>びこう</rt></ruby>'], answer: 0, exp: '<ruby>耳<rt>みみ</rt></ruby>は<ruby>音<rt>おと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>くだけでなく、3つの<ruby>半規管<rt>はんきかん</rt></ruby>でからだのバランスも<ruby>保<rt>たも</rt></ruby>っています。' },
+            { id: 26, unit: 1, q: '<ruby>熱<rt>あつ</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>手<rt>て</rt></ruby>がふれたとき、しゅんで<ruby>手<rt>て</rt></ruby>をひっこめるように、<ruby>一定<rt>いってい</rt></ruby>の<ruby>刺激<rt>しげき</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して<ruby>無意識<rt>むいしき</rt></ruby>のうちに<ruby>決<rt>き</rt></ruby>まった<ruby>反応<rt>はんのう</rt></ruby>を<ruby>示<rt>しめ</rt></ruby>すことを何といいますか。', choices: ['<ruby>消化<rt>しょうか</rt></ruby>', '<ruby>反射<rt>はんしゃ</rt></ruby>', '<ruby>呼吸<rt>こきゅう</rt></ruby>', '<ruby>吸収<rt>きゅうしゅう</rt></ruby>'], answer: 1, exp: '<ruby>反射<rt>はんしゃ</rt></ruby>は<ruby>大脳<rt>だいのう</rt></ruby>での<ruby>判断<rt>はんだん</rt></ruby>・<ruby>処理<rt>しょり</rt></ruby>を<ruby>必要<rt>ひつよう</rt></ruby>とせず、せきずいやえんずいで<ruby>起<rt>お</rt></ruby>こるため<ruby>反応<rt>はんのう</rt></ruby>がはやいのが<ruby>特徴<rt>とくちょう</rt></ruby>です。' },
+            { id: 27, unit: 1, q: '<ruby>もうまく<rt>もうまく</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>で<ruby>視神経<rt>ししんけい</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていく<ruby>場所<rt>ばしょ</rt></ruby>にあたり、<ruby>光<rt>ひかり</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じるつくりのない<ruby>点<rt>てん</rt></ruby>を何といいますか。', choices: ['<ruby>焦点<rt>しょうてん</rt></ruby>', '<ruby>起点<rt>きてん</rt></ruby>', '<ruby>盲点<rt>もうてん</rt></ruby>', '<ruby>終点<rt>しゅうてん</rt></ruby>'], answer: 2, exp: '<ruby>盲点<rt>もうてん</rt></ruby>に<ruby>像<rt>ぞう</rt></ruby>が<ruby>届<rt>とど</rt></ruby>くと、その<ruby>部分<rt>ぶぶん</rt></ruby>の<ruby>像<rt>ぞう</rt></ruby>を<ruby>見<rt>み</rt></ruby>ることができません。' },
+            { id: 28, unit: 1, q: '<ruby>におい<rt>におい</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる<ruby>細胞<rt>さいぼう</rt></ruby>が<ruby>集<rt>あつ</rt></ruby>まっているのはどこですか。', choices: ['<ruby>舌の表面<rt>したのひょうめん</rt></ruby>', '<ruby>うずまき管<rt>うずまきかん</rt></ruby>', '<ruby>真皮<rt>しんぴ</rt></ruby>', '<ruby>鼻の奥<rt>はなのおく</rt></ruby>（<ruby>鼻こう<rt>びこう</rt></ruby>）'], answer: 3, exp: '<ruby>鼻こう<rt>びこう</rt></ruby>にある<ruby>細胞<rt>さいぼう</rt></ruby>が<ruby>におい<rt>におい</rt></ruby>の<ruby>刺激<rt>しげき</rt></ruby>を<ruby>脳<rt>のう</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>えます。' },
+            { id: 29, unit: 1, q: '<ruby>皮ふ<rt>ひふ</rt></ruby>のつくりで、<ruby>あせ<rt>あせ</rt></ruby>をつくる「かんせん」や<ruby>血管<rt>けっかん</rt></ruby>・<ruby>神経<rt>しんけい</rt></ruby>があるのはどちらの<ruby>層<rt>そう</rt></ruby>ですか。', choices: ['<ruby>真皮<rt>しんぴ</rt></ruby>（<ruby>表皮<rt>ひょうひ</rt></ruby>の<ruby>内側<rt>うちがわ</rt></ruby>）', '<ruby>表皮<rt>ひょうひ</rt></ruby>の<ruby>外側<rt>そとがわ</rt></ruby>', '<ruby>頭骨<rt>とうこつ</rt></ruby>', '<ruby>なん骨<rt>なんこつ</rt></ruby>'], answer: 0, exp: '<ruby>表皮<rt>ひょうひ</rt></ruby>のすぐ<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>真皮<rt>しんぴ</rt></ruby>に<ruby>神経<rt>しんけい</rt></ruby>や<ruby>血管<rt>けっかん</rt></ruby>・かんせんがあります。' },
+            { id: 30, unit: 1, q: 'ヒトの<ruby>なかま<rt>なかま</rt></ruby>であるホニュウ<ruby>類<rt>るい</rt></ruby>のほか、<ruby>魚類<rt>ぎょるい</rt></ruby>・<ruby>両生類<rt>りょうせいるい</rt></ruby>・<ruby>ハチュウ類<rt>はちゅうるい</rt></ruby>・<ruby>鳥類<rt>ちょうるい</rt></ruby>に共通する<ruby>骨格<rt>こっかく</rt></ruby>のつくりは何ですか。', choices: ['<ruby>外骨格<rt>がいこっかく</rt></ruby>', '<ruby>内骨格<rt>ないこっかく</rt></ruby>（からだの<ruby>内側<rt>うちがわ</rt></ruby>にある<ruby>骨<rt>ほね</rt></ruby>組み）', '<ruby>骨<rt>ほね</rt></ruby>が1<ruby>本<rt>ぽん</rt></ruby>もない', '<ruby>貝がら<rt>かいがら</rt></ruby>をもつ'], answer: 1, exp: '<ruby>セキツイ動物<rt>せきついどうぶつ</rt></ruby>はすべてからだの<ruby>内側<rt>うちがわ</rt></ruby>に<ruby>骨<rt>ほね</rt></ruby>がある<ruby>内骨格<rt>ないこっかく</rt></ruby>をもっています。' },
+            { id: 31, unit: 1, q: '<ruby>血液<rt>けつえき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れる<ruby>道筋<rt>みちすじ</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>心臓<rt>しんぞう</rt></ruby> → <ruby>静脈<rt>じょうみゃく</rt></ruby> → <ruby>毛細血管<rt>もうさいけっかん</rt></ruby> → <ruby>動脈<rt>どうみゃく</rt></ruby> → <ruby>心臓<rt>しんぞう</rt></ruby>', '<ruby>心臓<rt>しんぞう</rt></ruby> → <ruby>毛細血管<rt>もうさいけっかん</rt></ruby> → <ruby>動脈<rt>どうみゃく</rt></ruby> → <ruby>静脈<rt>じょうみゃく</rt></ruby>', '<ruby>心臓<rt>しんぞう</rt></ruby> → <ruby>動脈<rt>どうみゃく</rt></ruby> → <ruby>毛細血管<rt>もうさいけっかん</rt></ruby> → <ruby>静脈<rt>じょうみゃく</rt></ruby> → <ruby>心臓<rt>しんぞう</rt></ruby>', '<ruby>動脈<rt>どうみゃく</rt></ruby> → <ruby>心臓<rt>しんぞう</rt></ruby> → <ruby>静脈<rt>じょうみゃく</rt></ruby> → <ruby>毛細血管<rt>もうさいけっかん</rt></ruby>'], answer: 2, exp: '<ruby>心臓<rt>しんぞう</rt></ruby>から<ruby>動脈<rt>どうみゃく</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>され、<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って<ruby>静脈<rt>じょうみゃく</rt></ruby>から<ruby>心臓<rt>しんぞう</rt></ruby>へもどります。' },
+            { id: 32, unit: 1, q: '<ruby>大人<rt>おとな</rt></ruby>の<ruby>歯<rt>は</rt></ruby>の<ruby>本数<rt>ほんすう</rt></ruby>（<ruby>上下<rt>じょうげ</rt></ruby><ruby>左右<rt>さゆう</rt></ruby>あわせて）として、あてはまるものはどれですか。', choices: ['<ruby>門歯<rt>もんし</rt></ruby>2<ruby>本<rt>ほん</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>2<ruby>本<rt>ほん</rt></ruby>', '<ruby>門歯<rt>もんし</rt></ruby>4<ruby>本<rt>ほん</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>2<ruby>本<rt>ほん</rt></ruby>', '<ruby>門歯<rt>もんし</rt></ruby>16<ruby>本<rt>ほん</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>8<ruby>本<rt>ほん</rt></ruby>', '<ruby>門歯<rt>もんし</rt></ruby>8<ruby>本<rt>ほん</rt></ruby>・<ruby>犬歯<rt>けんし</rt></ruby>4<ruby>本<rt>ほん</rt></ruby>・<ruby>小きゅう歯<rt>しょうきゅうし</rt></ruby>8<ruby>本<rt>ほん</rt></ruby>・<ruby>大きゅう歯<rt>だいきゅうし</rt></ruby>8〜12<ruby>本<rt>ほん</rt></ruby>'], answer: 3, exp: '<ruby>門歯<rt>もんし</rt></ruby>8・<ruby>犬歯<rt>けんし</rt></ruby>4・<ruby>小きゅう歯<rt>しょうきゅうし</rt></ruby>8・<ruby>大きゅう歯<rt>だいきゅうし</rt></ruby>12の<ruby>合計<rt>ごうけい</rt></ruby>32<ruby>本<rt>ほん</rt></ruby>（<ruby>親知<rt>おやし</rt></ruby>らずがない<ruby>場合<rt>ばあい</rt></ruby>28<ruby>本<rt>ほん</rt></ruby>）です。' },
+            { id: 33, unit: 1, q: '<ruby>味<rt>あじ</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる<ruby>細胞<rt>さいぼう</rt></ruby>が集まっている<ruby>感覚器官<rt>かんかくきかん</rt></ruby>はどこですか。', choices: ['<ruby>舌<rt>した</rt></ruby>（<ruby>味覚<rt>みかく</rt></ruby>）', '<ruby>鼻<rt>はな</rt></ruby>（<ruby>きゅう覚<rt>きゅうかく</rt></ruby>）', '<ruby>耳<rt>みみ</rt></ruby>（<ruby>ちょう覚<rt>ちょうかく</rt></ruby>）', '<ruby>皮ふ<rt>ひふ</rt></ruby>（<ruby>しょっ覚<rt>しょっかく</rt></ruby>）'], answer: 0, exp: '<ruby>舌の表面<rt>したのひょうめん</rt></ruby>にある<ruby>味<rt>あじ</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる<ruby>細胞<rt>さいぼう</rt></ruby>（<ruby>味蕾<rt>みらい</rt></ruby>）から<ruby>脳<rt>のう</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>わります。' },
+            { id: 34, unit: 1, q: '<ruby>呼吸<rt>こきゅう</rt></ruby>で<ruby>吸<rt>す</rt></ruby>う<ruby>息<rt>いき</rt></ruby>とはく<ruby>息<rt>いき</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>で、約8<ruby>割<rt>わり</rt></ruby>をしめていて<ruby>割合<rt>わりあい</rt></ruby>がほとんど<ruby>変<rt>か</rt></ruby>わらない<ruby>気体<rt>きたい</rt></ruby>は何ですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>ちっ素<rt>ちっそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '<ruby>水素<rt>すいそ</rt></ruby>'], answer: 1, exp: '<ruby>ちっ素<rt>ちっそ</rt></ruby>は<ruby>呼吸<rt>こきゅう</rt></ruby>ではほとんど<ruby>使<rt>つか</rt></ruby>われないため、吸う息でもはく息でも約78%のままです。' },
+            { id: 35, unit: 1, q: '<ruby>筋肉<rt>きんにく</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きかたとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>でのびて<ruby>骨<rt>ほね</rt></ruby>をおす', '<ruby>骨<rt>ほね</rt></ruby>1<ruby>本<rt>ぽん</rt></ruby>に<ruby>筋肉<rt>きんにく</rt></ruby>は1つしかついていない', '<ruby>関節<rt>かんせつ</rt></ruby>に<ruby>筋肉<rt>きんにく</rt></ruby>が2つついていて、<ruby>縮<rt>ちぢ</rt></ruby>んだりゆるんだりして<ruby>骨<rt>ほね</rt></ruby>をひっぱる', '<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>骨<rt>ほね</rt></ruby>とつながっていない'], answer: 2, exp: '<ruby>筋肉<rt>きんにく</rt></ruby>は<ruby>縮<rt>ちぢ</rt></ruby>む<ruby>力<rt>ちから</rt></ruby>しか出せないため、<ruby>内側<rt>うちがわ</rt></ruby>と<ruby>外側<rt>そとがわ</rt></ruby>の2つの<ruby>筋肉<rt>きんにく</rt></ruby>がペアではたらきます。' },
+            { id: 36, unit: 1, q: '<ruby>血液<rt>けつえき</rt></ruby>が<ruby>通<rt>とお</rt></ruby>る<ruby>管<rt>くだ</rt></ruby>をまとめて何といいますか。', choices: ['<ruby>気管<rt>きかん</rt></ruby>', '<ruby>消化管<rt>しょうかかん</rt></ruby>', '<ruby>半規管<rt>はんきかん</rt></ruby>', '<ruby>血管<rt>けっかん</rt></ruby>'], answer: 3, exp: '<ruby>血管<rt>けっかん</rt></ruby>は<ruby>動脈<rt>どうみゃく</rt></ruby>・<ruby>静脈<rt>じょうみゃく</rt></ruby>・<ruby>毛細血管<rt>もうさいけっかん</rt></ruby>の3<ruby>種類<rt>しゅるい</rt></ruby>に<ruby>分<rt>わ</rt></ruby>けることができます。' },
+            { id: 37, unit: 1, q: '<ruby>乳歯<rt>にゅうし</rt></ruby>が<ruby>永久歯<rt>えいきゅうし</rt></ruby>に<ruby>生<rt>は</rt></ruby>えかわる<ruby>理由<rt>りゆう</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>生<rt>は</rt></ruby>えそろった<ruby>乳歯<rt>にゅうし</rt></ruby>はほとんど<ruby>成長<rt>せいちょう</rt></ruby>しないため、あごの<ruby>成長<rt>せいちょう</rt></ruby>に合わせて<ruby>生<rt>は</rt></ruby>えかわる', '<ruby>乳歯<rt>にゅうし</rt></ruby>はガラスでできているから', '<ruby>永久歯<rt>えいきゅうし</rt></ruby>のほうが<ruby>小<rt>ちい</rt></ruby>さいから', '<ruby>乳歯<rt>にゅうし</rt></ruby>は32<ruby>本<rt>ほん</rt></ruby>もあるから'], answer: 0, exp: '<ruby>頭<rt>あたま</rt></ruby>やあごが<ruby>大<rt>おお</rt></ruby>きくなると<ruby>乳歯<rt>にゅうし</rt></ruby>のままでは<ruby>歯<rt>は</rt></ruby>と<ruby>歯<rt>は</rt></ruby>のすき<ruby>間<rt>ま</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくなり、うまくかめなくなるためです。' },
+            { id: 38, unit: 1, q: '<ruby>大腸<rt>だいちょう</rt></ruby>の<ruby>おもな働<rt>おもなはたら</rt></ruby>きは何ですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>を<ruby>血液<rt>けつえき</rt></ruby>に<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れる', '<ruby>小腸<rt>しょうちょう</rt></ruby>で<ruby>吸収<rt>きゅうしゅう</rt></ruby>された<ruby>残<rt>のこ</rt></ruby>りから<ruby>水分<rt>すいぶん</rt></ruby>を<ruby>吸収<rt>きゅうしゅう</rt></ruby>し、うんちをつくる', '<ruby>血液<rt>けつえき</rt></ruby>を<ruby>送<rt>おく</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す', '<ruby>音<rt>おと</rt></ruby>を<ruby>脳<rt>のう</rt></ruby>へ<ruby>伝<rt>つた</rt></ruby>える'], answer: 1, exp: '<ruby>小腸<rt>しょうちょう</rt></ruby>で<ruby>養分<rt>ようぶん</rt></ruby>を<ruby>吸収<rt>きゅうしゅう</rt></ruby>したあと、<ruby>大腸<rt>だいちょう</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って<ruby>残りかす<rt>のこりかす</rt></ruby>が<ruby>肛門<rt>こうもん</rt></ruby>から<ruby>出<rt>で</rt></ruby>されます。' },
+            { id: 39, unit: 1, q: '<ruby>外<rt>そと</rt></ruby>からの<ruby>刺激<rt>しげき</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じ<ruby>取<rt>と</rt></ruby>るヒトのからだのつくり（<ruby>目<rt>め</rt></ruby>・<ruby>耳<rt>みみ</rt></ruby>・<ruby>鼻<rt>はな</rt></ruby>・<ruby>舌<rt>した</rt></ruby>・<ruby>皮ふ<rt>ひふ</rt></ruby>）をまとめて何といいますか。', choices: ['<ruby>消化器官<rt>しょうかきかん</rt></ruby>', '<ruby>呼吸器官<rt>こきゅうきかん</rt></ruby>', '<ruby>感覚器官<rt>かんかくきかん</rt></ruby>', '<ruby>運動器官<rt>うんどうきかん</rt></ruby>'], answer: 2, exp: '5つの<ruby>感覚器官<rt>かんかくきかん</rt></ruby>がそれぞれ<ruby>決<rt>き</rt></ruby>まった<ruby>刺激<rt>しげき</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>取<rt>と</rt></ruby>っています。' },
+            { id: 40, unit: 1, q: 'ヒトが<ruby>必要<rt>ひつよう</rt></ruby>とする5<ruby>大栄養素<rt>だいえいようそ</rt></ruby>の組み合わせとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>酸素・二酸化炭素・ちっ素・水・塩<rt>さんそ・にさんかたんそ・ちっそ・みず・しお</rt></ruby>', '<ruby>骨・筋肉・けん・なん骨・関節<rt>ほね・きんにく・けん・なんこつ・かんせつ</rt></ruby>', '<ruby>動脈・静脈・毛細血管・心臓・肺<rt>どうみゃく・じょうみゃく・もうさいけっかん・しんぞう・はい</rt></ruby>', '<ruby>炭水化物・タンパク質・しぼう・ミネラル・ビタミン<rt>たんすいかぶつ・たんぱくしつ・しぼう・みねらる・びたみん</rt></ruby>'], answer: 3, exp: 'これらをバランスよく<ruby>食事<rt>しょくじ</rt></ruby>からとることが<ruby>健康<rt>けんこう</rt></ruby>なからだをつくります。' },
+
+            // ================= 第2回：秋の生物（id: 41〜80） =================
+            { id: 41, unit: 2, q: '1<ruby>年<rt>ねん</rt></ruby>のうち、<ruby>昼<rt>ひる</rt></ruby>と<ruby>夜<rt>よる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さがほぼ<ruby>同<rt>おな</rt></ruby>じになるのは、<ruby>春分<rt>しゅんぶん</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>と<ruby>何<rt>なん</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>ですか。', choices: ['<ruby>秋分<rt>しゅうぶん</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>（9<ruby>月<rt>がつ</rt></ruby>23<ruby>日<rt>にち</rt></ruby>ごろ）', '<ruby>夏至<rt>げし</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>', '<ruby>冬至<rt>とうじ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>', '<ruby>立秋<rt>りっしゅう</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>'], answer: 0, exp: '<ruby>秋分<rt>しゅうぶん</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>を<ruby>過<rt>す</rt></ruby>ぎると、<ruby>昼<rt>ひる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さよりも<ruby>夜<rt>よる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さのほうが<ruby>長<rt>なが</rt></ruby>くなります。' },
+            { id: 42, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>夜間<rt>やかん</rt></ruby>も<ruby>電灯<rt>でんとう</rt></ruby>で<ruby>明<rt>あか</rt></ruby>るく照らす「<ruby>電照菊<rt>でんしょうぎく</rt></ruby>」の<ruby>栽培<rt>さいばい</rt></ruby>では、なぜ<ruby>夜<rt>よる</rt></ruby>に<ruby>光<rt>ひかり</rt></ruby>をあてていますか。', choices: ['<ruby>虫<rt>むし</rt></ruby>をおびきよせるため', '<ruby>人工的<rt>じんこうてき</rt></ruby>に<ruby>昼<rt>ひる</rt></ruby>を<ruby>長<rt>なが</rt></ruby>くしてキクの<ruby>開花時期<rt>かいかじき</rt></ruby>をおくらせ、<ruby>出荷時期<rt>しゅっかじき</rt></ruby>を<ruby>調節<rt>ちょうせつ</rt></ruby>するため', '<ruby>雪<rt>ゆき</rt></ruby>をとかすため', '<ruby>花<rt>はな</rt></ruby>を<ruby>青色<rt>あおいろ</rt></ruby>にするため'], answer: 1, exp: 'キクは<ruby>昼<rt>ひる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さが<ruby>短<rt>みじか</rt></ruby>くなると<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせる<ruby>植物<rt>しょくぶつ</rt></ruby>なので、<ruby>光<rt>ひかり</rt></ruby>をあてて<ruby>開花<rt>かいか</rt></ruby>を<ruby>遅<rt>おく</rt></ruby>らせます。' },
+            { id: 43, unit: 2, q: 'キクを<ruby>夏<rt>なつ</rt></ruby>の<ruby>早<rt>はや</rt></ruby>いうちに<ruby>咲<rt>さ</rt></ruby>かせて<ruby>出荷<rt>しゅっか</rt></ruby>したいときは、どのような<ruby>工夫<rt>くふう</rt></ruby>をしますか。', choices: ['<ruby>夜<rt>よる</rt></ruby>に<ruby>電灯<rt>でんとう</rt></ruby>をつける', '<ruby>氷<rt>こおり</rt></ruby>をまく', '<ruby>日<rt>ひ</rt></ruby>よけをして<ruby>昼<rt>ひる</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>くする', '<ruby>水<rt>みず</rt></ruby>をやらない'], answer: 2, exp: '<ruby>日<rt>ひ</rt></ruby>よけで<ruby>昼<rt>ひる</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>くすると、<ruby>秋<rt>あき</rt></ruby>になったと<ruby>感<rt>かん</rt></ruby>じて<ruby>早<rt>はや</rt></ruby>く<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせます。' },
+            { id: 44, unit: 2, q: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>秋<rt>あき</rt></ruby>に<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせる<ruby>植物<rt>しょくぶつ</rt></ruby>ではないものはどれですか。', choices: ['キク', 'コスモス', 'ヒガンバナ', 'スミレ（<ruby>春<rt>はる</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>く）'], answer: 3, exp: 'キク・コスモス・ヒガンバナ・ススキ・ダリア・マリーゴールド・キンモクセイは<ruby>秋<rt>あき</rt></ruby>に<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせます。' },
+            { id: 45, unit: 2, q: 'ヒガンバナが<ruby>秋<rt>あき</rt></ruby>の<ruby>彼岸<rt>ひがん</rt></ruby>のころに<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせるときの<ruby>特徴<rt>とくちょう</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['はじめに<ruby>花<rt>はな</rt></ruby>だけを<ruby>咲<rt>さ</rt></ruby>かせ、<ruby>花<rt>はな</rt></ruby>がかれるころに<ruby>葉<rt>は</rt></ruby>を<ruby>出<rt>で</rt></ruby>す', '<ruby>花<rt>はな</rt></ruby>と<ruby>葉<rt>は</rt></ruby>がいつもいっしょに<ruby>見<rt>み</rt></ruby>られる', '1<ruby>年中<rt>ねんじゅう</rt></ruby><ruby>葉<rt>は</rt></ruby>を<ruby>出<rt>で</rt></ruby>さない', '<ruby>種<rt>たね</rt></ruby>でしかふえない'], answer: 0, exp: '<ruby>秋<rt>あき</rt></ruby>から<ruby>次<rt>つぎ</rt></ruby>の<ruby>年<rt>ねん</rt></ruby>の<ruby>春<rt>はる</rt></ruby>まで<ruby>葉<rt>は</rt></ruby>で<ruby>光合成<rt>こうごうせい</rt></ruby>をして、<ruby>地下<rt>ちか</rt></ruby>の<ruby>球根<rt>きゅうこん</rt></ruby>に<ruby>養分<rt>ようぶん</rt></ruby>をたくわえます。' },
+            { id: 46, unit: 2, q: 'ススキの<ruby>開花前線<rt>かいかぜんせん</rt></ruby>は、<ruby>日本列島<rt>にほんれっとう</rt></ruby>をどのように<ruby>移<rt>うつ</rt></ruby>っていきますか。', choices: ['<ruby>南<rt>みなみ</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>から<ruby>北<rt>きた</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく', '<ruby>北<rt>きた</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>から<ruby>南<rt>みなみ</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく（<ruby>気温<rt>きおん</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>くなると<ruby>咲<rt>さ</rt></ruby>くため）', '<ruby>平地<rt>へいち</rt></ruby>から<ruby>山地<rt>さんち</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく', '<ruby>全国<rt>ぜんこく</rt></ruby>で<ruby>同<rt>おな</rt></ruby>じ<ruby>日<rt>ひ</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>く'], answer: 1, exp: '<ruby>桜前線<rt>さくらぜんせん</rt></ruby>とは<ruby>逆<rt>ぎゃく</rt></ruby>に、<ruby>気温<rt>きおん</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がると<ruby>咲<rt>さ</rt></ruby>くため<ruby>北<rt>きた</rt></ruby>から<ruby>南<rt>みなみ</rt></ruby>へ、<ruby>山地<rt>さんち</rt></ruby>から<ruby>平地<rt>へいち</rt></ruby>へと<ruby>移<rt>うつ</rt></ruby>ります。' },
+            { id: 47, unit: 2, q: '<ruby>花<rt>はな</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>楽<rt>たの</rt></ruby>しむ「<ruby>秋<rt>あき</rt></ruby>の<ruby>七草<rt>ななくさ</rt></ruby>」7つすべてにふくまれる<ruby>植物<rt>しょくぶつ</rt></ruby>の組み合わせはどれですか。', choices: ['セリ・ナズナ・ゴギョウ・ハコベラ', 'タンポポ・サクラ・チューリップ', 'ハギ・ススキ・キキョウ・ナデシコ・オミナエシ・クズ・フジバカマ', 'アサガオ・ヒマワリ・ヘチマ'], answer: 2, exp: '<ruby>食用<rt>しょくよう</rt></ruby>にする<ruby>春<rt>はる</rt></ruby>の<ruby>七草<rt>ななくさ</rt></ruby>に<ruby>対<rt>たい</rt></ruby>して、<ruby>秋<rt>あき</rt></ruby>の<ruby>七草<rt>ななくさ</rt></ruby>は<ruby>花<rt>はな</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>楽<rt>たの</rt></ruby>しみます。' },
+            { id: 48, unit: 2, q: '1<ruby>年中<rt>ねんじゅう</rt></ruby><ruby>緑色<rt>みどりいろ</rt></ruby>の<ruby>葉<rt>は</rt></ruby>をつけているスギやツバキのような<ruby>樹木<rt>じゅもく</rt></ruby>を何といいますか。', choices: ['<ruby>落葉樹<rt>らくようじゅ</rt></ruby>', '<ruby>一年草<rt>いちねんそう</rt></ruby>', '<ruby>多年草<rt>たねんそう</rt></ruby>', '<ruby>常緑樹<rt>じょうりょくじゅ</rt></ruby>'], answer: 3, exp: '1<ruby>年中<rt>ねんじゅう</rt></ruby><ruby>緑<rt>みどり</rt></ruby>の<ruby>葉<rt>は</rt></ruby>をつけている<ruby>木<rt>き</rt></ruby>を<ruby>常緑樹<rt>じょうりょくじゅ</rt></ruby>、<ruby>秋<rt>あき</rt></ruby>になると<ruby>葉<rt>は</rt></ruby>を落とす<ruby>木<rt>き</rt></ruby>を<ruby>落葉樹<rt>らくようじゅ</rt></ruby>といいます。' },
+            { id: 49, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>葉<rt>は</rt></ruby>が<ruby>色<rt>いろ</rt></ruby>づくもののうち、「<ruby>黄葉<rt>こうよう</rt></ruby>（<ruby>黄色<rt>きいろ</rt></ruby>）」する<ruby>樹木<rt>じゅもく</rt></ruby>はどれですか。', choices: ['イチョウ・ポプラ・ケヤキ', 'イロハモミジ・ニシキギ・ツタ', 'クヌギ・コナラ・クリ', 'スギ・ツバキ'], answer: 0, exp: 'イチョウなどは<ruby>黄色<rt>きいろ</rt></ruby>、イロハモミジなどは<ruby>赤色<rt>あかいろ</rt></ruby>、クヌギ・コナラ・クリなどは<ruby>茶色<rt>ちゃいろ</rt></ruby>になります。' },
+            { id: 50, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>の<ruby>草木<rt>くさき</rt></ruby>の<ruby>種<rt>たね</rt></ruby>の<ruby>散<rt>ち</rt></ruby>らばり<ruby>方<rt>かた</rt></ruby>で、「<ruby>風<rt>かぜ</rt></ruby>に<ruby>運<rt>はこ</rt></ruby>ばれるもの」の組み合わせはどれですか。', choices: ['オナモミ・イノコヅチ', 'ススキ・カエデ・マツ', 'ナンテン・アケビ', 'クヌギ・カシ'], answer: 1, exp: 'ススキやカエデ・マツなどの<ruby>種子<rt>しゅし</rt></ruby>は、<ruby>わた毛<rt>わたげ</rt></ruby>や<ruby>羽<rt>はね</rt></ruby>のようなつくりで<ruby>風<rt>かぜ</rt></ruby>にのり<ruby>遠<rt>とお</rt></ruby>くまで<ruby>運<rt>はこ</rt></ruby>ばれます。' },
+            { id: 51, unit: 2, q: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>種子<rt>しゅし</rt></ruby>が「<ruby>動物<rt>どうぶつ</rt></ruby>のからだについて<ruby>運<rt>はこ</rt></ruby>ばれる」<ruby>植物<rt>しょくぶつ</rt></ruby>はどれですか。', choices: ['ススキ', 'クスノキ', 'オナモミ（イノコヅチ・ヌスビトハギ）', 'ナンテン'], answer: 2, exp: 'オナモミやイノコヅチは、トゲやかぎで<ruby>動物<rt>どうぶつ</rt></ruby>のからだについて<ruby>運<rt>はこ</rt></ruby>ばれやすいつくりです。' },
+            { id: 52, unit: 2, q: 'ナンテン・ヤマブドウ・アケビなどの<ruby>実<rt>み</rt></ruby>は、どのようにして<ruby>種<rt>たね</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げますか。', choices: ['<ruby>風<rt>かぜ</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ', '<ruby>実<rt>み</rt></ruby>がはじけてとぶ', '<ruby>水<rt>みず</rt></ruby>にうかぶ', '<ruby>目立<rt>めだ</rt></ruby>つ<ruby>色<rt>いろ</rt></ruby>になり、<ruby>鳥<rt>とり</rt></ruby>や<ruby>動物<rt>どうぶつ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べられてフンといっしょに<ruby>種子<rt>しゅし</rt></ruby>が<ruby>散<rt>ち</rt></ruby>らばる'], answer: 3, exp: 'おいしくて<ruby>目立<rt>めだ</rt></ruby>つ<ruby>色<rt>いろ</rt></ruby>の<ruby>実<rt>み</rt></ruby>をつくることで、<ruby>鳥<rt>とり</rt></ruby>などに<ruby>運<rt>はこ</rt></ruby>んでもらいます。' },
+            { id: 53, unit: 2, q: 'ホウセンカやカタバミの<ruby>実<rt>み</rt></ruby>の<ruby>散<rt>ち</rt></ruby>らばり<ruby>方<rt>かた</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>実<rt>み</rt></ruby>が熟したあと、<ruby>実<rt>み</rt></ruby>がはじけて<ruby>種子<rt>しゅし</rt></ruby>を<ruby>遠<rt>とお</rt></ruby>くへとばす', '<ruby>綿毛<rt>わたげ</rt></ruby>で<ruby>風<rt>かぜ</rt></ruby>にのる', '<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>にくっつく', '<ruby>鳥<rt>とり</rt></ruby>に<ruby>食<rt>た</rt></ruby>べてもらう'], answer: 0, exp: '<ruby>自分<rt>じぶん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>で<ruby>実<rt>み</rt></ruby>をはじけさせて<ruby>種<rt>たね</rt></ruby>をとばします。' },
+            { id: 54, unit: 2, q: 'ミカンやカキ・クリなどで、<ruby>実<rt>み</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くできる<ruby>年<rt>とし</rt></ruby>を「<ruby>表年<rt>おもてどし</rt></ruby>」、あまりできない<ruby>年<rt>とし</rt></ruby>を「<ruby>裏年<rt>うらどし</rt></ruby>」といいます。<ruby>農家<rt>のうか</rt></ruby>がこれを<ruby>防<rt>ふせ</rt></ruby>ぐためにする<ruby>作業<rt>さぎょう</rt></ruby>は何ですか。', choices: ['<ruby>夜<rt>よる</rt></ruby>に<ruby>電灯<rt>でんとう</rt></ruby>をあてる', '<ruby>花<rt>はな</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くさいた<ruby>年<rt>とし</rt></ruby>には、つぼみや<ruby>若<rt>わか</rt></ruby>い<ruby>果実<rt>かじつ</rt></ruby>をつみとる（<ruby>摘果<rt>てきか</rt></ruby>）', '<ruby>木<rt>き</rt></ruby>を<ruby>切<rt>き</rt></ruby>りたおす', '<ruby>氷<rt>こおり</rt></ruby>をまく'], answer: 1, exp: '<ruby>養分<rt>ようぶん</rt></ruby>をつかいすぎて<ruby>次<rt>つぎ</rt></ruby>の<ruby>年<rt>とし</rt></ruby>の<ruby>花芽<rt>はなめ</rt></ruby>ができなくなるのを<ruby>防<rt>ふせ</rt></ruby>ぎます。' },
+            { id: 55, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>産卵<rt>さんらん</rt></ruby>するこん<ruby>虫<rt>ちゅう</rt></ruby>のうち、<ruby>卵<rt>たまご</rt></ruby>を「<ruby>土<rt>つち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>」にうむものはどれですか。', choices: ['アキアカネ', 'カマキリ', 'トノサマバッタ', 'ギンヤンマ'], answer: 2, exp: 'トノサマバッタは<ruby>土<rt>つち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に、カマキリは<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>や<ruby>草<rt>くさ</rt></ruby>のくきに、トンボは<ruby>水辺<rt>みずべ</rt></ruby>に<ruby>産卵<rt>さんらん</rt></ruby>します。' },
+            { id: 56, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>くこん<ruby>虫<rt>ちゅう</rt></ruby>のうち、「<ruby>昼<rt>ひる</rt></ruby>」に<ruby>鳴<rt>な</rt></ruby>くのはどれですか。', choices: ['エンマコオロギ', 'マツムシ', 'スズムシ', 'キリギリス（<ruby>ギーチョン<rt>ぎーちょん</rt></ruby>）'], answer: 3, exp: 'コオロギ・マツムシ・スズムシ・ウマオイ・クツワムシはおもに<ruby>夜<rt>よる</rt></ruby>に、キリギリスは<ruby>昼<rt>ひる</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>きます。' },
+            { id: 57, unit: 2, q: '「チンチロリン」と<ruby>鳴<rt>な</rt></ruby>く<ruby>秋<rt>あき</rt></ruby>のこん<ruby>虫<rt>ちゅう</rt></ruby>はどれですか。', choices: ['マツムシ', 'エンマコオロギ', 'スズムシ', 'クツワムシ'], answer: 0, exp: 'エンマコオロギは「コロコロコロリー」、マツムシは「チンチロリン」、スズムシは「リーンリーン」です。' },
+            { id: 58, unit: 2, q: '「スイッチョン」と<ruby>鳴<rt>な</rt></ruby>く<ruby>秋<rt>あき</rt></ruby>のこん<ruby>虫<rt>ちゅう</rt></ruby>はどれですか。', choices: ['キリギリス', 'ウマオイ', 'クツワムシ', 'スズムシ'], answer: 1, exp: 'ウマオイは「スイッチョン」、クツワムシは「ガチャガチャ」と<ruby>鳴<rt>な</rt></ruby>きます。' },
+            { id: 59, unit: 2, q: 'サケの<ruby>成長<rt>せいちょう</rt></ruby>・<ruby>産卵場所<rt>さんらんばしょ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>川<rt>かわ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、そのまま<ruby>川<rt>かわ</rt></ruby>で<ruby>産卵<rt>さんらん</rt></ruby>する', '<ruby>海<rt>うみ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、そのまま<ruby>海<rt>うみ</rt></ruby>で<ruby>産卵<rt>さんらん</rt></ruby>する', '<ruby>海<rt>うみ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、<ruby>生<rt>う</rt></ruby>まれた<ruby>川<rt>かわ</rt></ruby>の<ruby>上流<rt>じょうりゅう</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>して<ruby>産卵<rt>さんらん</rt></ruby>する', '<ruby>川<rt>かわ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、<ruby>海<rt>うみ</rt></ruby>へ<ruby>移動<rt>いどう</rt></ruby>して<ruby>産卵<rt>さんらん</rt></ruby>する'], answer: 2, exp: 'サケは<ruby>海<rt>うみ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、<ruby>秋<rt>あき</rt></ruby>に<ruby>生<rt>う</rt></ruby>まれた<ruby>川<rt>かわ</rt></ruby>をのぼって<ruby>産卵<rt>さんらん</rt></ruby>すると<ruby>一生<rt>いっしょう</rt></ruby>をおえます。' },
+            { id: 60, unit: 2, q: 'ウナギの<ruby>成長<rt>せいちょう</rt></ruby>・<ruby>産卵場所<rt>さんらんばしょ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>海<rt>うみ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、<ruby>川<rt>かわ</rt></ruby>をのぼって<ruby>産卵<rt>さんらん</rt></ruby>する', '<ruby>湖<rt>みずうみ</rt></ruby>で<ruby>一生<rt>いっしょう</rt></ruby>をすごす', '<ruby>川<rt>かわ</rt></ruby>で<ruby>産卵<rt>さんらん</rt></ruby>して1<ruby>年<rt>ねん</rt></ruby>で<ruby>一生<rt>いっしょう</rt></ruby>をおえる', '<ruby>川<rt>かわ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>し、<ruby>秋<rt>あき</rt></ruby>に<ruby>遠<rt>とお</rt></ruby>い<ruby>南<rt>みなみ</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>まで<ruby>移動<rt>いどう</rt></ruby>して<ruby>産卵<rt>さんらん</rt></ruby>する'], answer: 3, exp: 'ふ化したウナギの<ruby>稚魚<rt>ちぎょ</rt></ruby>は<ruby>海流<rt>かいりゅう</rt></ruby>にのって<ruby>日本<rt>にほん</rt></ruby>へやってきます（サケと<ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>動<rt>うご</rt></ruby>き）。' },
+            { id: 61, unit: 2, q: '<ruby>川<rt>かわ</rt></ruby>で<ruby>成長<rt>せいちょう</rt></ruby>したあと、<ruby>秋<rt>あき</rt></ruby>に<ruby>川底<rt>かわぞこ</rt></ruby>に<ruby>産卵<rt>さんらん</rt></ruby>し、1<ruby>年<rt>ねん</rt></ruby>の<ruby>短<rt>みじか</rt></ruby>い<ruby>一生<rt>いっしょう</rt></ruby>をおえる<ruby>魚<rt>さかな</rt></ruby>（<ruby>年魚<rt>ねんぎょ</rt></ruby>）はどれですか。', choices: ['アユ', 'サケ', 'ウナギ', 'コイ'], answer: 0, exp: 'アユは<ruby>川底<rt>かわぞこ</rt></ruby>に<ruby>産卵<rt>さんらん</rt></ruby>し、ふ化した<ruby>稚魚<rt>ちぎょ</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>に<ruby>出<rt>で</rt></ruby>て<ruby>冬<rt>ふゆ</rt></ruby>をすごし、<ruby>春<rt>はる</rt></ruby>になると<ruby>川<rt>かわ</rt></ruby>へもどります。' },
+            { id: 62, unit: 2, q: '<ruby>冬<rt>ふゆ</rt></ruby>を<ruby>日本<rt>にほん</rt></ruby>ですごす<ruby>渡<rt>わた</rt></ruby>り<ruby>鳥<rt>どり</rt></ruby>（<ruby>冬鳥<rt>ふゆどり</rt></ruby>）に<ruby>あてはまる<rt>あてはまる</rt></ruby>ものはどれですか。', choices: ['ツバメ・カッコウ', 'マガモ・ハクチョウ・ガン', 'スズメ・ハト', 'ペンギン・ダチョウ'], answer: 1, exp: '<ruby>夏<rt>なつ</rt></ruby>を<ruby>日本<rt>にほん</rt></ruby>ですごす<ruby>夏鳥<rt>なつどり</rt></ruby>はツバメやカッコウ、<ruby>冬鳥<rt>ふゆどり</rt></ruby>はハクチョウ・ガン・マガモです。' },
+            { id: 63, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>にえさをたくわえたり、<ruby>食<rt>た</rt></ruby>べだめしたりして<ruby>冬眠<rt>とうみん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をするホニュウ<ruby>類<rt>るい</rt></ruby>の<ruby>動物<rt>どうぶつ</rt></ruby>はどれですか。', choices: ['ハクチョウ・マガモ', 'サケ・アユ', 'ヤマネ・シマリス・コウモリ・クマ', 'ツバメ・カッコウ'], answer: 2, exp: 'カエル・ヘビ・トカゲなどのほか、ヤマネやシマリス・クマも<ruby>冬眠<rt>とうみん</rt></ruby>します。' },
+            { id: 64, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>葉<rt>は</rt></ruby>が<ruby>茶色<rt>ちゃいろ</rt></ruby>になる<ruby>落葉樹<rt>らくようじゅ</rt></ruby>の組み合わせはどれですか。', choices: ['イチョウ・ポプラ', 'イロハモミジ・ニシキギ', 'スギ・ツバキ', 'クヌギ・コナラ・クリ'], answer: 3, exp: 'ドングリやクリの実をつけるクヌギ・コナラ・クリは<ruby>茶色<rt>ちゃいろ</rt></ruby>く<ruby>色<rt>いろ</rt></ruby>づきます。' },
+            { id: 65, unit: 2, q: '<ruby>同<rt>おな</rt></ruby>じころに<ruby>葉<rt>は</rt></ruby>が<ruby>色<rt>いろ</rt></ruby>づいた<ruby>地点<rt>ちてん</rt></ruby>を<ruby>線<rt>せん</rt></ruby>でつないだ「<ruby>紅葉前線<rt>こうようぜんせん</rt></ruby>」は、どのように<ruby>移<rt>うつ</rt></ruby>っていきますか。', choices: ['<ruby>北<rt>きた</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>から<ruby>南<rt>みなみ</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>へ、<ruby>山地<rt>さんち</rt></ruby>から<ruby>平地<rt>へいち</rt></ruby>へと<ruby>移<rt>うつ</rt></ruby>っていく', '<ruby>南<rt>みなみ</rt></ruby>から<ruby>北<rt>きた</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく', '<ruby>平地<rt>へいち</rt></ruby>から<ruby>山地<rt>さんち</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく', '<ruby>西<rt>にし</rt></ruby>から<ruby>東<rt>ひがし</rt></ruby>へ<ruby>移<rt>うつ</rt></ruby>っていく'], answer: 0, exp: '<ruby>気温<rt>きおん</rt></ruby>の<ruby>低<rt>ひく</rt></ruby>い<ruby>北<rt>きた</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>や<ruby>標高<rt>ひょうこう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>山地<rt>さんち</rt></ruby>から<ruby>先<rt>さき</rt></ruby>に<ruby>紅葉<rt>こうよう</rt></ruby>が<ruby>始<rt>はじ</rt></ruby>まります。' },
+            { id: 66, unit: 2, q: '<ruby>落葉樹<rt>らくようじゅ</rt></ruby>が<ruby>秋<rt>あき</rt></ruby>に<ruby>葉<rt>は</rt></ruby>を落としたあとの<ruby>枝<rt>えだ</rt></ruby>の<ruby>先<rt>さき</rt></ruby>に、<ruby>春<rt>はる</rt></ruby>にそなえてのこっているものは何ですか。', choices: ['<ruby>子葉<rt>しよう</rt></ruby>', '<ruby>冬芽<rt>ふゆめ</rt></ruby>', '<ruby>根毛<rt>こんもう</rt></ruby>', '<ruby>球根<rt>きゅうこん</rt></ruby>'], answer: 1, exp: '<ruby>落葉<rt>らくよう</rt></ruby>したあとの<ruby>枝<rt>えだ</rt></ruby>には、かたい皮につつまれた<ruby>冬芽<rt>ふゆめ</rt></ruby>が<ruby>残<rt>のこ</rt></ruby>ります。' },
+            { id: 67, unit: 2, q: 'クヌギ・コナラ・シイ・カシなどの<ruby>実<rt>み</rt></ruby>をまとめて何といいますか。', choices: ['<ruby>綿毛<rt>わたげ</rt></ruby>', 'ひっつき<ruby>虫<rt>むし</rt></ruby>', 'ドングリ', 'いが'], answer: 2, exp: 'ドングリは<ruby>自分<rt>じぶん</rt></ruby>の<ruby>重<rt>おも</rt></ruby>さで<ruby>木<rt>き</rt></ruby>から<ruby>落<rt>お</rt></ruby>ちて<ruby>転<rt>ころ</rt></ruby>がったり、リスなどに<ruby>運<rt>はこ</rt></ruby>ばれたりします。' },
+            { id: 68, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>旬<rt>しゅん</rt></ruby>をむかえる<ruby>魚<rt>さかな</rt></ruby>の組み合わせとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['ワカサギ・タラ・フグ', 'アユ・トビウオ', 'シラウオ・イカナゴ', 'サンマ・サバ・サケ・（戻り）カツオ'], answer: 3, exp: '<ruby>秋<rt>あき</rt></ruby>にはサンマやサケ、サトイモ・サツマイモ・カキなどが<ruby>旬<rt>しゅん</rt></ruby>をむかえます。' },
+            { id: 69, unit: 2, q: 'トンボの<ruby>幼虫<rt>ようちゅう</rt></ruby>は何とよばれ、どこでくらしていますか。', choices: ['ヤゴとよばれ、<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でくらす', 'あおむしとよばれ、キャベツの<ruby>葉<rt>は</rt></ruby>でくらす', 'ボウフラとよばれ、<ruby>土<rt>つち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でくらす', 'イモムシとよばれ、<ruby>木<rt>き</rt></ruby>のみきでくらす'], answer: 0, exp: 'トンボは<ruby>水辺<rt>みずべ</rt></ruby>に<ruby>産卵<rt>さんらん</rt></ruby>し、<ruby>幼虫<rt>ようちゅう</rt></ruby>のヤゴは<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で育ちます。' },
+            { id: 70, unit: 2, q: 'キリギリスとコオロギはどちらも<ruby>前<rt>まえ</rt></ruby>ばねをこすり合わせて<ruby>鳴<rt>な</rt></ruby>きますが、どんな<ruby>ちがい<rt>ちがい</rt></ruby>がありますか。', choices: ['キリギリスは<ruby>足<rt>あし</rt></ruby>で<ruby>鳴<rt>な</rt></ruby>く', '<ruby>前<rt>まえ</rt></ruby>ばねの<ruby>重<rt>かさ</rt></ruby>なり<ruby>方<rt>かた</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>になっている', 'キリギリスはメスも<ruby>鳴<rt>な</rt></ruby>く', 'コオロギは<ruby>昼<rt>ひる</rt></ruby>にしか<ruby>鳴<rt>な</rt></ruby>かない'], answer: 1, exp: '<ruby>どちらも前<rt>どちらもまえ</rt></ruby>ばねをこすり合わせますが、<ruby>左右<rt>さゆう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>ばねの<ruby>重<rt>かさ</rt></ruby>なり<ruby>方<rt>かた</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>です。' },
+            { id: 71, unit: 2, q: 'キンモクセイは<ruby>秋<rt>あき</rt></ruby>にどのような<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせますか。', choices: ['<ruby>青色<rt>あおいろ</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>花<rt>はな</rt></ruby>', '<ruby>白色<rt>しろいろ</rt></ruby>でにおいのない<ruby>花<rt>はな</rt></ruby>', 'オレンジ<ruby>色<rt>いろ</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>花<rt>はな</rt></ruby>が集まり、よい<ruby>香<rt>かお</rt></ruby>りがする', '<ruby>夜<rt>よる</rt></ruby>だけ<ruby>光<rt>ひか</rt></ruby>る<ruby>花<rt>はな</rt></ruby>'], answer: 2, exp: 'キンモクセイは<ruby>庭<rt>にわ</rt></ruby>や<ruby>公園<rt>こうえん</rt></ruby>に<ruby>植<rt>う</rt></ruby>えられ、よい<ruby>香<rt>かお</rt></ruby>りで<ruby>秋<rt>あき</rt></ruby>を知らせてくれます。' },
+            { id: 72, unit: 2, q: 'アキアカネ（<ruby>赤とんぼ<rt>あかとんぼ</rt></ruby>）は、<ruby>秋<rt>あき</rt></ruby>にどのようにして<ruby>産卵<rt>さんらん</rt></ruby>しますか。', choices: ['<ruby>木<rt>き</rt></ruby>の<ruby>幹<rt>みき</rt></ruby>に<ruby>穴<rt>あな</rt></ruby>をあけてうむ', '<ruby>土<rt>つち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にうむ', '<ruby>花<rt>はな</rt></ruby>びらの<ruby>裏<rt>うら</rt></ruby>にうむ', 'おすとめすがつながって<ruby>池<rt>いけ</rt></ruby>や<ruby>沼<rt>ぬま</rt></ruby>などに<ruby>卵<rt>たまご</rt></ruby>をうみ、<ruby>一生<rt>いっしょう</rt></ruby>をおえる'], answer: 3, exp: 'シオカラトンボやギンヤンマも<ruby>夏<rt>なつ</rt></ruby>から<ruby>秋<rt>あき</rt></ruby>にかけて<ruby>水辺<rt>みずべ</rt></ruby>で<ruby>産卵<rt>さんらん</rt></ruby>します。' },
+            { id: 73, unit: 2, q: '「コロコロコロリー」と<ruby>鳴<rt>な</rt></ruby>く<ruby>秋<rt>あき</rt></ruby>のこん<ruby>虫<rt>ちゅう</rt></ruby>はどれですか。', choices: ['エンマコオロギ', 'スズムシ', 'マツムシ', 'キリギリス'], answer: 0, exp: '<ruby>黒<rt>くろ</rt></ruby>っぽくつやのある<ruby>体<rt>からだ</rt></ruby>をしたエンマコオロギの<ruby>鳴<rt>な</rt></ruby>き<ruby>声<rt>こえ</rt></ruby>です。' },
+            { id: 74, unit: 2, q: '「ガチャガチャ」と<ruby>大<rt>おお</rt></ruby>きな<ruby>声<rt>こえ</rt></ruby>で<ruby>鳴<rt>な</rt></ruby>く<ruby>秋<rt>あき</rt></ruby>のこん<ruby>虫<rt>ちゅう</rt></ruby>はどれですか。', choices: ['スズムシ', 'クツワムシ', 'マツムシ', 'エンマコオロギ'], answer: 1, exp: '<ruby>馬<rt>うま</rt></ruby>のくつわの音に似ていることからクツワムシと名づけられました。' },
+            { id: 75, unit: 2, q: 'スズメやカラス、ハトのように、1<ruby>年中<rt>ねんじゅう</rt></ruby><ruby>同<rt>おな</rt></ruby>じ<ruby>地域<rt>ちいき</rt></ruby>にくらして<ruby>渡<rt>わた</rt></ruby>りをしない<ruby>鳥<rt>とり</rt></ruby>を何といいますか。', choices: ['<ruby>夏鳥<rt>なつどり</rt></ruby>', '<ruby>冬鳥<rt>ふゆどり</rt></ruby>', '<ruby>留鳥<rt>りゅうちょう</rt></ruby>', '<ruby>旅鳥<rt>たびどり</rt></ruby>'], answer: 2, exp: 'スズメやハト・カラスなどは季節が変わっても移動しない<ruby>留鳥<rt>りゅうちょう</rt></ruby>です。' },
+            { id: 76, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>になると、<ruby>生き物<rt>いきもの</rt></ruby>たちはどのような<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をしますか。', choices: ['すべての<ruby>動物<rt>どうぶつ</rt></ruby>が<ruby>海<rt>うみ</rt></ruby>へもぐる', 'すべての<ruby>植物<rt>しょくぶつ</rt></ruby>が<ruby>新<rt>あたら</rt></ruby>しい<ruby>葉<rt>は</rt></ruby>をふやす', 'すべてのこん<ruby>虫<rt>ちゅう</rt></ruby>が<ruby>成虫<rt>せいちゅう</rt></ruby>になる', '<ruby>種子<rt>しゅし</rt></ruby>をつくったり、<ruby>葉<rt>は</rt></ruby>を落としたり、<ruby>卵<rt>たまご</rt></ruby>をうんだり、<ruby>渡<rt>わた</rt></ruby>りや<ruby>冬眠<rt>とうみん</rt></ruby>の<ruby>準備<rt>じゅんび</rt></ruby>をする'], answer: 3, exp: 'きびしい<ruby>冬<rt>ふゆ</rt></ruby>をのりきるために、<ruby>秋<rt>あき</rt></ruby>のうちにそれぞれに合った<ruby>準備<rt>じゅんび</rt></ruby>をします。' },
+            { id: 77, unit: 2, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>庭<rt>にわ</rt></ruby>や<ruby>花<rt>はな</rt></ruby>だんで<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせる、キクと同じなかまの<ruby>草花<rt>くさばな</rt></ruby>はどれですか。', choices: ['コスモス・ダリア・マリーゴールド', 'チューリップ・ヒヤシンス', 'アサガオ・ユウガオ', 'エンドウ・ソラマメ'], answer: 0, exp: '<ruby>夏<rt>なつ</rt></ruby>の終わりから<ruby>秋<rt>あき</rt></ruby>にかけて<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせます。' },
+            { id: 78, unit: 2, q: 'イノコヅチやヌスビトハギの<ruby>種<rt>たね</rt></ruby>は、どうやって<ruby>広<rt>ひろ</rt></ruby>がりますか。', choices: ['<ruby>風<rt>かぜ</rt></ruby>にのって<ruby>飛<rt>と</rt></ruby>ぶ', '<ruby>動物<rt>どうぶつ</rt></ruby>のからだについて<ruby>運<rt>はこ</rt></ruby>ばれる', '<ruby>実<rt>み</rt></ruby>がはじけてとぶ', '<ruby>川<rt>かわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>に<ruby>流<rt>なが</rt></ruby>される'], answer: 1, exp: 'オナモミと同じく、いわゆる「ひっつき<ruby>虫<rt>むし</rt></ruby>」のなかまです。' },
+            { id: 79, unit: 2, q: 'ヤマブドウやアケビの<ruby>実<rt>み</rt></ruby>は、どうやって<ruby>広<rt>ひろ</rt></ruby>がりますか。', choices: ['<ruby>綿毛<rt>わたげ</rt></ruby>で<ruby>飛<rt>と</rt></ruby>ぶ', '<ruby>実<rt>み</rt></ruby>がはじけてとぶ', '<ruby>鳥<rt>とり</rt></ruby>や<ruby>動物<rt>どうぶつ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べられて<ruby>運<rt>はこ</rt></ruby>ばれる', '<ruby>風<rt>かぜ</rt></ruby>でころがる'], answer: 2, exp: 'ナンテンと同じく、<ruby>動物<rt>どうぶつ</rt></ruby>に<ruby>食<rt>た</rt></ruby>べてもらって<ruby>種<rt>たね</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げます。' },
+            { id: 80, unit: 2, q: 'キリギリスのなかまはいつごろまで<ruby>鳴<rt>な</rt></ruby>き、コオロギのなかまはいつごろまで<ruby>鳴<rt>な</rt></ruby>きますか。', choices: ['どちらも12<ruby>月<rt>がつ</rt></ruby>まで', 'キリギリスは11<ruby>月<rt>がつ</rt></ruby>、コオロギは7<ruby>月<rt>がつ</rt></ruby>', 'どちらも5<ruby>月<rt>がつ</rt></ruby>まで', 'キリギリスは9<ruby>月<rt>がつ</rt></ruby>ごろまで、コオロギは10<ruby>月<rt>がつ</rt></ruby>ごろまで'], answer: 3, exp: '<ruby>季節<rt>きせつ</rt></ruby>が進んでさむくなると、鳴く虫の声も聞かれなくなります。' },
+
+            // ================= 第3回：電気(1)（id: 81〜120） =================
+            { id: 81, unit: 3, q: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>電気<rt>でんき</rt></ruby>を通すものはどれですか。', choices: ['クリップ（<ruby>金属<rt>きんぞく</rt></ruby>）', 'ゴム', '<ruby>木<rt>き</rt></ruby>', 'ガラス'], answer: 0, exp: 'くぎ・10<ruby>円玉<rt>えんだま</rt></ruby>や1<ruby>円玉<rt>えん玉</rt></ruby>・クリップ・アルミはくなど、<ruby>金属<rt>きんぞく</rt></ruby>でできているものは<ruby>電気<rt>でんき</rt></ruby>を通します。' },
+            { id: 82, unit: 3, q: '<ruby>ゴム・プラスチック・ガラス・木・ビニル<rt>ごむ・ぷらすちっく・がらす・き・びにる</rt></ruby>のように、<ruby>電気<rt>でんき</rt></ruby>を通さないものを何といいますか。', choices: ['<ruby>導体<rt>どうたい</rt></ruby>', '<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>', '<ruby>半導体<rt>はんどうたい</rt></ruby>', '<ruby>磁性体<rt>じせいたい</rt></ruby>'], answer: 1, exp: '<ruby>電気<rt>でんき</rt></ruby>を通さないものを<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>といい、はさみやドライバーの持ち手などに<ruby>利用<rt>りよう</rt></ruby>されています。' },
+            { id: 83, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>光<rt>ひか</rt></ruby>る<ruby>部分<rt>ぶぶん</rt></ruby>を何といいますか。', choices: ['<ruby>口金<rt>くちがね</rt></ruby>', '<ruby>ガラス球<rt>がらすきゅう</rt></ruby>', '<ruby>フィラメント<rt>ふぃらめんと</rt></ruby>', '<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>'], answer: 2, exp: '<ruby>フィラメント<rt>ふぃらめんと</rt></ruby>に<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れると、<ruby>熱<rt>ねつ</rt></ruby>をおびて<ruby>強<rt>つよ</rt></ruby>い<ruby>光<rt>ひかり</rt></ruby>を<ruby>出<rt>だ</rt></ruby>します。' },
+            { id: 84, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>光<rt>ひか</rt></ruby>る<ruby>部分<rt>ぶぶん</rt></ruby>（フィラメント）は、何という<ruby>金属<rt>きんぞく</rt></ruby>でできていますか。', choices: ['アルミニウム', 'タングステン', '<ruby>銅<rt>どう</rt></ruby>', '<ruby>鉄<rt>てつ</rt></ruby>'], answer: 1, exp: '<ruby>非常<rt>ひじょう</rt></ruby>に<ruby>高<rt>たか</rt></ruby>い<ruby>温度<rt>おんど</rt></ruby>でもとけにくいタングステンという<ruby>金属<rt>きんぞく</rt></ruby>でできています。' },
+            { id: 85, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>のガラス<ruby>球<rt>きゅう</rt></ruby>の<ruby>中<rt>なか</rt></ruby>は、フィラメントが<ruby>燃<rt>も</rt></ruby>えないようにどのようになっていますか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>がいっぱい入っている', '<ruby>水<rt>みず</rt></ruby>が入っている', '<ruby>真空<rt>しんくう</rt></ruby>（<ruby>空気<rt>くうき</rt></ruby>などの<ruby>物質<rt>ぶっしつ</rt></ruby>がない<ruby>状態<rt>じょうたい</rt></ruby>）になっている', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>が入っている'], answer: 2, exp: '<ruby>酸素<rt>さんそ</rt></ruby>があるとフィラメントが<ruby>燃<rt>も</rt></ruby>えて切れてしまうため、<ruby>真空<rt>しんくう</rt></ruby>（または不活性ガス）にしてあります。' },
+            { id: 86, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>のフィラメントの<ruby>両端<rt>りょうたん</rt></ruby>は、それぞれ<ruby>豆電球<rt>まめでんきゅう</rt></ruby>のどこにつながっていますか。', choices: ['2<ruby>本<rt>ほん</rt></ruby>ともガラス<ruby>球<rt>きゅう</rt></ruby>', '2<ruby>本<rt>ほん</rt></ruby>とも<ruby>口金<rt>くちがね</rt></ruby>', '2<ruby>本<rt>ほん</rt></ruby>とも<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>', '一方は「<ruby>口金<rt>くちがね</rt></ruby>」に、もう一方は「<ruby>口金<rt>くちがね</rt></ruby>の<ruby>先<rt>さき</rt></ruby>のつき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>」につながっている'], answer: 3, exp: '<ruby>口金<rt>くちがね</rt></ruby>とつき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>は<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>でへだてられています。' },
+            { id: 87, unit: 3, q: '<ruby>発光ダイオード<rt>はっこうだいおーど</rt></ruby>は、アルファベット3<ruby>字<rt>じ</rt></ruby>で何といいますか。', choices: ['LED', 'DVD', 'USB', 'NHK'], answer: 0, exp: 'LEDは<ruby>蛍光灯<rt>けいこうとう</rt></ruby>にくらべてつかう<ruby>電気<rt>でんき</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なく、<ruby>寿命<rt>じゅみょう</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いという<ruby>特徴<rt>とくちょう</rt></ruby>があります。' },
+            { id: 88, unit: 3, q: 'モーターにつないだかん<ruby>電池<rt>でんち</rt></ruby>の＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>を<ruby>入<rt>い</rt></ruby>れかえると、モーターのじくはどうなりますか。', choices: ['<ruby>回転<rt>かいてん</rt></ruby>しなくなる', '<ruby>逆回<rt>ぎゃくまわ</rt></ruby>りに<ruby>回転<rt>かいてん</rt></ruby>する', '<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きに2<ruby>倍<rt>ばい</rt></ruby>の<ruby>速<rt>はや</rt></ruby>さで<ruby>回<rt>まわ</rt></ruby>る', '熱くなってとける'], answer: 1, exp: '<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向<rt>む</rt></ruby>きが<ruby>逆<rt>ぎゃく</rt></ruby>になるため、モーターの<ruby>回転方向<rt>かいてんほうこう</rt></ruby>も<ruby>逆<rt>ぎゃく</rt></ruby>になります。' },
+            { id: 89, unit: 3, q: 'かん<ruby>電池<rt>でんち</rt></ruby>をつないだときの、<ruby>流<rt>なが</rt></ruby>れる<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向<rt>む</rt></ruby>きとして<ruby>正<rt>ただ</rt></ruby>しいものはどちらですか。', choices: ['−<ruby>極<rt>きょく</rt></ruby>から＋<ruby>極<rt>きょく</rt></ruby>を通って<ruby>回路<rt>かいろ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ていき、＋<ruby>極<rt>きょく</rt></ruby>にもどってくる', '＋<ruby>極<rt>きょく</rt></ruby>から<ruby>出<rt>で</rt></ruby>て、<ruby>回路<rt>かいろ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>り、−<ruby>極<rt>きょく</rt></ruby>にもどってくる', '＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>から同時に<ruby>出<rt>で</rt></ruby>る', '<ruby>電流<rt>でんりゅう</rt></ruby>は<ruby>流<rt>なが</rt></ruby>れない'], answer: 1, exp: '<ruby>電気<rt>でんき</rt></ruby>は＋<ruby>極<rt>きょく</rt></ruby> → <ruby>導線<rt>どうせん</rt></ruby> → <ruby>豆電球<rt>まめでんきゅう</rt></ruby> → <ruby>導線<rt>どうせん</rt></ruby> → −<ruby>極<rt>きょく</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れます。' },
+            { id: 90, unit: 3, q: 'かん<ruby>電池<rt>でんち</rt></ruby>が<ruby>電気<rt>でんき</rt></ruby>を<ruby>流<rt>なが</rt></ruby>す<ruby>力<rt>ちから</rt></ruby>を何といい、その<ruby>大<rt>おお</rt></ruby>きさを表す<ruby>単位<rt>たんい</rt></ruby>は何ですか。', choices: ['<ruby>電流<rt>でんりゅう</rt></ruby>・A（アンペア）', '<ruby>重さ<rt>おもさ</rt></ruby>・g（グラム）', '<ruby>電圧<rt>でんあつ</rt></ruby>・V（ボルト）', '<ruby>温度<rt>おんど</rt></ruby>・℃（ど）'], answer: 2, exp: 'アルカリかん<ruby>電池<rt>でんち</rt></ruby>やマンガンかん<ruby>電池<rt>でんち</rt></ruby>の<ruby>電圧<rt>でんあつ</rt></ruby>はふつう1.5Vです。' },
+            { id: 91, unit: 3, q: '<ruby>光電池<rt>こうでんち</rt></ruby>（ソーラーパネル）の<ruby>説明<rt>せつめい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>は<ruby>出<rt>だ</rt></ruby>すが、<ruby>有害物質<rt>ゆうがいぶっしつ</rt></ruby>は<ruby>出<rt>だ</rt></ruby>さない', '<ruby>薬品<rt>やくひん</rt></ruby>のはたらきで<ruby>電気<rt>でんき</rt></ruby>をつくり<ruby>出<rt>だ</rt></ruby>している', '<ruby>中<rt>なか</rt></ruby>にあるモーターを<ruby>回転<rt>かいてん</rt></ruby>させて<ruby>電気<rt>でんき</rt></ruby>をつくり<ruby>出<rt>だ</rt></ruby>している', '<ruby>光<rt>ひかり</rt></ruby>があたると<ruby>電気<rt>でんき</rt></ruby>をつくり、<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>や<ruby>有害物質<rt>ゆうがいぶっしつ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>さない<ruby>環境<rt>かんきょう</rt></ruby>にやさしい<ruby>発電方法<rt>はつでんほうほう</rt></ruby>である'], answer: 3, exp: '<ruby>光電池<rt>こうでんち</rt></ruby>は<ruby>光<rt>ひかり</rt></ruby>をさえぎるとモーターは<ruby>回<rt>まわ</rt></ruby>らなくなります。' },
+            { id: 92, unit: 3, q: '<ruby>手回<rt>てまわ</rt></ruby>し<ruby>発電機<rt>はつでんき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>には何が入っており、どのようにして<ruby>電気<rt>でんき</rt></ruby>をつくっていますか。', choices: ['モーターが入っていて、ハンドルでモーターを<ruby>回転<rt>かいてん</rt></ruby>させて<ruby>電気<rt>でんき</rt></ruby>をつくっている', '<ruby>薬品<rt>やくひん</rt></ruby>が入っている', '<ruby>太陽電池<rt>たいようでんち</rt></ruby>が入っている', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が入っている'], answer: 0, exp: 'ハンドルを<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>すほど<ruby>大<rt>おお</rt></ruby>きな<ruby>電気<rt>でんき</rt></ruby>がつくられ、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るくなります。' },
+            { id: 93, unit: 3, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>を<ruby>間<rt>あいだ</rt></ruby>に<ruby>豆電球<rt>まめでんきゅう</rt></ruby>などをつながずに<ruby>導線<rt>どうせん</rt></ruby>で<ruby>直接<rt>ちょくせつ</rt></ruby>つなぎ、たくさんの<ruby>電気<rt>でんき</rt></ruby>が<ruby>一度<rt>いちど</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れてしまう<ruby>危険<rt>きけん</rt></ruby>なつなぎ方を何といいますか。', choices: ['<ruby>並列<rt>へいれつ</rt></ruby>つなぎ', '<ruby>ショート<rt>しょーと</rt></ruby>（<ruby>短絡<rt>たんらく</rt></ruby>）', '<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', '<ruby>回路<rt>かいろ</rt></ruby>'], answer: 1, exp: '<ruby>ショート<rt>しょーと</rt></ruby>すると<ruby>導線<rt>どうせん</rt></ruby>や<ruby>電池<rt>でんち</rt></ruby>が<ruby>熱<rt>あつ</rt></ruby>くなってやけどをしたり、かん<ruby>電池<rt>でんち</rt></ruby>がすぐ使えなくなったりします。' },
+            { id: 94, unit: 3, q: '<ruby>回路<rt>かいろ</rt></ruby>に<ruby>流<rt>なが</rt></ruby>れる<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさや<ruby>流<rt>なが</rt></ruby>れる<ruby>向<rt>む</rt></ruby>きを<ruby>同時<rt>どうじ</rt></ruby>に<ruby>調<rt>しら</rt></ruby>べることができる<ruby>道具<rt>どうぐ</rt></ruby>を何といいますか。', choices: ['<ruby>温度計<rt>おんどけい</rt></ruby>', '<ruby>方位磁針<rt>ほういじしん</rt></ruby>', '<ruby>検流計<rt>けんりゅうけい</rt></ruby>', '<ruby>上皿<rt>うわざら</rt></ruby>てんびん'], answer: 2, exp: '<ruby>検流計<rt>けんりゅうけい</rt></ruby>の<ruby>針<rt>はり</rt></ruby>のふれる<ruby>向<rt>む</rt></ruby>きで<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向<rt>む</rt></ruby>きを、<ruby>針<rt>はり</rt></ruby>のふれ幅で<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさを<ruby>調<rt>しら</rt></ruby>べられます。' },
+            { id: 95, unit: 3, q: '<ruby>検流計<rt>けんりゅうけい</rt></ruby>をつないだ<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>回路<rt>かいろ</rt></ruby>で、かん<ruby>電池<rt>でんち</rt></ruby>を1<ruby>個<rt>こ</rt></ruby>から2<ruby>個<rt>こ</rt></ruby>（<ruby>一直線<rt>いっちょくせん</rt></ruby>）に<ruby>増<rt>ふ</rt></ruby>やすと、<ruby>検流計<rt>けんりゅうけい</rt></ruby>の<ruby>針<rt>はり</rt></ruby>はどうなりますか。', choices: ['<ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きにふれる', 'まったくふれなくなる', '<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きに<ruby>小<rt>ちい</rt></ruby>さくふれる', '<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きにより<ruby>大<rt>おお</rt></ruby>きくふれる'], answer: 3, exp: '<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向<rt>む</rt></ruby>きは同じで、より<ruby>大<rt>おお</rt></ruby>きな<ruby>電流<rt>でんりゅう</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れるため<ruby>針<rt>はり</rt></ruby>が大きくふれ、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>も<ruby>明<rt>あか</rt></ruby>るくなります。' },
+            { id: 96, unit: 3, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>を<ruby>逆<rt>ぎゃく</rt></ruby>に<ruby>配線<rt>はいせん</rt></ruby>すると、<ruby>検流計<rt>けんりゅうけい</rt></ruby>の<ruby>針<rt>はり</rt></ruby>と<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさはどうなりますか。', choices: ['<ruby>針<rt>はり</rt></ruby>は<ruby>逆<rt>ぎゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きに同じ<ruby>大<rt>おお</rt></ruby>きさでふれ、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさは変わらない', '<ruby>針<rt>はり</rt></ruby>も<ruby>明<rt>あか</rt></ruby>るさも変わらない', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はつかなくなる', '<ruby>針<rt>はり</rt></ruby>は同じ向きで2倍ふれる'], answer: 0, exp: '<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向<rt>む</rt></ruby>きが<ruby>逆<rt>ぎゃく</rt></ruby>になるため<ruby>針<rt>はり</rt></ruby>のふれる向きは<ruby>逆<rt>ぎゃく</rt></ruby>になりますが、<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさは同じなので明るさは変わりません。' },
+            { id: 97, unit: 3, q: 'かみなりは、どのような<ruby>現象<rt>げんしょう</rt></ruby>によって<ruby>発生<rt>はっせい</rt></ruby>しますか。', choices: ['<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が<ruby>雲<rt>くも</rt></ruby>で反射する', '<ruby>上空<rt>じょうくう</rt></ruby>の<ruby>雲<rt>くも</rt></ruby>（<ruby>積乱雲<rt>せきらんうん</rt></ruby>）と<ruby>雲<rt>くも</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>や、<ruby>雲<rt>くも</rt></ruby>と<ruby>地面<rt>じめん</rt></ruby>の<ruby>間<rt>あいだ</rt></ruby>に<ruby>火花<rt>ひばな</rt></ruby>が<ruby>飛<rt>と</rt></ruby>び、<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れて<ruby>発生<rt>はっせい</rt></ruby>する', '<ruby>風<rt>かぜ</rt></ruby>と<ruby>雨<rt>あめ</rt></ruby>がぶつかる', '<ruby>氷<rt>こおり</rt></ruby>がとける'], answer: 1, exp: 'ふつうは<ruby>電気<rt>でんき</rt></ruby>を通さない<ruby>空気中<rt>くうきちゅう</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れるぐらいの<ruby>大<rt>おお</rt></ruby>きな<ruby>力<rt>ちから</rt></ruby>が<ruby>積乱雲<rt>せきらんうん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>でつくられます。' },
+            { id: 98, unit: 3, q: '<ruby>日本<rt>にほん</rt></ruby>で<ruby>初<rt>はじ</rt></ruby>めて<ruby>国産電球<rt>こくさんでんきゅう</rt></ruby>をつくり、<ruby>日本初<rt>にほんはつ</rt></ruby>の<ruby>電車<rt>でんしゃ</rt></ruby>やエレベーターの<ruby>開発<rt>かいはつ</rt></ruby>もおこなった<ruby>人物<rt>じんぶつ</rt></ruby>はだれですか。', choices: ['<ruby>野口英世<rt>のぐちひでよ</rt></ruby>', '<ruby>平賀源内<rt>ひらがげんない</rt></ruby>', '<ruby>藤岡市助<rt>ふじおかいちすけ</rt></ruby>', '<ruby>伊能忠敬<rt>いのうただたか</rt></ruby>'], answer: 2, exp: 'エジソンにつくった<ruby>電球<rt>でんきゅう</rt></ruby>に<ruby>刺激<rt>しげき</rt></ruby>を受け、<ruby>明治<rt>めいじ</rt></ruby>23<ruby>年<rt>ねん</rt></ruby>に<ruby>電球製造<rt>でんきゅうせいぞう</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>を<ruby>設立<rt>せつりつ</rt></ruby>しました。' },
+            { id: 99, unit: 3, q: '2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>金属<rt>きんぞく</rt></ruby>（<ruby>銅<rt>どう</rt></ruby>とビスマスなど）をつなげて<ruby>異<rt>こと</rt></ruby>なる<ruby>温度<rt>おんど</rt></ruby>にすると<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れる<ruby>現象<rt>げんしょう</rt></ruby>を何といいますか。', choices: ['<ruby>光電効果<rt>こうでんこうか</rt></ruby>', '<ruby>フェーン現象<rt>ふぇーんげんしょう</rt></ruby>', '<ruby>ヒートアイランド現象<rt>ひーとあいらんどげんしょう</rt></ruby>', 'ゼーベック<ruby>効果<rt>こうか</rt></ruby>（<ruby>温度差発電<rt>おんどさはつでん</rt></ruby>）'], answer: 3, exp: '1821<ruby>年<rt>ねん</rt></ruby>にドイツの<ruby>学者<rt>がくしゃ</rt></ruby>ゼーベックが<ruby>発見<rt>はっけん</rt></ruby>し、<ruby>温度センサー<rt>おんどせんさー</rt></ruby>などに<ruby>利用<rt>りよう</rt></ruby>されています。' },
+            { id: 100, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>やかんでんちなどを<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れるように<ruby>導線<rt>どうせん</rt></ruby>でつないだときの、<ruby>電気<rt>でんき</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を何といいますか。', choices: ['<ruby>回路<rt>かいろ</rt></ruby>', '<ruby>水路<rt>すいろ</rt></ruby>', '<ruby>迷路<rt>めいろ</rt></ruby>', '<ruby>線路<rt>せんろ</rt></ruby>'], answer: 0, exp: '<ruby>導線<rt>どうせん</rt></ruby>でつなぐことを「<ruby>配線<rt>はいせん</rt></ruby>する」といい、<ruby>電気<rt>でんき</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を「<ruby>回路<rt>かいろ</rt></ruby>」といいます。' },
+            { id: 101, unit: 3, q: 'はさみやドライバーの<ruby>持ち手<rt>もちて</rt></ruby>がプラスチックやビニルでおおわれているのは、<ruby>電気<rt>でんき</rt></ruby>のどのような<ruby>性質<rt>せいしつ</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>していますか。', choices: ['<ruby>金属<rt>きんぞく</rt></ruby>より<ruby>電気<rt>でんき</rt></ruby>をよく通す<ruby>性質<rt>せいしつ</rt></ruby>', 'プラスチックやビニルは<ruby>電気<rt>でんき</rt></ruby>を通さない（<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>）ため、感電を<ruby>防<rt>ふせ</rt></ruby>ぐ<ruby>性質<rt>せいしつ</rt></ruby>', '<ruby>磁石<rt>じしゃく</rt></ruby>にくっつく<ruby>性質<rt>せいしつ</rt></ruby>', '<ruby>熱<rt>ねつ</rt></ruby>でとける<ruby>性質<rt>せいしつ</rt></ruby>'], answer: 1, exp: '<ruby>電気<rt>でんき</rt></ruby>を通す<ruby>金属<rt>きんぞく</rt></ruby>と、通さない<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>が<ruby>安全<rt>あんぜん</rt></ruby>のために使い分けられています。' },
+            { id: 102, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>のソケットを使わずに<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>導線<rt>どうせん</rt></ruby>をつなぐとき、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>がつかない<ruby>配線<rt>はいせん</rt></ruby>はどれですか。', choices: ['<ruby>口金<rt>くちがね</rt></ruby>を＋<ruby>極<rt>きょく</rt></ruby>に、つき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>を−<ruby>極<rt>きょく</rt></ruby>につなぐ', '<ruby>口金<rt>くちがね</rt></ruby>を−<ruby>極<rt>きょく</rt></ruby>に、つき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>を＋<ruby>極<rt>きょく</rt></ruby>につなぐ', '<ruby>口金<rt>くちがね</rt></ruby>にふれている<ruby>導線<rt>どうせん</rt></ruby>を＋<ruby>極<rt>きょく</rt></ruby>につなぎ、もう一方が−<ruby>極<rt>きょく</rt></ruby>につながっていない', '<ruby>導線<rt>どうせん</rt></ruby>でそれぞれの<ruby>極<rt>きょく</rt></ruby>につなぐ'], answer: 2, exp: '<ruby>口金<rt>くちがね</rt></ruby>とつき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>がそれぞれ＋<ruby>極<rt>きょく</rt></ruby>・−<ruby>極<rt>きょく</rt></ruby>につながって<ruby>回路<rt>かいろ</rt></ruby>ができないと光りません。' },
+            { id: 103, unit: 3, q: 'LED（<ruby>発光ダイオード<rt>はっこうだいおーど</rt></ruby>）の<ruby>長所<rt>ちょうしょ</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>電気<rt>でんき</rt></ruby>をたくさんつかう', 'すぐに切れる', '<ruby>金属<rt>きんぞく</rt></ruby>でできていない', 'つかう<ruby>電気<rt>でんき</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>が<ruby>少<rt>すく</rt></ruby>なく、<ruby>寿命<rt>じゅみょう</rt></ruby>が<ruby>長<rt>なが</rt></ruby>い'], answer: 3, exp: '<ruby>電車<rt>でんしゃ</rt></ruby>や<ruby>駅<rt>えき</rt></ruby>の<ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby>、<ruby>信号機<rt>しんごうき</rt></ruby>、イルミネーションなどいろいろな<ruby>場所<rt>ばしょ</rt></ruby>で使われています。' },
+            { id: 104, unit: 3, q: 'モーターのじくにプロペラをつけるのはなぜですか。', choices: ['<ruby>回転方向<rt>かいてんほうこう</rt></ruby>がわかりやすくなるから', '重くするため', '電気をつくるため', '音を消すため'], answer: 0, exp: 'モーターの<ruby>回転<rt>かいてん</rt></ruby>する<ruby>向<rt>む</rt></ruby>きや<ruby>速<rt>はや</rt></ruby>さが目で見てわかりやすくなります。' },
+            { id: 105, unit: 3, q: '<ruby>手回<rt>てまわ</rt></ruby>し<ruby>発電機<rt>はつでんき</rt></ruby>で<ruby>豆電球<rt>まめでんきゅう</rt></ruby>をつけたとき、ハンドルを<ruby>回<rt>まわ</rt></ruby>す<ruby>速度<rt>そくど</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げると<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['<ruby>暗<rt>くら</rt></ruby>くなる', '<ruby>明<rt>あか</rt></ruby>るくなる（より<ruby>大<rt>おお</rt></ruby>きな<ruby>電気<rt>でんき</rt></ruby>がつくられるため）', 'まったく変わらない', '消える'], answer: 1, exp: '<ruby>回転速度<rt>かいてんそくど</rt></ruby>を<ruby>上<rt>あ</rt></ruby>げるほど大きな電気がつくられます。' },
+            { id: 106, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>るときの、<ruby>電気<rt>でんき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れる<ruby>順<rt>じゅん</rt></ruby>（<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>）で<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>口金<rt>くちがね</rt></ruby> → ガラス<ruby>球<rt>きゅう</rt></ruby> → つき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby>', 'つき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby> → <ruby>絶縁体<rt>ぜつえんたい</rt></ruby> → <ruby>口金<rt>くちがね</rt></ruby>', 'つき<ruby>出<rt>で</rt></ruby>た<ruby>部分<rt>ぶぶん</rt></ruby> → <ruby>細<rt>ほそ</rt></ruby>い<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>線<rt>せん</rt></ruby> → フィラメント → <ruby>細<rt>ほそ</rt></ruby>い<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>線<rt>せん</rt></ruby> → <ruby>口金<rt>くちがね</rt></ruby>', 'フィラメントを通らずに<ruby>口金<rt>くちがね</rt></ruby>だけを通る'], answer: 2, exp: 'フィラメントに<ruby>電流<rt>でんりゅう</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れることで<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が光ります。' },
+            { id: 107, unit: 3, q: '<ruby>検流計<rt>けんりゅうけい</rt></ruby>を<ruby>回路<rt>かいろ</rt></ruby>につなぐとき、気をつけることは何ですか。', choices: ['<ruby>豆電球<rt>まめでんきゅう</rt></ruby>をつながずに直接電池につなぐ', '<ruby>検流計<rt>けんりゅうけい</rt></ruby>をさかさまにする', '水の中に入れる', '−<ruby>端子<rt>たんし</rt></ruby>（50mAと500mAなど）は、はじめは<ruby>大<rt>おお</rt></ruby>きいほうの<ruby>端子<rt>たんし</rt></ruby>につないで<ruby>針<rt>はり</rt></ruby>のふれ方を確かめる'], answer: 3, exp: '大きな電流が流れて針が振り切れるのを防ぐため、大きい目もりの端子から使います。' },
+            { id: 108, unit: 3, q: 'ミノムシクリップの「<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>」と「ビニルのカバーの<ruby>部分<rt>ぶぶん</rt></ruby>」では、<ruby>電気<rt>でんき</rt></ruby>を通すのはどちらですか。', choices: ['<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>だけ通す（ビニルは<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>で通さない）', 'ビニルの部分だけ通す', 'どちらも通す', 'どちらも通さない'], answer: 0, exp: 'はさむときは<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>でしっかりはさみます。' },
+            { id: 109, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>口金<rt>くちがね</rt></ruby>がねじになっているのはなぜですか。', choices: ['おしゃれだから', 'ソケットにねじこんでしっかり固定でき、接触がよくなるから', '光を集めるため', '空気を抜くため'], answer: 1, exp: '<ruby>口金<rt>くちがね</rt></ruby>は<ruby>金属<rt>きんぞく</rt></ruby>でできており、<ruby>電気<rt>でんき</rt></ruby>を通す役割もしています。' },
+            { id: 110, unit: 3, q: '「<ruby>電気<rt>でんき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れ」のことを何といい、これが変わると<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさも変わりますか。', choices: ['<ruby>電圧<rt>でんあつ</rt></ruby>', '<ruby>気圧<rt>きあつ</rt></ruby>', '<ruby>電流<rt>でんりゅう</rt></ruby>', '<ruby>磁力<rt>じりょく</rt></ruby>'], answer: 2, exp: 'フィラメントに<ruby>流<rt>なが</rt></ruby>れる<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさが変わると、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさも変わります。' },
+            { id: 111, unit: 3, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の<ruby>内部<rt>ないぶ</rt></ruby>で<ruby>電気<rt>でんき</rt></ruby>がつくり出されているしくみは何ですか。', choices: ['<ruby>光<rt>ひかり</rt></ruby>があたってつくる', '<ruby>中<rt>なか</rt></ruby>のモーターが<ruby>回<rt>まわ</rt></ruby>ってつくる', '<ruby>風<rt>かぜ</rt></ruby>の力でつくる', '<ruby>中<rt>なか</rt></ruby>に入っている<ruby>薬品<rt>やくひん</rt></ruby>のはたらきによってつくる'], answer: 3, exp: 'プラス極材（二酸化マンガン）やマイナス極材（亜鉛）などの<ruby>薬品<rt>やくひん</rt></ruby>の化学変化で電気をつくります。' },
+            { id: 112, unit: 3, q: '<ruby>手回<rt>てまわ</rt></ruby>し<ruby>発電機<rt>はつでんき</rt></ruby>のハンドルを<ruby>回<rt>まわ</rt></ruby>す<ruby>向き<rt>むき</rt></ruby>を<ruby>逆<rt>ぎゃく</rt></ruby>にすると、つくられる<ruby>電気<rt>でんき</rt></ruby>はどうなりますか。', choices: ['<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れる<ruby>向き<rt>むき</rt></ruby>が<ruby>逆<rt>ぎゃく</rt></ruby>になる', '電気がまったくつくられない', '電気の量が10倍になる', '爆発する'], answer: 0, exp: '<ruby>回<rt>まわ</rt></ruby>す<ruby>向き<rt>むき</rt></ruby>を変えると<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>向き<rt>むき</rt></ruby>も<ruby>逆<rt>ぎゃく</rt></ruby>になるため、つないだモーターも逆に回ります。' },
+            { id: 113, unit: 3, q: 'ショート<ruby>回路<rt>かいろ</rt></ruby>になったとき、<ruby>電気<rt>でんき</rt></ruby>はどこを通って<ruby>流<rt>なが</rt></ruby>れていますか。', choices: ['フィラメントをゆっくり通る', 'フィラメントを通らず、<ruby>導線<rt>どうせん</rt></ruby>や<ruby>口金<rt>くちがね</rt></ruby>を通って＋<ruby>極<rt>きょく</rt></ruby>から−<ruby>極<rt>きょく</rt></ruby>へ<ruby>直接<rt>ちょくせつ</rt></ruby><ruby>流<rt>なが</rt></ruby>れている', '空気中を飛んでいる', '電気は流れていない'], answer: 1, exp: '抵抗になるフィラメントを通らないため、一度に大量の電気が流れて危険です。' },
+            { id: 114, unit: 3, q: '10<ruby>円玉<rt>えんだま</rt></ruby>（<ruby>銅<rt>どう</rt></ruby>）、1<ruby>円玉<rt>えんだま</rt></ruby>（アルミニウム）、アルミはくに共通することは何ですか。', choices: ['すべて<ruby>磁石<rt>じしゃく</rt></ruby>につく', 'すべて<ruby>絶縁体<rt>ぜつえんたい</rt></ruby>である', 'すべて<ruby>金属<rt>きんぞく</rt></ruby>でできており、<ruby>電気<rt>でんき</rt></ruby>を通す', 'すべて<ruby>水<rt>みず</rt></ruby>にとける'], answer: 2, exp: '鉄・銅・アルミニウムなどの<ruby>金属<rt>きんぞく</rt></ruby>は<ruby>電気<rt>でんき</rt></ruby>をよく通します。' },
+            { id: 115, unit: 3, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が光るとき、フィラメントでは<ruby>光<rt>ひかり</rt></ruby>のほかに何が発生していますか。', choices: ['<ruby>氷<rt>こおり</rt></ruby>', '<ruby>水<rt>みず</rt></ruby>', '<ruby>磁力<rt>じりょく</rt></ruby>', '<ruby>熱<rt>ねつ</rt></ruby>'], answer: 3, exp: 'フィラメントに電気が流れると<ruby>熱<rt>ねつ</rt></ruby>も発生して強い光を出します。' },
+            { id: 116, unit: 3, q: 'モーターが利用されている身のまわりの電化製品はどれですか。', choices: ['せん風機・そうじ機・電気自動車', 'ガスコンロ・やかん', '鏡・虫めがね', '温度計・定規'], answer: 0, exp: '電気の力で回転するモーターは多くの電化製品で活躍しています。' },
+            { id: 117, unit: 3, q: '検流計をつないだ回路でスイッチを切ると、検流計の針はどうなりますか。', choices: ['目もりの「0」をさして止まる', '右に振り切れる', '左に振り切れる', '回転しつづける'], answer: 0, exp: 'スイッチを切ると回路がとぎれて電流が流れなくなるため、針は0にもどります。' },
+            { id: 118, unit: 3, q: 'かん電池の種類として、テキストで紹介されている2つはどれですか。', choices: ['リチウム電池とボタン電池', 'アルカリかん電池とマンガンかん電池', '太陽光電池と風力電池', '水銀電池と空気電池'], answer: 1, exp: 'どちらも電圧はふつう1.5Vです。' },
+            { id: 119, unit: 3, q: 'LED（発光ダイオード）は、かん電池の＋極と−極を逆につなぐとどうなりますか。', choices: ['さらに明るく光る', '2倍の速さで点滅する', '電流が流れず光らない（電流を一方向にしか流さない性質があるため）', '音が出る'], answer: 2, exp: 'LEDには極性（足の長い方が＋極側）があり、逆につなぐと光りません。' },
+            { id: 120, unit: 3, q: '第3回「電気(1)」のまとめとして、正しいものはどれですか。', choices: ['ゴムやガラスは電気を通す', 'かん電池の＋極と−極を導線で直接つなぐと安全である', '豆電球のガラスの中は酸素でいっぱいになっている', '金属は電気を通し、ゴムやプラスチックなどの絶縁体は電気を通さない'], answer: 3, exp: '電気を通すものと通さないものの区別をしっかりおさえましょう。' },
+
+            // ================= 第4回：電気(2)（id: 121〜160） =================
+            { id: 121, unit: 4, q: '<ruby>配線<rt>はいせん</rt></ruby>のようすを<ruby>電気用図記号<rt>でんきようずきごう</rt></ruby>を使って表した<ruby>図<rt>ず</rt></ruby>を何といいますか。', choices: ['<ruby>回路図<rt>かいろず</rt></ruby>（<ruby>配線図<rt>はいせんず</rt></ruby>）', '<ruby>地図<rt>ちず</rt></ruby>', '<ruby>天気図<rt>てんきず</rt></ruby>', '<ruby>設計図<rt>せっけいず</rt></ruby>'], answer: 0, exp: '<ruby>回路図<rt>かいろず</rt></ruby>は<ruby>導線<rt>どうせん</rt></ruby>を<ruby>直線<rt>ちょくせん</rt></ruby>でかき、<ruby>回路<rt>かいろ</rt></ruby>と<ruby>直接関係<rt>ちょくせつかんけい</rt></ruby>がないもの（ソケットなど）は省いてかきます。' },
+            { id: 122, unit: 4, q: '<ruby>電気用図記号<rt>でんきようずきごう</rt></ruby>で、かん<ruby>電池<rt>でんち</rt></ruby>を表すとき、＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>の<ruby>線<rt>せん</rt></ruby>はどのようにかき分けますか。', choices: ['＋<ruby>極<rt>きょく</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>い<ruby>線<rt>せん</rt></ruby>、−<ruby>極<rt>きょく</rt></ruby>を<ruby>長<rt>なが</rt></ruby>い<ruby>線<rt>せん</rt></ruby>で表す', '＋<ruby>極<rt>きょく</rt></ruby>を<ruby>長<rt>なが</rt></ruby>い<ruby>線<rt>せん</rt></ruby>、−<ruby>極<rt>きょく</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>い<ruby>線<rt>せん</rt></ruby>で表す', 'どちらも同じ長さの線で表す', '○の中にMをかいて表す'], answer: 1, exp: '＋<ruby>極<rt>きょく</rt></ruby>を<ruby>長<rt>なが</rt></ruby>い<ruby>線<rt>せん</rt></ruby>、−<ruby>極<rt>きょく</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>く（少し太く）かいて表します。' },
+            { id: 123, unit: 4, q: '<ruby>電気用図記号<rt>でんきようずきごう</rt></ruby>で、「○の中に×」をかいた記号は何を表していますか。', choices: ['モーター', 'かん<ruby>電池<rt>でんち</rt></ruby>', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>', 'スイッチ'], answer: 2, exp: '「○の中に×」は<ruby>豆電球<rt>まめでんきゅう</rt></ruby>、「○の中にM」はモーターを表します。' },
+            { id: 124, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を＋<ruby>極<rt>きょく</rt></ruby>と−<ruby>極<rt>きょく</rt></ruby>がつながるように<ruby>一直線<rt>いっちょくせん</rt></ruby>につなぐつなぎ方を何といいますか。', choices: ['<ruby>並列<rt>へいれつ</rt></ruby>つなぎ', '<ruby>ショート<rt>しょーと</rt></ruby>', '<ruby>交差<rt>こうさ</rt></ruby>つなぎ', '<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ'], answer: 3, exp: '<ruby>回路<rt>かいろ</rt></ruby>が1つしかないつなぎ方を、かん<ruby>電池<rt>でんち</rt></ruby>の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎといいます。' },
+            { id: 125, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにすると、かん<ruby>電池<rt>でんち</rt></ruby>1<ruby>個<rt>こ</rt></ruby>のときと比べて<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさはどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るくつく（<ruby>電流<rt>でんりゅう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きくなるため）', '<ruby>暗<rt>くら</rt></ruby>くつく', '1<ruby>個<rt>こ</rt></ruby>のときと<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさ', 'つかなくなる'], answer: 0, exp: '<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎでは、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が1<ruby>個<rt>こ</rt></ruby>のときよりも<ruby>明<rt>あか</rt></ruby>るく光ります。' },
+            { id: 126, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎで、かん<ruby>電池<rt>でんち</rt></ruby>を1<ruby>個<rt>こ</rt></ruby>でも外すと<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさでついたままになる', '<ruby>回路<rt>かいろ</rt></ruby>がとぎれるため<ruby>豆電球<rt>まめでんきゅう</rt></ruby>は<ruby>消<rt>き</rt></ruby>える', 'さらに<ruby>明<rt>あか</rt></ruby>るくなる', '点滅する'], answer: 1, exp: '<ruby>回路<rt>かいろ</rt></ruby>が1本道なので、1<ruby>個<rt>こ</rt></ruby>外すと<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れなくなります。' },
+            { id: 127, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の同じ<ruby>極<rt>きょく</rt></ruby>どうしをつないで、<ruby>回路<rt>かいろ</rt></ruby>が2つ以上あるつなぎ方を何といいますか。', choices: ['<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', '<ruby>単列<rt>たんれつ</rt></ruby>つなぎ', '<ruby>並列<rt>へいれつ</rt></ruby>つなぎ', '<ruby>短絡<rt>たんらく</rt></ruby>つなぎ'], answer: 2, exp: '<ruby>回路<rt>かいろ</rt></ruby>が枝分かれして2つ以上の<ruby>回路<rt>かいろ</rt></ruby>にするつなぎ方を<ruby>並列<rt>へいれつ</rt></ruby>つなぎといいます。' },
+            { id: 128, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>並列<rt>へいれつ</rt></ruby>つなぎにすると、かん<ruby>電池<rt>でんち</rt></ruby>1<ruby>個<rt>こ</rt></ruby>のときと比べて<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさはどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るくなる', '<ruby>暗<rt>くら</rt></ruby>くなる', '消える', '1<ruby>個<rt>こ</rt></ruby>のときと<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさでつく（電池は長持ちする）'], answer: 3, exp: '<ruby>並列<rt>へいれつ</rt></ruby>つなぎでは、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>に流れる電流の大きさは1<ruby>個<rt>こ</rt></ruby>のときと変わりません。' },
+            { id: 129, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の<ruby>並列<rt>へいれつ</rt></ruby>つなぎで、1<ruby>個<rt>こ</rt></ruby>のかん<ruby>電池<rt>でんち</rt></ruby>を外すと<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['<ruby>別<rt>べつ</rt></ruby>の<ruby>回路<rt>かいろ</rt></ruby>がのこっているので、<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさのままついている', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>は消える', '<ruby>暗<rt>くら</rt></ruby>くなる', 'ショートする'], answer: 0, exp: '1<ruby>個<rt>こ</rt></ruby>のかん<ruby>電池<rt>でんち</rt></ruby>を外しても、もう一方のかん<ruby>電池<rt>でんち</rt></ruby>の回路が残っているため同じ明るさでつきます。' },
+            { id: 130, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>一直線<rt>いっちょくせん</rt></ruby>につなぐ「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ」では、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1<ruby>個<rt>こ</rt></ruby>のときと比べて<ruby>明<rt>あか</rt></ruby>るさはどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るくつく', '<ruby>暗<rt>くら</rt></ruby>くつく（電流が小さくなるため）', '1<ruby>個<rt>こ</rt></ruby>のときと同じ明るさ', '1個だけついてもう1個は消える'], answer: 1, exp: '<ruby>電気<rt>でんき</rt></ruby>の通りにくさが2倍になるため電流が小さくなり、2個とも<ruby>暗<rt>くら</rt></ruby>くつきます。' },
+            { id: 131, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎで、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が1<ruby>個<rt>こ</rt></ruby>でも切れると、もう1<ruby>個<rt>こ</rt></ruby>の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るくなる', '<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさでついたままになる', '<ruby>回路<rt>かいろ</rt></ruby>がとぎれてしまうため、ほかの<ruby>豆電球<rt>まめでんきゅう</rt></ruby>も<ruby>消<rt>き</rt></ruby>える', '<ruby>暗<rt>くら</rt></ruby>くなる'], answer: 2, exp: '1<ruby>本道<rt>ぽんみち</rt></ruby>の回路なので、1<ruby>個<rt>こ</rt></ruby>切れるとすべての豆電球が消えます。' },
+            { id: 132, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>を枝分かれさせて2つ以上の<ruby>回路<rt>かいろ</rt></ruby>にする「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>並列<rt>へいれつ</rt></ruby>つなぎ」では、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1<ruby>個<rt>こ</rt></ruby>のときと比べて<ruby>明<rt>あか</rt></ruby>るさはどうなりますか。', choices: ['<ruby>暗<rt>くら</rt></ruby>くつく', '<ruby>明<rt>あか</rt></ruby>るくつく', '消える', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1<ruby>個<rt>こ</rt></ruby>のときと<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさでつく'], answer: 3, exp: 'それぞれの豆電球に1<ruby>個<rt>こ</rt></ruby>のときと同じ大きさの電流が流れるため、同じ明るさで光ります。' },
+            { id: 133, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>並列<rt>へいれつ</rt></ruby>つなぎで、1<ruby>個<rt>こ</rt></ruby>の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が切れると、もう1<ruby>個<rt>こ</rt></ruby>の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['ほかの<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はついたままになる（<ruby>明<rt>あか</rt></ruby>るさも同じ）', 'ほかの豆電球も消える', '2倍明るく光る', '暗くなる'], answer: 0, exp: '家庭の電灯やコンセントも、1つ消しても他が消えないように<ruby>並列<rt>へいれつ</rt></ruby>つなぎになっています。' },
+            { id: 134, unit: 4, q: '「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>：2個<ruby>直列<rt>ちょくれつ</rt></ruby>、かん<ruby>電池<rt>でんち</rt></ruby>：2個<ruby>並列<rt>へいれつ</rt></ruby>」のとき、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさは「豆電球1個・かん電池1個」と比べてどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るい', '<ruby>暗<rt>くら</rt></ruby>い', '<ruby>同<rt>おな</rt></ruby>じ', '消える'], answer: 1, exp: 'かん電池2個並列は電池1個と同じ働きなので、豆電球を直列にしたときと同じように<ruby>暗<rt>くら</rt></ruby>くつきます。' },
+            { id: 135, unit: 4, q: '「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>：2個<ruby>並列<rt>へいれつ</rt></ruby>、かん<ruby>電池<rt>でんち</rt></ruby>：2個<ruby>直列<rt>ちょくれつ</rt></ruby>」のとき、2個の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさは「豆電球1個・かん電池1個」と比べてどうなりますか。', choices: ['<ruby>暗<rt>くら</rt></ruby>い', '<ruby>同<rt>おな</rt></ruby>じ', 'どちらもかん電池が1個のときより<ruby>明<rt>あか</rt></ruby>るく、<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさで<ruby>光<rt>ひか</rt></ruby>る', '1個だけ明るく1個は暗い'], answer: 2, exp: '並列つなぎの豆電球2個それぞれに、かん電池2個直列の大きな電流が流れるためどちらも<ruby>明<rt>あか</rt></ruby>るくなります。' },
+            { id: 136, unit: 4, q: '「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>：2個<ruby>並列<rt>へいれつ</rt></ruby>、かん<ruby>電池<rt>でんち</rt></ruby>：2個<ruby>並列<rt>へいれつ</rt></ruby>」のとき、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさは「豆電球1個・かん電池1個」と比べてどうなりますか。', choices: ['<ruby>明<rt>あか</rt></ruby>るい', '<ruby>暗<rt>くら</rt></ruby>い', '消える', 'どちらも豆電球1個にかん電池1個をつないだときと<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさで<ruby>光<rt>ひか</rt></ruby>る'], answer: 3, exp: 'かん電池2個並列は1個と同じ働き、豆電球2個並列もそれぞれ1個と同じ明るさになります。' },
+            { id: 137, unit: 4, q: '「<ruby>豆電球<rt>まめでんきゅう</rt></ruby>：2個<ruby>直列<rt>ちょくれつ</rt></ruby>、かん<ruby>電池<rt>でんち</rt></ruby>：2個<ruby>直列<rt>ちょくれつ</rt></ruby>」のとき、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るさは「豆電球1個・かん電池1個」と比べてどうなりますか。', choices: ['<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1<ruby>個<rt>こ</rt></ruby>にかん<ruby>電池<rt>でんち</rt></ruby>1<ruby>個<rt>こ</rt></ruby>をつないだときと<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさになる', '2倍明るくなる', '半分暗くなる', '消える'], answer: 0, exp: '検流計の針のふれ方も同じになり、どちらも同じ明るさで光ります。' },
+            { id: 138, unit: 4, q: '次の9通りのつなぎ方のうち、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>暗<rt>くら</rt></ruby>くつく組み合わせはどれですか。', choices: ['かん電池：2個直列・豆電球：1個', 'かん電池：1個（または2個並列）・豆電球：2個<ruby>直列<rt>ちょくれつ</rt></ruby>', 'かん電池：2個直列・豆電球：2個並列', 'かん電池：2個直列・豆電球：2個直列'], answer: 1, exp: 'かん電池が1個または2個並列で、豆電球が2個直列のとき、最も小さい電流が流れて最も暗くつきます。' },
+            { id: 139, unit: 4, q: '次のつなぎ方のうち、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>が<ruby>最<rt>もっと</rt></ruby>も<ruby>明<rt>あか</rt></ruby>るくつく組み合わせはどれですか。', choices: ['かん電池：1個・豆電球：2個直列', 'かん電池：2個並列・豆電球：2個直列', 'かん電池：2個<ruby>直列<rt>ちょくれつ</rt></ruby>・豆電球：1個（または2個<ruby>並列<rt>へいれつ</rt></ruby>）', 'かん電池：2個直列・豆電球：2個直列'], answer: 2, exp: 'かん電池2個直列に、豆電球1個または豆電球2個並列をつないだとき、最も大きい電流が流れて最も明るくつきます。' },
+            { id: 140, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>の<ruby>発明<rt>はつめい</rt></ruby>に関係する<ruby>実験<rt>じっけん</rt></ruby>で、2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>金属<rt>きんぞく</rt></ruby>でカエルのあしをはさむとけいれんすることを<ruby>発見<rt>はっけん</rt></ruby>した<ruby>医者<rt>いしゃ</rt></ruby>と、のちに<ruby>電池<rt>でんち</rt></ruby>をつくった<ruby>学者<rt>がくしゃ</rt></ruby>の組み合わせはどれですか。', choices: ['エジソンとファラデー', 'ニュートンとガリレオ', 'ゼーベックとオーム', 'ガルバーニ（<ruby>医者<rt>いしゃ</rt></ruby>）とボルタ（<ruby>電池<rt>でんち</rt></ruby>をつくった）'], answer: 3, exp: 'ガルバーニの実験に疑問をもったボルタが、2種類の金属によって電気が発生すると考え、電池をつくりました。' },
+            { id: 141, unit: 4, q: '<ruby>古代<rt>こだい</rt></ruby>ギリシャの<ruby>哲学者<rt>てつがくしゃ</rt></ruby>ターレスが、こはく（<ruby>琥珀<rt>こはく</rt></ruby>）をこすると<ruby>羽毛<rt>うもう</rt></ruby>などが<ruby>吸<rt>す</rt></ruby>い<ruby>寄<rt>よ</rt></ruby>せられることを<ruby>発見<rt>はっけん</rt></ruby>しました。これは何という<ruby>電気<rt>でんき</rt></ruby>ですか。', choices: ['<ruby>静電気<rt>せいでんき</rt></ruby>', '<ruby>交流電気<rt>こうりゅうでんき</rt></ruby>', '<ruby>水力発電<rt>すいりょくはつでん</rt></ruby>', '<ruby>光電池<rt>こうでんち</rt></ruby>'], answer: 0, exp: 'これが<ruby>人類<rt>じんるい</rt></ruby>が<ruby>初<rt>はじ</rt></ruby>めて<ruby>発見<rt>はっけん</rt></ruby>した<ruby>電気<rt>でんき</rt></ruby>（<ruby>静電気<rt>せいでんき</rt></ruby>）といわれています。' },
+            { id: 142, unit: 4, q: '<ruby>電気用図記号<rt>でんきようずきごう</rt></ruby>の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>（○の中に×）は、現在「IEC（<ruby>国際電気標準会議<rt>こくさいでんきひょうじゅんかいぎ</rt></ruby>）」の<ruby>基準<rt>きじゅん</rt></ruby>ではどの記号に<ruby>変<rt>か</rt></ruby>わっていますか。', choices: ['○の中にM', '○の<ruby>中<rt>なか</rt></ruby>に<ruby>半円<rt>はんえん</rt></ruby>のくぼみ（フィラメントの形）がある記号', '長い線と短い線', '斜めの線'], answer: 1, exp: '現在使われている記号（○の中に×）は、JISの旧記号をもとにしたものです。' },
+            { id: 143, unit: 4, q: '<ruby>回路図<rt>かいろず</rt></ruby>をかくとき、省いてかくものはどれですか。', choices: ['かん<ruby>電池<rt>でんち</rt></ruby>', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>', 'ソケットやかん<ruby>電池<rt>でんち</rt></ruby>ホルダーなど<ruby>回路<rt>かいろ</rt></ruby>と<ruby>直接関係<rt>ちょくせつかんけい</rt></ruby>がないもの', 'スイッチ'], answer: 2, exp: '<ruby>導線<rt>どうせん</rt></ruby>は<ruby>直線<rt>ちょくせん</rt></ruby>でかき、<ruby>回路<rt>かいろ</rt></ruby>と<ruby>直接関係<rt>ちょくせつかんけい</rt></ruby>がないものは省いてわかりやすくかきます。' },
+            { id: 144, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにしたときと、2<ruby>個<rt>こ</rt></ruby>を<ruby>並列<rt>へいれつ</rt></ruby>つなぎにしたときでは、かん<ruby>電池<rt>でんち</rt></ruby>が<ruby>長持<rt>ながも</rt></ruby>ちするのはどちらですか。', choices: ['<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', 'どちらもまったく同じ時間', 'どちらも1分で切れる', '<ruby>並列<rt>へいれつ</rt></ruby>つなぎ（2個の電池で分け合って電気を流すため）'], answer: 3, exp: '<ruby>並列<rt>へいれつ</rt></ruby>つなぎは明るさは1個と同じですが、約2倍長持ちします。' },
+            { id: 145, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにしようとして、誤って「＋<ruby>極<rt>きょく</rt></ruby>と＋<ruby>極<rt>きょく</rt></ruby>」をつないでしまいました。このとき<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はどうなりますか。', choices: ['<ruby>豆電球<rt>まめでんきゅう</rt></ruby>はつかない（2個の電池の力が打ち消し合うため）', '2倍明るくつく', '1個と同じ明るさでつく', '音が出る'], answer: 0, exp: '<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにするときは、必ず向きをそろえて「＋極と−極」をつなぎます。' },
+            { id: 146, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>並列<rt>へいれつ</rt></ruby>つなぎにするとき、誤って1つの電池の向きを逆（＋極と−極をつなぐ輪）にしてしまうとどうなりますか。', choices: ['2倍明るくつく', '2個の電池の間だけで電気の輪ができてしまい、<ruby>ショート<rt>しょーと</rt></ruby>して電池が熱くなる', '豆電球が1個と同じ明るさでつく', '何も起こらない'], answer: 1, exp: '<ruby>並列<rt>へいれつ</rt></ruby>つなぎは必ず＋<ruby>極<rt>きょく</rt></ruby>どうし、−<ruby>極<rt>きょく</rt></ruby>どうしをつなぎます。' },
+            { id: 147, unit: 4, q: '「かん<ruby>電池<rt>でんち</rt></ruby>1個・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1個」の回路の明るさを基準（○）とすると、「かん<ruby>電池<rt>でんち</rt></ruby>2個<ruby>直列<rt>ちょくれつ</rt></ruby>・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1個」の明るさはどうなりますか。', choices: ['○（同じ）', '△（暗くつく）', '◎（明るくつく）', '×（つかない）'], answer: 2, exp: '教科書37ページの表にある通り、◎（明るくつく）になります。' },
+            { id: 148, unit: 4, q: '「かん<ruby>電池<rt>でんち</rt></ruby>1個・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1個」の回路の明るさを基準（○）とすると、「かん<ruby>電池<rt>でんち</rt></ruby>2個<ruby>直列<rt>ちょくれつ</rt></ruby>・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>2個<ruby>並列<rt>へいれつ</rt></ruby>」の明るさはどうなりますか。', choices: ['○（同じ）', '△（暗くつく）', '×（つかない）', '◎（明るくつく）'], answer: 3, exp: '並列につないだ2個の豆電球のどちらも◎（明るくつく）になります。' },
+            { id: 149, unit: 4, q: '「かん<ruby>電池<rt>でんち</rt></ruby>1個・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1個」の回路の明るさを基準（○）とすると、「かん<ruby>電池<rt>でんち</rt></ruby>2個<ruby>並列<rt>へいれつ</rt></ruby>・<ruby>豆電球<rt>まめでんきゅう</rt></ruby>2個<ruby>直列<rt>ちょくれつ</rt></ruby>」の明るさはどうなりますか。', choices: ['△（暗くつく）', '◎（明るくつく）', '○（同じ）', '×（つかない）'], answer: 0, exp: 'かん電池2個並列＝電池1個と同じ働きなので、豆電球2個直列では△（暗くつく）になります。' },
+            { id: 150, unit: 4, q: '<ruby>電気用図記号<rt>でんきようずきごう</rt></ruby>で、スイッチが「切れている（開いている）」状態を表す記号はどれですか。', choices: ['○の中に×', '線が途中で斜めに離れている記号（<ruby>スイッチ<rt>すいっち</rt></ruby>）', '長い線と短い線', '○の中にM'], answer: 1, exp: 'スイッチの記号で<ruby>回路<rt>かいろ</rt></ruby>のオン・オフを表します。' },
+            { id: 151, unit: 4, q: '懐中電灯の中で、かん<ruby>電池<rt>でんち</rt></ruby>2<ruby>個<rt>こ</rt></ruby>を<ruby>縦<rt>たて</rt></ruby>に<ruby>一直線<rt>いっちょくせん</rt></ruby>に入れて<ruby>豆電球<rt>まめでんきゅう</rt></ruby>を<ruby>明<rt>あか</rt></ruby>るく光らせているのは何つなぎですか。', choices: ['<ruby>並列<rt>へいれつ</rt></ruby>つなぎ', '<ruby>ショート<rt>しょーと</rt></ruby>', '<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', '<ruby>交差<rt>こうさ</rt></ruby>つなぎ'], answer: 2, exp: '1本目の＋極と2本目の−極がくっつくように入れて<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにしています。' },
+            { id: 152, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>を2個つないだ回路で、1個を外してももう1個が消えずに光りつづけるようにしたいときは、どのつなぎ方にしますか。', choices: ['<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', '<ruby>ショート<rt>しょーと</rt></ruby>回路', '電池を外す', '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>の<ruby>並列<rt>へいれつ</rt></ruby>つなぎ'], answer: 3, exp: '<ruby>並列<rt>へいれつ</rt></ruby>つなぎなら、1個の豆電球が切れたり外れたりしても他の回路はつながったままです。' },
+            { id: 153, unit: 4, q: 'かん<ruby>電池<rt>でんち</rt></ruby>1個のときとくらべて、<ruby>電流<rt>でんりゅう</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きさが約2<ruby>倍<rt>ばい</rt></ruby>になるのはどのつなぎ方ですか（豆電球は1個）。', choices: ['かん<ruby>電池<rt>でんち</rt></ruby>2個の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎ', 'かん<ruby>電池<rt>でんち</rt></ruby>2個の<ruby>並列<rt>へいれつ</rt></ruby>つなぎ', 'かん電池を逆向きにつなぐ', 'スイッチを切る'], answer: 0, exp: '電圧が1.5V×2＝3Vになり、約2倍の電流が流れて明るく光ります。' },
+            { id: 154, unit: 4, q: 'モーターに乾電池2個を<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにすると、乾電池1個のときと比べてモーターの<ruby>回転<rt>かいてん</rt></ruby>はどうなりますか。', choices: ['回転が止まる', '<ruby>速<rt>はや</rt></ruby>く<ruby>回転<rt>かいてん</rt></ruby>する（より大きな電流が流れるため）', '1個のときとまったく同じ速さ', 'ゆっくり回転する'], answer: 1, exp: '直列つなぎにすると大きな電流が流れるため、モーターも勢いよく速く回ります。' },
+            { id: 155, unit: 4, q: 'モーターに乾電池2個を<ruby>並列<rt>へいれつ</rt></ruby>つなぎにすると、乾電池1個のときと比べてモーターの<ruby>回転<rt>かいてん</rt></ruby>の速さはどうなりますか。', choices: ['2倍速く回る', '逆向きに回る', '1個のときと<ruby>同<rt>おな</rt></ruby>じ速さで<ruby>回転<rt>かいてん</rt></ruby>する（長く回りつづける）', '止まる'], answer: 2, exp: '並列つなぎでは流れる電流の大きさが1個のときと同じなので、回転の速さも同じです。' },
+            { id: 156, unit: 4, q: '<ruby>回路図<rt>かいろず</rt></ruby>をかくとき、<ruby>導線<rt>どうせん</rt></ruby>の<ruby>曲<rt>ま</rt></ruby>がり角はどのようにかくのが正しいですか。', choices: ['まるくカーブさせてかく', 'ななめにぐにゃぐにゃかく', '点線でかく', '<ruby>直角<rt>ちょっかく</rt></ruby>（90<ruby>度<rt>ど</rt></ruby>）に<ruby>直線<rt>ちょくせん</rt></ruby>でかく'], answer: 3, exp: '長方形の形になるように、<ruby>直線<rt>ちょくせん</rt></ruby>と<ruby>直角<rt>ちょっかく</rt></ruby>でかくのがルールです。' },
+            { id: 157, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>2個を<ruby>並列<rt>へいれつ</rt></ruby>つなぎにしたとき、かん<ruby>電池<rt>でんち</rt></ruby>1個から出る<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>電流<rt>でんりゅう</rt></ruby>は、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>1個のときと比べてどうなりますか。', choices: ['2個の豆電球それぞれに1個分の電流が流れるため、電池からは合計2倍の電流が出ていく', '半分になる', '0になる', '10分の1になる'], answer: 0, exp: 'それぞれの豆電球に1個と同じ電流が流れるため、電池から出る電流は合計2倍になり電池は早くなくなります。' },
+            { id: 158, unit: 4, q: '<ruby>豆電球<rt>まめでんきゅう</rt></ruby>2個を<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎにしたとき、2個の<ruby>豆電球<rt>まめでんきゅう</rt></ruby>AとBの<ruby>明<rt>あか</rt></ruby>るさをくらべるとどうなりますか。', choices: ['電池に近いAだけ明るい', 'AもBも<ruby>同<rt>おな</rt></ruby>じ<ruby>明<rt>あか</rt></ruby>るさ（どちらも1個のときより<ruby>暗<rt>くら</rt></ruby>い）', '電池に遠いBだけ明るい', 'Bはつかない'], answer: 1, exp: '1本道の回路のどこでも同じ大きさの電流が流れるため、AとBは同じ明るさになります。' },
+            { id: 159, unit: 4, q: '「<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れる<ruby>向<rt>む</rt></ruby>き」を<ruby>回路図<rt>かいろず</rt></ruby>に矢印でかくとき、どちらからどちらへ向かう矢印をかきますか。', choices: ['−<ruby>極<rt>きょく</rt></ruby>から出て＋<ruby>極<rt>きょく</rt></ruby>へ向かう矢印', '豆電球から両方へ分かれる矢印', 'かん<ruby>電池<rt>でんち</rt></ruby>の＋<ruby>極<rt>きょく</rt></ruby>（<ruby>長<rt>なが</rt></ruby>い<ruby>線<rt>せん</rt></ruby>）から出て−<ruby>極<rt>きょく</rt></ruby>（<ruby>短<rt>みじか</rt></ruby>い<ruby>線<rt>せん</rt></ruby>）へもどる矢印', 'スイッチの向き'], answer: 2, exp: '電流は＋極から出て回路を通り、−極へもどります。' },
+            { id: 160, unit: 4, q: '第4回「電気(2)」の<ruby>直列<rt>ちょくれつ</rt></ruby>つなぎと<ruby>並列<rt>へいれつ</rt></ruby>つなぎのまとめとして、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['かん電池を並列につなぐと豆電球は明るくなる', '豆電球を直列につなぐと豆電球は明るくなる', '豆電球を並列につなぐと1個切れたとき他も消える', 'かん<ruby>電池<rt>でんち</rt></ruby>を<ruby>直列<rt>ちょくれつ</rt></ruby>につなぐと<ruby>豆電球<rt>まめでんきゅう</rt></ruby>は<ruby>明<rt>あか</rt></ruby>るくなり、<ruby>豆電球<rt>まめでんきゅう</rt></ruby>を<ruby>直列<rt>ちょくれつ</rt></ruby>につなぐと<ruby>豆電球<rt>まめでんきゅう</rt></ruby>は<ruby>暗<rt>くら</rt></ruby>くなる'], answer: 3, exp: 'かん電池と豆電球のつなぎ方による明るさの違いをしっかり区別しましょう！' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {};
+
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 全範囲80問チャレンジ（第1回〜第4回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+        function startAll80Mode() {
+            let selected = [];
+            for (let unitNum = 1; unitNum <= 4; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        // 単元別40問モード
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        // 間違えた問題の復習モード
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                1: { total: 0, correct: 0 },
+                2: { total: 0, correct: 0 },
+                3: { total: 0, correct: 0 },
+                4: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            document.getElementById('question-text').innerHTML = item.q;
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [1, 2, 3, 4].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'unit-stat-item r-sm';
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>

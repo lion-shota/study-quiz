@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小4 理科（下巻）第11回〜第14回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fed7aa 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #7c2d12;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（理科＝オレンジ系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #9a3412;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(234, 88, 12, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #9a3412;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #fdba74;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7c2d12;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #ffedd5;
+            border-color: #ea580c;
+        }
+        .unit-count-tag {
+            background-color: #ea580c;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            color: #ea580c;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #ffedd5;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #9a3412;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            color: #7c2d12;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ea580c;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #ffedd5;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #ea580c;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #fff7ed;
+            border-color: #ea580c;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #ffedd5;
+            border: 1.5px solid #fdba74;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(124, 45, 18, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #ea580c;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #9a3412;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #9a3412;
+        }
+        .score-box {
+            background-color: #fff7ed;
+            border: 2px solid #fdba74;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ea580c;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（理科＝オレンジ系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s4.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>4 <ruby>理科<rt>りか</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>11〜14<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    🔬 <ruby>小<rt>しょう</rt></ruby>4 <ruby>理科<rt>りか</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>月<rt>つき</rt></ruby>・いろいろな<ruby>気体<rt>きたい</rt></ruby>・<ruby>物<rt>もの</rt></ruby>の<ruby>燃<rt>も</rt></ruby>え<ruby>方<rt>かた</rt></ruby>・<ruby>音<rt>おと</rt></ruby>
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>160<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく80<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲80問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll80Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>80<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(11)">
+                    <span><ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(12)">
+                    <span><ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> いろいろな<ruby>気体<rt>きたい</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(13)">
+                    <span><ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>物<rt>もの</rt></ruby>の<ruby>燃<rt>も</rt></ruby>え<ruby>方<rt>かた</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(14)">
+                    <span><ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 80</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 80</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小4 理科 下巻 第11回〜第14回）
+        const STORAGE_KEY = 's4rika_2_11_14_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            11: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby>',
+            12: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> いろいろな<ruby>気体<rt>きたい</rt></ruby>',
+            13: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>物<rt>もの</rt></ruby>の<ruby>燃<rt>も</rt></ruby>え<ruby>方<rt>かた</rt></ruby>',
+            14: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby>'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            11: '<ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby>',
+            12: '<ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> いろいろな<ruby>気体<rt>きたい</rt></ruby>',
+            13: '<ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>物<rt>もの</rt></ruby>の<ruby>燃<rt>も</rt></ruby>え<ruby>方<rt>かた</rt></ruby>',
+            14: '<ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby>'
+        };
+
+        /**
+         * 全160問データベース（各回40問 × 4回 ＝ 160問）
+         * id: 1〜40 (第11回:月), 41〜80 (第12回:いろいろな気体), 81〜120 (第13回:物の燃え方), 121〜160 (第14回:音)
+         */
+        const QUESTION_POOL = [
+            // ================= 第11回：月（id: 1〜40） =================
+            { id: 1, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>の<ruby>直径<rt>ちょっけい</rt></ruby>は<ruby>約<rt>やく</rt></ruby>何kmで、<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>直径<rt>ちょっけい</rt></ruby>は<ruby>月<rt>つき</rt></ruby>の<ruby>直径<rt>ちょっけい</rt></ruby>の<ruby>約何倍<rt>やくなんばい</rt></ruby>ですか。', choices: ['<ruby>直径<rt>ちょっけい</rt></ruby><ruby>約<rt>やく</rt></ruby>3500km・<ruby>地球<rt>ちきゅう</rt></ruby>は<ruby>月<rt>つき</rt></ruby>の<ruby>約<rt>やく</rt></ruby>4<ruby>倍<rt>ばい</rt></ruby>', '直径約1万3000km・約109倍', '直径約140万km・約400倍', '直径約38万km・約2倍'], answer: 0, exp: '<ruby>月<rt>つき</rt></ruby>は<ruby>直径<rt>ちょっけい</rt></ruby><ruby>約<rt>やく</rt></ruby>3500kmで、<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>約<rt>やく</rt></ruby>4<ruby>分<rt>ぶん</rt></ruby>の1の<ruby>大<rt>おお</rt></ruby>きさです。<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>直径<rt>ちょっけい</rt></ruby>は<ruby>月<rt>つき</rt></ruby>の<ruby>約<rt>やく</rt></ruby>400<ruby>倍<rt>ばい</rt></ruby>あります。' },
+            { id: 2, unit: 11, q: '<ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>見<rt>み</rt></ruby>た<ruby>月<rt>つき</rt></ruby>と<ruby>太陽<rt>たいよう</rt></ruby>はほぼ<ruby>同<rt>おな</rt></ruby>じ<ruby>大<rt>おお</rt></ruby>きさに<ruby>見<rt>み</rt></ruby>えますが、なぜですか。', choices: ['<ruby>実際<rt>じっさい</rt></ruby>に<ruby>月<rt>つき</rt></ruby>と<ruby>太陽<rt>たいよう</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ<ruby>大<rt>おお</rt></ruby>きさだから', '<ruby>太陽<rt>たいよう</rt></ruby>のほうが<ruby>直径<rt>ちょっけい</rt></ruby>が<ruby>約<rt>やく</rt></ruby>400<ruby>倍<rt>ばい</rt></ruby><ruby>大<rt>おお</rt></ruby>きいが、<ruby>地球<rt>ちきゅう</rt></ruby>からの<ruby>距離<rt>きょり</rt></ruby>も<ruby>約<rt>やく</rt></ruby>400<ruby>倍<rt>ばい</rt></ruby><ruby>遠<rt>とお</rt></ruby>いから', '<ruby>空気<rt>くうき</rt></ruby>のレンズで<ruby>拡大<rt>かくだい</rt></ruby>されているから', '<ruby>月<rt>つき</rt></ruby>のほうが<ruby>太陽<rt>たいよう</rt></ruby>より<ruby>大<rt>おお</rt></ruby>きいから'], answer: 1, exp: '<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>月<rt>つき</rt></ruby>は<ruby>約<rt>やく</rt></ruby>38<ruby>万<rt>まん</rt></ruby>km（<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>約<rt>やく</rt></ruby>20<ruby>日<rt>にち</rt></ruby>ほどの<ruby>距離<rt>きょり</rt></ruby>）はなれています。' },
+            { id: 3, unit: 11, q: '<ruby>月面<rt>げつめん</rt></ruby>の<ruby>明<rt>あか</rt></ruby>るくて<ruby>白<rt>しろ</rt></ruby>っぽく<ruby>見<rt>み</rt></ruby>えるところ（<ruby>月<rt>つき</rt></ruby>の<ruby>高地<rt>こうち</rt></ruby>）にたくさんある、いん<ruby>石<rt>せき</rt></ruby>がしょうとつしたあとを何といいますか。', choices: ['<ruby>カルデラ<rt>かるでら</rt></ruby>', '<ruby>リアス<rt>りあす</rt></ruby>', '<ruby>クレーター<rt>くれーたー</rt></ruby>', '<ruby>三角州<rt>さんかくす</rt></ruby>'], answer: 2, exp: '<ruby>暗<rt>くら</rt></ruby>いところは「<ruby>月<rt>つき</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>（<ruby>静<rt>しず</rt></ruby>かの<ruby>海<rt>うみ</rt></ruby>など）」とよばれていますが、<ruby>水<rt>みず</rt></ruby>ではなく<ruby>内部<rt>ないぶ</rt></ruby>からふき<ruby>出<rt>だ</rt></ruby>した<ruby>黒<rt>くろ</rt></ruby>っぽいものが<ruby>集<rt>あつ</rt></ruby>まった<ruby>平<rt>たい</rt></ruby>らな<ruby>地形<rt>ちけい</rt></ruby>です。' },
+            { id: 4, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>の<ruby>環境<rt>かんきょう</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように<ruby>空気<rt>くうき</rt></ruby>があり、<ruby>重力<rt>じゅうりょく</rt></ruby>も<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じくらいである', '<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように<ruby>空気<rt>くうき</rt></ruby>があり、<ruby>重力<rt>じゅうりょく</rt></ruby>は<ruby>地球<rt>ちきゅう</rt></ruby>の6<ruby>分<rt>ぶん</rt></ruby>の1しかない', '<ruby>地球<rt>ちきゅう</rt></ruby>とちがって<ruby>空気<rt>くうき</rt></ruby>はなく、<ruby>重力<rt>じゅうりょく</rt></ruby>は<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じくらいである', '<ruby>地球<rt>ちきゅう</rt></ruby>とちがって<ruby>空気<rt>くうき</rt></ruby>はなく、<ruby>重力<rt>じゅうりょく</rt></ruby>は<ruby>地球<rt>ちきゅう</rt></ruby>の6<ruby>分<rt>ぶん</rt></ruby>の1しかない'], answer: 3, exp: '<ruby>空気<rt>くうき</rt></ruby>がないため<ruby>昼夜<rt>ちゅうや</rt></ruby>の<ruby>温度差<rt>おんどさ</rt></ruby>が200℃<ruby>以上<rt>いじょう</rt></ruby>（<ruby>昼<rt>ひる</rt></ruby>110℃、<ruby>夜<rt>よる</rt></ruby>−170℃）あり、<ruby>地球<rt>ちきゅう</rt></ruby>で30cmとび上がる<ruby>力<rt>ちから</rt></ruby>で180cmとび上がれます。' },
+            { id: 5, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>の<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>けの<ruby>順序<rt>じゅんじょ</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>新月<rt>しんげつ</rt></ruby> → <ruby>三日月<rt>みかづき</rt></ruby> → <ruby>上弦の月<rt>じょうげんのつき</rt></ruby> → <ruby>満月<rt>まんげつ</rt></ruby> → <ruby>下弦の月<rt>かげんのつき</rt></ruby> → 26<ruby>日<rt>にち</rt></ruby>の<ruby>月<rt>つき</rt></ruby> → <ruby>新月<rt>しんげつ</rt></ruby>', '<ruby>新月<rt>しんげつ</rt></ruby> → <ruby>下弦の月<rt>かげんのつき</rt></ruby> → <ruby>満月<rt>まんげつ</rt></ruby> → <ruby>上弦の月<rt>じょうげんのつき</rt></ruby> → <ruby>三日月<rt>みかづき</rt></ruby>', '<ruby>満月<rt>まんげつ</rt></ruby> → <ruby>上弦の月<rt>じょうげんのつき</rt></ruby> → <ruby>三日月<rt>みかづき</rt></ruby> → <ruby>新月<rt>しんげつ</rt></ruby> → <ruby>下弦の月<rt>かげんのつき</rt></ruby>', '<ruby>三日月<rt>みかづき</rt></ruby> → <ruby>新月<rt>しんげつ</rt></ruby> → <ruby>上弦の月<rt>じょうげんのつき</rt></ruby> → <ruby>下弦の月<rt>かげんのつき</rt></ruby> → <ruby>満月<rt>まんげつ</rt></ruby>'], answer: 0, exp: '<ruby>新月<rt>しんげつ</rt></ruby>から<ruby>満月<rt>まんげつ</rt></ruby>までは<ruby>右側<rt>みぎがわ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>って<ruby>太<rt>ふと</rt></ruby>くなり、<ruby>満月<rt>まんげつ</rt></ruby>から<ruby>新月<rt>しんげつ</rt></ruby>までは<ruby>左側<rt>ひだりがわ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>って<ruby>細<rt>ほそ</rt></ruby>くなります。' },
+            { id: 6, unit: 11, q: '<ruby>新月<rt>しんげつ</rt></ruby>から7〜8<ruby>日目<rt>にちめ</rt></ruby>の<ruby>月<rt>つき</rt></ruby>を何といい、どちら<ruby>側<rt>がわ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>って<ruby>見<rt>み</rt></ruby>えますか。', choices: ['<ruby>下弦の月<rt>かげんのつき</rt></ruby>・<ruby>左側半分<rt>ひだりがわはんぶん</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>る', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>・<ruby>右側半分<rt>みぎがわはんぶん</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>る', '<ruby>三日月<rt>みかづき</rt></ruby>・<ruby>右側<rt>みぎがわ</rt></ruby>が<ruby>細<rt>ほそ</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>る', '<ruby>満月<rt>まんげつ</rt></ruby>・<ruby>全体<rt>ぜんたい</rt></ruby>が<ruby>丸<rt>まる</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>る'], answer: 1, exp: '<ruby>新月<rt>しんげつ</rt></ruby>から7〜8<ruby>日目<rt>にちめ</rt></ruby>の<ruby>半月<rt>はんげつ</rt></ruby>が<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>、22<ruby>日目<rt>にちめ</rt></ruby>くらいの<ruby>半月<rt>はんげつ</rt></ruby>が<ruby>下弦の月<rt>かげんのつき</rt></ruby>です。' },
+            { id: 7, unit: 11, q: '<ruby>新月<rt>しんげつ</rt></ruby>から<ruby>次<rt>つぎ</rt></ruby>の<ruby>新月<rt>しんげつ</rt></ruby>までにかかる<ruby>日数<rt>にっすう</rt></ruby>は<ruby>約何日<rt>やくなんにち</rt></ruby>ですか。', choices: ['<ruby>約<rt>やく</rt></ruby>7<ruby>日<rt>にち</rt></ruby>', '<ruby>約<rt>やく</rt></ruby>15<ruby>日<rt>にち</rt></ruby>', '<ruby>約<rt>やく</rt></ruby>29.5<ruby>日<rt>にち</rt></ruby>（<ruby>約<rt>やく</rt></ruby>30<ruby>日<rt>にち</rt></ruby>）', '<ruby>約<rt>やく</rt></ruby>365<ruby>日<rt>にち</rt></ruby>'], answer: 2, exp: '<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>けの<ruby>周期<rt>しゅうき</rt></ruby>は<ruby>約<rt>やく</rt></ruby>29.5<ruby>日<rt>にち</rt></ruby>であるため、1<ruby>週間<rt>しゅうかん</rt></ruby>（7<ruby>日間<rt>にちかん</rt></ruby>）の<ruby>カレンダー<rt>かれんだー</rt></ruby>の由来にもなっています。' },
+            { id: 8, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>が<ruby>地球<rt>ちきゅう</rt></ruby>のまわりを<ruby>回<rt>まわ</rt></ruby>ることを何といいますか。', choices: ['<ruby>自転<rt>じてん</rt></ruby>', '<ruby>反射<rt>はんしゃ</rt></ruby>', '<ruby>屈折<rt>くっせつ</rt></ruby>', '<ruby>公転<rt>こうてん</rt></ruby>'], answer: 3, exp: '<ruby>月<rt>つき</rt></ruby>は<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>北極上空<rt>ほっきょくじょうくう</rt></ruby>から<ruby>見<rt>み</rt></ruby>て<ruby>反時計回<rt>はんとけいまわ</rt></ruby>りに<ruby>公転<rt>こうてん</rt></ruby>しており、いつも<ruby>同<rt>おな</rt></ruby>じ<ruby>面<rt>めん</rt></ruby>を<ruby>地球<rt>ちきゅう</rt></ruby>に<ruby>向<rt>む</rt></ruby>けています。' },
+            { id: 9, unit: 11, q: '<ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>見<rt>み</rt></ruby>て<ruby>月<rt>つき</rt></ruby>が<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>方向<rt>ほうこう</rt></ruby>にあるとき、この<ruby>月<rt>つき</rt></ruby>を何といいますか。', choices: ['<ruby>新月<rt>しんげつ</rt></ruby>（<ruby>暗<rt>くら</rt></ruby>い<ruby>影<rt>かげ</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>が<ruby>地球<rt>ちきゅう</rt></ruby>に<ruby>向<rt>む</rt></ruby>くため<ruby>見<rt>み</rt></ruby>えない）', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>', '<ruby>満月<rt>まんげつ</rt></ruby>', '<ruby>下弦の月<rt>かげんのつき</rt></ruby>'], answer: 0, exp: '<ruby>太陽<rt>たいよう</rt></ruby>・<ruby>地球<rt>ちきゅう</rt></ruby>・<ruby>月<rt>つき</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>に<ruby>一直線<rt>いっちょくせん</rt></ruby>に<ruby>並<rt>なら</rt></ruby>ぶ（<ruby>背中側<rt>せなかがわ</rt></ruby>にある）ときが<ruby>満月<rt>まんげつ</rt></ruby>です。' },
+            { id: 10, unit: 11, q: '<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>東<rt>ひがし</rt></ruby>の<ruby>地平線<rt>ちへいせん</rt></ruby>から<ruby>出<rt>で</rt></ruby>て、<ruby>真夜中<rt>まよなか</rt></ruby><ruby>南中<rt>なんちゅう</rt></ruby>し、<ruby>明<rt>あ</rt></ruby>け<ruby>方<rt>がた</rt></ruby><ruby>西<rt>にし</rt></ruby>の<ruby>地平線<rt>ちへいせん</rt></ruby>にしずむ<ruby>月<rt>つき</rt></ruby>は何ですか。', choices: ['<ruby>新月<rt>しんげつ</rt></ruby>', '<ruby>満月<rt>まんげつ</rt></ruby>', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>', '<ruby>下弦の月<rt>かげんのつき</rt></ruby>'], answer: 1, exp: '<ruby>満月<rt>まんげつ</rt></ruby>は<ruby>一晩中<rt>ひとばんじゅう</rt></ruby><ruby>見<rt>み</rt></ruby>えます。<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>は<ruby>正午<rt>しょうご</rt></ruby>ごろ<ruby>出<rt>で</rt></ruby>て<ruby>夕方<rt>ゆうがた</rt></ruby><ruby>南中<rt>なんちゅう</rt></ruby>し、<ruby>真夜中<rt>まよなか</rt></ruby>にしずみます。' },
+            { id: 11, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>の<ruby>南中時刻<rt>なんちゅうじこく</rt></ruby>は、1<ruby>日<rt>にち</rt></ruby>でおよそ何<ruby>分<rt>ふん</rt></ruby>ずつおそくなりますか。', choices: ['<ruby>約<rt>やく</rt></ruby>5<ruby>分<rt>ふん</rt></ruby>', '<ruby>約<rt>やく</rt></ruby>10<ruby>分<rt>ふん</rt></ruby>', '<ruby>約<rt>やく</rt></ruby>50<ruby>分<rt>ふん</rt></ruby>（24<ruby>時間<rt>じかん</rt></ruby>÷30<ruby>日<rt>にち</rt></ruby>＝48<ruby>分<rt>ふん</rt></ruby>）', '<ruby>約<rt>やく</rt></ruby>2<ruby>時間<rt>じかん</rt></ruby>'], answer: 2, exp: '<ruby>地球<rt>ちきゅう</rt></ruby>が1<ruby>回転<rt>かいてん</rt></ruby>する間に<ruby>月<rt>つき</rt></ruby>も<ruby>公転<rt>こうてん</rt></ruby>で進むため、毎日約50分ずつ南中時刻がおそくなります。' },
+            { id: 12, unit: 11, q: '<ruby>真夜中<rt>まよなか</rt></ruby>ごろ<ruby>出<rt>で</rt></ruby>て、<ruby>明<rt>あ</rt></ruby>け<ruby>方<rt>がた</rt></ruby><ruby>南中<rt>なんちゅう</rt></ruby>し、<ruby>正午<rt>しょうご</rt></ruby>ごろしずむ<ruby>月<rt>つき</rt></ruby>はどれですか。', choices: ['<ruby>新月<rt>しんげつ</rt></ruby>', '<ruby>三日月<rt>みかづき</rt></ruby>', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>', '<ruby>下弦の月<rt>かげんのつき</rt></ruby>'], answer: 3, exp: '<ruby>下弦の月<rt>かげんのつき</rt></ruby>は<ruby>真夜中<rt>まよなか</rt></ruby>に<ruby>東<rt>ひがし</rt></ruby>から<ruby>昇<rt>のぼ</rt></ruby>り、<ruby>明<rt>あ</rt></ruby>け<ruby>方<rt>がた</rt></ruby>の<ruby>南<rt>みなみ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に<ruby>見<rt>み</rt></ruby>えます。' },
+            { id: 13, unit: 11, q: '<ruby>満月<rt>まんげつ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に、<ruby>月<rt>つき</rt></ruby>がちょうど<ruby>地球<rt>ちきゅう</rt></ruby>のかげに<ruby>入<rt>はい</rt></ruby>って<ruby>月<rt>つき</rt></ruby>が<ruby>欠<rt>か</rt></ruby>けて<ruby>見<rt>み</rt></ruby>える<ruby>現象<rt>げんしょう</rt></ruby>を何といいますか。', choices: ['<ruby>月食<rt>げっしょく</rt></ruby>', '<ruby>日食<rt>にっしょく</rt></ruby>', '<ruby>流星群<rt>りゅうせいぐん</rt></ruby>', '<ruby>日周運動<rt>にっしゅううんどう</rt></ruby>'], answer: 0, exp: '<ruby>新月<rt>しんげつ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>月<rt>つき</rt></ruby>がちょうど<ruby>太陽<rt>たいよう</rt></ruby>をかくすのが「<ruby>日食<rt>にっしょく</rt></ruby>」、<ruby>満月<rt>まんげつ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>に<ruby>地球<rt>ちきゅう</rt></ruby>のかげに<ruby>入<rt>はい</rt></ruby>るのが「<ruby>月食<rt>げっしょく</rt></ruby>」です。' },
+            { id: 14, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>のでき<ruby>方<rt>かた</rt></ruby>について、<ruby>現在最<rt>げんざいもっと</rt></ruby>も<ruby>有力<rt>ゆうりょく</rt></ruby>とされている「できたばかりの<ruby>地球<rt>ちきゅう</rt></ruby>に<ruby>火星<rt>かせい</rt></ruby>くらいの<ruby>大<rt>おお</rt></ruby>きさの<ruby>星<rt>ほし</rt></ruby>が<ruby>衝突<rt>しょうとつ</rt></ruby>してできた」という<ruby>仮説<rt>かせつ</rt></ruby>を何といいますか。', choices: ['<ruby>天動説<rt>てんどうせつ</rt></ruby>', '<ruby>巨大衝突説<rt>きょだいしょうとつせつ</rt></ruby>（ジャイアント・インパクト<ruby>説<rt>せつ</rt></ruby>）', '<ruby>地動説<rt>ちどうせつ</rt></ruby>', '<ruby>大陸移動説<rt>たいりくいどうせつ</rt></ruby>'], answer: 1, exp: 'できたばかりの<ruby>月<rt>つき</rt></ruby>は<ruby>現在<rt>げんざい</rt></ruby>の15<ruby>分<rt>ぶん</rt></ruby>の1の<ruby>距離<rt>きょり</rt></ruby>にあり、今より200<ruby>倍以上大<rt>ばいいじょうおお</rt></ruby>きく見えたと考えられています。' },
+            { id: 15, unit: 11, q: '1969<ruby>年<rt>ねん</rt></ruby>にアポロ11<ruby>号<rt>ごう</rt></ruby>で<ruby>人類<rt>じんるい</rt></ruby>として<ruby>初<rt>はじ</rt></ruby>めて<ruby>月面<rt>げつめん</rt></ruby>に<ruby>降<rt>お</rt></ruby>り<ruby>立<rt>た</rt></ruby>った<ruby>宇宙飛行士<rt>うちゅうひこうし</rt></ruby>はだれですか。', choices: ['ガガーリン', '毛利衛', 'ニール・アームストロング<ruby>船長<rt>せんちょう</rt></ruby>', '野口聡一'], answer: 2, exp: '<ruby>月<rt>つき</rt></ruby>には<ruby>風<rt>かぜ</rt></ruby>も<ruby>雨<rt>あめ</rt></ruby>もないため、<ruby>月面<rt>げつめん</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>した<ruby>足<rt>あし</rt></ruby>あとは今もそのまま<ruby>残<rt>のこ</rt></ruby>っています。' },
+            { id: 16, unit: 11, q: '<ruby>地球<rt>ちきゅう</rt></ruby>から<ruby>見<rt>み</rt></ruby>て、<ruby>太陽<rt>たいよう</rt></ruby>が<ruby>月<rt>つき</rt></ruby>の<ruby>右側<rt>みぎがわ</rt></ruby>にあるとき、<ruby>月<rt>つき</rt></ruby>はどのような<ruby>形<rt>かたち</rt></ruby>に<ruby>見<rt>み</rt></ruby>えますか（<ruby>太陽<rt>たいよう</rt></ruby>の90<ruby>度左側<rt>どひだりがわ</rt></ruby>に<ruby>月<rt>つき</rt></ruby>があるとき）。', choices: ['<ruby>新月<rt>しんげつ</rt></ruby>', '<ruby>満月<rt>まんげつ</rt></ruby>', '<ruby>下弦の月<rt>かげんのつき</rt></ruby>', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>（<ruby>右側半分<rt>みぎがわはんぶん</rt></ruby>が<ruby>明<rt>あか</rt></ruby>るく<ruby>光<rt>ひか</rt></ruby>る）'], answer: 3, exp: '<ruby>月<rt>つき</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>で<ruby>光<rt>ひか</rt></ruby>を出さず、<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>が当たっている<ruby>側<rt>がわ</rt></ruby>だけが<ruby>光<rt>ひか</rt></ruby>って見えます。' },
+            { id: 17, unit: 11, q: '<ruby>三日月<rt>みかづき</rt></ruby>がよく<ruby>見<rt>み</rt></ruby>える<ruby>時間帯<rt>じかんたい</rt></ruby>と<ruby>方角<rt>ほうがく</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>夕方<rt>ゆうがた</rt></ruby>ごろ、<ruby>西<rt>にし</rt></ruby>の<ruby>空<rt>そら</rt></ruby>の<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>いところに見え、夜しずむ', '明け方、東の空に見える', '真夜中、南の空に高く見える', '朝、北の空に見える'], answer: 0, exp: '<ruby>三日月<rt>みかづき</rt></ruby>は<ruby>朝<rt>あさ</rt></ruby><ruby>出<rt>で</rt></ruby>て、日がしずんだ<ruby>夕方<rt>ゆうがた</rt></ruby>に<ruby>西<rt>にし</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に見えます。' },
+            { id: 18, unit: 11, q: '1<ruby>日<rt>にち</rt></ruby>のなかで、<ruby>月<rt>つき</rt></ruby>が<ruby>真南<rt>まなみ</rt></ruby>にきて<ruby>最<rt>もっと</rt></ruby>も<ruby>高<rt>たか</rt></ruby>くなったときを何といいますか。', choices: ['<ruby>日の出<rt>ひので</rt></ruby>', '<ruby>南中<rt>なんちゅう</rt></ruby>', '<ruby>公転<rt>こうてん</rt></ruby>', '<ruby>満潮<rt>まんちょう</rt></ruby>'], answer: 1, exp: '<ruby>月<rt>つき</rt></ruby>も<ruby>太陽<rt>たいよう</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように、<ruby>東<rt>ひがし</rt></ruby>の<ruby>空<rt>そら</rt></ruby>からのぼり、<ruby>南<rt>みなみ</rt></ruby>の<ruby>空<rt>そら</rt></ruby>を通って<ruby>西<rt>にし</rt></ruby>へしずみます。' },
+            { id: 19, unit: 11, q: '<ruby>海面<rt>かいめん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなったり<ruby>低<rt>ひく</rt></ruby>くなったりする「<ruby>潮<rt>しお</rt></ruby>の<ruby>満<rt>み</rt></ruby>ち<ruby>引<rt>ひ</rt></ruby>き」は、<ruby>主<rt>おも</rt></ruby>に何が原因で起こりますか。', choices: ['海の魚が泳ぐから', '川の水がふえるから', '<ruby>月<rt>つき</rt></ruby>（および<ruby>太陽<rt>たいよう</rt></ruby>）の<ruby>引力<rt>いんりょく</rt></ruby>によって<ruby>海水<rt>かいすい</rt></ruby>が引っぱられるから', '風がふくから'], answer: 2, exp: 'とくに新月や満月のときは、太陽と月の引力が重なり大潮になります。' },
+            { id: 20, unit: 11, q: '第11回「月」のまとめとして、正しい文はどれですか。', choices: ['月は自分で光を出している恒星である', '月からは月の裏側をいつでも見ることができる', '昼に出ている月は光っていない', '<ruby>月<rt>つき</rt></ruby>は<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>反射<rt>はんしゃ</rt></ruby>して<ruby>光<rt>ひか</rt></ruby>り、<ruby>地球<rt>ちきゅう</rt></ruby>のまわりを<ruby>公転<rt>こうてん</rt></ruby>することで<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>けする'], answer: 3, exp: '月の公転と太陽光の当たり方が満ち欠けの理由です。' },
+            { id: 21, unit: 11, q: '<ruby>新月<rt>しんげつ</rt></ruby>から26<ruby>日目<rt>にちめ</rt></ruby>くらいの<ruby>細<rt>ほそ</rt></ruby>い<ruby>月<rt>つき</rt></ruby>は、どちら<ruby>側<rt>がわ</rt></ruby>が<ruby>光<rt>ひか</rt></ruby>って<ruby>見<rt>み</rt></ruby>えますか。', choices: ['<ruby>左側<rt>ひだりがわ</rt></ruby>が<ruby>細<rt>ほそ</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>って<ruby>見<rt>み</rt></ruby>える（<ruby>明<rt>あ</rt></ruby>け<ruby>方<rt>がた</rt></ruby><ruby>東<rt>ひがし</rt></ruby>の<ruby>空<rt>そら</rt></ruby>に見える）', '右側が細く光って見える', '全体が丸く光る', 'まったく光らない'], answer: 0, exp: '三日月は右側、26日の月は左側が細く光ります。' },
+            { id: 22, unit: 11, q: '<ruby>月<rt>つき</rt></ruby>の<ruby>表面<rt>ひょうめん</rt></ruby>の<ruby>暗<rt>くら</rt></ruby>く<ruby>見<rt>み</rt></ruby>える<ruby>部分<rt>ぶぶん</rt></ruby>（「<ruby>月<rt>つき</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>」）の<ruby>特徴<rt>とくちょう</rt></ruby>はどれですか。', choices: ['深い水で満たされている', '<ruby>平<rt>たい</rt></ruby>らな<ruby>地形<rt>ちけい</rt></ruby>でクレーターはあまりない', '氷山ばかりある', 'ジャングルがある'], answer: 1, exp: '昔の溶岩が冷えて固まった平らな地形なので、黒っぽく見えます。' },
+            { id: 23, unit: 11, q: '<ruby>地球<rt>ちきゅう</rt></ruby>と<ruby>月<rt>つき</rt></ruby>の<ruby>距離<rt>きょり</rt></ruby>は<ruby>約<rt>やく</rt></ruby>何kmですか。', choices: ['<ruby>約<rt>やく</rt></ruby>3500km', '<ruby>約<rt>やく</rt></ruby>1万3000km', '<ruby>約<rt>やく</rt></ruby>38<ruby>万<rt>まん</rt></ruby>km', '<ruby>約<rt>やく</rt></ruby>1億5000万km'], answer: 2, exp: '地球を約9周半した長さに相当します。' },
+            { id: 24, unit: 11, q: '<ruby>ボール<rt>ぼーる</rt></ruby>と<ruby>ライト<rt>らいと</rt></ruby>を使って<ruby>月<rt>つき</rt></ruby>の<ruby>満<rt>み</rt></ruby>ち<ruby>欠<rt>か</rt></ruby>けを調べる実験で、自分の顔・ボール・ライトはそれぞれ何を表していますか。', choices: ['顔：太陽、ボール：地球、ライト：月', '顔：月、ボール：太陽、ライト：地球', '顔：火星、ボール：木星、ライト：土星', '顔：<ruby>地球<rt>ちきゅう</rt></ruby>、ボール：<ruby>月<rt>つき</rt></ruby>、ライト：<ruby>太陽<rt>たいよう</rt></ruby>'], answer: 3, exp: '自分が回転いすに座って反時計回りに回ることで、地球から見た月の満ち欠けが再現できます。' },
+            { id: 25, unit: 11, q: '旧暦（太陰太陽暦）では、毎月「1日（ついたち）」と「15日（十五夜）」はそれぞれどんな月になりますか。', choices: ['1日が<ruby>新月<rt>しんげつ</rt></ruby>、15日が<ruby>満月<rt>まんげつ</rt></ruby>', '1日が満月、15日が新月', '1日が上弦の月、15日が下弦の月', 'どちらも三日月'], answer: 0, exp: '「中秋の名月」が旧暦8月15日であるのはこのためです。' },
+            { id: 26, unit: 11, q: '昼間の空に月が出ていても見えにくいことが多いのはなぜですか。', choices: ['昼間は月が消えているから', '月は<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を<ruby>反射<rt>はんしゃ</rt></ruby>して<ruby>光<rt>ひか</rt></ruby>っているため、地球へ直接届く太陽光よりも弱く、空の明るさにまぎれるから', '昼間は月が地球の裏側に行くから', '雲が必ずあるから'], answer: 1, exp: '空が澄んでいる日や夕方近くには、昼間でも白い月を見ることができます。' },
+            { id: 27, unit: 11, q: '「上弦の月」と「下弦の月」の名前の由来は、弓（ゆみ）の弦（つる）がどちらを向いて沈むかにあります。夕方から真夜中に西の空へ沈むとき、弦が上を向いて沈むのはどちらですか。', choices: ['下弦の月', '満月', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>', '新月'], answer: 2, exp: '上弦の月は右半分が光り、西の空に沈むときにまっすぐな弦の部分が上になります。' },
+            { id: 28, unit: 11, q: '月の赤道付近の昼と夜の温度差はおよそ何℃以上もありますか。', choices: ['10℃くらい', '30℃くらい', '50℃くらい', '200℃<ruby>以上<rt>いじょう</rt></ruby>（昼110℃、夜−170℃）'], answer: 3, exp: '熱を保つ空気（大気）がないため、極端な温度差になります。' },
+            { id: 29, unit: 11, q: '地球から月の裏側を見ることができないのはなぜですか。', choices: ['月が地球のまわりを1回公転する間に、月自身も1回<ruby>自転<rt>じてん</rt></ruby>して、いつも同じ面を地球に向けているから', '月はまったく自転していないから', '裏側は透明だから', '裏側に太陽がないから'], answer: 0, exp: '公転周期と自転周期が同じ（約27.3日）であるため、いつも表側だけを向けています。' },
+            { id: 30, unit: 11, q: '人類がこれまでに降り立ったことのある地球以外の天体はどれですか。', choices: ['火星', '<ruby>月<rt>つき</rt></ruby>（たったひとつの天体）', '金星', '水星'], answer: 1, exp: '1969〜1972年のアポロ計画で12名の宇宙飛行士が月面に降り立ちました。' },
+            { id: 31, unit: 11, q: '新月から3日目くらいの月で、右側が細く光って見える月を何といいますか。', choices: ['満月', '下弦の月', '<ruby>三日月<rt>みかづき</rt></ruby>', '上弦の月'], answer: 2, exp: '夕方、西の空に美しく光る細い月です。' },
+            { id: 32, unit: 11, q: '夕方6時ごろに「南の空」に真南（南中）に見えている月はどれですか。', choices: ['満月', '下弦の月', '新月', '<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>'], answer: 3, exp: '上弦の月は正午ごろ東から出て、夕方6時ごろ南中し、真夜中0時ごろ西へ沈みます。' },
+            { id: 33, unit: 11, q: '朝6時ごろ（明け方）に「南の空」に南中して見えている月はどれですか。', choices: ['<ruby>下弦の月<rt>かげんのつき</rt></ruby>', '上弦の月', '満月', '三日月'], answer: 0, exp: '下弦の月は真夜中0時ごろ東から出て、朝6時ごろ南中し、正午ごろ西へ沈みます。' },
+            { id: 34, unit: 11, q: '真夜中0時ごろに「南の空」に高く南中して見えている月はどれですか。', choices: ['上弦の月', '<ruby>満月<rt>まんげつ</rt></ruby>', '下弦の月', '三日月'], answer: 1, exp: '満月は夕方6時ごろ東から出て、真夜中0時ごろ南中し、朝6時ごろ西へ沈みます。' },
+            { id: 35, unit: 11, q: '地球の上で体重36kgの人が月へ行くと、月での重さは何kgになりますか（重力は地球の6分の1）。', choices: ['36kg', '18kg', '6kg（36 ÷ 6）', '216kg'], answer: 2, exp: '重力が6分の1なので、重さも6分の1の6kgになります。' },
+            { id: 36, unit: 11, q: '月面で音は聞こえますか。', choices: ['地球より大きく聞こえる', '高い音だけ聞こえる', '低い音だけ聞こえる', '<ruby>聞こえない<rt>きこえない</rt></ruby>（音を伝える<ruby>空気<rt>くうき</rt></ruby>がないため）'], answer: 3, exp: '宇宙飛行士どうしは無線機（電波）を使って会話します。' },
+            { id: 37, unit: 11, q: '月の満ち欠けを調べるとき、毎日同じ時刻に観察すると、月の位置は毎日どちらの方角へ動いて見えますか。', choices: ['<ruby>西<rt>にし</rt></ruby>から<ruby>東<rt>ひがし</rt></ruby>へ少しずつずれていく（南中時刻が毎日約50分おそくなるため）', '東から西へずれていく', 'まったく動かない', '北から南へずれていく'], answer: 0, exp: '同じ時刻で比べると、前日より東のほうへ移動しています。' },
+            { id: 38, unit: 11, q: '新月のとき、月はいつごろ出ていつごろしずみますか。', choices: ['夕方出て明け方しずむ', '<ruby>明<rt>あ</rt></ruby>け<ruby>方<rt>がた</rt></ruby>出て、<ruby>正午<rt>しょうご</rt></ruby>ごろ南中し、<ruby>夕方<rt>ゆうがた</rt></ruby>にしずむ（太陽とほぼ同じ動きで見えない）', '真夜中に出て正午にしずむ', '正午に出て真夜中にしずむ'], answer: 1, exp: '太陽と同じ方向にあるため、昼間に空に出ていて見えません。' },
+            { id: 39, unit: 11, q: '月面にある「クレーター」は、どのようにしてできましたか。', choices: ['火山がふきだしてできた', '川の水がけずってできた', '宇宙から<ruby>いん石<rt>いんせき</rt></ruby>がしょうとつしてできた', '風がふいてできた'], answer: 2, exp: '空気がないため小さな隕石も燃え尽きずにぶつかり、たくさんのクレーターができました。' },
+            { id: 40, unit: 11, q: '「日食」が起こるのは、太陽・月・地球がどのような順番に一直線に並んだときですか。', choices: ['太陽 — 地球 — 月', '月 — 太陽 — 地球', '地球 — 太陽 — 月', '<ruby>太陽<rt>たいよう</rt></ruby> — <ruby>月<rt>つき</rt></ruby> — <ruby>地球<rt>ちきゅう</rt></ruby>（新月のとき）'], answer: 3, exp: '月が太陽と地球の間に入り、太陽をかくすことで日食が起こります。' },
+
+            // ================= 第12回：いろいろな気体（id: 41〜80） =================
+            { id: 41, unit: 12, q: '<ruby>空気中<rt>くうきちゅう</rt></ruby>に1<ruby>番多<rt>ばんおお</rt></ruby>くふくまれている<ruby>気体<rt>きたい</rt></ruby>は何で、<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>体積<rt>たいせき</rt></ruby>の<ruby>約何<rt>やくなん</rt></ruby>%ですか。', choices: ['<ruby>ちっ素<rt>ちっそ</rt></ruby>・<ruby>約<rt>やく</rt></ruby>78%（<ruby>約<rt>やく</rt></ruby>5<ruby>分<rt>ぶん</rt></ruby>の4）', '<ruby>酸素<rt>さんそ</rt></ruby>・<ruby>約<rt>やく</rt></ruby>21%', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>・<ruby>約<rt>やく</rt></ruby>0.04%', '<ruby>水素<rt>すいそ</rt></ruby>・<ruby>約<rt>やく</rt></ruby>50%'], answer: 0, exp: '<ruby>空気<rt>くうき</rt></ruby>は<ruby>ちっ素<rt>ちっそ</rt></ruby>78%、<ruby>酸素<rt>さんそ</rt></ruby>21%、その他の気体（アルゴン・二酸化炭素・ヘリウムなど）1%でできています。' },
+            { id: 42, unit: 12, q: '<ruby>空気中<rt>くうきちゅう</rt></ruby>に2<ruby>番目<rt>ばんめ</rt></ruby>に<ruby>多<rt>おお</rt></ruby>くふくまれている<ruby>気体<rt>きたい</rt></ruby>（<ruby>約<rt>やく</rt></ruby>21%・<ruby>約<rt>やく</rt></ruby>5<ruby>分<rt>ぶん</rt></ruby>の1）は何ですか。', choices: ['<ruby>ちっ素<rt>ちっそ</rt></ruby>', '<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '<ruby>アンモニア<rt>あんもにあ</rt></ruby>'], answer: 1, exp: '<ruby>酸素<rt>さんそ</rt></ruby>は<ruby>生き物<rt>いきもの</rt></ruby>の<ruby>呼吸<rt>こきゅう</rt></ruby>に使われるほか、<ruby>物<rt>もの</rt></ruby>が<ruby>燃<rt>も</rt></ruby>えるのを<ruby>助<rt>たす</rt></ruby>けるはたらきがあります。' },
+            { id: 43, unit: 12, q: '<ruby>酸素<rt>さんそ</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>として、<ruby>あてはまらない<rt>あてはまらない</rt></ruby>ものはどれですか。', choices: ['<ruby>生き物<rt>いきもの</rt></ruby>の<ruby>呼吸<rt>こきゅう</rt></ruby>に使われる', '<ruby>物<rt>もの</rt></ruby>が<ruby>燃<rt>も</rt></ruby>えるのを<ruby>助<rt>たす</rt></ruby>ける', '<ruby>水<rt>みず</rt></ruby>によく<ruby>溶<rt>と</rt></ruby>ける', '<ruby>空気<rt>くうき</rt></ruby>より<ruby>重<rt>おも</rt></ruby>い'], answer: 2, exp: '<ruby>酸素<rt>さんそ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>に<ruby>溶<rt>と</rt></ruby>けにくく、<ruby>空気<rt>くうき</rt></ruby>よりも<ruby>重<rt>おも</rt></ruby>く、<ruby>色<rt>いろ</rt></ruby>もにおいもない気体です（酸素自身が燃えるわけではありません）。' },
+            { id: 44, unit: 12, q: '<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>光合成<rt>こうごうせい</rt></ruby>に使われ、<ruby>石灰水<rt>せっかいすい</rt></ruby>に通すと<ruby>石灰水<rt>せっかいすい</rt></ruby>が<ruby>白<rt>しろ</rt></ruby>くにごる<ruby>気体<rt>きたい</rt></ruby>は何ですか。', choices: ['<ruby>ちっ素<rt>ちっそ</rt></ruby>', '<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>水素<rt>すいそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>'], answer: 3, exp: '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>に<ruby>溶<rt>と</rt></ruby>け（溶けた水溶液は<ruby>炭酸水<rt>たんさんすい</rt></ruby>）、<ruby>空気<rt>くうき</rt></ruby>より<ruby>重<rt>おも</rt></ruby>い気体です。' },
+            { id: 45, unit: 12, q: '<ruby>気体<rt>きたい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>軽<rt>かる</rt></ruby>く、<ruby>火<rt>ひ</rt></ruby>をつけると<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>燃<rt>も</rt></ruby>え、<ruby>水<rt>みず</rt></ruby>ができる<ruby>気体<rt>きたい</rt></ruby>は何ですか。', choices: ['<ruby>水素<rt>すいそ</rt></ruby>', 'ヘリウム', '<ruby>ちっ素<rt>ちっそ</rt></ruby>', '<ruby>酸素<rt>さんそ</rt></ruby>'], answer: 0, exp: '<ruby>水素<rt>すいそ</rt></ruby>は<ruby>気体<rt>きたい</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>最<rt>もっと</rt></ruby>も<ruby>軽<rt>かる</rt></ruby>く、2<ruby>番目<rt>ばんめ</rt></ruby>に<ruby>軽<rt>かる</rt></ruby>いのはヘリウムです。' },
+            { id: 46, unit: 12, q: '<ruby>酸素<rt>さんそ</rt></ruby>をつくるときに<ruby>必要<rt>ひつよう</rt></ruby>な2つの<ruby>薬品<rt>やくひん</rt></ruby>の組み合わせはどれですか。', choices: ['<ruby>炭酸カルシウム<rt>たんさんかるしうむ</rt></ruby> と うすい<ruby>塩酸<rt>えんさん</rt></ruby>', '<ruby>二酸化マンガン<rt>にさんかまんがん</rt></ruby>（<ruby>黒<rt>くろ</rt></ruby>いつぶ）と <ruby>過酸化水素水<rt>かさんかすいそすい</rt></ruby>（オキシドール）', '重そう と お酢', '食塩 と 水'], answer: 1, exp: '<ruby>二酸化マンガン<rt>にさんかまんがん</rt></ruby>は変化しない（<ruby>触媒<rt>しょくばい</rt></ruby>）ため、反応が終わっても<ruby>過酸化水素水<rt>かさんかすいそすい</rt></ruby>を加えるだけで再び発生します。' },
+            { id: 47, unit: 12, q: 'つくった<ruby>酸素<rt>さんそ</rt></ruby>は、<ruby>水<rt>みず</rt></ruby>に<ruby>溶<rt>と</rt></ruby>けにくいため何という方法で集めますか。', choices: ['<ruby>上方置換法<rt>じょうほうちかんほう</rt></ruby>', '<ruby>下方置換法<rt>かほうちかんほう</rt></ruby>', '<ruby>水上置換法<rt>すいじょうちかんほう</rt></ruby>', 'ろ過法'], answer: 2, exp: '<ruby>水上置換法<rt>すいじょうちかんほう</rt></ruby>は集まった気体の量がひと目でわかり、純粋な気体を集められる利点があります。' },
+            { id: 48, unit: 12, q: '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>をつくるときに<ruby>必要<rt>ひつよう</rt></ruby>な2つの<ruby>薬品<rt>やくひん</rt></ruby>の組み合わせはどれですか。', choices: ['<ruby>二酸化マンガン<rt>にさんかまんがん</rt></ruby> と <ruby>過酸化水素水<rt>かさんかすいそすい</rt></ruby>', '亜鉛 と うすい塩酸', '食塩 と 水', '<ruby>炭酸カルシウム<rt>たんさんかるしうむ</rt></ruby>（<ruby>白<rt>しろ</rt></ruby>い<ruby>粉<rt>こな</rt></ruby>）と うすい<ruby>塩酸<rt>えんさん</rt></ruby>'], answer: 3, exp: '両方の薬品が反応して別の物質に変化するため、反応が止まったときは無くなった方の薬品を追加します。' },
+            { id: 49, unit: 12, q: '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>を集める方法として、テキストで紹介されている正しいものはどれですか。', choices: ['水に溶けて空気より重いので<ruby>下方置換法<rt>かほうちかんほう</rt></ruby>（純粋なものを集めたいときは<ruby>水上置換法<rt>すいじょうちかんほう</rt></ruby>でも集められる）', '空気より軽いので上方置換法', 'ろ紙でこして集める', '磁石で集める'], answer: 0, exp: '<ruby>下方置換法<rt>かほうちかんほう</rt></ruby>（立てた集気びんにガラス管をさして集める）や水上置換法で集めます。' },
+            { id: 50, unit: 12, q: '発生した<ruby>気体<rt>きたい</rt></ruby>が<ruby>酸素<rt>さんそ</rt></ruby>であることを確かめる実験で、集気びんの中に火のついた線香を入れるとどうなりますか。', choices: ['すぐに消える', '炎を出して<ruby>激<rt>はげ</rt></ruby>しく<ruby>燃<rt>も</rt></ruby>える（ろうそくは炎が大きく明るくなる）', '白くにごる', 'ポンッと音を立てて爆発する'], answer: 1, exp: '<ruby>酸素<rt>さんそ</rt></ruby>には「物が燃えるのを助けるはたらき」があるため、線香が炎を出して燃えます。' },
+            { id: 51, unit: 12, q: '<ruby>鼻<rt>はな</rt></ruby>をさすような<ruby>特有<rt>とくゆう</rt></ruby>のにおいがあり、<ruby>空気<rt>くうき</rt></ruby>より<ruby>軽<rt>かる</rt></ruby>く、<ruby>水<rt>みず</rt></ruby>に非常によく<ruby>溶<rt>と</rt></ruby>ける気体は何ですか。', choices: ['<ruby>ちっ素<rt>ちっそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '<ruby>アンモニア<rt>あんもにあ</rt></ruby>', 'ヘリウム'], answer: 2, exp: '<ruby>アンモニア<rt>あんもにあ</rt></ruby>の入った試験管を水槽の中で逆さに立てて指をはなすと、水が試験管の上の方まで上がります（噴水実験）。' },
+            { id: 52, unit: 12, q: '飛行船やうかんでいく風船の中に詰められている、水素の次に軽く、水素とちがって爆発する危険のない気体は何ですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '<ruby>ちっ素<rt>ちっそ</rt></ruby>', 'ヘリウム（空気の約0.14倍の重さ）'], answer: 3, exp: '1937年のヒンデンブルク号爆発事故では燃える気体の水素が使われていましたが、現在は安全なヘリウムが使われます。' },
+            { id: 53, unit: 12, q: 'キズ口の消毒などに使われる「オキシドール（過酸化水素水）」に、すりおろしたジャガイモや生のレバー（肝臓）を加えると発生する気体は何ですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '<ruby>水素<rt>すいそ</rt></ruby>', '<ruby>アンモニア<rt>あんもにあ</rt></ruby>'], answer: 0, exp: 'オキシドールとジャガイモ・レバーで二酸化マンガンと過酸化水素水の代用ができます。' },
+            { id: 54, unit: 12, q: '料理やそうじに使われる「<ruby>重<rt>じゅう</rt></ruby>そう（炭酸水素ナトリウム）」を熱したり、重そうにお酢（酢酸）を加えたりすると発生する気体は何ですか。', choices: ['<ruby>酸素<rt>さんそ</rt></ruby>', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>（ホットケーキがふくらむのもこの気体のおかげ）', '<ruby>水素<rt>すいそ</rt></ruby>', 'ヘリウム'], answer: 1, exp: 'ベーキングパウダーの主成分である重そうから発生した二酸化炭素が膨張することでホットケーキがふくらみます。' },
+            { id: 55, unit: 12, q: '空気の成分で「ちっ素」の性質として正しいものはどれですか。', choices: ['物が燃えるのを助ける', '石灰水を白くにごらせる', '<ruby>生き物<rt>いきもの</rt></ruby>のからだをつくる<ruby>タンパク質<rt>たんぱくしつ</rt></ruby>のもとになる（<ruby>食べ物<rt>たべもの</rt></ruby>を通して体内に取り入れる）', '空気より重い'], answer: 2, exp: '多くの生き物は空気中のちっ素を直接取り入れることはできず、食べ物を通して取り入れます。水に溶けにくく空気より少し軽いです。' },
+            { id: 56, unit: 12, q: '水素を燃やしたあと、試験管の内側には何ができますか。', choices: ['白い粉', '二酸化炭素の結晶', '黒いすす', '<ruby>水<rt>みず</rt></ruby>（水てきができてくもる）'], answer: 3, exp: '水素は燃えると酸素と結びついて水ができます（環境を汚さないクリーンエネルギーとして注目されています）。' },
+            { id: 57, unit: 12, q: 'おふろに「発泡入浴剤」を入れたときに発生する泡の気体は何ですか。', choices: ['<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '水素', 'アンモニア', '酸素'], answer: 0, exp: '炭酸ガス入浴剤は二酸化炭素の泡を出して血行をよくします。' },
+            { id: 58, unit: 12, q: 'アンモニアを集める方法として正しいものはどれですか。', choices: ['水に溶けやすいので水上置換法', '水に非常によく溶け、<ruby>空気<rt>くうき</rt></ruby>より<ruby>軽<rt>かる</rt></ruby>いので<ruby>上方置換法<rt>じょうほうちかんほう</rt></ruby>で集める', '空気より重いので下方置換法', 'ろ過法'], answer: 1, exp: '水に溶けやすく空気より軽い気体は「上方置換法」で集めます。' },
+            { id: 59, unit: 12, q: '炭酸カルシウムの代わりに身近なもので二酸化炭素をつくることができます。何にうすい塩酸を加えると二酸化炭素が発生しますか。', choices: ['ガラスのコップ', '輪ゴム', '卵のから・貝がら・石灰石（主成分が炭酸カルシウム）', 'プラスチック'], answer: 2, exp: '卵のからや貝がら、チョーク（炭酸カルシウム製）にうすい塩酸を加えると二酸化炭素が出ます。' },
+            { id: 60, unit: 12, q: '第12回「いろいろな気体」のまとめとして、正しいものはどれですか。', choices: ['空気中で最も多い気体は酸素である', '二酸化炭素は空気より軽い', '水素は燃えない気体である', '<ruby>酸素<rt>さんそ</rt></ruby>は<ruby>水上置換法<rt>すいじょうちかんほう</rt></ruby>、<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>は<ruby>下方置換法<rt>かほうちかんほう</rt></ruby>（または水上置換法）で集める'], answer: 3, exp: 'それぞれの気体の性質（重さ・水への溶けやすさ・確かめ方）をセットで覚えましょう。' },
+            { id: 61, unit: 12, q: '空気中にふくまれる「水蒸気」の量は、なぜグラフの「空気の成分（ちっ素78%、酸素21%、その他1%）」に入っていないのですか。', choices: ['場所や天気によって<ruby>水蒸気<rt>すいじょうき</rt></ruby>の量が大きくちがうため、ふつうは水蒸気以外の気体の量で考えるから', '空気中に水蒸気はまったく存在しないから', '水蒸気は液体だから', '水蒸気は測れないから'], answer: 0, exp: '乾燥した空気（乾いた空気）の割合で示されています。' },
+            { id: 62, unit: 12, q: 'ポテトチップスの袋がパンパンにふくらんでいるのは、中の食品が酸化して傷むのを防ぐために何という気体が詰められているからですか。', choices: ['酸素', '<ruby>ちっ素<rt>ちっそ</rt></ruby>', '水素', 'アンモニア'], answer: 1, exp: '他の物質と反応しにくいちっ素を詰めて鮮度を保っています。' },
+            { id: 63, unit: 12, q: '二酸化炭素が溶けた水溶液（炭酸水）は何性ですか。', choices: ['アルカリ性', '中性', '<ruby>酸性<rt>さんせい</rt></ruby>（BTB液を黄色にする）', '油性'], answer: 2, exp: '二酸化炭素が水に溶けると弱い酸性の炭酸水になります。' },
+            { id: 64, unit: 12, q: 'アンモニアが水に溶けた水溶液（アンモニア水）は何性ですか。', choices: ['酸性', '中性', '無性', '<ruby>アルカリ性<rt>あるかりせい</rt></ruby>（フェノールフタレイン液を赤くする）'], answer: 3, exp: 'アンモニアは水に非常によく溶けてアルカリ性を示します。' },
+            { id: 65, unit: 12, q: '次の気体のうち、「色もにおいもない（無色無臭）」気体ではないものはどれですか。', choices: ['<ruby>アンモニア<rt>あんもにあ</rt></ruby>（鼻をさすような特有のにおいがある）', 'ちっ素', '酸素', '二酸化炭素'], answer: 0, exp: 'ちっ素・酸素・二酸化炭素・水素・ヘリウムはすべて無色無臭ですが、アンモニアだけは強い刺激臭があります。' },
+            { id: 66, unit: 12, q: '空気とくらべて「重い気体」はどれですか。', choices: ['ちっ素・水素', '<ruby>酸素<rt>さんそ</rt></ruby>・<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', 'ヘリウム・アンモニア', '水素・ヘリウム'], answer: 1, exp: 'ちっ素・水素・ヘリウム・アンモニアは空気より軽く、酸素・二酸化炭素は空気より重いです。' },
+            { id: 67, unit: 12, q: '水上置換法で気体を集めるとき、ガラス管から出てきた最初のあわ（気体）を少し捨ててから集気びんに集めるのはなぜですか。', choices: ['最初のあわは毒だから', 'お湯が混ざっているから', 'フラスコやガラス管の中に最初から入っていた「<ruby>空気<rt>くうき</rt></ruby>」が押し出されて出てくるから', 'あわが大きすぎるから'], answer: 2, exp: '純粋な気体を集めるための大切な実験手順です。' },
+            { id: 68, unit: 12, q: '二酸化炭素を確かめるときに使う「石灰水」は、どのような色をしていますか。', choices: ['青い透明', '赤い液体', '白いどろどろの液体', '<ruby>無色透明<rt>むしょくとうめい</rt></ruby>（二酸化炭素を通すと白くにごる）'], answer: 3, exp: '水酸化カルシウムが溶けた無色透明の液体が石灰水です。' },
+            { id: 69, unit: 12, q: '消火器の中に二酸化炭素が使われることがあるのは、二酸化炭素にどのような性質があるからですか。', choices: ['空気より重く、自分も燃えず、物が燃えるのを助けるはたらきもない（火をおおって酸素をさえぎる）から', '水より冷たいから', '火を大きくするから', '甘いいいにおいがするから'], answer: 0, exp: '電気火災など水をかけられない場所の消火にも役立ちます。' },
+            { id: 70, unit: 12, q: '鉄や亜鉛などの金属に「うすい塩酸」をかけると発生する、最も軽い気体は何ですか。', choices: ['酸素', '<ruby>水素<rt>すいそ</rt></ruby>', '二酸化炭素', 'ちっ素'], answer: 1, exp: '水上置換法で集めてマッチの火を近づけると、ポンッと音を立てて燃えます。' },
+            { id: 71, unit: 12, q: '「その他の気体1%」の中にふくまれる気体の例として、テキストの円グラフに書かれているものはどれですか。', choices: ['水蒸気・オゾン', '塩素・フッ素', 'アルゴン・<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>・ヘリウムなど', 'メタン・プロパン'], answer: 2, exp: 'ちっ素78%、酸素21%、残り1%の中にアルゴン（約0.9%）や二酸化炭素（約0.04%）がふくまれます。' },
+            { id: 72, unit: 12, q: '酸素の発生実験で、過酸化水素水に二酸化マンガンを入れたあと反応が止まりました。もう一度酸素を発生させるにはどうすればよいですか。', choices: ['二酸化マンガンだけを追加する', '水を加える', '氷で冷やす', '<ruby>過酸化水素水<rt>かさんかすいそすい</rt></ruby>を加えるだけで再び発生する（二酸化マンガンは変化しないため）'], answer: 3, exp: 'テキスト97ページの「今回のポイント」にある重要な特徴です。' },
+            { id: 73, unit: 12, q: '二酸化炭素の発生実験で、炭酸カルシウムにうすい塩酸を加えて反応が止まりました。再び発生させたいときはどうしますか。', choices: ['<ruby>無くなった方の薬品<rt>なくなったほうのやくひん</rt></ruby>を追加する必要がある（両方が結びついて別の物質に変わるため）', '水を加える', 'かき混ぜるだけでよい', '光を当てる'], answer: 0, exp: '酸素の作り方との大きな違いです。' },
+            { id: 74, unit: 12, q: '気体の重さを「軽い順」に並べたものとして正しいものはどれですか。', choices: ['二酸化炭素 ＜ 酸素 ＜ 空気 ＜ ちっ素 ＜ 水素', '<ruby>水素<rt>すいそ</rt></ruby> ＜ ヘリウム ＜ アンモニア ＜ ちっ素 ＜ <ruby>空気<rt>くうき</rt></ruby> ＜ <ruby>酸素<rt>さんそ</rt></ruby> ＜ <ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '酸素 ＜ ちっ素 ＜ 二酸化炭素 ＜ 水素', '空気 ＜ 水素 ＜ 酸素 ＜ ヘリウム'], answer: 1, exp: '最も軽いのが水素、2番目がヘリウム、最も重いグループが二酸化炭素です。' },
+            { id: 75, unit: 12, q: '植物が昼間に太陽の光を浴びてデンプンなどの養分をつくるとき（光合成）、空気中から取り入れる気体と外へ出す気体の組み合わせはどれですか。', choices: ['取り入れる：酸素、出す：二酸化炭素', '取り入れる：ちっ素、出す：水素', '取り入れる：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>、出す：<ruby>酸素<rt>さんそ</rt></ruby>', '取り入れる：ヘリウム、出す：アンモニア'], answer: 2, exp: '植物の光合成のおかげで地球の酸素が保たれています。' },
+            { id: 76, unit: 12, q: 'ドライアイスは何という気体を冷やして固体にしたものですか。', choices: ['酸素', 'ちっ素', '水素', '<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>'], answer: 3, exp: 'ドライアイスがとけるときに出る白いけむりは、冷やされた空気中の水蒸気が小さな水てき（霧）になったものです。' },
+            { id: 77, unit: 12, q: '酸素の入った集気びんの中でろうそくを燃やすと、空気中で燃やすときと比べてどうなりますか。', choices: ['<ruby>激<rt>はげ</rt></ruby>しく（明るく大きく）<ruby>燃<rt>も</rt></ruby>える', 'すぐに消える', 'まったく変わらない', '炎が青くなる'], answer: 0, exp: '空気中は酸素が約21%ですが、純粋な酸素100%の中では非常に激しく燃えます。' },
+            { id: 78, unit: 12, q: 'ちっ素の入った集気びんの中に火のついたろうそくを入れるとどうなりますか。', choices: ['激しく燃える', 'すぐに<ruby>消<rt>き</rt></ruby>える（ちっ素には物を燃やすはたらきがないため）', '空気中と同じように燃える', '音が鳴る'], answer: 1, exp: 'ちっ素や二酸化炭素の中では、ろうそくの火はすぐに消えます。' },
+            { id: 79, unit: 12, q: '水上置換法で集めた気体が入った集気びんを水中から取り出すとき、正しい操作はどれですか。', choices: ['水中で集気びんを上向きにしてから出す', 'ふたをせずにそのまま引き上げる', '水中で集気びんの口にガラス板でしっかり<ruby>ふた<rt>ふた</rt></ruby>をしてから取り出す', '息を吹きこんでから出す'], answer: 2, exp: '気体が逃げたり空気が混ざったりしないよう、水中でガラス板のふたをします。' },
+            { id: 80, unit: 12, q: '酸素と二酸化炭素に共通する性質はどれですか。', choices: ['水に非常によく溶ける', '空気より軽い', '石灰水を白くにごらせる', '<ruby>色<rt>いろ</rt></ruby>もにおいもなく、<ruby>空気<rt>くうき</rt></ruby>よりも<ruby>重<rt>おも</rt></ruby>い気体である'], answer: 3, exp: 'どちらも無色無臭で、空気より重いため、集気びんに集めたあとは口を上にしてガラス板でふたをします。' },
+
+            // ================= 第13回：物の燃え方（id: 81〜120） =================
+            { id: 81, unit: 13, q: '火をつけたろうそくを2本用意し、大きい集気びんと小さい集気びんをそれぞれかぶせました。長く燃え続けたのはどちらですか。', choices: ['<ruby>大<rt>おお</rt></ruby>きい集気びん（空気がたくさん入っているため）', '小さい集気びん', 'どちらもまったく同じ時間', 'どちらもかぶせた瞬間に消える'], answer: 0, exp: '燃え続ける時間は、空気の量（酸素の量）と関係があることがわかります。' },
+            { id: 82, unit: 13, q: '底のないつつ（上が開いている）をろうそくにかぶせるとき、「短いつつ」と「長いつつ」ではどちらのろうそくが燃え続けますか。', choices: ['長いつつ', '<ruby>短<rt>みじか</rt></ruby>いつつ（温められた空気が上昇し、まわりから新しい空気が入りこむため）', 'どちらもすぐ消える', 'どちらも永遠に燃え続ける'], answer: 1, exp: '長いつつでは新しい空気がろうそくまで送られないため、しばらくして消えてしまいます。' },
+            { id: 83, unit: 13, q: '燃えているろうそくに「長いつつ」をかぶせるとやがて火が消えますが、つつの中に「しきり板」を入れると燃え続けます。なぜですか。', choices: ['しきり板が燃えるから', 'つつが短くなるから', 'しきり板を入れることで、一方から冷たい<ruby>新<rt>あたら</rt></ruby>しい<ruby>空気<rt>くうき</rt></ruby>が入り、もう一方から温まった空気が<ruby>出<rt>で</rt></ruby>ていく<ruby>空気<rt>くうき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れができるから', 'しきり板が酸素を出すから'], answer: 2, exp: 'つつの上に線香のけむりを近づけると、しきり板の片側からけむりが吸いこまれ、反対側から上がっていくのが観察できます。' },
+            { id: 84, unit: 13, q: '底を切ったペットボトルにA（下の穴）とB〜D（上の穴）の4つの穴をあけました。ろうそくが燃え続けるのはどの穴を開けたときですか。', choices: ['上の穴B〜Dのどれか1つだけ', '下の穴Aだけ', '上の穴BとCの2つ', '下の穴Aと、上の穴B〜Dのどれか1つ（下から新しい空気が入り、上から出ていく空気の流れができる）'], answer: 3, exp: 'テキスト101ページ：Aの穴から新しい空気が入り、B〜Dの穴から温められた空気が出ていく流れができます。' },
+            { id: 85, unit: 13, q: '集気びんの中でろうそくに火をつけると、しばらく燃えて火が消えました。燃やす前と比べて、「減った気体」と「増えた気体」はそれぞれ何ですか。', choices: ['減った気体：<ruby>酸素<rt>さんそ</rt></ruby>、増えた気体：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '減った気体：ちっ素、増えた気体：酸素', '減った気体：二酸化炭素、増えた気体：ちっ素', '減った気体：酸素、増えた気体：水素'], answer: 0, exp: '空気中のちっ素（約78%）は変わらず、酸素（約21%）が少し減って、代わりに二酸化炭素が少し増えます。' },
+            { id: 86, unit: 13, q: 'ろうそくが燃えたあとの集気びんの中で、火が消えたあとも集気びんの中に酸素は残っていますか。', choices: ['まったく残っていない（0%になる）', 'はい、<ruby>残<rt>のこ</rt></ruby>っている（約16〜17%残っており、ろうそくが燃え続けられるだけの酸素が足りなくなって消える）', '2倍に増えている', 'すべて水になっている'], answer: 1, exp: 'ろうそくの炎が消えたあとも、空気中の酸素がすべて使い切られるわけではありません。' },
+            { id: 87, unit: 13, q: 'ろうそくが燃えたあとの集気びんに「石灰水」を入れてふるとどうなりますか。また、集気びんの内側がくもることから何ができたこともわかりますか。', choices: ['石灰水は変化せず、氷ができる', '石灰水が青くなり、水素ができる', '<ruby>石灰水<rt>せっかいすい</rt></ruby>が<ruby>白<rt>しろ</rt></ruby>くにごり（二酸化炭素ができた）、内側がくもることから<ruby>水<rt>みず</rt></ruby>（<ruby>水蒸気<rt>すいじょうき</rt></ruby>）もできたことがわかる', '石灰水が赤くなり、ちっ素ができる'], answer: 2, exp: 'ろうの成分である炭素は酸素と結びついて二酸化炭素に、水素は酸素と結びついて水（水蒸気）になります。' },
+            { id: 88, unit: 13, q: 'ろうそくの炎は3つの部分に分かれています。外側から順に何といいますか。', choices: ['炎心 → 内炎 → 外炎', '内炎 → 外炎 → 炎心', '外炎 → 炎心 → 内炎', '<ruby>外炎<rt>がいえん</rt></ruby> → <ruby>内炎<rt>ないえん</rt></ruby> → <ruby>炎心<rt>えんしん</rt></ruby>'], answer: 3, exp: '外側から順に「外炎（約1400℃）・内炎（約1200℃）・炎心（約900℃）」といいます。' },
+            { id: 89, unit: 13, q: 'ろうそくの炎の3つの部分のうち、「最も温度が高い部分」と「最も明るい部分」はそれぞれどこですか。', choices: ['最も温度が高い：<ruby>外炎<rt>がいえん</rt></ruby>、最も明るい：<ruby>内炎<rt>ないえん</rt></ruby>', '最も温度が高い：内炎、最も明るい：外炎', '最も温度が高い：炎心、最も明るい：炎心', 'どちらも外炎'], answer: 0, exp: '外炎は空気中の酸素とよくふれ合い完全燃焼するため最も高温で、内炎は炭素のつぶが高温になって光るため最も明るく見えます。' },
+            { id: 90, unit: 13, q: 'ろうそくの炎の「炎心」はどのような状態の部分ですか。', choices: ['最も温度が高く完全燃焼している部分', '<ruby>ろう<rt>ろう</rt></ruby>が熱せられて<ruby>気体<rt>きたい</rt></ruby>になっているところで、まだ<ruby>燃<rt>も</rt></ruby>えていない部分', '液体のろうがたまっている部分', '酸素がいっぱいある部分'], answer: 1, exp: '炎心に細く短いガラス管を差し入れると、管の先からろうの気体が冷えた「白いけむり」が出て、マッチの火を近づけると炎をあげて燃えます。' },
+            { id: 91, unit: 13, q: 'ろうそくの炎の「内炎」にガラス管を入れると、管の先から何が出てきますか。', choices: ['白いけむり（火をつけると燃える）', '水てき', '<ruby>炭素<rt>たんそ</rt></ruby>のつぶである<ruby>黒<rt>くろ</rt></ruby>いすす（火を近づけても燃えない）', '酸素のあわ'], answer: 2, exp: '内炎は酸素が不足していて不完全燃焼をしているため、炭素のつぶが多くふくまれています。' },
+            { id: 92, unit: 13, q: 'ろうそくの炎に「水でぬらしたわりばし」を数秒間入れると、どの部分が最もよくこげますか。', choices: ['炎心に入れた中央の部分', '内炎に入れた部分', 'まったくこげない', '<ruby>外炎<rt>がいえん</rt></ruby>に入れた両端の部分（外炎の温度が最も高いため）'], answer: 3, exp: '炎にガラス棒を入れたときは、内炎に入った部分に黒いすすが最も多くつきます。' },
+            { id: 93, unit: 13, q: 'ろうそくの炎に日光をあてて壁に影をうつすと、どの部分の影が最もこくなりますか。', choices: ['<ruby>内炎<rt>ないえん</rt></ruby>の部分（内炎に多くふくまれる炭素のつぶが日光をさえぎるため）', '外炎の部分（外炎に入れても何も見えない）', '炎心の部分', '影はまったくできない'], answer: 0, exp: 'テキスト104ページ：光っている内炎の影が最もこく映ります。' },
+            { id: 94, unit: 13, q: 'ろうそくのしんに火をつけたとき、ろうが燃えるまでの変化の正しい順番はどれですか。', choices: ['気体 → 液体 → 固体', '<ruby>固体<rt>こたい</rt></ruby>のろうがとけて<ruby>液体<rt>えきたい</rt></ruby>になり、しんをのぼって<ruby>蒸発<rt>じょうはつ</rt></ruby>して<ruby>気体<rt>きたい</rt></ruby>になり、気体のろうが燃える', '固体のろうが直接燃える', '液体のろうがそのまま燃える'], answer: 1, exp: 'しんは液体のろうを少しずつ吸い上げて気体に変化させやすくするはたらきがあります（しんを太くすると炎が大きくなります）。' },
+            { id: 95, unit: 13, q: 'ろうそくを宇宙船の中（無重力）で燃やすと、炎はどのような形になりますか（テキスト99ページ）。', choices: ['地上よりもっと細長い形になる', '四角形になる', '<ruby>球形<rt>きゅうけい</rt></ruby>（丸い形）になる（重力がなく対流が起こらないため）', '炎はできない'], answer: 2, exp: '地上では温められた空気が軽くなって上昇し下から冷たい空気が入りこむ「対流」によって細長い形になります。' },
+            { id: 96, unit: 13, q: '七輪で炭火をおこすとき、下にある「空気口」を開けると火力が強くなるのはなぜですか。', choices: ['空気口から風力発電の電気が来るから', '炭の量が増えるから', '空気口を閉じた方が酸素が入るから', '空気口を開けることで炭に送られる<ruby>空気<rt>くうき</rt></ruby>（<ruby>酸素<rt>さんそ</rt></ruby>）の量が多くなり、炭がより高温になるから'], answer: 3, exp: '七輪は空気口の大きさを調節することで、火加減をコントロールします。' },
+            { id: 97, unit: 13, q: '酸素が十分でない場所でろうそくやアルコール・木炭などを燃やすと、二酸化炭素ではなく非常に有毒な気体が発生します。何という気体ですか。', choices: ['<ruby>一酸化炭素<rt>いっさんかたんそ</rt></ruby>（<ruby>一酸化炭素中毒<rt>いっさんかたんそちゅうどく</rt></ruby>の危険がある）', 'ちっ素', 'ヘリウム', '水蒸気'], answer: 0, exp: '一酸化炭素は血液が酸素を運ぶのを妨げるため、物を燃やすときは正しく換気することが命を守るために重要です。' },
+            { id: 98, unit: 13, q: '燃えているろうそくの上に、「底のない短いつつ」をかぶせて、さらに上の口に「ガラス板」でふたをするとどうなりますか。', choices: ['ずっと燃え続ける', 'しばらくして火が<ruby>消<rt>き</rt></ruby>える（空気の流れが止まり、新しい空気が入らなくなるため）', '炎が2倍大きくなる', 'ガラス板が割れる'], answer: 1, exp: '空気が入れかわらなくなると、酸素が減って火が消えます。' },
+            { id: 99, unit: 13, q: '物が燃えるために必要な3つの条件（燃焼の三要素）として、正しいものはどれですか。', choices: ['水・氷・空気', '光・音・電気', '「<ruby>燃<rt>も</rt></ruby>えるもの（可燃物）」「<ruby>空気<rt>くうき</rt></ruby>（<ruby>酸素<rt>さんそ</rt></ruby>）」「<ruby>発火点<rt>はっかてん</rt></ruby>以上の<ruby>温度<rt>おんど</rt></ruby>」', '二酸化炭素・ちっ素・鉄'], answer: 2, exp: 'この3つのうち1つでも取り除くと火は消えます（水かけ＝温度を下げる、ふたをする＝酸素を断つ）。' },
+            { id: 100, unit: 13, q: '第13回「物の燃え方」のまとめとして、正しいものはどれですか。', choices: ['ろうそくの炎で最も温度が高いのは内炎である', 'ろうそくが燃えたあとは集気びんの中のちっ素が大きく減る', '炎心からは黒いすすがたくさん出る', 'ろうそくが燃え続けるには<ruby>新<rt>あたら</rt></ruby>しい<ruby>空気<rt>くうき</rt></ruby>の流れが必要であり、燃えると<ruby>酸素<rt>さんそ</rt></ruby>が減って<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>と<ruby>水<rt>みず</rt></ruby>ができる'], answer: 3, exp: '空気の流れと炎の3つの部分のはたらきをしっかりおさえましょう。' },
+            { id: 101, unit: 13, q: '炎の「炎心」にガラス管を差し入れて出てきた白いけむりにマッチの火を近づけると、なぜ炎をあげて燃えるのですか。', choices: ['白いけむりの正体は、気体のろうが冷やされてできた「固体や液体のろうのつぶ（燃えるもの）」だから', '白いけむりは水素だから', '白いけむりは酸素だから', 'ガラス管が燃えるから'], answer: 0, exp: 'まだ燃えていない気体のろうが冷えて細かい粒になったものです。' },
+            { id: 102, unit: 13, q: 'ろうの成分である「炭素」と「水素」は、燃えるときに空気中の酸素と結びついてそれぞれ何になりますか。', choices: ['炭素は水に、水素は二酸化炭素になる', '<ruby>炭素<rt>たんそ</rt></ruby>は<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>に、<ruby>水素<rt>すいそ</rt></ruby>は<ruby>水<rt>みず</rt></ruby>（<ruby>水蒸気<rt>すいじょうき</rt></ruby>）になる', 'どちらも酸素になる', 'どちらもちっ素になる'], answer: 1, exp: '木や紙、ガスなどの多くの燃料にも炭素と水素がふくまれています。' },
+            { id: 103, unit: 13, q: '燃えているろうそくに「短いガラス管」を炎心に差し入れると、ろうそくの炎はどうなりますか。', choices: ['炎が2倍大きくなる', '炎が青くなる', '炎が<ruby>小<rt>ちい</rt></ruby>さくなる（炎心の気体のろうがガラス管を通って外へ逃げてしまうため）', '炎が消える'], answer: 2, exp: '燃えるもとになる気体のろうが管から外へ出ていくため、炎が小さくなります。' },
+            { id: 104, unit: 13, q: '集気びんの中でろうそくを燃やして火が消えたあと、気体の粒（ちっ素16個・酸素4個だった場合）の変化としてテキストに示されているのはどれですか。', choices: ['ちっ素が10個に減る', '酸素が0個になる', '二酸化炭素が10個増える', 'ちっ素は16個のまま変わらず、酸素が1個減り、二酸化炭素が1個新しくできる'], answer: 3, exp: 'テキスト102ページの図にある通り、酸素の一部が二酸化炭素に置きかわります。' },
+            { id: 105, unit: 13, q: '炭火や焚き火をうちわであおぐと火の勢いが強くなるのはなぜですか。', choices: ['新しい<ruby>空気<rt>くうき</rt></ruby>（<ruby>酸素<rt>さんそ</rt></ruby>）がたくさん送りこまれるから', 'うちわの風で温度が0度になるから', '二酸化炭素が増えるから', 'ちっ素が燃えるから'], answer: 0, exp: '酸素がたくさん供給されることで激しく燃えます（ただしマッチの火のように弱い火は温度が下がって吹き消えます）。' },
+            { id: 106, unit: 13, q: '「アルコールランプ」の火を消すとき、息を吹きかけずに「ふた」をかぶせて消すのはなぜですか。', choices: ['息をかけると二酸化炭素で爆発するから', 'ふたをかぶせることで新しい<ruby>空気<rt>くうき</rt></ruby>（<ruby>酸素<rt>さんそ</rt></ruby>）の供給を断ち、安全に消すため（息を吹くと火が飛び散って危険）', 'アルコールが水に変わるから', 'ふたが冷たいから'], answer: 1, exp: '燃焼の三要素のうち「酸素」をさえぎって消火する例です。' },
+            { id: 107, unit: 13, q: '山火事が広がらないように、途中の木を切り倒して空き地（防火帯）をつくるのは、燃焼の三要素のどれを取り除く工夫ですか。', choices: ['酸素を取り除く', '温度を下げる', '<ruby>燃<rt>も</rt></ruby>えるもの（可燃物）を取り除く', '光をさえぎる'], answer: 2, exp: '燃えるものをなくすことで火が燃え広がるのを食い止めます。' },
+            { id: 108, unit: 13, q: 'ろうそくの炎を観察するとき、外炎が「よく見えない」のはなぜですか。', choices: ['透明なガラスでおおわれているから', '温度が低いから', '煙で隠れているから', '空気中の酸素とよくふれ合って<ruby>完全燃焼<rt>かんぜんねんしょう</rt></ruby>しており、光をほとんど出さないため'], answer: 3, exp: 'ガスコンロの青い炎と同じように、完全燃焼するとすすが出ず淡い色になります。' },
+            { id: 109, unit: 13, q: 'ろうそくの炎が「黄色〜オレンジ色」に明るく輝いて見えるのは、主にどの部分ですか。', choices: ['<ruby>内炎<rt>ないえん</rt></ruby>（うかぶ炭素のつぶが高温になって光っているため）', '外炎', '炎心', 'しんの根元'], answer: 0, exp: '内炎の明るさのおかげで、ろうそくは照明として役立ってきました。' },
+            { id: 110, unit: 13, q: 'ペットボトルの実験で、上の穴（B〜D）のテープだけをはがし、下の穴（A）のテープは貼ったままにすると、ろうそくの火はどうなりますか。', choices: ['ずっと燃え続ける', 'しばらくして火が<ruby>消<rt>き</rt></ruby>える（下から新しい空気が入らないため、空気の流れができない）', '2倍明るく燃える', 'ペットボトルがとける'], answer: 1, exp: '「下から入って上から出る」空気の通り道が必要です。' },
+            { id: 111, unit: 13, q: 'ペットボトルの実験で、下の穴（A）のテープだけをはがし、上の穴（B〜D）のテープはすべて貼ったままにすると、ろうそくの火はどうなりますか。', choices: ['ずっと燃え続ける', '激しく燃える', 'しばらくして火が<ruby>消<rt>き</rt></ruby>える（温まった空気が上から逃げられないため）', '水があふれる'], answer: 2, exp: '出口がないと新しい空気も入ってこられません。' },
+            { id: 112, unit: 13, q: 'マッチをすって火をつけたあと、マッチ棒の軸（木の棒）を少し下向きにするとよく燃えるのはなぜですか。', choices: ['下向きにすると酸素が増えるから', '木がやわらかくなるから', '重力が強くなるから', '炎の熱が上に向かって上がり、まだ燃えていない上の軸の部分を温めて燃えやすくするから'], answer: 3, exp: '炎を小さくしたいときは、反対に軸を上向きにします。' },
+            { id: 113, unit: 13, q: 'スチールウール（細い鉄のせんい）を酸素の中で燃やすと、火花を出して激しく燃えます。このとき二酸化炭素は発生しますか。', choices: ['発生しない（鉄には炭素がふくまれておらず、鉄と酸素が結びついて酸化鉄ができるため）', '大量に発生する', '石灰水が真っ白になる', '水がたくさんできる'], answer: 0, exp: '金属の鉄が燃えるときは、二酸化炭素や水は発生しません。' },
+            { id: 114, unit: 13, q: 'ろうそくのしんに火をつけると、まず固体だったろうがどうなりますか。', choices: ['直接気体になる', '炎の熱によってとけて<ruby>液体<rt>えきたい</rt></ruby>になる', '氷になる', '灰になる'], answer: 1, exp: 'しんのまわりにできた液体のろうの池から、しんを通って吸い上げられます。' },
+            { id: 115, unit: 13, q: '線香に火をつけてけむりを出したとき、そのけむりはどちらの方向へ動きますか。', choices: ['真下へ落ちていく', '真横へまっすぐ進む', '火の熱で温められた空気といっしょに<ruby>上<rt>うえ</rt></ruby>へあがっていく', 'まったく動かない'], answer: 2, exp: '温められた空気は軽くなって上昇するため、空気の流れを調べるのに線香のけむりを使います。' },
+            { id: 116, unit: 13, q: '一酸化炭素（CO）が特に危険なのはなぜですか。', choices: ['真っ黒な煙で前が見えなくなるから', '非常に臭いから', '爆発するだけだから', '無色無臭で気づきにくく、吸いこむと血液が酸素を運べなくなる（<ruby>一酸化炭素中毒<rt>いっさんかたんそちゅうどく</rt></ruby>）から'], answer: 3, exp: '冬の暖房器具やキャンプのテント内などでの換気の大切さにつながります。' },
+            { id: 117, unit: 13, q: 'ろうそくの炎の温度の順番（高い順）として、正しいものはどれですか。', choices: ['<ruby>外炎<rt>がいえん</rt></ruby>（約1400℃） ＞ <ruby>内炎<rt>ないえん</rt></ruby>（約1200℃） ＞ <ruby>炎心<rt>えんしん</rt></ruby>（約900℃）', '炎心 ＞ 内炎 ＞ 外炎', '内炎 ＞ 外炎 ＞ 炎心', '外炎 ＞ 炎心 ＞ 内炎'], answer: 0, exp: '外側ほど空気にふれやすく温度が高くなります。' },
+            { id: 118, unit: 13, q: '紙コップに水を入れて下から火であぶっても、中の水がある間は紙コップが燃えません。なぜですか。', choices: ['紙コップが金属でできているから', '炎の熱が中の水にうばわれ、紙コップの温度が<ruby>発火点<rt>はっかてん</rt></ruby>（燃え始める温度）まで上がらないから', '水が酸素をつくるから', '水が二酸化炭素を出すから'], answer: 1, exp: '燃焼の三要素のひとつ「発火点以上の温度」に達しないため燃えません。' },
+            { id: 119, unit: 13, q: '燃えているろうそくの近くに、火のついた線香を近づけると、けむりはどうなりますか。', choices: ['炎から逃げるように遠ざかる', '炎の真上から吸いこまれる', '炎の<ruby>下の方<rt>したのほう</rt></ruby>から炎に向かって吸いこまれるように動く', '消える'], answer: 2, exp: '炎によって温められた空気が上昇し、その下から新しい空気が流れこむためです。' },
+            { id: 120, unit: 13, q: 'ものが燃えることを理科では何といいますか。', choices: ['<ruby>溶解<rt>ようかい</rt></ruby>', '<ruby>蒸発<rt>じょうはつ</rt></ruby>', '<ruby>消化<rt>しょうか</rt></ruby>', '<ruby>燃焼<rt>ねんしょう</rt></ruby>（光や熱を出して激しく酸素と結びつくこと）'], answer: 3, exp: '物が燃えるしくみを理解して、火を安全に使えるようになりましょう。' },
+
+            // ================= 第14回：音（id: 121〜160） =================
+            { id: 121, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>は、<ruby>物<rt>もの</rt></ruby>のどのような<ruby>動<rt>うご</rt></ruby>きによって<ruby>起<rt>お</rt></ruby>こりますか。', choices: ['<ruby>物<rt>もの</rt></ruby>の<ruby>しん動<rt>しんどう</rt></ruby>（<ruby>細<rt>こま</rt></ruby>かくふるえること）', '物が回転すること', '物がとけること', '物が光ること'], answer: 0, exp: '<ruby>物<rt>もの</rt></ruby>がしん動し、そのしん動が<ruby>空気<rt>くうき</rt></ruby>をしん動させ、<ruby>耳<rt>みみ</rt></ruby>の<ruby>こまく<rt>こまく</rt></ruby>をしん動させて聞こえます。' },
+            { id: 122, unit: 14, q: '<ruby>次<rt>つぎ</rt></ruby>のうち、「たたいて」<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>楽器<rt>がっき</rt></ruby>では<ruby>ない<rt>ない</rt></ruby>ものはどれですか。', choices: ['たいこ', 'ピアノ（ハンマーで弦をたたく）', 'トライアングル', 'バイオリン（弓で弦をこすって音を出す）'], answer: 3, exp: 'テキスト114ページの要点チェック問2：バイオリンは「こする」、ギターは「はじく」、トランペットやリコーダーは「ふく」楽器です。' },
+            { id: 123, unit: 14, q: '1<ruby>秒間<rt>びょうかん</rt></ruby>に<ruby>物<rt>もの</rt></ruby>がしん<ruby>動<rt>どう</rt></ruby>する<ruby>回数<rt>かいすう</rt></ruby>を「しん<ruby>動数<rt>どうすう</rt></ruby>」といいます。<ruby>人<rt>ひと</rt></ruby>の<ruby>耳<rt>みみ</rt></ruby>に聞こえる<ruby>音<rt>おと</rt></ruby>のしん<ruby>動数<rt>どうすう</rt></ruby>はどのくらいですか。', choices: ['2<ruby>回<rt>かい</rt></ruby>〜20<ruby>回<rt>かい</rt></ruby>', '20<ruby>回<rt>かい</rt></ruby>〜2<ruby>万回<rt>まんかい</rt></ruby>（20Hz〜20,000Hz）', '2<ruby>万回<rt>まんかい</rt></ruby>〜20<ruby>万回<rt>まんかい</rt></ruby>', '20<ruby>万回<rt>まんかい</rt></ruby>〜200<ruby>万回<rt>まんかい</rt></ruby>'], answer: 1, exp: 'えんぴつをふっても音が聞こえないのは、しん動数が20回よりおそいからです。2万回を超える音は<ruby>超音波<rt>ちょうおんぱ</rt></ruby>といいます。' },
+            { id: 124, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わらないのはどこですか。', choices: ['<ruby>空気<rt>くうき</rt></ruby>の<ruby>中<rt>なか</rt></ruby>', '<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>', '<ruby>鉄<rt>てつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>', '<ruby>真空中<rt>しんくうちゅう</rt></ruby>（しん動する空気や物がないため）'], answer: 3, exp: '丸底フラスコに少量の水を入れて沸騰させ、冷やして真空にした実験で、鈴をふっても音が聞こえなくなります。' },
+            { id: 125, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>が<ruby>伝<rt>つた</rt></ruby>わる<ruby>速<rt>はや</rt></ruby>さ（<ruby>音速<rt>おんそく</rt></ruby>）の<ruby>説明<rt>せつめい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>空気中<rt>くうきちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>34m、<ruby>水中<rt>すいちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>15m', '<ruby>空気中<rt>くうきちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>340m、<ruby>水中<rt>すいちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>150m', '<ruby>空気中<rt>くうきちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>340m、<ruby>水中<rt>すいちゅう</rt></ruby>では<ruby>秒速約<rt>びょうそくやく</rt></ruby>1500m', '<ruby>空気中<rt>くうきちゅう</rt></ruby>でも<ruby>水中<rt>すいちゅう</rt></ruby>でもまったく同じ速さ'], answer: 2, exp: '音速は<ruby>気体<rt>きたい</rt></ruby>（空気約340m/秒）＜<ruby>液体<rt>えきたい</rt></ruby>（水約1500m/秒）＜<ruby>固体<rt>こたい</rt></ruby>（鉄約5000m/秒）の順に速くなります。' },
+            { id: 126, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>の<ruby>説明<rt>せつめい</rt></ruby>として、<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>音<rt>おと</rt></ruby>は<ruby>光<rt>ひかり</rt></ruby>とちがって<ruby>反射<rt>はんしゃ</rt></ruby>せず、やわらかい<ruby>物<rt>もの</rt></ruby>にあたると<ruby>吸収<rt>きゅうしゅう</rt></ruby>される', '<ruby>音<rt>おと</rt></ruby>は<ruby>光<rt>ひかり</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように<ruby>反射<rt>はんしゃ</rt></ruby>し、やわらかい<ruby>物<rt>もの</rt></ruby>にあたると<ruby>吸収<rt>きゅうしゅう</rt></ruby>される', '<ruby>音<rt>おと</rt></ruby>は<ruby>光<rt>ひかり</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じように<ruby>反射<rt>はんしゃ</rt></ruby>し、やわらかい<ruby>物<rt>もの</rt></ruby>にあたっても<ruby>吸収<rt>きゅうしゅう</rt></ruby>されない', '<ruby>音<rt>おと</rt></ruby>は<ruby>反射<rt>はんしゃ</rt></ruby>も<ruby>吸収<rt>きゅうしゅう</rt></ruby>もしない'], answer: 1, exp: '下じきのようなかたい板では光と同じ角度で反射し、布のようなやわらかい物ではしん動が弱くなり吸収されます。' },
+            { id: 127, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>の「<ruby>三要素<rt>さんようそ</rt></ruby>」とよばれる3つの組み合わせはどれですか。', choices: ['<ruby>音の高低<rt>おとのこうてい</rt></ruby>・<ruby>音の強弱<rt>おとのきょうじゃく</rt></ruby>・<ruby>音色<rt>ねいろ</rt></ruby>', '速さ・重さ・温度', '反射・屈折・直進', '固体・液体・気体'], answer: 0, exp: '「音の高低（しん動数）」「音の強弱（しんぷく）」「音色（波形）」を音の三要素といいます。' },
+            { id: 128, unit: 14, q: '「① <ruby>水<rt>みず</rt></ruby>の<ruby>入<rt>い</rt></ruby>った<ruby>試験管<rt>しけんかん</rt></ruby>をふいて音を出す場合」と「② <ruby>水<rt>みず</rt></ruby>の<ruby>入<rt>い</rt></ruby>ったコップをたたいて音を出す場合」で、それぞれ<ruby>高<rt>たか</rt></ruby>い<ruby>音<rt>おと</rt></ruby>が出るのは水を多く入れたときですか、少なく入れたときですか。', choices: ['①も②も水を多く入れたとき', '①も②も水を少なく入れたとき', '①は水を<ruby>少<rt>すく</rt></ruby>なく入れたとき、②は水を<ruby>多<rt>おお</rt></ruby>く入れたとき', '①は水を<ruby>多<rt>おお</rt></ruby>く入れたとき（<ruby>気柱<rt>きちゅう</rt></ruby>が短くなる）、②は水を<ruby>少<rt>すく</rt></ruby>なく入れたとき（コップが軽くなりしん動しやすい）'], answer: 3, exp: 'テキスト114ページの要点チェック問8：ふいて鳴らすときは中の「空気」、たたいて鳴らすときは「コップと水」がしん動します！' },
+            { id: 129, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>の「<ruby>高低<rt>こうてい</rt></ruby>」は何によって決まり、モノコード（弦）ではどのようなときに<ruby>高<rt>たか</rt></ruby>い<ruby>音<rt>おと</rt></ruby>が出ますか。', choices: ['しん<ruby>動数<rt>どうすう</rt></ruby>で決まり、弦を「<ruby>短<rt>みじか</rt></ruby>く・<ruby>細<rt>ほそ</rt></ruby>く・<ruby>強<rt>つよ</rt></ruby>く張った」ときに<ruby>高<rt>たか</rt></ruby>い<ruby>音<rt>おと</rt></ruby>が出る', 'しんぷくで決まり、弦を長く・太く・弱く張ったとき', '弦の色で決まる', '室温で決まる'], answer: 0, exp: 'しん動数が大きいほど高い音、小さいほど低い音になります。' },
+            { id: 130, unit: 14, q: '<ruby>音<rt>おと</rt></ruby>の「<ruby>強弱<rt>きょうじゃく</rt></ruby>（<ruby>音<rt>おと</rt></ruby>の<ruby>大小<rt>だいしょう</rt></ruby>）」は、しん動するものの何によって決まりますか。', choices: ['1秒間のしん動数', '<ruby>しんぷく<rt>しんぷく</rt></ruby>（弦やたいこの皮のふれ幅の大きさ）', '弦の太さ', '空気の温度'], answer: 1, exp: '強くはじいたりたたいたりすると「しんぷく」が大きくなり、大きな音が出ます。' },
+            { id: 131, unit: 14, q: '音の高さ・強さが同じでも、ピアノの音かバイオリンの音かは区別がつきます。この楽器によって出る音に持ちようがあることを何といい、何という器具で波形を観測できますか。', choices: ['しん動数・検流計', 'しんぷく・糖度計', '<ruby>音色<rt>ねいろ</rt></ruby>・オシロスコープ', '音速・方位磁針'], answer: 2, exp: '音さはきれいな正弦波の波形をしているため、標準の音として使われます。' },
+            { id: 132, unit: 14, q: '1秒間に2万回を超える、一般的なヒトには聞くことができない音を何といいますか。', choices: ['モスキート音', '重低音', '反響音', '<ruby>超音波<rt>ちょうおんぱ</rt></ruby>'], answer: 3, exp: 'お腹の赤ちゃんのようすを調べる<ruby>超音波検査<rt>ちょうおんぱけんさ</rt></ruby>や、イルカのエコーロケーション（500回〜20万回）にも使われています。' },
+            { id: 133, unit: 14, q: '建物の前で猫よけなどの目的で出されている、大人には聞こえにくく子どもには聞こえることがある高周波の音を何といいますか（コラム紹介）。', choices: ['モスキート<ruby>音<rt>おん</rt></ruby>（しん動数が大きいため、耳の年齢が上がると聞こえにくくなる）', '超音波', 'やまびこ', 'ドップラー音'], answer: 0, exp: 'モスキートとは昆虫の「カ（蚊）」のことです。' },
+            { id: 134, unit: 14, q: 'たいこをたたいたとき、たいこの近くに置いたろうそくの炎がゆれます。たいこから遠くなるほど炎のゆれはどうなりますか。', choices: ['遠くなるほど大きくゆれる', '遠くなるほど<ruby>小<rt>ちい</rt></ruby>さくなる（空気中を伝わる音のしん動は、音源から遠くなるほど弱くなるため）', 'まったく変わらない', '炎が消える'], answer: 1, exp: '皮のしん動によって空気の「こいところ」と「うすいところ」ができ、次々とまわりに伝わります。' },
+            { id: 135, unit: 14, q: '糸電話で声をはっきり伝えるための正しい使い方はどれですか。', choices: ['糸をゆるくたるませる', '糸のまん中を手でつまむ', '糸を<ruby>ぴんと張る<rt>ぴんとはる</rt></ruby>（糸がしん動しやすくなるため）', '紙コップの底に穴をあける'], answer: 2, exp: '声のしん動が紙コップとぴんと張った糸をつたわって相手の耳に届きます。' },
+            { id: 136, unit: 14, q: 'プールの中で2個の石を打ちつけると、離れて水中に顔をつけている人にも音が聞こえます。空気中と水中ではどちらの方が速く音が伝わりますか。', choices: ['空気中の方が速い', 'どちらもまったく同じ速さ', '水中では音は伝わらない', '<ruby>水中<rt>すいちゅう</rt></ruby>の方が速い（約1500m/秒で、空気中の約340m/秒の約4.4倍速い）'], answer: 3, exp: 'つぎに鉄（固体）の中はさらに速く伝わります。' },
+            { id: 137, unit: 14, q: '超音波検査（エコー検査）では、検査する場所の深さによって使う超音波のしん動数を変えています。「深いところ」と「浅いところ」ではどちらに高いしん動数を使いますか。', choices: ['<ruby>浅<rt>あさ</rt></ruby>いところに2000万回、深いところに200万回', '深いところに2000万回、浅いところに200万回', 'どちらも20回', 'どちらも2万回'], answer: 0, exp: 'テキスト107ページ：1秒間に200万回（深いところ）〜2000万回（浅いところ）と使い分けています。' },
+            { id: 138, unit: 14, q: 'イルカが水中で声を出して、ほかのイルカとコミュニケーションをとったりえさの場所を知ったりする仕組みを何といいますか。', choices: ['シュリーレン現象', '<ruby>エコーロケーション<rt>えこーろけーしょん</rt></ruby>', 'ボーリング調査', '光合成'], answer: 1, exp: '超音波の反射（はね返り）を利用して、まわりの様子を正確に把握しています。' },
+            { id: 139, unit: 14, q: '円すい形の容器に時計を入れ、容器の口元に下じきを置いて音の反射を調べる実験で、聞こえる音が最も大きくなるのは下じきの角度がどのときですか。', choices: ['音を吸収する布を張ったとき', '下じきを遠ざけたとき', '<ruby>入射角<rt>にゅうしゃかく</rt></ruby>と<ruby>反射角<rt>はんしゃかく</rt></ruby>が等しくなる角度（テキスト図の②の角度）のとき', '下じきをなくしたとき'], answer: 2, exp: '音も光と同じように、反射の法則（入る角度＝はね返る角度）にしたがって反射します。' },
+            { id: 140, unit: 14, q: '第14回「音」のまとめとして、正しいものはどれですか。', choices: ['真空中でも空気中と同じように音が伝わる', 'モノコードの弦を太く長くすると高い音が出る', 'しんぷくが大きいほど高い音になる', '<ruby>音<rt>おと</rt></ruby>はものの<ruby>しん動<rt>しんどう</rt></ruby>で起こり、音の高低は<ruby>しん動数<rt>どうすう</rt></ruby>、音の大小は<ruby>しんぷく<rt>しんぷく</rt></ruby>で決まる'], answer: 3, exp: 'これで小4理科（下巻）第11回〜第14回の重要ポイントもバッチリです！' },
+            { id: 141, unit: 14, q: 'ピアノはどのような方法で音を出している楽器ですか。', choices: ['鍵盤を押すと中のハンマーが弦を「<ruby>たたいて<rt>たたいて</rt></ruby>」音を出している', '空気をふきこんで音を出している', '弦を弓でこすって音を出している', '電気スピーカーだけで鳴っている'], answer: 0, exp: 'たいこやトライアングルと同じ「たたいて音を出す」楽器の仲間です。' },
+            { id: 142, unit: 14, q: 'リコーダーやトランペットは、何がしん動することで音が出ていますか。', choices: ['楽器の金属の本体', '<ruby>筒<rt>つつ</rt></ruby>（管）の<ruby>中<rt>なか</rt></ruby>の<ruby>空気<rt>くうき</rt></ruby>がしん動して音が出る', '指先の皮ふ', '机の板'], answer: 1, exp: 'ふいて音を出す管楽器は、中の空気の柱（気柱）がしん動して音が出ます。' },
+            { id: 143, unit: 14, q: '鉄棒のはしに耳をつけ、離れたところをハンマーでたたくと、どのように音が聞こえますか。', choices: ['まったく聞こえない', '空気中よりおくれて聞こえる', '<ruby>鉄<rt>てつ</rt></ruby>（<ruby>固体<rt>こたい</rt></ruby>）の中を伝わる速さは空気中よりずっと速いため、はっきりと速く聞こえる', '水の中より遅い'], answer: 2, exp: 'レールに耳をあてると遠くの電車の音が聞こえるのも同じ理由です。' },
+            { id: 144, unit: 14, q: '真空の実験で、水を入れた丸底フラスコを沸騰させたあとピンチコックを閉じて水で冷やすと、フラスコの中はどうなりますか。', choices: ['酸素がいっぱいになる', '氷でいっぱいになる', '二酸化炭素がいっぱいになる', '<ruby>水蒸気<rt>すいじょうき</rt></ruby>が冷やされて水に戻り体積がとても小さくなるため、フラスコ内は何もなくなる（<ruby>真空<rt>しんくう</rt></ruby>）'], answer: 3, exp: 'あとでゴム管の先を水中で開けると、水が勢いよくフラスコいっぱいに流れこむことで真空だったと確かめられます。' },
+            { id: 145, unit: 14, q: 'モノコードの実験で、「同じ高さ」で「より大きな音」を出したいときはどうすればよいですか。', choices: ['弦の長さ・太さ・張り方は変えずに、<ruby>より強くはじく<rt>よりつよくはじく</rt></ruby>（しんぷくを大きくする）', '弦を半分に短くする', '弦をさらに強く張る', '弦を太くする'], answer: 0, exp: 'しん動数は変えずに、しんぷく（ふれ幅）だけを大きくします。' },
+            { id: 146, unit: 14, q: 'モノコードの実験で、「同じ大きさ（強さ）」で「より低い音」を出したいときはどうすればよいですか。', choices: ['弦を短く・細く・強く張る', '弦を<ruby>長く<rt>ながく</rt></ruby>・<ruby>太く<rt>ふとく</rt></ruby>・<ruby>弱く<rt>よわく</rt></ruby>張る（しん動数が小さくなる）', 'より強くはじく', 'より弱くはじく'], answer: 1, exp: 'しん動しにくくなるため1秒間のしん動数が減り、低い音が出ます。' },
+            { id: 147, unit: 14, q: '空気中の音の速さは秒速約340mです。かみなりが光ってから5秒後にゴロゴロと音が聞こえたとき、かみなりが落ちた場所までの距離はおよそ何mですか。', choices: ['約340m', '約68m', '約1700m（340m × 5秒）', '約3400m'], answer: 2, exp: '光はほぼ0秒で届くため、340 × 5 ＝ 約1700m（1.7km）離れた場所と計算できます。' },
+            { id: 148, unit: 14, q: '試験管に水を入れて口をふくとき、水を「たくさん入れた方」が高い音になるのはなぜですか。', choices: ['水が重くなるから', 'ガラスが厚くなるから', '息が冷たくなるから', '上の<ruby>空気<rt>くうき</rt></ruby>の長さが短くなり、空気が少ない方がしん動しやすく<ruby>しん動数<rt>どうすう</rt></ruby>が大きくなるから'], answer: 3, exp: '吹くときは「空気の柱の長さ」に注目します。' },
+            { id: 149, unit: 14, q: '同じ大きさのガラスコップに水を入れてたたいて音を出すとき、水を「少なく入れた方」が高い音になるのはなぜですか。', choices: ['水とコップ全体の重さが軽い方がしん動しやすく、<ruby>しん動数<rt>どうすう</rt></ruby>が大きくなるから', '空気の柱が長いから', 'コップが割れているから', '水が蒸発するから'], answer: 0, exp: 'たたくときは「コップと水の全体の重さ」に注目します。' },
+            { id: 150, unit: 14, q: 'オシロスコープのマイクに向かって「高い音」と「低い音」を同じ大きさで出したとき、波形のどこが変わりますか。', choices: ['波の高さ（縦の幅）が大きくなる', '<ruby>波の数<rt>なみのかず</rt></ruby>（横の<ruby>こまかさ<rt>こまかさ</rt></ruby>）が多くなる（高い音ほど波が細かくたくさん並ぶ）', '波形が消える', 'まっすぐな横線になる'], answer: 1, exp: '波の高さ（振幅）は音の大小、波の細かさ（周波数）は音の高低、波の形は音色を表します。' },
+            { id: 151, unit: 14, q: 'オシロスコープで「大きい音」と「小さい音」を同じ高さで出したとき、波形のどこが変わりますか。', choices: ['波の数が2倍になる', '波の形がギザギザになる', '波の<ruby>高<rt>たか</rt></ruby>さ（<ruby>振幅<rt>しんぷく</rt></ruby>・縦の幅）が大きくなる', '波がなくなる'], answer: 2, exp: 'しんぷくが大きいほど大きな音になります。' },
+            { id: 152, unit: 14, q: '音さ（おんさ）のオシロスコープ波形はどのような形をしていますか。', choices: ['ギザギザののこぎり形', '四角い階段の形', 'バラバラの不規則な形', 'なめらかできれいな波の形（<ruby>正弦波<rt>せいげんは</rt></ruby>）'], answer: 3, exp: '雑音の少ない純粋な音（単音）であるため、きれいな波形をしています。' },
+            { id: 153, unit: 14, q: '「音の吸収」の性質が利用されている身近な工夫はどれですか。', choices: ['音楽室の壁の小さな穴や吸音材・映画館の厚いカーテン', 'メガホン', '糸電話', '金属のベル'], answer: 0, exp: 'やわらかい布や穴のあいた壁が音のしん動を弱めて、反響しすぎるのを防ぎます。' },
+            { id: 154, unit: 14, q: '病院の「聴診器（ちょうしんき）」や「メガホン」は、音のどのような性質を利用していますか。', choices: ['音の吸収', '<ruby>音<rt>おと</rt></ruby>が管や筒の中で<ruby>反射<rt>はんしゃ</rt></ruby>をくり返し、広がらずに遠くまで伝わる性質', '音速が0になる性質', '真空になる性質'], answer: 1, exp: '音のしん動を散らさずに集めて伝える工夫です。' },
+            { id: 155, unit: 14, q: '山に向かって「ヤッホー」と叫ぶと少しおくれて返ってくる「やまびこ」は、音速が秒速約340mであることと何の性質によって起こりますか。', choices: ['音の吸収', '光の屈折', '<ruby>音<rt>おと</rt></ruby>の<ruby>反射<rt>はんしゃ</rt></ruby>（向かいの山やがけに当たってはね返ってくる）', '超音波'], answer: 2, exp: '往復の距離を音速340m/秒で割ると、やまびこが返ってくるまでの時間がわかります。' },
+            { id: 156, unit: 14, q: 'えんぴつを手で持って左右にふっても音が聞こえないのはなぜですか。', choices: ['えんぴつが木でできているから', '空気がないから', 'えんぴつがしん動していないから', '1秒間のしん<ruby>動数<rt>どうすう</rt></ruby>が約20回より少なく、ヒトの耳に聞こえる範囲よりおそいから'], answer: 3, exp: 'もっと速くしん動する定規を机の端から出してはじくと、ブーンと音が聞こえます。' },
+            { id: 157, unit: 14, q: '弦楽器のギターで、指で弦を押さえてしん動する部分を短くすると、音はどう変わりますか。', choices: ['<ruby>高<rt>たか</rt></ruby>い音になる', '低い音になる', '音が出なくなる', '音が変わらない'], answer: 0, exp: '弦が短くなるほど速くしん動し、高い音が出ます。' },
+            { id: 158, unit: 14, q: '楽器の「トライアングル」を鳴らしたあと、手でつかむと音が止まるのはなぜですか。', choices: ['手の熱が伝わるから', '手で押さえることでトライアングルの<ruby>しん動<rt>しんどう</rt></ruby>が止まるから', '空気を吸いとるから', '金属が冷えるから'], answer: 1, exp: '音の正体が「もののしん動」であることを示す代表的な実験です。' },
+            { id: 159, unit: 14, q: '水中で石を打ちつけた音が空気中より速く伝わる理由として、最も適切なものはどれですか。', choices: ['水は透明だから', '水の方が温度が高いから', '水は空気よりもつぶ（分子）どうしがぎっしり詰まっていて、しん動が隣へ伝わりやすいから', '魚が運んでくれるから'], answer: 2, exp: '気体 ＜ 液体 ＜ 固体 の順につぶが密に並んでいるため、しん動が速く伝わります。' },
+            { id: 160, unit: 14, q: '第11回「月」・第12回「気体」・第13回「燃え方」・第14回「音」の4単元のうち、「超音波」と「光の反射・屈折」の性質を利用して体の中を調べる検査は何ですか。', choices: ['レントゲン検査', '血液検査', '視力検査', '<ruby>超音波検査<rt>ちょうおんぱけんさ</rt></ruby>（エコー検査）'], answer: 3, exp: 'ヒトに聞こえない2万回を超える超音波の直進・反射・屈折を利用しています。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {};
+
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 全範囲80問チャレンジ（第11回〜第14回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+        function startAll80Mode() {
+            let selected = [];
+            for (let unitNum = 11; unitNum <= 14; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        // 単元別40問モード
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        // 間違えた問題の復習モード
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                11: { total: 0, correct: 0 },
+                12: { total: 0, correct: 0 },
+                13: { total: 0, correct: 0 },
+                14: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            document.getElementById('question-text').innerHTML = item.q;
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [11, 12, 13, 14].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'unit-stat-item r-sm';
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>
