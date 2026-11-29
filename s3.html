@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小3 学習クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+            background-image: radial-gradient(#bfdbfe 1.2px, transparent 1.2px);
+            background-size: 16px 16px;
+            background-color: #f8fafc;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.62; }
+        .r-sm   { line-height: 1.42; }
+
+        /* コンパクトヘッダー（小3スカイブルー基調） */
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24);
+            z-index: 10;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background-color: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: background-color 0.12s ease, transform 0.1s ease;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-title {
+            text-align: center;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 58px;
+        }
+
+        /* メインコンテナ（スマホ縦画面1画面完結・スクロール不要設計） */
+        main {
+            flex: 1;
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 5px 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+            gap: 4px;
+        }
+
+        /* 教科セクション */
+        .subject-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 13px;
+            padding: 5px 7px;
+            min-height: 0;
+            box-shadow: 0 2px 5px rgba(15, 23, 42, 0.05);
+        }
+        .sec-kokugo {
+            border: 1.5px solid #fecaca;
+        }
+        .sec-rika {
+            border: 1.5px solid #fed7aa;
+        }
+        .sec-shakai {
+            border: 1.5px solid #bbf7d0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3px;
+            padding: 0 2px;
+        }
+        .subject-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 1px 8px;
+            border-radius: 9999px;
+            color: #ffffff;
+        }
+        .bg-kokugo { background-color: #dc2626; }
+        .bg-rika   { background-color: #ea580c; }
+        .bg-shakai { background-color: #16a34a; }
+
+        .vol-legend {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #64748b;
+        }
+
+        /* 2列グリッド（左列：上巻 1- ／ 右列：下巻 2-） */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+        }
+        .vol-col {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        /* 個別クイズボタン（コンパクト2列用） */
+        .quiz-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            text-decoration: none;
+            border-radius: 9px;
+            padding: 4px 6px;
+            min-width: 0;
+            transition: transform 0.1s ease, filter 0.1s ease;
+        }
+        .quiz-btn:active {
+            transform: translateY(1.5px) scale(0.985);
+        }
+
+        /* 国語（赤系 #dc2626） */
+        .btn-kokugo {
+            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+            border: 1.5px solid #fca5a5;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #dc2626;
+            color: #7f1d1d;
+        }
+        .btn-kokugo .vol-tag {
+            background-color: #fee2e2;
+            color: #dc2626;
+        }
+        .btn-kokugo .btn-arrow {
+            color: #dc2626;
+        }
+
+        /* 理科（オレンジ系 #ea580c） */
+        .btn-rika {
+            background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%);
+            border: 1.5px solid #fdba74;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #ea580c;
+            color: #7c2d12;
+        }
+        .btn-rika .vol-tag {
+            background-color: #ffedd5;
+            color: #ea580c;
+        }
+        .btn-rika .btn-arrow {
+            color: #ea580c;
+        }
+
+        /* 社会（緑系 #16a34a） */
+        .btn-shakai {
+            background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+            border: 1.5px solid #86efac;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #16a34a;
+            color: #14532d;
+        }
+        .btn-shakai .vol-tag {
+            background-color: #dcfce7;
+            color: #16a34a;
+        }
+        .btn-shakai .btn-arrow {
+            color: #16a34a;
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+        .vol-tag {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .btn-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-right {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+
+        /* 復習バッジ（1件以上あるときのみ表示） */
+        .wrong-badge {
+            display: none;
+            background-color: #ffe4e6;
+            border: 1px solid #fb7185;
+            color: #be123c;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 9999px;
+            white-space: nowrap;
+        }
+        .wrong-badge.visible {
+            display: inline-flex;
+            align-items: center;
+            gap: 1px;
+        }
+        .btn-arrow {
+            font-size: 9.5px;
+            font-weight: 800;
+        }
+
+        /* コンパクトフッター */
+        footer {
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #475569;
+            padding: 1px 0;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー -->
+    <header>
+        <a href="./index.html" class="back-btn r-sm">
+            ← トップへ
+        </a>
+        <h1 class="header-title r-head">
+            <ruby>小<rt>しょう</rt></ruby>3 <ruby>学習<rt>がくしゅう</rt></ruby>クイズ（<ruby>全<rt>ぜん</rt></ruby>18<ruby>単元<rt>たんげん</rt></ruby>）
+        </h1>
+        <div class="header-spacer" aria-hidden="true"></div>
+    </header>
+
+    <!-- メインコンテンツ（スマホ1画面完結・左列：上巻 ／ 右列：下巻） -->
+    <main>
+
+        <!-- 1. 国語セクション（赤系 #dc2626） -->
+        <section class="subject-section sec-kokugo">
+            <div class="section-header">
+                <span class="subject-badge bg-kokugo r-sm">
+                    📕 <ruby>国語<rt>こくご</rt></ruby>（<ruby>漢字<rt>かんじ</rt></ruby>・<ruby>言語知識<rt>げんごちしき</rt></ruby>）
+                </span>
+                <span class="vol-legend r-sm">
+                    <span><ruby>左<rt>ひだり</rt></ruby>：<ruby>上巻<rt>じょうかん</rt></ruby></span>
+                    <span><ruby>右<rt>みぎ</rt></ruby>：<ruby>下巻<rt>げかん</rt></ruby></span>
+                </span>
+            </div>
+            <div class="two-col-grid">
+                <!-- 左列：上巻（1-） -->
+                <div class="vol-col">
+                    <a href="./s3kokugo_1-1-5.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_1_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3kokugo_1-6-10.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_1_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3kokugo_1-11-15.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_1_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 右列：下巻（2-） -->
+                <div class="vol-col">
+                    <a href="./s3kokugo_2-1-5.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_2_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3kokugo_2-6-10.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_2_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3kokugo_2-11-15.html" class="quiz-btn btn-kokugo">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3kokugo_2_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 理科セクション（オレンジ系 #ea580c） -->
+        <section class="subject-section sec-rika">
+            <div class="section-header">
+                <span class="subject-badge bg-rika r-sm">
+                    🔬 <ruby>理科<rt>りか</rt></ruby>（<ruby>観察<rt>かんさつ</rt></ruby>・<ruby>実験<rt>じっけん</rt></ruby>）
+                </span>
+                <span class="vol-legend r-sm">
+                    <span><ruby>左<rt>ひだり</rt></ruby>：<ruby>上巻<rt>じょうかん</rt></ruby></span>
+                    <span><ruby>右<rt>みぎ</rt></ruby>：<ruby>下巻<rt>げかん</rt></ruby></span>
+                </span>
+            </div>
+            <div class="two-col-grid">
+                <!-- 左列：上巻（1-） -->
+                <div class="vol-col">
+                    <a href="./s3rika_1-1-5.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_1_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3rika_1-6-10.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_1_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3rika_1-11-15.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_1_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 右列：下巻（2-） -->
+                <div class="vol-col">
+                    <a href="./s3rika_2-1-5.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_2_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3rika_2-6-10.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_2_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3rika_2-11-15.html" class="quiz-btn btn-rika">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3rika_2_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 社会セクション（緑系 #16a34a） -->
+        <section class="subject-section sec-shakai">
+            <div class="section-header">
+                <span class="subject-badge bg-shakai r-sm">
+                    🌏 <ruby>社会<rt>しゃかい</rt></ruby>（<ruby>都道府県<rt>とどうふけん</rt></ruby>・くらし）
+                </span>
+                <span class="vol-legend r-sm">
+                    <span><ruby>左<rt>ひだり</rt></ruby>：<ruby>上巻<rt>じょうかん</rt></ruby></span>
+                    <span><ruby>右<rt>みぎ</rt></ruby>：<ruby>下巻<rt>げかん</rt></ruby></span>
+                </span>
+            </div>
+            <div class="two-col-grid">
+                <!-- 左列：上巻（1-） -->
+                <div class="vol-col">
+                    <a href="./s3shakai_1-1-5.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_1_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3shakai_1-6-10.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_1_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3shakai_1-11-15.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>上<rt>じょう</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_1_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 右列：下巻（2-） -->
+                <div class="vol-col">
+                    <a href="./s3shakai_2-1-5.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_2_1_5" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3shakai_2-6-10.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>6〜10<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_2_6_10" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                    <a href="./s3shakai_2-11-15.html" class="quiz-btn btn-shakai">
+                        <div class="btn-left">
+                            <span class="vol-tag r-sm"><ruby>下<rt>げ</rt></ruby></span>
+                            <span class="btn-title r-body"><ruby>第<rt>だい</rt></ruby>11〜15<ruby>回<rt>かい</rt></ruby></span>
+                        </div>
+                        <div class="btn-right">
+                            <span id="badge-s3shakai_2_11_15" class="wrong-badge r-sm"></span>
+                            <span class="btn-arrow">▶</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- コンパクトフッター -->
+        <footer class="r-sm">
+            💡 <ruby>上巻<rt>じょうかん</rt></ruby>（<ruby>左<rt>ひだり</rt></ruby>）・<ruby>下巻<rt>げかん</rt></ruby>（<ruby>右<rt>みぎ</rt></ruby>）から<ruby>単元<rt>たんげん</rt></ruby>をえらぼう！
+        </footer>
+
+    </main>
+
+    <script>
+        /**
+         * 全18クイズの localStorage キー配列とバッジ要素IDの対応表
+         * （リネーム前の旧キーも合算して引き継ぐ）
+         */
+        const QUIZ_TARGETS = [
+            // 国語（上巻 1- / 下巻 2-）
+            { keys: ['s3kokugo_1_1_5_wrong'],   badgeId: 'badge-s3kokugo_1_1_5' },
+            { keys: ['s3kokugo_1_6_10_wrong'],  badgeId: 'badge-s3kokugo_1_6_10' },
+            { keys: ['s3kokugo_1_11_15_wrong'], badgeId: 'badge-s3kokugo_1_11_15' },
+            { keys: ['s3kokugo_2_1_5_wrong'],   badgeId: 'badge-s3kokugo_2_1_5' },
+            { keys: ['s3kokugo_2_6_10_wrong'],  badgeId: 'badge-s3kokugo_2_6_10' },
+            { keys: ['s3kokugo_2_11_15_wrong'], badgeId: 'badge-s3kokugo_2_11_15' },
+
+            // 理科（上巻 1- / 下巻 2- ＋ 旧キー互換）
+            { keys: ['s3rika_1_1_5_wrong'],     badgeId: 'badge-s3rika_1_1_5' },
+            { keys: ['s3rika_1_6_10_wrong'],    badgeId: 'badge-s3rika_1_6_10' },
+            { keys: ['s3rika_1_11_15_wrong'],   badgeId: 'badge-s3rika_1_11_15' },
+            { keys: ['s3rika_2_1_5_wrong', 's3rika_1_5_wrong'],   badgeId: 'badge-s3rika_2_1_5' },
+            { keys: ['s3rika_2_6_10_wrong', 's3rika_6_10_wrong'], badgeId: 'badge-s3rika_2_6_10' },
+            { keys: ['s3rika_2_11_15_wrong'],   badgeId: 'badge-s3rika_2_11_15' },
+
+            // 社会（上巻 1- / 下巻 2- ＋ 旧キー互換）
+            { keys: ['s3shakai_1_1_5_wrong'],   badgeId: 'badge-s3shakai_1_1_5' },
+            { keys: ['s3shakai_1_6_10_wrong'],  badgeId: 'badge-s3shakai_1_6_10' },
+            { keys: ['s3shakai_1_11_15_wrong'], badgeId: 'badge-s3shakai_1_11_15' },
+            { keys: ['s3shakai_2_1_5_wrong', 's3shakai_1_5_wrong'],   badgeId: 'badge-s3shakai_2_1_5' },
+            { keys: ['s3shakai_2_6_10_wrong', 's3shakai_6_10_wrong'], badgeId: 'badge-s3shakai_2_6_10' },
+            { keys: ['s3shakai_2_11_15_wrong'], badgeId: 'badge-s3shakai_2_11_15' }
+        ];
+
+        /**
+         * localStorage から各クイズの間違えた問題数を合算し、
+         * 1件以上ある場合に「💪 復習 ○問」バッジを表示する
+         */
+        function updateWrongBadges() {
+            QUIZ_TARGETS.forEach(function (item) {
+                const badgeEl = document.getElementById(item.badgeId);
+                if (!badgeEl) return;
+
+                let count = 0;
+                item.keys.forEach(function (key) {
+                    try {
+                        const raw = localStorage.getItem(key);
+                        if (raw) {
+                            const parsed = JSON.parse(raw);
+                            if (Array.isArray(parsed)) {
+                                count += parsed.length;
+                            }
+                        }
+                    } catch (e) {
+                        // JSONパース失敗やストレージ制限時は無視
+                    }
+                });
+
+                if (count > 0) {
+                    badgeEl.innerHTML = '💪 <ruby>復習<rt>ふくしゅう</rt></ruby>' + count + '<ruby>問<rt>もん</rt></ruby>';
+                    badgeEl.classList.add('visible');
+                } else {
+                    badgeEl.innerHTML = '';
+                    badgeEl.classList.remove('visible');
+                }
+            });
+        }
+
+        // 初回読み込み時およびブラウザバック（pageshow）時に件数を最新化
+        window.addEventListener('DOMContentLoaded', updateWrongBadges);
+        window.addEventListener('pageshow', updateWrongBadges);
+    </script>
+</body>
+</html>

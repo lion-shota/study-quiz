@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小3 理科（下巻）第6回〜第10回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fed7aa 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #7c2d12;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（理科＝オレンジ系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            position: relative;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #9a3412;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(234, 88, 12, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #9a3412;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #fdba74;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7c2d12;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #ffedd5;
+            border-color: #ea580c;
+        }
+        .unit-btn.full-span {
+            grid-column: span 2;
+        }
+        .unit-count-tag {
+            background-color: #ea580c;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            color: #ea580c;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #ffedd5;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #9a3412;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            color: #7c2d12;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ea580c;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #ffedd5;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #ea580c;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #fff7ed;
+            border-color: #ea580c;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #ffedd5;
+            border: 1.5px solid #fdba74;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(124, 45, 18, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #ea580c;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #9a3412;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #9a3412;
+        }
+        .score-box {
+            background-color: #fff7ed;
+            border: 2px solid #fdba74;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ea580c;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .unit-stat-item.full-span {
+            grid-column: span 2;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（理科＝オレンジ系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s3.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>3 <ruby>理科<rt>りか</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>10<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    🔬 <ruby>小<rt>しょう</rt></ruby>3 <ruby>理科<rt>りか</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>10<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>秋<rt>あき</rt></ruby>・<ruby>空気<rt>くうき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>・<ruby>音<rt>おと</rt></ruby>と<ruby>光<rt>ひかり</rt></ruby>・じしゃくと<ruby>電気<rt>でんき</rt></ruby>・<ruby>重<rt>おも</rt></ruby>さ
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>200<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく100<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲100問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll100Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>100<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(6)">
+                    <span><ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(7)">
+                    <span><ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>空気<rt>くうき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(8)">
+                    <span><ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby>と<ruby>光<rt>ひかり</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(9)">
+                    <span><ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> じしゃくと<ruby>電気<rt>でんき</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn full-span r-sm" onclick="startUnitMode(10)">
+                    <span><ruby>第<rt>だい</rt></ruby>10<ruby>回<rt>かい</rt></ruby> ものの<ruby>重<rt>おも</rt></ruby>さとてんびん</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 100</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 100</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小3 理科 下巻 第6回〜第10回）
+        const STORAGE_KEY = 's3rika_2_6_10_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            6: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>',
+            7: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>空気<rt>くうき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>の<ruby>性質<rt>せいしつ</rt></ruby>',
+            8: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby>と<ruby>光<rt>ひかり</rt></ruby>',
+            9: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> じしゃくと<ruby>電気<rt>でんき</rt></ruby>',
+            10: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>10<ruby>回<rt>かい</rt></ruby> ものの<ruby>重<rt>おも</rt></ruby>さとてんびん'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            6: '<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>秋<rt>あき</rt></ruby>の<ruby>生<rt>い</rt></ruby>き<ruby>物<rt>もの</rt></ruby>',
+            7: '<ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>空気<rt>くうき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>',
+            8: '<ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>音<rt>おと</rt></ruby>と<ruby>光<rt>ひかり</rt></ruby>',
+            9: '<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> じしゃくと<ruby>電気<rt>でんき</rt></ruby>',
+            10: '<ruby>第<rt>だい</rt></ruby>10<ruby>回<rt>かい</rt></ruby> ものの<ruby>重<rt>おも</rt></ruby>さ'
+        };
+
+        /**
+         * 全200問データベース（各回40問 × 5回 ＝ 200問）
+         * id: 1〜40 (第6回), 41〜80 (第7回), 81〜120 (第8回), 121〜160 (第9回), 161〜200 (第10回)
+         */
+        const QUESTION_POOL = [
+            // ================= 第6回：秋の生き物（id: 1〜40） =================
+            { id: 1, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に「リーン、リーン」と<ruby>鈴<rt>すず</rt></ruby>のような<ruby>美<rt>うつく</rt></ruby>しい<ruby>音<rt>おと</rt></ruby>で<ruby>鳴<rt>な</rt></ruby>くこん<ruby>虫<rt>ちゅう</rt></ruby>は何ですか。', choices: ['スズムシ', 'アブラゼミ', 'モンシロチョウ', 'カブトムシ'], answer: 0, exp: 'スズムシは<ruby>前<rt>まえ</rt></ruby>ばねを<ruby>立<rt>た</rt></ruby>てて<ruby>左右<rt>さゆう</rt></ruby>をこすり<ruby>合<rt>あ</rt></ruby>わせて「リーン、リーン」と<ruby>鳴<rt>な</rt></ruby>きます。' },
+            { id: 2, unit: 6, q: 'コオロギやスズムシ、キリギリスなど、<ruby>秋<rt>あき</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>く<ruby>虫<rt>むし</rt></ruby>で<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>して<ruby>鳴<rt>な</rt></ruby>くのはどれですか。', choices: ['メスだけ', '<ruby>オス<rt>おす</rt></ruby>だけ', 'オスとメスの<ruby>両方<rt>りょうほう</rt></ruby>', '<ruby>卵<rt>たまご</rt></ruby>のとき'], answer: 1, exp: '<ruby>秋<rt>あき</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>く<ruby>虫<rt>むし</rt></ruby>は、オスがメスをよぶためになわばりを<ruby>示<rt>しめ</rt></ruby>して<ruby>鳴<rt>な</rt></ruby>きます。' },
+            { id: 3, unit: 6, q: 'コオロギやスズムシは、<ruby>体<rt>からだ</rt></ruby>のどの<ruby>部分<rt>ぶぶん</rt></ruby>をつかって<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>していますか。', choices: ['<ruby>口<rt>くち</rt></ruby>から<ruby>息<rt>いき</rt></ruby>をはく', '<ruby>後<rt>うし</rt></ruby>ろあしと<ruby>腹<rt>はら</rt></ruby>をこする', '<ruby>左右<rt>さゆう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>ばねをこすり<ruby>合<rt>あ</rt></ruby>わせる', '<ruby>触角<rt>しょっかく</rt></ruby>をふるわせる'], answer: 2, exp: '<ruby>前<rt>まえ</rt></ruby>ばねにあるギザギザ（やすり<ruby>状<rt>じょう</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>）をこすり<ruby>合<rt>あ</rt></ruby>わせて<ruby>音<rt>おと</rt></ruby>を<ruby>出<rt>だ</rt></ruby>します。' },
+            { id: 4, unit: 6, q: 'エンマコオロギの「<ruby>耳<rt>みみ</rt></ruby>（<ruby>音<rt>おと</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じるところ）」は、<ruby>体<rt>からだ</rt></ruby>のどこについていますか。', choices: ['<ruby>頭<rt>あたま</rt></ruby>のてっぺん', '<ruby>おしり<rt>おしり</rt></ruby>の<ruby>先<rt>さき</rt></ruby>', '<ruby>羽<rt>はね</rt></ruby>の<ruby>先<rt>さき</rt></ruby>', '<ruby>前<rt>まえ</rt></ruby>あしのすねの<ruby>部分<rt>ぶぶん</rt></ruby>'], answer: 3, exp: 'コオロギやキリギリスの<ruby>耳<rt>みみ</rt></ruby>は、<ruby>前<rt>まえ</rt></ruby>あしについています。' },
+            { id: 5, unit: 6, q: 'コオロギやキリギリスのメスの<ruby>おしり<rt>おしり</rt></ruby>についている、<ruby>長<rt>なが</rt></ruby>くつきでた<ruby>針<rt>はり</rt></ruby>のような<ruby>管<rt>くだ</rt></ruby>は何ですか。', choices: ['<ruby>産卵管<rt>さんらんかん</rt></ruby>（<ruby>卵<rt>たまご</rt></ruby>をうむための<ruby>管<rt>くだ</rt></ruby>）', '<ruby>毒針<rt>どくばり</rt></ruby>', '<ruby>呼吸<rt>こきゅう</rt></ruby>する管', 'しっぽ'], answer: 0, exp: '<ruby>土<rt>つち</rt></ruby>の中や<ruby>植物<rt>しょくぶつ</rt></ruby>のくきに<ruby>卵<rt>たまご</rt></ruby>をうみつけるための<ruby>産卵管<rt>さんらんかん</rt></ruby>です。' },
+            { id: 6, unit: 6, q: '「チンチロリン」と<ruby>鳴<rt>な</rt></ruby>く、<ruby>茶色<rt>ちゃいろ</rt></ruby>っぽい<ruby>体<rt>からだ</rt></ruby>の<ruby>秋<rt>あき</rt></ruby>の<ruby>虫<rt>むし</rt></ruby>は何ですか。', choices: ['スズムシ', 'マツムシ', 'クツワムシ', 'ウマオイ'], answer: 1, exp: '<ruby>童謡<rt>どうよう</rt></ruby>「<ruby>虫<rt>むし</rt></ruby>のこえ」でも「チンチロリンとなく」とうたわれるマツムシです。' },
+            { id: 7, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>く<ruby>虫<rt>むし</rt></ruby>のうち、<ruby>昼間<rt>ひるま</rt></ruby>の<ruby>草<rt>くさ</rt></ruby>むらで「ギー、チョン」と<ruby>鳴<rt>な</rt></ruby>くことが多いのはどれですか。', choices: ['スズムシ', 'マツムシ', 'キリギリス', 'カネタタキ'], answer: 2, exp: 'スズムシやマツムシは<ruby>夜<rt>よる</rt></ruby>に<ruby>鳴<rt>な</rt></ruby>きますが、キリギリスは<ruby>昼間<rt>ひるま</rt></ruby>によく<ruby>鳴<rt>な</rt></ruby>きます。' },
+            { id: 8, unit: 6, q: 'コオロギやスズムシの<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>（<ruby>冬<rt>ふゆ</rt></ruby>ごし）として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>成虫<rt>せいちゅう</rt></ruby>のまま<ruby>土<rt>つち</rt></ruby>の中でねる', '<ruby>さなぎ<rt>さなぎ</rt></ruby>になって<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>南<rt>みなみ</rt></ruby>の<ruby>島<rt>しま</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んでいく', '<ruby>卵<rt>たまご</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす'], answer: 3, exp: '<ruby>秋<rt>あき</rt></ruby>に<ruby>土<rt>つち</rt></ruby>の中にうまれた<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこし、<ruby>春<rt>はる</rt></ruby>になって<ruby>幼虫<rt>ようちゅう</rt></ruby>がかえります。' },
+            { id: 9, unit: 6, q: 'カマキリの<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['あわのような<ruby>卵のう<rt>らんのう</rt></ruby>（<ruby>卵<rt>たまご</rt></ruby>）のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>成虫<rt>せいちゅう</rt></ruby>のまま<ruby>春<rt>はる</rt></ruby>まで生きる', '<ruby>さなぎ<rt>さなぎ</rt></ruby>になって<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>川<rt>かわ</rt></ruby>の中で<ruby>冬眠<rt>とうみん</rt></ruby>する'], answer: 0, exp: '<ruby>秋<rt>あき</rt></ruby>に<ruby>草<rt>くさ</rt></ruby>のくきや<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>にうみつけた<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこします。' },
+            { id: 10, unit: 6, q: 'バッタ（トノサマバッタやショウリョウバッタ）の<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>さなぎ<rt>さなぎ</rt></ruby>になる', '<ruby>土<rt>つち</rt></ruby>の中にうんだ<ruby>卵<rt>たまご</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>成虫<rt>せいちゅう</rt></ruby>のまま<ruby>木<rt>き</rt></ruby>にぶらさがる', '<ruby>水<rt>みず</rt></ruby>の中にもぐる'], answer: 1, exp: '多くのバッタは<ruby>秋<rt>あき</rt></ruby>に<ruby>土<rt>つち</rt></ruby>の中に<ruby>卵<rt>たまご</rt></ruby>をうみ、<ruby>卵<rt>たまご</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこします。' },
+            { id: 11, unit: 6, q: 'モンシロチョウやアゲハチョウの<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>はどれですか。', choices: ['<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>水<rt>みず</rt></ruby>の中で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>さなぎ<rt>さなぎ</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>成虫<rt>せいちゅう</rt></ruby>で<ruby>冬眠<rt>とうみん</rt></ruby>する'], answer: 2, exp: 'モンシロチョウやアゲハチョウは、<ruby>壁<rt>かべ</rt></ruby>や<ruby>枝<rt>えだ</rt></ruby>についた<ruby>さなぎ<rt>さなぎ</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこします。' },
+            { id: 12, unit: 6, q: 'テントウムシ（ナナホシテントウ）の<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>はどれですか。', choices: ['<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>さなぎ<rt>さなぎ</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>海<rt>うみ</rt></ruby>へ<ruby>泳<rt>およ</rt></ruby>いでいく', '<ruby>成虫<rt>せいちゅう</rt></ruby>のまま<ruby>落<rt>お</rt></ruby>ち<ruby>葉<rt>ば</rt></ruby>の下や<ruby>木<rt>き</rt></ruby>の<ruby>皮<rt>かわ</rt></ruby>のすきまに<ruby>集<rt>あつ</rt></ruby>まって<ruby>冬<rt>ふゆ</rt></ruby>をこす'], answer: 3, exp: 'テントウムシは<ruby>成虫<rt>せいちゅう</rt></ruby>のまま<ruby>集団<rt>しゅうだん</rt></ruby>で<ruby>冬眠<rt>とうみん</rt></ruby>することが多いです。' },
+            { id: 13, unit: 6, q: 'カブトムシの<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>はどれですか。', choices: ['<ruby>幼虫<rt>ようちゅう</rt></ruby>のすがたで<ruby>腐葉土<rt>ふようど</rt></ruby>の中で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>成虫<rt>せいちゅう</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす', '<ruby>さなぎ<rt>さなぎ</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこす'], answer: 0, exp: '<ruby>夏<rt>なつ</rt></ruby>にうまれた<ruby>卵<rt>たまご</rt></ruby>からかえった<ruby>幼虫<rt>ようちゅう</rt></ruby>が、<ruby>腐葉土<rt>ふようど</rt></ruby>を食べて育ちながら<ruby>冬<rt>ふゆ</rt></ruby>をこします。' },
+            { id: 14, unit: 6, q: 'トノサマガエルやアマガエル、トカゲ、ヘビの<ruby>冬<rt>ふゆ</rt></ruby>のすごし<ruby>方<rt>かた</rt></ruby>はどれですか。', choices: ['<ruby>南<rt>みなみ</rt></ruby>の<ruby>島<rt>しま</rt></ruby>へ<ruby>飛<rt>と</rt></ruby>んでいく', '<ruby>土<rt>つち</rt></ruby>の中や<ruby>石<rt>いし</rt></ruby>の下にもぐって<ruby>冬眠<rt>とうみん</rt></ruby>する', '<ruby>卵<rt>たまご</rt></ruby>になる', '<ruby>毎日<rt>まいにち</rt></ruby>元気にえさをさがし回る'], answer: 1, exp: '<ruby>気温<rt>きおん</rt></ruby>が下がると動けなくなるため、<ruby>土<rt>つち</rt></ruby>の中などでじっと<ruby>冬眠<rt>とうみん</rt></ruby>して春を待ちます。' },
+            { id: 15, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>になると<ruby>日本<rt>にほん</rt></ruby>を<ruby>離<rt>はな</rt></ruby>れて、あたたかい<ruby>南<rt>みなみ</rt></ruby>の<ruby>国<rt>くに</rt></ruby>へわたっていく「<ruby>夏鳥<rt>なつどり</rt></ruby>」はどれですか。', choices: ['ハクチョウ', 'マガモ', 'ツバメ', 'スズメ'], answer: 2, exp: 'ツバメは<ruby>春<rt>はる</rt></ruby>に<ruby>日本<rt>にほん</rt></ruby>へやってきて<ruby>子育て<rt>こそだて</rt></ruby>をし、<ruby>秋<rt>あき</rt></ruby>になると<ruby>東南アジア<rt>とうなんあじあ</rt></ruby>などへわたります。' },
+            { id: 16, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>から<ruby>冬<rt>ふゆ</rt></ruby>にかけて、<ruby>北<rt>きた</rt></ruby>の<ruby>寒<rt>さむ</rt></ruby>い<ruby>国<rt>くに</rt></ruby>から<ruby>日本<rt>にほん</rt></ruby>の<ruby>湖<rt>みずうみ</rt></ruby>や<ruby>川<rt>かわ</rt></ruby>へやってくる「<ruby>冬鳥<rt>ふゆどり</rt></ruby>」はどれですか。', choices: ['ツバメ・カッコウ', 'ハト・カラス', 'ペンギン・ダチョウ', 'ハクチョウ・カモ（マガモなど）'], answer: 3, exp: 'シベリアなどから<ruby>日本<rt>にほん</rt></ruby>へわたってきて、<ruby>冬<rt>ふゆ</rt></ruby>をすごす<ruby>渡り鳥<rt>わたりどり</rt></ruby>です。' },
+            { id: 17, unit: 6, q: 'ヒガンバナ（<ruby>曼珠沙華<rt>まんじゅしゃげ</rt></ruby>）が<ruby>秋<rt>あき</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>い<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせるとき、<ruby>葉<rt>は</rt></ruby>はどうなっていますか。', choices: ['<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>いているときは<ruby>葉<rt>は</rt></ruby>がなく、<ruby>花<rt>はな</rt></ruby>が<ruby>終<rt>お</rt></ruby>わってから<ruby>葉<rt>は</rt></ruby>がのびる', '<ruby>花<rt>はな</rt></ruby>と<ruby>葉<rt>は</rt></ruby>がいつも同時にある', '1年中葉がない', '水中だけで育つ'], answer: 0, exp: '<ruby>冬<rt>ふゆ</rt></ruby>の間だけ<ruby>葉<rt>は</rt></ruby>をだして<ruby>球根<rt>きゅうこん</rt></ruby>に<ruby>栄養<rt>えいよう</rt></ruby>をためる<ruby>不思議<rt>ふしぎ</rt></ruby>な<ruby>植物<rt>しょくぶつ</rt></ruby>です。' },
+            { id: 18, unit: 6, q: 'コスモス（<ruby>秋桜<rt>あきざくら</rt></ruby>）の<ruby>花<rt>はな</rt></ruby>びらのように<ruby>見<rt>み</rt></ruby>える<ruby>部分<rt>ぶぶん</rt></ruby>は、1つ1つが<ruby>小<rt>ちい</rt></ruby>さな<ruby>花<rt>はな</rt></ruby>が集まったものです。同じなかまの<ruby>植物<rt>しょくぶつ</rt></ruby>はどれですか。', choices: ['アサガオ・サツマイモ', 'タンポポ・ヒマワリ・キク（キク<ruby>科<rt>か</rt></ruby>）', 'エンドウ・ダイズ', 'チューリップ・ユリ'], answer: 1, exp: 'キク<ruby>科<rt>か</rt></ruby>の<ruby>植物<rt>しょくぶつ</rt></ruby>は<ruby>小<rt>ちい</rt></ruby>さな<ruby>花<rt>はな</rt></ruby>がたくさん集まって1つの<ruby>花<rt>はな</rt></ruby>のように<ruby>見<rt>み</rt></ruby>えます。' },
+            { id: 19, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>になると、モミジ（カエデ）やイチョウの<ruby>葉<rt>は</rt></ruby>が<ruby>赤<rt>あか</rt></ruby>や<ruby>黄色<rt>きいろ</rt></ruby>に<ruby>色<rt>いろ</rt></ruby>づくことを何といいますか。', choices: ['<ruby>発芽<rt>はつが</rt></ruby>', '<ruby>受粉<rt>じゅふん</rt></ruby>', '<ruby>紅葉<rt>こうよう</rt></ruby>（<ruby>黄葉<rt>こうよう</rt></ruby>）', '<ruby>光合成<rt>こうごうせい</rt></ruby>'], answer: 2, exp: '<ruby>気温<rt>きおん</rt></ruby>が<ruby>低<rt>ひく</rt></ruby>くなると<ruby>葉<rt>は</rt></ruby>の<ruby>緑色<rt>みどりいろ</rt></ruby>の<ruby>成分<rt>せいぶん</rt></ruby>がこわれ、<ruby>赤<rt>あか</rt></ruby>や<ruby>黄色<rt>きいろ</rt></ruby>の<ruby>色素<rt>しきそ</rt></ruby>がめだちます。' },
+            { id: 20, unit: 6, q: 'イチョウの<ruby>葉<rt>は</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>と、<ruby>秋<rt>あき</rt></ruby>に<ruby>色<rt>いろ</rt></ruby>づく<ruby>色<rt>いろ</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['ハート<ruby>形<rt>がた</rt></ruby>で<ruby>赤色<rt>あかいろ</rt></ruby>', '針のように<ruby>細<rt>ほそ</rt></ruby>く<ruby>青色<rt>あおいろ</rt></ruby>', '丸くて<ruby>紫色<rt>むらさきいろ</rt></ruby>', '<ruby>扇<rt>おうぎ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>で<ruby>黄色<rt>きいろ</rt></ruby>'], answer: 3, exp: 'イチョウは<ruby>扇<rt>おうぎ</rt></ruby>形の<ruby>葉<rt>は</rt></ruby>をもち、<ruby>秋<rt>あき</rt></ruby>にはあざやかな<ruby>黄色<rt>きいろ</rt></ruby>に<ruby>黄葉<rt>こうよう</rt></ruby>します。' },
+            { id: 21, unit: 6, q: 'モミジ（カエデ）の<ruby>葉<rt>は</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>と、<ruby>秋<rt>あき</rt></ruby>に<ruby>色<rt>いろ</rt></ruby>づく<ruby>色<rt>いろ</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['手のひらを広げたような<ruby>形<rt>かたち</rt></ruby>で<ruby>赤色<rt>あかいろ</rt></ruby>', '丸い<ruby>形<rt>かたち</rt></ruby>で<ruby>青色<rt>あおいろ</rt></ruby>', '細長い<ruby>形<rt>かたち</rt></ruby>で<ruby>白色<rt>しろいろ</rt></ruby>', '四角形で<ruby>黒色<rt>くろいろ</rt></ruby>'], answer: 0, exp: '手のひらのように切れこみが入ったモミジの<ruby>葉<rt>は</rt></ruby>は、<ruby>秋<rt>あき</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>く<ruby>紅葉<rt>こうよう</rt></ruby>します。' },
+            { id: 22, unit: 6, q: 'クヌギやコナラなどの<ruby>木<rt>き</rt></ruby>になる「ドングリ」は、<ruby>植物<rt>しょくぶつ</rt></ruby>のどの<ruby>部分<rt>ぶぶん</rt></ruby>ですか。', choices: ['<ruby>つぼみ<rt>つぼみ</rt></ruby>', '<ruby>実<rt>み</rt></ruby>（<ruby>果実<rt>かじつ</rt></ruby>・<ruby>種子<rt>しゅし</rt></ruby>）', '<ruby>根<rt>ね</rt></ruby>っこ', '<ruby>葉<rt>は</rt></ruby>のこぶ'], answer: 1, exp: 'ドングリは<ruby>春<rt>はる</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>いた<ruby>花<rt>はな</rt></ruby>からできた<ruby>実<rt>み</rt></ruby>で、リスやカケスに<ruby>運<rt>はこ</rt></ruby>ばれて<ruby>芽<rt>め</rt></ruby>を出します。' },
+            { id: 23, unit: 6, q: 'クリの<ruby>実<rt>み</rt></ruby>が熟するまで外側をつつんでいるトゲトゲのものを何といいますか。', choices: ['<ruby>綿毛<rt>わたげ</rt></ruby>', '<ruby>さや<rt>さや</rt></ruby>', 'いが', '<ruby>うろこ<rt>うろこ</rt></ruby>'], answer: 2, exp: '動物にまだ熟していない<ruby>実<rt>み</rt></ruby>を食べられないよう、とげのある「いが」でまもっています。' },
+            { id: 24, unit: 6, q: 'カキの<ruby>実<rt>み</rt></ruby>が<ruby>秋<rt>あき</rt></ruby>に<ruby>赤<rt>あか</rt></ruby>く<ruby>甘<rt>あま</rt></ruby>くなるのは、<ruby>自然界<rt>しぜんかい</rt></ruby>ではどのような<ruby>役割<rt>やくわり</rt></ruby>がありますか。', choices: ['<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>を集めるため', '<ruby>風<rt>かぜ</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶため', '<ruby>虫<rt>むし</rt></ruby>をおどかすため', '<ruby>鳥<rt>とり</rt></ruby>や動物に食べてもらい、中の<ruby>種<rt>たね</rt></ruby>を遠くへ運んでもらうため'], answer: 3, exp: '中の<ruby>種<rt>たね</rt></ruby>は消化されずにフンといっしょに出され、新しい場所で芽を出します。' },
+            { id: 25, unit: 6, q: 'ススキやタンポポの<ruby>種<rt>たね</rt></ruby>にふわふわした<ruby>綿毛<rt>わたげ</rt></ruby>がついているのはなぜですか。', choices: ['<ruby>風<rt>かぜ</rt></ruby>にのって遠くまで<ruby>種<rt>たね</rt></ruby>をはこぶため', '<ruby>水<rt>みず</rt></ruby>にうかぶため', '<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>にくっつくため', '<ruby>土<rt>つち</rt></ruby>にもぐるため'], answer: 0, exp: '<ruby>親<rt>おや</rt></ruby>の<ruby>株<rt>かぶ</rt></ruby>と重ならないよう、<ruby>綿毛<rt>わたげ</rt></ruby>で<ruby>風<rt>かぜ</rt></ruby>にのって広い場所へ移動します。' },
+            { id: 26, unit: 6, q: 'オナモミやイノコヅチなどの「ひっつき<ruby>虫<rt>むし</rt></ruby>」の<ruby>種<rt>たね</rt></ruby>は、どのようにして運ばれますか。', choices: ['<ruby>風<rt>かぜ</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ', '<ruby>動物<rt>どうぶつ</rt></ruby>の<ruby>毛<rt>け</rt></ruby>や<ruby>人<rt>ひと</rt></ruby>の<ruby>服<rt>ふく</rt></ruby>にくっついて運ばれる', '<ruby>川<rt>かわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>に<ruby>流<rt>なが</rt></ruby>される', '自分の力でパチンとはじけて飛ぶ'], answer: 1, exp: 'トゲやかぎ状のつくりで動物の毛にひっかかり、遠くまで運ばれます。' },
+            { id: 27, unit: 6, q: 'ホウセンカやカタバミの<ruby>実<rt>み</rt></ruby>が熟すと、どのようにして<ruby>種<rt>たね</rt></ruby>を散らしますか。', choices: ['<ruby>綿毛<rt>わたげ</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>飛<rt>と</rt></ruby>ぶ', '<ruby>鳥<rt>とり</rt></ruby>に食べてもらう', '<ruby>実<rt>み</rt></ruby>の<ruby>皮<rt>かわ</rt></ruby>がはじけて、自分の力で<ruby>種<rt>たね</rt></ruby>を勢いよくとばす', '<ruby>アリ<rt>あり</rt></ruby>に運んでもらう'], answer: 2, exp: '少しふれただけでも<ruby>実<rt>み</rt></ruby>の<ruby>皮<rt>かわ</rt></ruby>がくるっと巻き上がり、<ruby>種<rt>たね</rt></ruby>を弾き飛ばします。' },
+            { id: 28, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>から<ruby>冬<rt>ふゆ</rt></ruby>にかけて<ruby>葉<rt>は</rt></ruby>をすべて落とす<ruby>木<rt>き</rt></ruby>（<ruby>落葉樹<rt>らくようじゅ</rt></ruby>）はどれですか。', choices: ['マツ・スギ・ツバキ', 'クスノキ・シイ・カシ', 'タケ・ヤシ', 'サクラ・イチョウ・モミジ'], answer: 3, exp: '寒い<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>水分<rt>すいぶん</rt></ruby>が<ruby>葉<rt>は</rt></ruby>から逃げるのを防ぐため<ruby>葉<rt>は</rt></ruby>を落とします。' },
+            { id: 29, unit: 6, q: '<ruby>冬<rt>ふゆ</rt></ruby>になっても<ruby>緑色<rt>みどりいろ</rt></ruby>の<ruby>葉<rt>は</rt></ruby>をつけたままの<ruby>木<rt>き</rt></ruby>（<ruby>常緑樹<rt>じょうりょくじゅ</rt></ruby>）はどれですか。', choices: ['マツ・ツバキ・クスノキ', 'サクラ・モミジ', 'イチョウ・ケヤキ', 'クリ・ブナ'], answer: 0, exp: '<ruby>表面<rt>ひょうめん</rt></ruby>がじょうぶで厚い<ruby>葉<rt>は</rt></ruby>をもち、1年中<ruby>緑色<rt>みどりいろ</rt></ruby>です。' },
+            { id: 30, unit: 6, q: '<ruby>葉<rt>は</rt></ruby>を落としたサクラの<ruby>枝<rt>えだ</rt></ruby>の<ruby>先<rt>さき</rt></ruby>に、<ruby>春<rt>はる</rt></ruby>に<ruby>咲<rt>さ</rt></ruby>くために作られているかたい皮につつまれた芽を何といいますか。', choices: ['子葉', '<ruby>冬芽<rt>ふゆめ</rt></ruby>（ふゆめ）', '根毛', '球根'], answer: 1, exp: '寒さや乾燥から中身をまもるため、かたいうろこ状の皮につつまれた<ruby>冬芽<rt>ふゆめ</rt></ruby>があります。' },
+            { id: 31, unit: 6, q: 'タンポポやナズナなどの草花が、寒い<ruby>冬<rt>ふゆ</rt></ruby>をのりきるために地面にぴったり<ruby>葉<rt>は</rt></ruby>をひろげたすがたを何といいますか。', choices: ['冬芽', '球根', 'ロゼット', 'さなぎ'], answer: 2, exp: '冷たい<ruby>風<rt>かぜ</rt></ruby>をよけ、<ruby>太陽<rt>たいよう</rt></ruby>の<ruby>光<rt>ひかり</rt></ruby>をたっぷりあびるための形です。' },
+            { id: 32, unit: 6, q: 'アサガオやヒマワリのように、その年のうちにかれてしまい、<ruby>種<rt>たね</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす植物を何といいますか。', choices: ['多年草', '常緑樹', 'シダ植物', '<ruby>一年草<rt>いちねんそう</rt></ruby>'], answer: 3, exp: '親の草はかれますが、<ruby>種<rt>たね</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこして春に芽を出します。' },
+            { id: 33, unit: 6, q: 'アキアカネ（<ruby>赤とんぼ<rt>あかとんぼ</rt></ruby>）の<ruby>冬<rt>ふゆ</rt></ruby>のすごし方として正しいものはどれですか。', choices: ['<ruby>水面<rt>すいめん</rt></ruby>や<ruby>泥<rt>どろ</rt></ruby>にうんだ<ruby>卵<rt>たまご</rt></ruby>のすがたで<ruby>冬<rt>ふゆ</rt></ruby>をこす', '成虫のまま空を飛びつづける', 'さなぎになって木につかまる', '南の島へわたる'], answer: 0, exp: '<ruby>秋<rt>あき</rt></ruby>にうんだ<ruby>卵<rt>たまご</rt></ruby>で<ruby>冬<rt>ふゆ</rt></ruby>をこし、<ruby>春<rt>はる</rt></ruby>になってヤゴ（幼虫）にかえります。' },
+            { id: 34, unit: 6, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>伝統的<rt>でんとうてき</rt></ruby>な「<ruby>秋<rt>あき</rt></ruby>の<ruby>七草<rt>ななくさ</rt></ruby>」にふくまれる植物はどれですか。', choices: ['セリ・ナズナ・スズシロ', 'ススキ・キキョウ・ハギ・ナデシコ', 'タンポポ・サクラ・チューリップ', 'アサガオ・ヒマワリ・ヘチマ'], answer: 1, exp: 'ハギ・ススキ・クズ・ナデシコ・オミナエシ・フジバカマ・キキョウが<ruby>秋<rt>あき</rt></ruby>の<ruby>七草<rt>ななくさ</rt></ruby>です。' },
+            { id: 35, unit: 6, q: 'キンモクセイは<ruby>秋<rt>あき</rt></ruby>にどのような<ruby>特徴<rt>とくちょう</rt></ruby>のある<ruby>花<rt>はな</rt></ruby>を咲かせますか。', choices: ['青い大きな花でにおいはない', '水中につぼみができる', 'オレンジ色の小さな<ruby>花<rt>はな</rt></ruby>が集まって咲き、とても<ruby>甘<rt>あま</rt></ruby>いよい<ruby>香<rt>かお</rt></ruby>りがする', '夜だけ光る'], answer: 2, exp: '<ruby>秋<rt>あき</rt></ruby>の訪れをよい<ruby>香<rt>かお</rt></ruby>りで教えてくれる木です。' },
+            { id: 36, unit: 6, q: '<ruby>秋<rt>あき</rt></ruby>に<ruby>収穫<rt>しゅうかく</rt></ruby>される<ruby>イネ<rt>いね</rt></ruby>の<ruby>穂<rt>ほ</rt></ruby>（もみ）がたれてくるのはなぜですか。', choices: ['雨にぬれたから', '枯れてくさったから', '虫がのっているから', '<ruby>実<rt>み</rt></ruby>（お<ruby>米<rt>こめ</rt></ruby>）の中にでんぷんがたっぷりつまって<ruby>重<rt>おも</rt></ruby>くなるから'], answer: 3, exp: 'お<ruby>米<rt>こめ</rt></ruby>の実がぎっしりつまると<ruby>穂<rt>ほ</rt></ruby>が重くなって頭をたれます。' },
+            { id: 37, unit: 6, q: 'モズという鳥が、<ruby>秋<rt>あき</rt></ruby>につかまえたバッタやカエルを<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>にさしておくことを何といいますか。', choices: ['モズのはやにえ', 'スズメの巣作り', 'ツバメの渡り', 'カラスの貯金'], answer: 0, exp: '<ruby>秋<rt>あき</rt></ruby>から<ruby>冬<rt>ふゆ</rt></ruby>にかけて見られるモズ特有の行動です。' },
+            { id: 38, unit: 6, q: '地面に落ちたたくさんの落ち葉が、森の中で土にもどっていくのはなぜですか。', choices: ['太陽の光でとけるから', 'ダンゴムシやミミズ、カビや細菌などの働きで分解されて<ruby>腐葉土<rt>ふようど</rt></ruby>になるから', '全部風で飛んでいくから', '石に変わるから'], answer: 1, exp: '小さな生き物や微生物が落ち葉を分解し、次の植物の栄養になります。' },
+            { id: 39, unit: 6, q: '<ruby>季節<rt>きせつ</rt></ruby>が<ruby>夏<rt>なつ</rt></ruby>から<ruby>秋<rt>あき</rt></ruby>・<ruby>冬<rt>ふゆ</rt></ruby>へうつり変わるとき、<ruby>昼<rt>ひる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さと<ruby>気温<rt>きおん</rt></ruby>はどう変化しますか。', choices: ['<ruby>昼<rt>ひる</rt></ruby>が長くなり、<ruby>気温<rt>きおん</rt></ruby>が上がる', 'どちらも変わらない', '<ruby>昼<rt>ひる</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さが短くなり、<ruby>気温<rt>きおん</rt></ruby>が下がっていく', '<ruby>昼<rt>ひる</rt></ruby>が24時間になる'], answer: 2, exp: '生き物たちは<ruby>昼<rt>ひる</rt></ruby>の短さと<ruby>気温<rt>きおん</rt></ruby>の低下を感じとって冬じたくを始めます。' },
+            { id: 40, unit: 6, q: 'チューリップやヒヤシンスは、土の中の何で<ruby>冬<rt>ふゆ</rt></ruby>をこして<ruby>春<rt>はる</rt></ruby>に花を咲かせますか。', choices: ['さなぎ', '冬芽だけ', 'つる', '<ruby>球根<rt>きゅうこん</rt></ruby>（養分をたくわえたもの）'], answer: 3, exp: '<ruby>球根<rt>きゅうこん</rt></ruby>にためた栄養を使って、春になると芽を出して花を咲かせます。' },
+
+            // ================= 第7回：空気と水の性質（id: 41〜80） =================
+            { id: 41, unit: 7, q: '<ruby>空気<rt>くうき</rt></ruby>をとじこめた注射器のピストンをおすと、中の空気はどうなりますか。', choices: ['体積（かさ）が<ruby>小<rt>ちい</rt></ruby>さくなり、おし返す力が強くなる', 'まったくおすことができない', '体積が10倍に大きくなる', '水になってしまう'], answer: 0, exp: '<ruby>空気<rt>くうき</rt></ruby>は力を加えるとおしちぢめることができ、ちぢめるほど元にもどろうとおし返す力が強くなります。' },
+            { id: 42, unit: 7, q: '空気をとじこめた注射器のピストンをおしたあと、手をはなすとピストンはどうなりますか。', choices: ['奥まで進んだまま止まる', '<ruby>もとの位置<rt>もとのいち</rt></ruby>にもどる（おし返す力がはたらくため）', 'さらに奥へ進む', 'ピストンがぬける'], answer: 1, exp: 'おしちぢめられた<ruby>空気<rt>くうき</rt></ruby>には、もとの体積にもどろうとするおし返す力がはたらきます。' },
+            { id: 43, unit: 7, q: '<ruby>水<rt>みず</rt></ruby>だけをとじこめた注射器のピストンをおすと、どうなりますか。', choices: ['半分まで簡単にちぢむ', 'おすと水蒸気になる', 'ほとんどおすことができない（体積が変わらない）', 'ピストンが引きこまれる'], answer: 2, exp: '<ruby>空気<rt>くうき</rt></ruby>とちがい、<ruby>水<rt>みず</rt></ruby>は力を加えてもおしちぢめることがほとんどできません。' },
+            { id: 44, unit: 7, q: '注射器の中に「<ruby>空気<rt>くうき</rt></ruby>と<ruby>水<rt>みず</rt></ruby>の両方」を入れてピストンをおすと、体積が変わるのはどちらですか。', choices: ['水だけちぢむ', 'どちらもまったくちぢまない', 'どちらも同じ割合でちぢむ', '<ruby>空気<rt>くうき</rt></ruby>だけがちぢみ、<ruby>水<rt>みず</rt></ruby>の体積は変わらない'], answer: 3, exp: '混ぜて入れても、ちぢむのは<ruby>空気<rt>くうき</rt></ruby>だけで<ruby>水<rt>みず</rt></ruby>の体積は変わりません。' },
+            { id: 45, unit: 7, q: '空気でっぽうのつつに前玉と後玉をつめ、おし棒をおすと前玉がポンッと飛び出すのはなぜですか。', choices: ['とじこめられた<ruby>空気<rt>くうき</rt></ruby>がちぢめられ、元にもどろうとおし返す力が前玉をおすから', 'おし棒が前玉に直接ぶつかるから', 'つつに磁石が入っているから', '空気の重さが0になるから'], answer: 0, exp: 'おし棒が前玉にふれなくても、ちぢめられた空気のおし返す力によって飛び出します。' },
+            { id: 46, unit: 7, q: '空気でっぽうの玉をより遠くまで飛ばすには、どのようにすればよいですか。', choices: ['おし棒をゆっくり少しだけ引く', '前玉と後玉のあいだを長くして、おし棒を<ruby>速<rt>はや</rt></ruby>く強くおす', 'つつに小さな穴をあける', '前玉と後玉をくっつける'], answer: 1, exp: 'たくさんの空気をすばやく強くちぢめることで、おし返す力が大きくなります。' },
+            { id: 47, unit: 7, q: '水でっぽうでおし棒をおすと水が勢いよく飛び出すのは、水のどのような性質によるものですか。', choices: ['水が空気より軽いから', '水がおしちぢめられるから', '<ruby>水<rt>みず</rt></ruby>は体積が変わらないため、おした分だけそのまま出口から押し出されるから', '水が蒸発するから'], answer: 2, exp: '水はちぢまないため、おし棒をおした力がそのまま水に伝わって飛び出します。' },
+            { id: 48, unit: 7, q: '空のサッカーボールと、空気入れでパンパンに空気を入れたサッカーボールの重さをくらべるとどうなりますか。', choices: ['どちらもまったく同じ重さ', '空気を入れた方が軽くなる', '10キロ重くなる', '空気をパンパンに入れたボールのほうが少し<ruby>重<rt>おも</rt></ruby>くなる'], answer: 3, exp: '目に見えない<ruby>空気<rt>くうき</rt></ruby>にも重さがあるため、たくさん押しこむとその分だけ重くなります。' },
+            { id: 49, unit: 7, q: '水を入れたペットボトルに、少し空気を入れた小さな容器（<ruby>浮沈子<rt>ふちんし</rt></ruby>）を浮かべてふたをしめました。ペットボトルの横を強くおすと、浮沈子はどうなりますか。', choices: ['しずむ', 'さらに高く浮かぶ', 'まったく動かない', '割れる'], answer: 0, exp: 'ペットボトルをおすと浮沈子の中の空気がちぢんで水が入り、重くなってしずみます。' },
+            { id: 50, unit: 7, q: '<ruby>浮沈子<rt>ふちんし</rt></ruby>の実験で、ペットボトルをおしていた手をはなすと、しずんでいた浮沈子はどうなりますか。', choices: ['底にしずんだまま動かない', '再び<ruby>浮<rt>う</rt></ruby>かびあがる', '回転しつづける', '消える'], answer: 1, exp: '手をはなすと中の空気がもとの大きさにふくらんで水が押し出され、軽くなって浮かびます。' },
+            { id: 51, unit: 7, q: 'さかさにしたコップをまっすぐ水の中にしずめると、コップの中に水は入りますか。', choices: ['コップいっぱいまで水が入る', 'コップが割れる', '中の<ruby>空気<rt>くうき</rt></ruby>がじゃまをして、ほとんど入らない', '水がすべて蒸発する'], answer: 2, exp: '目に見えない<ruby>空気<rt>くうき</rt></ruby>がコップの中にあるため、水はほとんど入りません。' },
+            { id: 52, unit: 7, q: '水の中でさかさにしたコップをかたむけると、どうなりますか。', choices: ['何も起こらない', '水が下からふきだす', '氷ができる', 'あわ（<ruby>空気<rt>くうき</rt></ruby>）が出て、その分だけコップに<ruby>水<rt>みず</rt></ruby>が入る'], answer: 3, exp: 'コップの中の空気と水が入れかわるようすが観察できます。' },
+            { id: 53, unit: 7, q: 'フラスコの口に石けん水のまくをはり、フラスコを手であたためると、石けん水のまくはどうなりますか。', choices: ['上にふくらむ', 'フラスコの中に引きこまれる', '変化しない', 'こおる'], answer: 0, exp: 'あたためられた中の<ruby>空気<rt>くうき</rt></ruby>は体積（かさ）が大きくなるため、まくがふくらみます。' },
+            { id: 54, unit: 7, q: '石けん水のまくをはったフラスコを氷水で冷やすと、まくはどうなりますか。', choices: ['上に大きくふくらむ', 'フラスコの中に<ruby>引<rt>ひ</rt></ruby>きこまれる（へこむ）', '変化しない', '割れる'], answer: 1, exp: '冷やされた<ruby>空気<rt>くうき</rt></ruby>は体積（かさ）が小さくなるため、まくが内側に引きこまれます。' },
+            { id: 55, unit: 7, q: '<ruby>空気<rt>くうき</rt></ruby>をあたためたり冷やしたりしたとき、閉じこめた空気の「<ruby>重<rt>おも</rt></ruby>さ」はどうなりますか。', choices: ['あたためると重くなる', '冷やすと重くなる', '<ruby>変<rt>か</rt></ruby>わらない（体積だけが変わる）', 'なくなる'], answer: 2, exp: '閉じこめた空気のつぶの数は変わらないので、重さはまったく変わりません。' },
+            { id: 56, unit: 7, q: 'へこんだピンポン玉を<ruby>お湯<rt>ゆ</rt></ruby>に入れると元にもどるのはなぜですか。', choices: ['お湯がピンポン玉の中に入るから', 'ピンポン玉がとけるから', '外の空気が小さくなるから', '中の<ruby>空気<rt>くうき</rt></ruby>があたためられて体積が大きくなり、内側から押すから'], answer: 3, exp: 'ピンポン玉の中の<ruby>空気<rt>くうき</rt></ruby>がふくらむ力を利用した現象です。' },
+            { id: 57, unit: 7, q: '試験管に<ruby>水<rt>みず</rt></ruby>をいっぱいに入れ、ガラス管つきのせんをしてお湯につけると、ガラス管の中の水面はどうなりますか。', choices: ['最初だけ少し下がり、そのあと大きく上がっていく', 'ずっと下がりつづける', 'まったく動かない', '氷になる'], answer: 0, exp: '先にガラス（試験管）があたたまってふくらむため一瞬下がり、そのあと中の水が大きくふくらんで上がります。' },
+            { id: 58, unit: 7, q: '<ruby>空気<rt>くうき</rt></ruby>・<ruby>水<rt>みず</rt></ruby>・<ruby>金属<rt>きんぞく</rt></ruby>のうち、あたためたときに体積がいちばん大きく変わるのはどれですか。', choices: ['<ruby>水<rt>みず</rt></ruby>', '<ruby>空気<rt>くうき</rt></ruby>', '<ruby>金属<rt>きんぞく</rt></ruby>', 'どれもまったく同じ'], answer: 1, exp: '気体（空気）＞液体（水）＞固体（金属）の順に、温度による体積の変化が大きくなります。' },
+            { id: 59, unit: 7, q: '自転車のタイヤに空気を入れると固くなって乗りやすくなるのは、中の空気がどうなっているからですか。', choices: ['タイヤの中に水が入ったから', 'ゴムが鉄になったから', 'たくさんの空気が押しこまれて、外へ広がろうとする<ruby>おし返す力<rt>おしかえすちから</rt></ruby>が強くなっているから', 'タイヤがこおったから'], answer: 2, exp: 'とじこめられた空気のバネのような力が衝撃をやわらげます。' },
+            { id: 60, unit: 7, q: 'おふろの洗面器をさかさまにして水面に強くおしつけると、強い手ごたえがあります。これは何の力ですか。', choices: ['磁石の力', '電気の力', '風の力', '洗面器の中にとじこめられた<ruby>空気<rt>くうき</rt></ruby>がおし返す力'], answer: 3, exp: '空気の弾力を身近に感じられる現象です。' },
+            { id: 61, unit: 7, q: '<ruby>水<rt>みず</rt></ruby>が<ruby>氷<rt>こおり</rt></ruby>になるとき、体積（かさ）はどうなりますか。', choices: ['<ruby>ふえる<rt>ふえる</rt></ruby>（約1.1倍になる）', '半分にへる', 'まったく変わらない', '10分の1になる'], answer: 0, exp: '<ruby>水<rt>みず</rt></ruby>が<ruby>氷<rt>こおり</rt></ruby>になると体積がふえるため、ペットボトルいっぱいに水を入れて凍らせるとふくらみます。' },
+            { id: 62, unit: 7, q: '<ruby>水<rt>みず</rt></ruby>が<ruby>水蒸気<rt>すいじょうき</rt></ruby>（気体）になると、体積（かさ）はどうなりますか。', choices: ['半分に小さくなる', '約1700倍にとても大きくなる', 'まったく変わらない', '重さが2倍になる'], answer: 1, exp: '液体の水が気体の水蒸気になると、体積がとても大きくふくらみます。' },
+            { id: 63, unit: 7, q: 'やかんの口から白く見えている「ゆげ」と、そのすぐそばで見えない「水蒸気」のちがいは何ですか。', choices: ['どちらも煙', 'ゆげは気体で、水蒸気は氷', '<ruby>水蒸気<rt>すいじょうき</rt></ruby>は目に見えない気体で、<ruby>ゆげ<rt>ゆげ</rt></ruby>はそれが冷えてできた小さな水のつぶ（液体）', 'まったく同じもの'], answer: 2, exp: '白く見えるゆげは小さな水のつぶなので、目に見えます。' },
+            { id: 64, unit: 7, q: '<ruby>水<rt>みず</rt></ruby>を熱しつづけると、およそ何<ruby>度<rt>ど</rt></ruby>でふっとうしますか。', choices: ['0<ruby>度<rt>ど</rt></ruby>', '50<ruby>度<rt>ど</rt></ruby>', '200<ruby>度<rt>ど</rt></ruby>', '100<ruby>度<rt>ど</rt></ruby>'], answer: 3, exp: 'ふつうの気圧のもとでは、水は100度でふっとうします。' },
+            { id: 65, unit: 7, q: '<ruby>水<rt>みず</rt></ruby>がこおりはじめるときの温度はおよそ何<ruby>度<rt>ど</rt></ruby>ですか。', choices: ['0<ruby>度<rt>ど</rt></ruby>', '10<ruby>度<rt>ど</rt></ruby>', 'マイナス20<ruby>度<rt>ど</rt></ruby>', '100<ruby>度<rt>ど</rt></ruby>'], answer: 0, exp: '水は0度でこおりはじめ、すべて氷になるまで温度は0度のまま保たれます。' },
+            { id: 66, unit: 7, q: 'コップに氷水を入れてしばらくおくと、コップの外側に水てきがつきます。この水はどこから来ましたか。', choices: ['コップのガラスを水が通りぬけた', '<ruby>空気中<rt>くうきちゅう</rt></ruby>の<ruby>水蒸気<rt>すいじょうき</rt></ruby>が冷やされて水になった', '氷がとけてあふれた', 'コップが汗をかいた'], answer: 1, exp: '冷たいコップにふれた空気中の水蒸気が冷やされ、水てき（結露）になります。' },
+            { id: 67, unit: 7, q: '乾いた<ruby>土<rt>つち</rt></ruby>を水の中に入れると、あわが出てきます。このあわの正体は何ですか。', choices: ['土がとけた油', '水がふっとうしたあわ', '<ruby>土<rt>つち</rt></ruby>のつぶのすきまに入っていた<ruby>空気<rt>くうき</rt></ruby>', '二酸化炭素だけ'], answer: 2, exp: '土のつぶとつぶの間には空気が入っています。' },
+            { id: 68, unit: 7, q: '高い山の上へポテトチップスのふくろを持っていくと、ふくろがパンパンにふくらみます。なぜですか。', choices: ['山の上は気温が50度あるから', 'ふくろの中でガスが発生するから', '風がふきこむから', '山の上はまわりの空気の圧力（<ruby>気圧<rt>きあつ</rt></ruby>）が低くなり、中の空気がふくらむから'], answer: 3, exp: 'まわりから押す空気の力が弱まるため、ふくろの中の空気が広がります。' },
+            { id: 69, unit: 7, q: '吸盤（きゅうばん）が平らなガラスやタイルにぴったりくっつくのはなぜですか。', choices: ['吸盤の中の空気を追い出すことで、外側の<ruby>空気<rt>くうき</rt></ruby>が吸盤を強く押しつけているから', '吸盤に磁石が入っているから', 'ガラスが吸盤を吸いこむから', '水がこおっているから'], answer: 0, exp: '私たちのまわりにある空気は、あらゆる方向から物を押す力をもっています。' },
+            { id: 70, unit: 7, q: '水を入れたコップに厚紙でふたをしてさかさまにしても、手がはなれて水がこぼれないのはなぜですか。', choices: ['厚紙が水にとけているから', '下から<ruby>空気<rt>くうき</rt></ruby>が厚紙を押し上げる力がはたらいているから', '水がこおっているから', 'コップに穴があいているから'], answer: 1, exp: '空気の押す力の大きさがわかる有名な実験です。' },
+            { id: 71, unit: 7, q: '熱気球が空に浮かび上がるのは、<ruby>空気<rt>くうき</rt></ruby>のどのような性質を利用していますか。', choices: ['バーナーの火が気球を引っ張る性質', '気球に磁石がついている性質', 'あたためられた<ruby>空気<rt>くうき</rt></ruby>はふくらんでまわりの冷たい空気より軽くなり、上へ行く性質', '空気が水になる性質'], answer: 2, exp: 'あたたかい空気は冷たい空気よりも軽いため浮力が生まれます。' },
+            { id: 72, unit: 7, q: '部屋の中でエアコンの「暖房」をつけると、あたたかい空気はどこにたまりやすいですか。', choices: ['床の近く（下のほう）', '窓の外だけ', '部屋のすみだけ', '天井の近く（上のほう）'], answer: 3, exp: 'あたたまった空気は軽くなって上へ昇る性質があります。' },
+            { id: 73, unit: 7, q: '空気でっぽうで、玉を「1個だけ（前玉だけ）」つめておし棒をおすと、玉はどうなりますか。', choices: ['空気がとじこめられないため、玉は勢いよく飛ばない', '2個つめたときより2倍飛ぶ', '後ろへ飛ぶ', 'つつが割れる'], answer: 0, exp: '前玉と後玉の2個で空気をとじこめることで、おしちぢめることができます。' },
+            { id: 74, unit: 7, q: '空気でっぽうのつつに「ぬれたティッシュペーパー」や「湿らせた新聞紙」を玉として使う理由は何ですか。', choices: ['重くするため', 'とじこめた<ruby>空気<rt>くうき</rt></ruby>がすきまからもれないようにするため', '色を白くするため', '乾かすため'], answer: 1, exp: '水で湿らせることでつつとのすきまがふさがり、空気がもれなくなります。' },
+            { id: 75, unit: 7, q: '注射器に空気を30mL入れてピストンを強くおし、15mLまでちぢめました。手をはなすと何mLにもどりますか。', choices: ['0mL', '15mLのまま', 'もとの<ruby>30mL<rt>さんじゅうみりりっとる</rt></ruby>', '60mL'], answer: 2, exp: '空気の量は変わっていないため、力をぬくともとの30mLにもどります。' },
+            { id: 76, unit: 7, q: '注射器に水を30mL入れてピストンを強くおすと、体積はどうなりますか。', choices: ['15mLになる', '5mLになる', '60mLになる', 'ほとんど<ruby>30mLのまま<rt>さんじゅうみりりっとるのまま</rt></ruby>変わらない'], answer: 3, exp: '水は力を加えてもおしちぢめられません。' },
+            { id: 77, unit: 7, q: '水の中で空気のあわ（気泡）が水面に向かって上がっていくと、あわの大きさはどうなりますか。', choices: ['上へ行くほど<ruby>大きく<rt>おおきく</rt></ruby>なる（まわりから押す水の力が小さくなるため）', '上へ行くほど小さくなる', 'まったく変わらない', '四角くなる'], answer: 0, exp: '浅くなるにつれて水の圧力が弱まり、中の空気が広がります。' },
+            { id: 78, unit: 7, q: 'ペットボトルの飲み物が、口いっぱいではなく少しすき間をあけて売られているのはなぜですか。', choices: ['飲みやすくするため', '温度が上がって中の液体がふくらんだとき、あふれるのを防ぐため', '振るため', '氷を入れるため'], answer: 1, exp: '温度変化による液体の体積変化（熱膨張）にそなえた工夫です。' },
+            { id: 79, unit: 7, q: '魚のおなかの中にある「うきぶくろ」は、何の大きさを変えることで浮かんだりしずんだりしていますか。', choices: ['胃の中のえさ', '骨の数', 'うきぶくろの中の<ruby>気体<rt>きたい</rt></ruby>の量（体積）', 'うろこの枚数'], answer: 2, exp: '浮沈子と同じしくみで、水中での深さを調節しています。' },
+            { id: 80, unit: 7, q: 'これまで学習した「空気と水の性質」のまとめとして、正しいものはどれですか。', choices: ['空気も水もおしちぢめられる', '空気も水もおしちぢめられない', '空気はおしちぢめられないが、水はおしちぢめられる', '<ruby>空気<rt>くうき</rt></ruby>はおしちぢめられておし返す力がはたらくが、<ruby>水<rt>みず</rt></ruby>はおしちぢめられない'], answer: 3, exp: 'これが空気と水のいちばん大きな性質のちがいです。' },
+
+            // ================= 第8回：音と光（id: 81〜120） =================
+            { id: 81, unit: 8, q: '<ruby>音<rt>おと</rt></ruby>が出ているとき、もの（たいこ・トライアングル・ギターのげんなど）はどうなっていますか。', choices: ['細かく<ruby>ふるえて<rt>ふるえて</rt></ruby>いる（振動している）', 'まったく動いていない', '冷たくなっている', '光っている'], answer: 0, exp: 'すべての音は、ものが細かく<ruby>ふるえる<rt>ふるえる</rt></ruby>（振動する）ことで生まれます。' },
+            { id: 82, unit: 8, q: '鳴っているトライアングルやシンバルに手でふれると、音はどうなりますか。', choices: ['音がさらに大きくなる', '<ruby>ふるえ<rt>ふるえ</rt></ruby>が止まり、音も止まる', '音が高くなる', '色が変わる'], answer: 1, exp: 'ふるえを止めると音も消えることから、音とふるえの関係がわかります。' },
+            { id: 83, unit: 8, q: 'たいこの上に小さなビーズや発泡スチロールの粒をのせてたたくと、粒はどうなりますか。', choices: ['まったく動かない', 'たいこにくっつく', 'たいこの皮のふるえに合わせてぴょんぴょん<ruby>はねる<rt>はねる</rt></ruby>', 'とける'], answer: 2, exp: '目に見えにくい皮のふるえを、粒の動きで確かめることができます。' },
+            { id: 84, unit: 8, q: 'たいこを「強くたたいたとき」と「弱くたたいたとき」では、皮のふるえ方と音はどうちがいますか。', choices: ['強くたたくとふるえの幅が小さくなる', 'どちらもふるえの幅は同じ', '弱くたたくと大きな音になる', '強くたたくとふるえの幅（ふれ幅）が大きくなり、<ruby>大きな音<rt>おおきなおと</rt></ruby>が出る'], answer: 3, exp: 'ふるえの幅が大きいほど大きな音、小さいほど小さな音になります。' },
+            { id: 85, unit: 8, q: '糸電話で声が相手に伝わるのは、声が何をつたわっていくからですか。', choices: ['紙コップの底のふるえ → <ruby>ピンと張った糸<rt>ぴんとはったいと</rt></ruby> → 相手の紙コップの底', '糸の中の穴を空気が通る', '電気の線', '光'], answer: 0, exp: '声のふるえが紙コップとピンと張った糸をつたわって相手の耳に届きます。' },
+            { id: 86, unit: 8, q: '糸電話の糸をたるませたり、途中で他の人が指で糸をつまんだりすると、声はどうなりますか。', choices: ['声が2倍大きくなる', '糸のふるえが伝わらなくなり、相手に声が聞こえなくなる', '声が高くなる', '糸が光る'], answer: 1, exp: '糸をピンと張ることでふるえが伝わるため、たるんだりつまんだりすると聞こえなくなります。' },
+            { id: 87, unit: 8, q: '私たちが声を出しているとき、のどのあたりに軽く手をあてると何がわかりますか。', choices: ['のどが冷たくなる', '何も感じない', 'のど（声帯）が細かく<ruby>ふるえて<rt>ふるえて</rt></ruby>いることがわかる', 'のどがへこむ'], answer: 2, exp: '息を吐きながらのどの声帯をふるわせて声を出しています。' },
+            { id: 88, unit: 8, q: '音は空気中だけでなく、水の中や木・金属の中でも伝わりますか。', choices: ['空気中しか伝わらない', '水の中だけは伝わらない', '金属の中だけは伝わらない', 'はい、気体・液体・固体のすべてを伝わる（空気より水や金属のほうが速く伝わる）'], answer: 3, exp: '机に耳をあてて反対側を軽くたたくと、よく音が伝わるのがわかります。' },
+            { id: 89, unit: 8, q: '空気も水も何もない「<ruby>真空<rt>しんくう</rt></ruby>」の宇宙空間では、音は伝わりますか。', choices: ['<ruby>伝わらない<rt>つたわらない</rt></ruby>（ふるえを伝えるものがないため）', '空気中より速く伝わる', '高い音だけ伝わる', '低い音だけ伝わる'], answer: 0, exp: 'ふるえを伝える物質（空気や水など）がないため、真空中では音は伝わりません。' },
+            { id: 90, unit: 8, q: '輪ゴムやギターのげんをはじくとき、どのようなげんにすると<ruby>高い音<rt>たかいおと</rt></ruby>が出ますか。', choices: ['長く・太く・ゆるく張ったげん', '<ruby>短く<rt>みじかく</rt></ruby>・<ruby>細く<rt>ほそく</rt></ruby>・<ruby>強く張った<rt>つよくはった</rt></ruby>げん', '太くて長いげん', 'げんにふれたまま'], answer: 1, exp: '1秒間にふるえる回数が多くなる（速くふるえる）ほど、高い音になります。' },
+            { id: 91, unit: 8, q: '<ruby>光<rt>ひかり</rt></ruby>が空気中を進むとき、どのような進み方をしますか。', choices: ['ぐにゃぐにゃ曲がって進む', 'うずをまいて進む', '<ruby>まっすぐ<rt>まっすぐ</rt></ruby>に進む（直進）', '止まっている'], answer: 2, exp: '太陽の光や懐中電灯の光は、障害物がなければ<ruby>まっすぐ<rt>まっすぐ</rt></ruby>進みます。' },
+            { id: 92, unit: 8, q: '<ruby>鏡<rt>かがみ</rt></ruby>（かがみ）に太陽の光を当ててはね返すことを何といいますか。', choices: ['<ruby>屈折<rt>くっせつ</rt></ruby>', '<ruby>蒸発<rt>じょうはつ</rt></ruby>', '<ruby>吸収<rt>きゅうしゅう</rt></ruby>', '<ruby>反射<rt>はんしゃ</rt></ruby>'], answer: 3, exp: '鏡や水面などに当たった光は、決まった角度ではね返ります（<ruby>反射<rt>はんしゃ</rt></ruby>）。' },
+            { id: 93, unit: 8, q: '鏡ではね返した日光を、1か所に3枚分重ねて当てると、明るさと温度はどうなりますか。', choices: ['1枚のときより<ruby>明るく<rt>あかるく</rt></ruby>なり、温度も<ruby>高く<rt>たかく</rt></ruby>なる', '1枚のときより暗くなる', '温度が下がる', '変わらない'], answer: 0, exp: '光が集まるほど明るさが増し、温度も高くなります。' },
+            { id: 94, unit: 8, q: '鏡を使って太陽の光をはね返す実験をするとき、安全のために気をつけることは何ですか。', choices: ['友だちの顔や目に光を当てる', '人の<ruby>顔や目<rt>かおやめ</rt></ruby>にはね返した光を絶対に向けない', '鏡で太陽を直接見る', '割れた鏡を使う'], answer: 1, exp: '強い光が目に入ると危険なので、必ず的（まと）や壁に向けて実験します。' },
+            { id: 95, unit: 8, q: '<ruby>虫<rt>むし</rt></ruby>めがね（とつレンズ）で太陽の光を集めるとき、いちばん明るく小さくなった光の点を何といいますか。', choices: ['支点', '力点', '<ruby>焦点<rt>しょうてん</rt></ruby>', '極点'], answer: 2, exp: '<ruby>焦点<rt>しょうてん</rt></ruby>では光と熱が1点に集中するため、とても高温になります。' },
+            { id: 96, unit: 8, q: '<ruby>虫<rt>むし</rt></ruby>めがねで太陽の光を集めて紙をこがす実験をするとき、紙の色は<ruby>白<rt>しろ</rt></ruby>と<ruby>黒<rt>くろ</rt></ruby>のどちらが早くけむりが出ますか。', choices: ['白い紙', 'どちらも同じ', 'どちらもこげない', '<ruby>黒<rt>くろ</rt></ruby>い紙（光をたくさん吸収してあたたまりやすいため）'], answer: 3, exp: '黒い紙は光を吸収しやすいのに対し、白い紙は光を多く反射します。' },
+            { id: 97, unit: 8, q: '<ruby>虫<rt>むし</rt></ruby>めがねを使うとき、目を守るために絶対にやってはいけないことは何ですか。', choices: ['虫めがねで<ruby>太陽<rt>たいよう</rt></ruby>を直接見ること', '文字を大きくして見ること', '葉のすじを見ること', '石のつぶを見ること'], answer: 0, exp: '強い光と熱が目の奥に集まり、失明する危険があるため絶対に太陽を見てはいけません。' },
+            { id: 98, unit: 8, q: '太陽の光が当たってできる「かげ」は、太陽に対してどちらの向きにできますか。', choices: ['太陽と同じ側', '太陽と<ruby>反対側<rt>はんたいがわ</rt></ruby>', '太陽の真上', 'ランダムな向き'], answer: 1, exp: '光がまっすぐ進むため、ものによってさえぎられた反対側にかげができます。' },
+            { id: 99, unit: 8, q: '1日のうちで、地面に立てたぼうのかげの長さがいちばん短くなるのはいつごろですか。', choices: ['朝7時ごろ', '夕方4時ごろ', '<ruby>正午<rt>しょうご</rt></ruby>（お昼の12時ごろ）', '夜8時ごろ'], answer: 2, exp: '太陽がいちばん高い位置にくる正午ごろ、かげは最も短くなります。' },
+            { id: 100, unit: 8, q: '太陽を観察するときに使う、濃い色がついた板を何といいますか。', choices: ['下じき', '鏡', 'ルーペ', '<ruby>遮光板<rt>しゃこうばん</rt></ruby>（しゃこうばん）'], answer: 3, exp: '肉眼で太陽を直接見ると目をいためるため、必ず遮光板を使います。' },
+            { id: 101, unit: 8, q: '「やまびこ」が聞こえるのは、音が山やがけに当たってどうなるからですか。', choices: ['音が<ruby>反射<rt>はんしゃ</rt></ruby>してはね返ってくるから', '山の中に人がいるから', '光が音に変わるから', '風がふいているから'], answer: 0, exp: '音も光と同じように、かたい壁や山に当たるとはね返ります。' },
+            { id: 102, unit: 8, q: 'コップに水を入れてストローをさすと、水面でストローが折れ曲がって見えます。これは光のどのような性質によるものですか。', choices: ['光の蒸発', '光の<ruby>屈折<rt>くっせつ</rt></ruby>（空気と水の境目で光の進む向きが変わること）', '光の停止', '音の反射'], answer: 1, exp: '光が異なる物質（空気から水など）に入るときに折れ曲がる現象を<ruby>屈折<rt>くっせつ</rt></ruby>といいます。' },
+            { id: 103, unit: 8, q: '自分で光を出している「光源（こうげん）」にあたるものはどれですか。', choices: ['月・鏡', '地球・石', '<ruby>太陽<rt>たいよう</rt></ruby>・ほたる・豆電球', '本・えんぴつ'], answer: 2, exp: '月は自分で光っているのではなく、太陽の光を反射して輝いています。' },
+            { id: 104, unit: 8, q: '懐中電灯の光を手でさえぎると、手の形のかげが壁にできます。懐中電灯に手を近づけると、壁のかげはどうなりますか。', choices: ['かげが小さくなる', 'かげが消える', 'かげが赤くなる', 'かげが<ruby>大きく<rt>おおきく</rt></ruby>なる'], answer: 3, exp: '光源に近いほど光をさえぎる角度が広がるため、かげが大きくなります。' },
+            { id: 105, unit: 8, q: '木琴（もっきん）のけんばんを叩くとき、高い音が出るのは長い板と短い板のどちらですか。', choices: ['<ruby>短い板<rt>みじかいいた</rt></ruby>', '<ruby>長い板<rt>ながいいた</rt></ruby>', 'どちらも同じ高さ', '板は音が出ない'], answer: 0, exp: '短い板ほど速くふるえるため、高い音が出ます。' },
+            { id: 106, unit: 8, q: 'リコーダーで穴を全部ふさいだときと、穴をたくさん開けたときでは、どちらが高い音が出ますか。', choices: ['全部ふさいだとき', '穴をたくさん開けたとき（ふるえる空気の柱が短くなるため）', 'どちらも同じ', '音は出ない'], answer: 1, exp: 'ふるえる空気の柱が短いほど高い音、長いほど低い音になります。' },
+            { id: 107, unit: 8, q: 'かみなりが鳴ったとき、ピカッという光が先に見えて、ゴロゴロという音が後から聞こえるのはなぜですか。', choices: ['音の方が後から出発するから', '耳より目の方が高いから', '<ruby>光<rt>ひかり</rt></ruby>の速さのほうが、<ruby>音<rt>おと</rt></ruby>の速さよりずっと速いから', '風がおとを止めるから'], answer: 2, exp: '光は1秒間に地球を7周半もするほど速く、音は1秒間に約340m進みます。' },
+            { id: 108, unit: 8, q: '鏡に映った自分の姿を見ると、右手と左手はどう見えますか。', choices: ['上下がさかさまに見える', 'まったく同じに見える', '消えて見える', '左右が反対に見える（鏡の向こうの人が左手を上げているように見える）'], answer: 3, exp: '鏡に対して対称な位置に像が映るため、左右が逆に見えます。' },
+            { id: 109, unit: 8, q: '暑い夏に白っぽい服を着る人が多いのは、光のどのような性質を利用していますか。', choices: ['白い色は太陽の光を<ruby>反射<rt>はんしゃ</rt></ruby>しやすく、熱くなりにくいから', '白い色は太陽の光を吸収するから', '白い色は風をつくるから', '白い色は水を通さないから'], answer: 0, exp: '反対に寒い冬は、光を吸収してあたたまりやすい黒や濃い色の服が人気です。' },
+            { id: 110, unit: 8, q: '鏡の面に垂直（まっすぐ）に光を当てると、はね返った光はどちらへ進みますか。', choices: ['真横へ曲がる', '来た道と同じ方向へまっすぐはね返る', '鏡の後ろへ通りぬける', '消える'], answer: 1, exp: '光の入る角度（入射角）とはね返る角度（反射角）はいつも等しくなります。' },
+            { id: 111, unit: 8, q: 'ガラスのコップに水を入れてたたいたとき、水が「少ないコップ」と「多いコップ」ではどちらが高い音が出ますか。', choices: ['水が多いコップ', 'どちらも同じ', '水が<ruby>少ない<rt>すくない</rt></ruby>コップ（コップ自身が速くふるえやすいため）', 'コップは音が出ない'], answer: 2, exp: 'たたいて鳴らす場合は、水が少なく軽いほうが速くふるえて高い音が出ます。' },
+            { id: 112, unit: 8, q: '人と犬をくらべたとき、人間には聞こえないとても高い音（超音波）を聞きとることができるのはどちらですか。', choices: ['人間だけ', 'どちらも聞こえない', '植物', '<ruby>犬<rt>いぬ</rt></ruby>（犬笛の音などが聞こえる）'], answer: 3, exp: '犬やコウモリ、イルカは人間よりもずっと高い音まで聞きとることができます。' },
+            { id: 113, unit: 8, q: '虫めがねで太陽の光を集めるとき、レンズを紙に近づけすぎたり離しすぎたりするとどうなりますか。', choices: ['光の円が大きくなってぼやけ、温度があまり上がらない', 'もっとよく燃える', 'レンズが凍る', '光が消える'], answer: 0, exp: 'レンズと紙のきょりを調節して、光の点をいちばん小さく（焦点に）する必要があります。' },
+            { id: 114, unit: 8, q: '日なたと日かげの地面の温度を測ると、日なたのほうが温度が高くなります。なぜですか。', choices: ['日なたは地面の下に温泉があるから', '<ruby>太陽の光<rt>たいようのひかり</rt></ruby>が直接当たって地面があたためられるから', '日かげは氷がうまっているから', '日なたは風がないから'], answer: 1, exp: '太陽の光にはものをあたためるはたらきがあります。' },
+            { id: 115, unit: 8, q: '朝から夕方にかけて、太陽は「東 → 南 → 西」へと動きます。かげはどちらからどちらへ動きますか。', choices: ['東 → 南 → 西', '南 → 北 → 東', '<ruby>西 → 北 → 東<rt>にし → きた → ひがし</rt></ruby>', '動かない'], answer: 2, exp: 'かげはいつも太陽と反対側にできるため、西から北を通って東へ動きます。' },
+            { id: 116, unit: 8, q: '太陽の白い光をプリズムに通したり、霧吹きで空中に水てきを作ったりすると、何色の帯（虹）に分かれますか。', choices: ['2色', '3色', '5色', '<ruby>7色<rt>なないろ</rt></ruby>（赤・だいだい・黄・緑・青・あい・むらさき）'], answer: 3, exp: '白い太陽光の中には、実は虹の7色の光がまざっています。' },
+            { id: 117, unit: 8, q: '糸電話の紙コップを「プラスチックコップ」にかえてピンと糸を張ると、声は聞こえますか。', choices: ['はい、底がふるえるので聞こえる', 'いいえ、まったく聞こえない', '紙コップでしか絶対に聞こえない', '糸がとける'], answer: 0, exp: '底がふるえて糸に振動を伝えられれば、プラスチックコップや空き缶でも聞こえます。' },
+            { id: 118, unit: 8, q: '音楽室の壁に小さな穴がたくさんあいているのはなぜですか。', choices: ['風を通すため', '音がはね返りすぎて聞きにくくなるのを防ぐため（音を吸収する工夫）', '虫のすみかにするため', '壁を軽くするため'], answer: 1, exp: '余分な音の反射をおさえて、きれいな音が聞こえるように工夫されています。' },
+            { id: 119, unit: 8, q: '夏至（6月ごろ）の正午と、冬至（12月ごろ）の正午で、同じぼうのかげの長さをくらべるとどうなりますか。', choices: ['夏至のほうがかげが長い', 'どちらもまったく同じ長さ', '<ruby>冬至<rt>とうじ</rt></ruby>のほうが太陽が低いため、かげが<ruby>長い<rt>ながい</rt></ruby>', '冬至はかげができない'], answer: 2, exp: '夏は太陽が高くのぼり、冬は太陽が低い位置を通ります。' },
+            { id: 120, unit: 8, q: '音が出ているものの共通点として正しいものはどれですか。', choices: ['すべて金属でできている', 'すべて電気をつないでいる', 'すべて丸い形をしている', '音が出ているときは、必ずものが<ruby>ふるえて<rt>ふるえて</rt></ruby>いる'], answer: 3, exp: '太鼓も笛も声も、すべて「ふるえ（振動）」から音が生まれます。' },
+
+            // ================= 第9回：じしゃくと電気（id: 121〜160） =================
+            { id: 121, unit: 9, q: '次のうち、<ruby>じしゃくにつく<rt>じしゃくにつく</rt></ruby>ものはどれですか。', choices: ['<ruby>鉄<rt>てつ</rt></ruby>のくぎ・スチール缶・クリップ', 'アルミニウムの1円玉・アルミ缶', '銅の10円玉・ガラスコップ', 'プラスチックの定規・輪ゴム'], answer: 0, exp: '金属のなかでも、じしゃくにつくのは主に「<ruby>鉄<rt>てつ</rt></ruby>」です。' },
+            { id: 122, unit: 9, q: '1円玉（アルミニウム）や10円玉（銅）はじしゃくにつきますか。', choices: ['1円玉だけつく', '<ruby>つかない<rt>つかない</rt></ruby>（アルミや銅は鉄ではないため）', '10円玉だけつく', 'どちらも強くつく'], answer: 1, exp: '金属であっても、アルミニウムや銅、金、銀はじしゃくにつきません。' },
+            { id: 123, unit: 9, q: '空き缶の「スチール缶」と「アルミ缶」を簡単に見分けるにはどうすればよいですか。', choices: ['においをかぐ', '水に入れる', '<ruby>じしゃく<rt>じしゃく</rt></ruby>を近づける（つくのが鉄でできたスチール缶）', 'たたいてみる'], answer: 2, exp: 'スチール缶は鉄でできているため、じしゃくにぴたりとくっつきます。' },
+            { id: 124, unit: 9, q: '棒磁石で、じしゃくにつく力（磁力）がいちばん強いのはどの部分ですか。', choices: ['ちょうどまん中の部分', 'どこも同じ強さ', 'ラベルの貼ってある場所', '両はしの<ruby>N極とS極<rt>えぬきょくとえすきょく</rt></ruby>'], answer: 3, exp: 'クリップや砂鉄をつけると、両端の極にいちばんたくさんくっつきます。' },
+            { id: 125, unit: 9, q: '棒磁石のちょうどまん中（N極とS極の境目）にクリップを近づけるとどうなりますか。', choices: ['ほとんどつかない（力がとても弱い）', '両はしより強くつく', 'クリップが溶ける', 'クリップが光る'], answer: 0, exp: '磁石のまん中は力が打ち消し合ってほとんどくっつきません。' },
+            { id: 126, unit: 9, q: '2本の棒磁石の極を近づけたとき、<ruby>引き合う<rt>ひきあう</rt></ruby>のはどの組み合わせですか。', choices: ['N極とN極', '<ruby>N極とS極<rt>えぬきょくとえすきょく</rt></ruby>（ちがう極どうし）', 'S極とS極', 'どの極も引き合わない'], answer: 1, exp: 'ちがう極どうしは引き合い、同じ極どうし（NとN、SとS）はしりぞけ合います。' },
+            { id: 127, unit: 9, q: '同じ極どうし（N極とN極、またはS極とS極）を近づけるとどうなりますか。', choices: ['強くくっつく', '何も起こらない', '<ruby>しりぞけ合う<rt>しりぞけあう</rt></ruby>（反発して押し合う）', '磁石がこわれる'], answer: 2, exp: '同じ極どうしは反発し合う性質があります。' },
+            { id: 128, unit: 9, q: '磁石と鉄のくぎの間に、下じき（プラスチック）や紙を1枚はさむと、くぎはどうなりますか。', choices: ['まったくくっつかなくなる', '下じきが燃える', 'くぎが曲がる', 'はさんだまま<ruby>くっつく<rt>くっつく</rt></ruby>（磁力は紙やプラスチックを通りぬける）'], answer: 3, exp: '薄い紙やプラスチック、ガラス、水などは磁力が通りぬけます。' },
+            { id: 129, unit: 9, q: '鉄のくぎを磁石のN極にずっとくっつけておくと、くぎ自体はどうなりますか。', choices: ['一時的に<ruby>じしゃく<rt>じしゃく</rt></ruby>になり、ほかのクリップを引きつけるようになる', 'プラスチックに変わる', '熱くなってとける', '何も変わらない'], answer: 0, exp: '磁石にくっついた鉄は、磁石の性質をうけついで磁石になります。' },
+            { id: 130, unit: 9, q: '棒磁石を糸でつるして自由に動くようにすると、N極はいつもどちらの方角をさしますか。', choices: ['<ruby>南<rt>みなみ</rt></ruby>', '<ruby>北<rt>きた</rt></ruby>', '<ruby>東<rt>ひがし</rt></ruby>', '<ruby>西<rt>にし</rt></ruby>'], answer: 1, exp: '地球自体が大きな磁石のはたらきをしているため、N極（North）は北、S極（South）は南をさします。' },
+            { id: 131, unit: 9, q: '<ruby>方位磁針<rt>ほういじしん</rt></ruby>の針がいつも北と南をさすのは、針が何でできているからですか。', choices: ['アルミニウム', 'プラスチック', '小さな<ruby>じしゃく<rt>じしゃく</rt></ruby>', 'ガラス'], answer: 2, exp: '方位磁針の針は自由に回転できるようにささえられた小さな磁石です。' },
+            { id: 132, unit: 9, q: '方位磁針の近くに棒磁石のN極を近づけると、方位磁針のどの極が引き寄せられますか。', choices: ['N極', 'どちらも逃げる', '針が回転しつづける', '<ruby>S極<rt>えすきょく</rt></ruby>'], answer: 3, exp: '近づけたN極には、ちがう極であるS極が引き寄せられます。' },
+            { id: 133, unit: 9, q: '棒磁石をまっぷたつに折ると、折れた1本ずつの磁石はどうなりますか。', choices: ['それぞれが<ruby>N極とS極の両方<rt>えぬきょくとえすきょくのりょうほう</rt></ruby>をもつ小さな磁石になる', 'N極だけの磁石とS極だけの磁石に分かれる', 'まったく磁石の力がなくなる', '爆発する'], answer: 0, exp: '磁石はどれだけ細かく割っても、必ずN極とS極のペアができます。' },
+            { id: 134, unit: 9, q: '乾電池と豆電球を導線でつないで明かりがつくとき、電気の通り道が1つの輪のようにつながっています。この道すじを何といいますか。', choices: ['水路', '<ruby>回路<rt>かいろ</rt></ruby>', '線路', '迷路'], answer: 1, exp: '乾電池の＋極から出た電気が豆電球を通って−極へもどる輪を<ruby>回路<rt>かいろ</rt></ruby>といいます。' },
+            { id: 135, unit: 9, q: '豆電球に明かりをつけるとき、導線の2本を乾電池のどこにつなぎますか。', choices: ['2本とも＋極につなぐ', '2本とも−極につなぐ', '1本を<ruby>＋極<rt>ぷらすきょく</rt></ruby>、もう1本を<ruby>−極<rt>まいなすきょく</rt></ruby>につなぐ', '乾電池の横のラベルにつなぐ'], answer: 2, exp: '＋極と−極の両方につないで回路をつくる必要があります。' },
+            { id: 136, unit: 9, q: '豆電球のソケットを使わずに直接導線をつなぐとき、2本の導線を豆電球のどこにつけますか。', choices: ['2本ともガラスの部分につける', '2本とも同じ場所につける', '上のガラスにつける', '1本を<ruby>口金<rt>くちがね</rt></ruby>（金属のねじ部分）、もう1本を底の<ruby>へそ<rt>へそ</rt></ruby>（金属の突起）につける'], answer: 3, exp: '口金と底のへそが、中のフィラメントとつながっています。' },
+            { id: 137, unit: 9, q: '次のうち、<ruby>電気を通す<rt>でんきをとおす</rt></ruby>もの（豆電球がつくもの）はどれですか。', choices: ['アルミホイル・10円玉・鉄のくぎ（<ruby>金属<rt>きんぞく</rt></ruby>）', 'ガラスコップ・輪ゴム', '割りばし・プラスチック定規', '紙・消しゴム'], answer: 0, exp: '金属（鉄・アルミ・銅・金・銀など）はすべて電気をよく通します。' },
+            { id: 138, unit: 9, q: '次のうち、<ruby>電気を通さない<rt>でんきをとおさない</rt></ruby>もの（豆電球がつかないもの）はどれですか。', choices: ['鉄のクリップ', '<ruby>ガラス・プラスチック・木・ゴム<rt>がらす・ぷらすちっく・き・ごむ</rt></ruby>', '銅線', 'アルミ缶のけずった部分'], answer: 1, exp: 'ガラスやプラスチック、ゴム、乾いた木などは電気を通しません。' },
+            { id: 139, unit: 9, q: 'スチール缶やアルミ缶の表面の塗装（ペンキ塗り）された部分に導線を当てても、豆電球がつかないことがあります。どうすればつきますか。', choices: ['水でぬらす', '冷凍庫で冷やす', '紙やすりなどで塗装をけずって、中の<ruby>金属<rt>きんぞく</rt></ruby>を出す', '缶をふる'], answer: 2, exp: 'ペンキやビニールなどの塗装は電気を通さないため、けずって金属面を出す必要があります。' },
+            { id: 140, unit: 9, q: 'はさみの「刃（鉄の部分）」と「持ち手（プラスチックの部分）」に導線を当てたとき、豆電球がつくのはどちらですか。', choices: ['持ち手（プラスチック）に当てたとき', 'どちらもつく', 'どちらもつかない', '<ruby>刃<rt>は</rt></ruby>（鉄の部分）に当てたとき'], answer: 3, exp: 'はさみの刃は金属（鉄やステンレス）なので電気を通しますが、持ち手のプラスチックは通しません。' },
+            { id: 141, unit: 9, q: 'えんぴつの「しん」は電気を通しますか。', choices: ['はい、電気を通す（黒鉛・炭素でできているため）', 'いいえ、まったく通さない', '赤い色えんぴつだけ通す', '水につけると通す'], answer: 0, exp: '金属ではありませんが、黒鉛（炭素）は電気を通す性質があります。' },
+            { id: 142, unit: 9, q: '導線のまわりがビニールでおおわれているのはなぜですか。', choices: ['見た目をカラフルにするため', '電気が外にもれたり、ショートしたり感電したりするのを防ぐため', '導線を重くするため', '磁石にくっつけるため'], answer: 1, exp: '中の銅線は電気を通し、外側のビニールは電気を通さない組み合わせになっています。' },
+            { id: 143, unit: 9, q: '導線を乾電池の＋極と−極に直接つないでしまい（豆電球を通さない）、導線が急に熱くなる危険なつなぎ方を何といいますか。', choices: ['並列つなぎ', '直列つなぎ', '<ruby>ショート回路<rt>しょーとかいろ</rt></ruby>（短絡）', '節電回路'], answer: 2, exp: '大きな電流が一気に流れて電池がすぐなくなり、導線が非常に熱くなるので絶対にやってはいけません。' },
+            { id: 144, unit: 9, q: '砂場などで棒磁石を動かすと、黒い粒がたくさんくっつきます。これは何ですか。', choices: ['黒ごま', '炭の粉', 'プラスチックの粒', '<ruby>砂鉄<rt>さてつ</rt></ruby>（鉄をふくむ小さな鉱物の粒）'], answer: 3, exp: '磁鉄鉱などの粒である<ruby>砂鉄<rt>さてつ</rt></ruby>は磁石によくくっつきます。' },
+            { id: 145, unit: 9, q: 'U字型磁石（馬てい形磁石）のN極とS極はどこにありますか。', choices: ['Uの字の<ruby>2つの先端<rt>ふたつのせんたん</rt></ruby>にある', '曲がっている底の部分にある', '横の面にある', '極はない'], answer: 0, exp: '両極が近くに向かい合っているため、物を強く引きつけることができます。' },
+            { id: 146, unit: 9, q: 'ドーナツ型の丸い磁石（リング磁石）にもN極とS極はありますか。', choices: ['丸いので極はない', 'はい、表と裏（または左右）にN極とS極が必ずある', 'N極しかない', 'S極しかない'], answer: 1, exp: 'どんな形の磁石であっても、必ずN極とS極の両方をもっています。' },
+            { id: 147, unit: 9, q: 'クリップを水に浮かべた発泡スチロールにのせ、磁石を近づけるとどうなりますか。', choices: ['水の中では磁石が働かないので動かない', 'クリップが沈む', '水の上でも磁石に引き寄せられて動く', '水が沸騰する'], answer: 2, exp: '磁力は水の中でも問題なくはたらきます。' },
+            { id: 148, unit: 9, q: '豆電球の中の、電気を通すと熱くなって光る細い線の部分を何といいますか。', choices: ['スイッチ', 'プロペラ', 'レンズ', '<ruby>フィラメント<rt>ふぃらめんと</rt></ruby>'], answer: 3, exp: 'タングステンという金属でできた細い線が約2000度以上になって光ります。' },
+            { id: 149, unit: 9, q: 'スイッチの役割として正しいものはどれですか。', choices: ['回路をつないだり切ったりして、電気の流れをコントロールすること', '電気をつくること', '電気をためること', '磁石を強くすること'], answer: 0, exp: 'スイッチを入れると回路がつながり、切ると回路が途切れて電気が止まります。' },
+            { id: 150, unit: 9, q: 'コンセントや電化製品をぬれた手でさわってはいけないのはなぜですか。', choices: ['手が冷たくなるから', '水（水道水）は電気を通すため、<ruby>感電<rt>かんでん</rt></ruby>する危険があるから', '電気が逃げて電池がなくなるから', 'プラグが溶けるから'], answer: 1, exp: '不純物をふくむ水道水や汗は電気を通すため、感電防止がとても大切です。' },
+            { id: 151, unit: 9, q: '身の回りで磁石が使われている道具はどれですか。', choices: ['木のはし', 'ガラスのコップ', '冷蔵庫のドアのパッキン・筆箱のふた・黒板のマグネット', '紙のノート'], answer: 2, exp: 'ドアをぴったり閉めたり、メモをとめたりするのに磁石が活用されています。' },
+            { id: 152, unit: 9, q: '同じ極どうし（N極とN極）を近づけると反発して浮く性質を利用した乗り物はどれですか。', choices: ['蒸気機関車（SL）', '自転車', 'ヨット', '<ruby>リニアモーターカー<rt>りにあもーたーかー</rt></ruby>'], answer: 3, exp: '強力な磁石の引き合う力としりぞけ合う力で車体を浮かせて走ります。' },
+            { id: 153, unit: 9, q: '乾電池の＋極（プラスきょく）と−極（マイナスきょく）の形のちがいはどれですか。', choices: ['<ruby>＋極は出っ張っていて<rt>ぷらすきょくはでっぱっていて</rt></ruby>、−極は平らになっている', '＋極が平らで、−極が出っ張っている', 'どちらも同じ形', 'どちらも穴があいている'], answer: 0, exp: '電池ボックスに入れるときも、出っ張りとバネの向きを確認します。' },
+            { id: 154, unit: 9, q: '金属の「<ruby>銅<rt>どう</rt></ruby>」が導線（電線）の材料によく使われる理由は何ですか。', choices: ['磁石によくつくから', '電気をとてもよく通し、やわらかくて線に加工しやすいから', '世界でいちばん軽いから', '透明だから'], answer: 1, exp: '電気を通しやすく加工しやすい銅が電線に使われます。' },
+            { id: 155, unit: 9, q: '棒磁石にクリップを1つつけると、そのクリップの下にさらにクリップがつながってくっつきます。なぜですか。', choices: ['クリップにのりをつけてあるから', 'クリップが溶けてくっついたから', '磁石についたクリップ自体が<ruby>じしゃく<rt>じしゃく</rt></ruby>になっているから', '静電気のせい'], answer: 2, exp: '磁石の力がクリップをつたわって次々と引きつけます。' },
+            { id: 156, unit: 9, q: 'じしゃくを強くたたいたり、火で熱したりすると、じしゃくの力はどうなりますか。', choices: ['10倍強くなる', '変わらない', '大きくなる', 'じしゃくの力が<ruby>弱く<rt>よわく</rt></ruby>なる（なくなる）'], answer: 3, exp: '磁石は強い衝撃や高温に弱いため、落としたり火に近づけたりしないよう大切に扱います。' },
+            { id: 157, unit: 9, q: 'じしゃくを保管するとき、N極とS極がくっつくように鉄片（キーパー）をつけたりペアにしてしまったりするのはなぜですか。', choices: ['磁力が弱くなるのを防いで長持ちさせるため', '重くするため', 'さびさせるため', '色を変えるため'], answer: 0, exp: '極どうしをつなげて磁力の通り道をつくることで、磁石の力を長く保てます。' },
+            { id: 158, unit: 9, q: 'プラスチックの定規をティッシュペーパーやセーターでよくこすると、細かい紙くずを引きつけます。これは磁石の力ですか。', choices: ['はい、磁石の力', 'いいえ、<ruby>静電気<rt>せいでんき</rt></ruby>の力（磁石ではないので鉄のクリップは引きつけない）', '水の力', '風の力'], answer: 1, exp: 'こすり合わせて起きる静電気と、磁石の磁力は別の力です。' },
+            { id: 159, unit: 9, q: '豆電球が切れてしまったとき、回路はどうなっていますか。', choices: ['電気の通り道が2倍になっている', '電池がふくらむ', '中のフィラメントが切れて<ruby>回路<rt>かいろ</rt></ruby>が途切れ、電気が流れなくなっている', '導線が消える'], answer: 2, exp: '輪のどこか1か所でも途切れると、電気は流れなくなります。' },
+            { id: 160, unit: 9, q: '「じしゃくにつくもの」と「電気を通すもの」の関係として正しいものはどれですか。', choices: ['電気を通すものはすべてじしゃくにつく', 'じしゃくにつくものは電気を通さない', 'まったく関係がない', 'じしゃくにつく金属（鉄など）は電気を通すが、アルミや銅のように<ruby>電気は通すがじしゃくにつかない金属<rt>でんきはとおすがじしゃくにつかないきんぞく</rt></ruby>もある'], answer: 3, exp: 'このちがいを実験で確かめることがとても大切です。' },
+
+            // ================= 第10回：ものの重さとてんびん（id: 161〜200） =================
+            { id: 161, unit: 10, q: '粘土（ねんど）を丸い団子の形から、細長いヘビの形や平たいお皿の形に変えました。重さはどうなりますか。', choices: ['<ruby>変<rt>か</rt></ruby>わらない', '細長くすると軽くなる', '平たくすると重くなる', '丸いときがいちばん重い'], answer: 0, exp: '粘土をちぎったり付け足したりしなければ、形を変えても重さはまったく変わりません。' },
+            { id: 162, unit: 10, q: '同じ粘土を3つの小さな団子に分けて、全部まとめてはかりにのせました。1つの大きな団子だったときと重さはどう変わりますか。', choices: ['3倍重くなる', '<ruby>変<rt>か</rt></ruby>わらない', '3分の1になる', '軽くなる'], answer: 1, exp: '全体をいくつかに分けても、合計の重さは変わりません。' },
+            { id: 163, unit: 10, q: 'アルミホイル1枚を広げたままはかったときと、ぎゅっと小さく丸めてはかったとき、重さはどうなりますか。', choices: ['丸めると重くなる', '広げると重くなる', '<ruby>変<rt>か</rt></ruby>わらない', '0gになる'], answer: 2, exp: '体積（かさ）は小さくなりますが、アルミの量は変わらないので重さは同じです。' },
+            { id: 164, unit: 10, q: '同じ体積（大きさ）の「鉄」「アルミニウム」「木」「プラスチック」のブロックがあります。いちばん<ruby>重<rt>おも</rt></ruby>いのはどれですか。', choices: ['アルミニウム', '木', 'プラスチック', '<ruby>鉄<rt>てつ</rt></ruby>'], answer: 3, exp: '同じ体積でくらべると、物質の種類によって重さが決まっており、この中では鉄がいちばん重いです。' },
+            { id: 165, unit: 10, q: '同じ体積（大きさ）の「鉄」「アルミニウム」「木」「プラスチック」のうち、いちばん<ruby>軽<rt>かる</rt></ruby>いものはどれですか。', choices: ['<ruby>木<rt>き</rt></ruby>（種類によるが約0.5g/㎤で水より軽い）', '鉄', 'アルミニウム', 'どれも同じ'], answer: 0, exp: '同じ体積でくらべると、鉄 ＞ アルミニウム ＞ プラスチック ＞ 木 の順に軽くなります。' },
+            { id: 166, unit: 10, q: '同じ大きさの「1円玉（アルミニウム）」と「10円玉（銅）」をくらべると、どちらの方が重いですか。', choices: ['1円玉（1gちょうど）', '<ruby>10円玉<rt>じゅうえんだま</rt></ruby>（約4.5g）', 'どちらもまったく同じ', '1円玉の方が10倍重い'], answer: 1, exp: '1円玉は1枚ちょうど1g、10円玉は約4.5gです。' },
+            { id: 167, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんを使う前、何も皿にのせていないときに最初に行うことは何ですか。', choices: ['すぐに分銅をのせる', '皿を取りはずす', '水平な机に置き、調整ねじを回して針が<ruby>目もりのまん中<rt>めもりのまんなか</rt></ruby>でつり合うようにする', '片方の皿を手で押さえる'], answer: 2, exp: 'まず水平な場所でゼロ点（つり合い）を合わせることが大切です。' },
+            { id: 168, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんで「ある物の重さ」を量るとき、右ききの人はふつうどちらの皿に量りたい物をのせますか。', choices: ['右の皿に量りたい物、左の皿に分銅をのせる', 'どちらも同じ皿にのせる', '皿の下に置く', '<ruby>左の皿<rt>ひだりのさら</rt></ruby>に量りたい物、<ruby>右の皿<rt>みぎのさら</rt></ruby>に分銅をのせる'], answer: 3, exp: '右手でピンセットを持って分銅を出し入れしやすいよう、左に物・右に分銅をのせます。' },
+            { id: 169, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんに分銅をのせるとき、どちらから順番にのせていきますか。', choices: ['<ruby>重い分銅<rt>おもいふんどう</rt></ruby>からのせていき、重すぎたら1つ軽い分銅にかえる', '1gの軽い分銅から1枚ずつずっとのせていく', '適当に全部のせる', 'いちばん小さい分銅だけのせる'], answer: 0, exp: '重い分銅から試すことで、素早く正確に重さを量ることができます。' },
+            { id: 170, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんの分銅をつかむとき、なぜ素手ではなく<ruby>ピンセット<rt>ぴんせっと</rt></ruby>を使いますか。', choices: ['分銅が熱いから', '手の汗やあぶらがついて分銅がさびたり重さが変わったりするのを防ぐため', '分銅に毒があるから', 'かっこよく見せるため'], answer: 1, exp: '正確な重さを保つための基本ルールです。' },
+            { id: 171, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんでつり合ったかどうかを判断するとき、針が止まるまで待つ必要がありますか。', choices: ['10分間完全に止まるまで絶対に待つ', '針が端まで振り切れたらつり合い', '完全に止まらなくても、まん中の目もりを中心に<ruby>左右同じ幅<rt>さゆうおなじはば</rt></ruby>でふれていればつり合っている', '針は見なくてよい'], answer: 2, exp: '左右に同じ幅でゆれていれば、やがてまん中で止まるためつり合いと判断できます。' },
+            { id: 172, unit: 10, q: '左の皿に消しゴム、右の皿に「10g・5g・2g・1g」の分銅をのせたときつり合いました。この消しゴムの重さは何gですか。', choices: ['15g', '10g', '20g', '18g'], answer: 3, exp: '10 ＋ 5 ＋ 2 ＋ 1 ＝ 18g です。' },
+            { id: 173, unit: 10, q: '<ruby>上皿<rt>うわざら</rt></ruby>てんびんで食塩や砂糖などの薬品を量るとき、皿の上に必ずしくものは何ですか。', choices: ['<ruby>薬包紙<rt>やくほうし</rt></ruby>（左右両方の皿にしく）', 'ぬれたぞうきん', '氷', 'アルミホイルの丸めたもの'], answer: 0, exp: '皿がよごれたりさびたりするのを防ぎ、両皿の条件を同じにするため両方に薬包紙をしきます。' },
+            { id: 174, unit: 10, q: '食塩を「ちょうど15g」量りとりたいとき、上皿てんびんのどこに15gの分銅をのせますか。', choices: ['左の皿に食塩と分銅を一緒にのせる', '最初に右の皿に15gの分銅をのせ、左の皿の薬包紙に食塩を少しずつ入れてつり合わせる', '分銅は使わない', '薬包紙は使わない'], answer: 1, exp: '決まった重さを量りとるときは、先に分銅をのせてから少しずつ足していきます。' },
+            { id: 175, unit: 10, q: '水100gに食塩20gを入れてよくかきまぜ、完全にとかしました。できた食塩水の重さは何gですか。', choices: ['100g', '80g', '120g', '20g'], answer: 2, exp: 'とけて見えなくなっても重さは消えないため、「100g ＋ 20g ＝ 120g」になります。' },
+            { id: 176, unit: 10, q: '水100gに砂糖30gを入れて完全にとかしました。とける前ととけたあとでは、全体の重さはどうなりますか。', choices: ['とけると100gに減る', 'とけると160gに増える', '砂糖の分だけ消える', 'どちらも<ruby>130gで変わらない<rt>ひゃくさんじゅうぐらむでかわらない</rt></ruby>'], answer: 3, exp: '見えなくなっても物質そのものは水の中に存在するため、重さは保存されます。' },
+            { id: 177, unit: 10, q: 'ペットボトルに水を半分入れてはかったときと、その水を凍らせて氷にしてからはかったとき、重さはどうなりますか。', choices: ['<ruby>変<rt>か</rt></ruby>わらない', '氷にすると重くなる', '氷にすると軽くなる', '水蒸気になって消える'], answer: 0, exp: '水から氷になると体積はふえますが、重さは変わりません。' },
+            { id: 178, unit: 10, q: '同じ大きさの紙コップに、それぞれ「水」「砂」「綿（わた）」を同じ高さまで入れました。いちばん<ruby>重<rt>おも</rt></ruby>いのはどれですか。', choices: ['水', '<ruby>砂<rt>すな</rt></ruby>', '綿', 'どれも同じ'], answer: 1, exp: '同じ体積でくらべると、砂 ＞ 水 ＞ 綿 の順に重くなります。' },
+            { id: 179, unit: 10, q: '上皿てんびんで左の皿が下にさがり、右の皿が上に上がっているとき、重いのはどちらですか。', choices: ['右の皿', 'どちらも同じ', '<ruby>左の皿<rt>ひだりのさら</rt></ruby>', 'わからない'], answer: 2, exp: 'てんびんは重い方が下にさがり、軽い方が上に上がります。' },
+            { id: 180, unit: 10, q: '同じ重さの「100gの鉄」と「100gのわた」では、どちらが重いですか。', choices: ['100gの鉄の方が重い', '100gのわたの方が重い', '比べられない', '<ruby>どちらも同じ100g<rt>どちらもおなじひゃくぐらむ</rt></ruby>（体積はわたの方がずっと大きい）'], answer: 3, exp: '体積（かさ）は大きくちがいますが、重さはどちらも同じ100gです。' },
+            { id: 181, unit: 10, q: '「1円玉10枚」と「10円玉2枚」では、どちらの方が重いですか。', choices: ['<ruby>1円玉10枚<rt>いちえんだまじゅうまい</rt></ruby>（10g ＞ 約9g）', '10円玉2枚（約9g）', 'どちらもぴったり同じ', '10円玉2枚の方が20gで重い'], answer: 0, exp: '1円玉10枚は10g、10円玉2枚は約9gなので、1円玉10枚の方がわずかに重いです。' },
+            { id: 182, unit: 10, q: 'ビーカーに入った液体の重さだけを量りたいとき、正しい手順はどれですか。', choices: ['液体を入れたビーカーの重さをそのまま読む', '「液体を入れたビーカー全体の重さ」から「空のビーカーの重さ」をひく', '机に直接こぼして量る', '目で見て予想する'], answer: 1, exp: '入れ物（容器）の重さを差し引くことが大切です。' },
+            { id: 183, unit: 10, q: '粘土を舟の形にして水に浮かべると浮きますが、同じ粘土を丸い団子にして水に入れるとしずみます。このとき重さは変わりましたか。', choices: ['舟にすると軽くなった', '団子にすると10倍重くなった', '重さは<ruby>変<rt>か</rt></ruby>わっていない（形をかえて水を押しのける体積が大きくなったため浮いた）', '水が重くなった'], answer: 2, exp: '形を変えても重さそのものは同じです。' },
+            { id: 184, unit: 10, q: '重さの単位「1kg（キログラム）」は何g（グラム）ですか。', choices: ['100g', '10g', '10000g', '1000g'], answer: 3, exp: '「キロ（k）」は1000倍を表す言葉です（1kg＝1000g）。' },
+            { id: 185, unit: 10, q: '上皿てんびんを片づけるとき、皿や分銅はどうしておくのが正しいですか。', choices: ['皿を片方に重ねるかゴム輪をはめて、分銅はピンセットでケースの決まった場所にもどす', '分銅をバラバラに机に置く', '水で洗ってぬれたまましまう', '皿を逆さまにしておく'], answer: 0, exp: '分銅がそろっているか確認し、ていねいに片づけます。' },
+            { id: 186, unit: 10, q: 'ぼうのまん中を糸でつるした「てんびん」で、左の端から3目もりめに20gのおもりをつるしました。右の端から3目もりめには何gのおもりをつるすとつり合いますか。', choices: ['10g', '20g', '40g', '60g'], answer: 1, exp: '支点からのきょりが同じなら、同じ重さのおもりをつるすとつり合います。' },
+            { id: 187, unit: 10, q: 'シーソーで体重の重い大人と軽い子どもがつり合うには、大人はどこにすわればよいですか。', choices: ['まん中の支点からいちばん遠い端', '子どもの後ろ', 'まん中の支点に<ruby>近<rt>ちか</rt></ruby>いところ', 'どこでも同じ'], answer: 2, exp: '支点に近いほうに重いものがのると、バランスをとることができます。' },
+            { id: 188, unit: 10, q: '同じ体積の「水」と「サラダ油」を混ぜると、油が水の上に浮かびます。同じ体積でくらべて重いのはどちらですか。', choices: ['サラダ油', 'どちらも同じ', '混ざって消える', '<ruby>水<rt>みず</rt></ruby>（油のほうが軽いため上に浮かぶ）'], answer: 3, exp: '同じ体積でくらべると、水より軽い油は上に浮かびます。' },
+            { id: 189, unit: 10, q: '同じ体積の「水」と「食塩水」をくらべると、どちらが重いですか。', choices: ['<ruby>食塩水<rt>しょくえんすい</rt></ruby>（とけた食塩の重さの分だけ重い）', '水', 'どちらもまったく同じ', '食塩水の方が軽い'], answer: 0, exp: '食塩がとけた分だけ、同じ体積でも重くなります。' },
+            { id: 190, unit: 10, q: '空気をパンパンに入れた風船と、空気をぬいたしぼんだ風船を上皿てんびんにのせると、どちらが下がりますか。', choices: ['しぼんだ風船のほうが下がる', '<ruby>空気を入れた風船<rt>くうきをいれたふうせん</rt></ruby>のほうがわずかに下がる（空気の重さの分だけ重い）', 'まったく変わらない', '風船が飛んでいく'], answer: 1, exp: '空気にも重さがあることを確かめる実験です。' },
+            { id: 191, unit: 10, q: '台所にある「キッチンスケール（はかり）」で重さを量るとき、正しいはかり方はどれですか。', choices: ['斜めの机の上で量る', '上から勢いよく落としてのせる', '水平で平らな机の上に置き、針や数字が「0」になっているか確かめてから静かにのせる', '手で押さえながら量る'], answer: 2, exp: '水平な場所で「0」を確認してから量ることが大切です。' },
+            { id: 192, unit: 10, q: '上皿てんびんの調整ねじが左右両端についているとき、右の皿が下がっている場合はねじをどう回しますか。', choices: ['ねじをはずして捨てる', '皿の上に消しゴムを置く', '机を傾ける', '左のねじを左（外側）へ回す、または右のねじを内側へ回してバランスをとる'], answer: 3, exp: 'ねじを外側へ出すとその側が重くなり、内側へ入れるとその側が軽くなります。' },
+            { id: 193, unit: 10, q: 'プラスチックの定規を紙でこすって静電気をおこしたあと、はかりにのせても重さは変わりますか。', choices: ['ほとんど<ruby>変<rt>か</rt></ruby>わらない', '100g重くなる', '半分になる', '0gになる'], answer: 0, exp: '静電気を帯びても、物の重さは変わりません。' },
+            { id: 194, unit: 10, q: '同じ大きさ（体積）のサイコロを、鉄・銅・アルミニウム・プラスチックで作りました。軽い順番に並べるとどれになりますか。', choices: ['銅 → 鉄 → アルミニウム → プラスチック', 'プラスチック → アルミニウム → 鉄 → 銅', '鉄 → プラスチック → 銅 → アルミニウム', '全部同じ'], answer: 1, exp: '同じ体積あたり、プラスチック（約1g）＜アルミ（約2.7g）＜鉄（約7.9g）＜銅（約8.9g）の順です。' },
+            { id: 195, unit: 10, q: '同じ材質でできた長い木のぼうのまん中を糸でつるすと水平につり合います。このつり合う点を何といいますか。', choices: ['焦点', 'N極', '<ruby>重心<rt>じゅうしん</rt></ruby>（支点）', '水面'], answer: 2, exp: '物の重さの中心となる点（<ruby>重心<rt>じゅうしん</rt></ruby>）をささえると、どんな形の物でもつり合います。' },
+            { id: 196, unit: 10, q: '片方が太く、もう片方が細いバットのような木のぼうを糸でつるして水平につり合わせました。つり合った場所でぼうを2つに切ると、太い方と細い方ではどちらが重いですか。', choices: ['細い方', 'どちらもまったく同じ重さ', '切ると重さがなくなる', '<ruby>太い方<rt>ふといほう</rt></ruby>（支点からのきょりが短いため、重いものとつり合っている）'], answer: 3, exp: 'つり合っていても左右の重さが同じとは限らず、短い側にある太い方の方が重くなります。' },
+            { id: 197, unit: 10, q: '地球の上で体重が30kgの人が、重力が地球の6分の1である「月」へ行くと、月での体重（重さ）はどうなりますか。', choices: ['6分の1の約<ruby>5kg<rt>ごきろぐらむ</rt></ruby>になる（ただし体そのものの質量は変わらない）', '地球と同じ30kg', '6倍の180kg', '0kg'], answer: 0, exp: '「重さ」は星が引く力によって変わりますが、上皿てんびんは左右同じ影響を受けるため月でも地球と同じ分銅でつり合います。' },
+            { id: 198, unit: 10, q: '紙を折って紙飛行機を作りました。折る前の平らな1枚の紙と、折ったあとの紙飛行機では重さはどうなりますか。', choices: ['紙飛行機にすると軽くなる', '<ruby>変<rt>か</rt></ruby>わらない', '紙飛行機にすると2倍重くなる', '飛ぶと0gになる'], answer: 1, exp: '切ったり貼ったりしていなければ、折って形を変えても重さはまったく変わりません。' },
+            { id: 199, unit: 10, q: '氷を入れたコップの重さをはかり、しばらくして氷が全部とけて水になったあとでもう一度はかりました（ラップでふたをしてある場合）。重さはどうなりますか。', choices: ['とけると軽くなる', 'とけると重くなる', '<ruby>変<rt>か</rt></ruby>わらない', '半分になる'], answer: 2, exp: '状態が変わっても、外に逃げなければ重さは変わりません。' },
+            { id: 200, unit: 10, q: '「ものの重さ」の学習のまとめとして、正しい文はどれですか。', choices: ['ものは形を変えると重さも変わる', '同じ体積ならどんな物でもすべて同じ重さ', '目に見えない空気には一切重さがない', 'ものは形を変えたり分けたりしても重さは変わらず、同じ体積なら種類によって重さがちがう'], answer: 3, exp: '「形が変わっても重さは変わらない」「同じ体積でも種類によって重さが違う」の2つが大切なポイントです。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {}; // 単元別の出題数と正答数を記録
+
+        /**
+         * localStorage から間違えた問題IDの配列を取得
+         */
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        /**
+         * localStorage に間違えた問題IDの配列を保存
+         */
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        /**
+         * 間違えた問題の記録を追加・削除（正解したら削除、不正解なら重複なく追加）
+         */
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        /**
+         * 配列をフィッシャー・イェーツ法でランダムシャッフル（非破壊）
+         */
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        /**
+         * スタート画面・結果画面の復習ボタン表示を更新
+         */
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        /**
+         * 画面切り替えヘルパー
+         */
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        /**
+         * モード1：全範囲100問チャレンジ（第6回〜第10回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+         */
+        function startAll100Mode() {
+            let selected = [];
+            for (let unitNum = 6; unitNum <= 10; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        /**
+         * モード2：単元別40問モード
+         */
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        /**
+         * モード3：間違えた問題の復習モード
+         */
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        /**
+         * クイズ開始処理
+         */
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                6: { total: 0, correct: 0 },
+                7: { total: 0, correct: 0 },
+                8: { total: 0, correct: 0 },
+                9: { total: 0, correct: 0 },
+                10: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        /**
+         * 現在の問題を描画（選択肢も毎回ランダムシャッフル）
+         */
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            // 上部ステータスとプログレスバー更新
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            // 問題文表示
+            document.getElementById('question-text').innerHTML = item.q;
+
+            // 解説パネルを隠す
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            // 選択肢をシャッフル（idx === item.answer が正答）
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * 選択肢タップ時の正誤判定と解説表示
+         */
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            // 単元別集計を更新
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            // すべての選択肢ボタンを無効化し、正答・誤答の色を反映
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            // 判定バッジと解説を表示
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        /**
+         * 次の問題へ進む、または結果画面へ遷移
+         */
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        /**
+         * 結果画面の表示（総合スコア＋単元別正答数）
+         */
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            // 単元別正答数の表示を生成
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [6, 7, 8, 9, 10].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u, idx) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                const isLastOdd = (activeUnits.length % 2 === 1) && (idx === activeUnits.length - 1);
+                itemDiv.className = 'unit-stat-item r-sm' + (isLastOdd ? ' full-span' : '');
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        /**
+         * スタート画面へ戻る
+         */
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        // 初期表示時の復習件数反映
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>

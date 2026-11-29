@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小3 社会（下巻）第1回〜第5回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#bbf7d0 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #14532d;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（社会＝緑系統一） */
+        header {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            color: #14532d;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 10px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            position: relative;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            color: #14532d;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15.5px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #15803d;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(22, 163, 74, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #15803d;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #86efac;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #14532d;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+        }
+        .unit-btn.full-span {
+            grid-column: span 2;
+        }
+        .unit-count-tag {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #bbf7d0;
+            color: #16a34a;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #dcfce7;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #15803d;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #16a34a;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #dcfce7;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #16a34a;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #14532d;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #14532d;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #dcfce7;
+            border: 1.5px solid #86efac;
+            color: #15803d;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(20, 83, 45, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #15803d;
+            border-radius: 10px;
+            padding: 5px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 14px 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+        }
+        .result-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #15803d;
+        }
+        .score-box {
+            background-color: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .score-num {
+            font-size: 26px;
+            font-weight: 800;
+            color: #16a34a;
+        }
+        .score-msg {
+            font-size: 13px;
+            font-weight: 800;
+            color: #14532d;
+            margin-top: 4px;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（社会＝緑系 ＋ 下巻バッジ） -->
+    <header>
+        <a href="s3.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>3 <ruby>社会<rt>しゃかい</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>1〜5<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    📗 <ruby>小学<rt>しょうがく</rt></ruby>3<ruby>年生<rt>ねんせい</rt></ruby> <ruby>社会<rt>しゃかい</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>5<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>日本<rt>にほん</rt></ruby>の<ruby>地方<rt>ちほう</rt></ruby>と<ruby>都道府県<rt>とどうふけん</rt></ruby>マスター
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>200<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく100<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲100問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll100Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>100<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 まちがえた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>にチャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(1)">
+                    <span><ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby> <ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(2)">
+                    <span><ruby>第<rt>だい</rt></ruby>2<ruby>回<rt>かい</rt></ruby> <ruby>中国<rt>ちゅうごく</rt></ruby>・<ruby>四国<rt>しこく</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(3)">
+                    <span><ruby>第<rt>だい</rt></ruby>3<ruby>回<rt>かい</rt></ruby> <ruby>近畿<rt>きんき</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(4)">
+                    <span><ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby> <ruby>中部<rt>ちゅうぶ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn full-span r-sm" onclick="startUnitMode(5)">
+                    <span><ruby>第<rt>だい</rt></ruby>5<ruby>回<rt>かい</rt></ruby> <ruby>関東<rt>かんとう</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 100</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 100</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 まちがえた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小3 社会 下巻 第1回〜第5回）
+        const STORAGE_KEY = 's3shakai_2_1_5_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_NAMES = {
+            1: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby> <ruby>九州<rt>きゅうしゅう</rt></ruby>・<ruby>沖縄<rt>おきなわ</rt></ruby>',
+            2: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>2<ruby>回<rt>かい</rt></ruby> <ruby>中国<rt>ちゅうごく</rt></ruby>・<ruby>四国<rt>しこく</rt></ruby>',
+            3: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>3<ruby>回<rt>かい</rt></ruby> <ruby>近畿<rt>きんき</rt></ruby>',
+            4: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>4<ruby>回<rt>かい</rt></ruby> <ruby>中部<rt>ちゅうぶ</rt></ruby>',
+            5: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>5<ruby>回<rt>かい</rt></ruby> <ruby>関東<rt>かんとう</rt></ruby>'
+        };
+
+        /**
+         * 全200問データベース（各回40問 × 5回 ＝ 200問）
+         * id: 1〜40 (第1回:九州・沖縄), 41〜80 (第2回:中国・四国), 81〜120 (第3回:近畿), 121〜160 (第4回:中部), 161〜200 (第5回:関東)
+         * c: 選択肢配列のインデックス0が常に正答（出題時に4択をシャッフル）
+         */
+        const QUESTIONS_POOL = [
+            // ================= 第1回：九州・沖縄地方（id: 1〜40） =================
+            { id: 1, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>福岡市<rt>ふくおかし</rt></ruby>', '<ruby>北九州市<rt>きたきゅうしゅうし</rt></ruby>', '<ruby>久留米市<rt>くるめし</rt></ruby>', '<ruby>博多市<rt>はかたし</rt></ruby>'], e: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>福岡市<rt>ふくおかし</rt></ruby>です。' },
+            { id: 2, u: 1, q: '<ruby>佐賀県<rt>さがけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>佐賀市<rt>さがし</rt></ruby>', '<ruby>唐津市<rt>からつし</rt></ruby>', '<ruby>鳥栖市<rt>とすし</rt></ruby>', '<ruby>伊万里市<rt>いまりし</rt></ruby>'], e: '<ruby>佐賀県<rt>さがけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>佐賀市<rt>さがし</rt></ruby>です。' },
+            { id: 3, u: 1, q: '<ruby>長崎県<rt>ながさきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>長崎市<rt>ながさきし</rt></ruby>', '<ruby>佐世保市<rt>させぼし</rt></ruby>', '<ruby>諫早市<rt>いさはやし</rt></ruby>', '<ruby>島原市<rt>しまばらし</rt></ruby>'], e: '<ruby>長崎県<rt>ながさきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>長崎市<rt>ながさきし</rt></ruby>です。' },
+            { id: 4, u: 1, q: '<ruby>熊本県<rt>くまもとけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>熊本市<rt>くまもとし</rt></ruby>', '<ruby>八代市<rt>やつしろし</rt></ruby>', '<ruby>天草市<rt>あまくさし</rt></ruby>', '<ruby>阿蘇市<rt>あそし</rt></ruby>'], e: '<ruby>熊本県<rt>くまもとけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>熊本市<rt>くまもとし</rt></ruby>です。' },
+            { id: 5, u: 1, q: '<ruby>大分県<rt>おおいたけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>大分市<rt>おおいたし</rt></ruby>', '<ruby>別府市<rt>べっぷし</rt></ruby>', '<ruby>中津市<rt>なかつし</rt></ruby>', '<ruby>日田市<rt>ひたし</rt></ruby>'], e: '<ruby>大分県<rt>おおいたけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>大分市<rt>おおいたし</rt></ruby>です。' },
+            { id: 6, u: 1, q: '<ruby>宮崎県<rt>みやざきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>宮崎市<rt>みやざきし</rt></ruby>', '<ruby>都城市<rt>みやこのじょうし</rt></ruby>', '<ruby>延岡市<rt>のべおかし</rt></ruby>', '<ruby>日南市<rt>にちなんし</rt></ruby>'], e: '<ruby>宮崎県<rt>みやざきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>宮崎市<rt>みやざきし</rt></ruby>です。' },
+            { id: 7, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>鹿児島市<rt>かごしまし</rt></ruby>', '<ruby>霧島市<rt>きりしまし</rt></ruby>', '<ruby>鹿屋市<rt>かのやし</rt></ruby>', '<ruby>指宿市<rt>いぶすきし</rt></ruby>'], e: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>鹿児島市<rt>かごしまし</rt></ruby>です。' },
+            { id: 8, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>那覇市<rt>なはし</rt></ruby>', '<ruby>沖縄市<rt>おきなわし</rt></ruby>', '<ruby>石垣市<rt>いしがきし</rt></ruby>', '<ruby>名護市<rt>なごし</rt></ruby>'], e: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>那覇市<rt>なはし</rt></ruby>です。' },
+            { id: 9, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>と<ruby>佐賀県<rt>さがけん</rt></ruby>にまたがる、<ruby>九州<rt>きゅうしゅう</rt></ruby>でいちばん<ruby>広<rt>ひろ</rt></ruby>い<ruby>平野<rt>へいや</rt></ruby>は何ですか。', c: ['<ruby>筑紫平野<rt>つくしへいや</rt></ruby>', '<ruby>宮崎平野<rt>みやざきへいや</rt></ruby>', '<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>'], e: '<ruby>筑後川<rt>ちくごがわ</rt></ruby>の<ruby>下流<rt>かりゅう</rt></ruby>にひろがる<ruby>筑紫平野<rt>つくしへいや</rt></ruby>は<ruby>米<rt>こめ</rt></ruby>づくりがさかんです。' },
+            { id: 10, u: 1, q: '<ruby>筑紫平野<rt>つくしへいや</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れる、<ruby>九州<rt>きゅうしゅう</rt></ruby>でいちばん<ruby>長<rt>なが</rt></ruby>い<ruby>川<rt>かわ</rt></ruby>は何ですか。', c: ['<ruby>筑後川<rt>ちくごがわ</rt></ruby>', '<ruby>球磨川<rt>くまがわ</rt></ruby>', '<ruby>四万十川<rt>しまんとがわ</rt></ruby>', '<ruby>信濃川<rt>しなのがわ</rt></ruby>'], e: '<ruby>筑後川<rt>ちくごがわ</rt></ruby>は「<ruby>筑紫次郎<rt>ちくしじろう</rt></ruby>」とよばれ、<ruby>有明海<rt>ありあけかい</rt></ruby>にそそぎます。' },
+            { id: 11, u: 1, q: '<ruby>熊本県<rt>くまもとけん</rt></ruby>にある、<ruby>世界最大級<rt>せかいさいだいきゅう</rt></ruby>のカルデラ（くぼ地）をもつ<ruby>火山<rt>かざん</rt></ruby>は何ですか。', c: ['<ruby>阿蘇山<rt>あそさん</rt></ruby>', '<ruby>桜島<rt>さくらじま</rt></ruby>', '<ruby>雲仙普賢岳<rt>うんぜんふげんだけ</rt></ruby>', '<ruby>富士山<rt>ふじさん</rt></ruby>'], e: '<ruby>阿蘇山<rt>あそさん</rt></ruby>のカルデラの中では<ruby>町<rt>まち</rt></ruby>や<ruby>牧場<rt>ぼくじょう</rt></ruby>があり、<ruby>牛<rt>うし</rt></ruby>の<ruby>放牧<rt>ほうぼく</rt></ruby>がさかんです。' },
+            { id: 12, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>錦江湾<rt>きんこうわん</rt></ruby>（<ruby>鹿児島湾<rt>かごしまわん</rt></ruby>）にあり、今も<ruby>噴煙<rt>ふんえん</rt></ruby>をあげる<ruby>活火山<rt>かっかざん</rt></ruby>は何ですか。', c: ['<ruby>桜島<rt>さくらじま</rt></ruby>', '<ruby>阿蘇山<rt>あそさん</rt></ruby>', '<ruby>浅間山<rt>あさまやま</rt></ruby>', '<ruby>有珠山<rt>うすざん</rt></ruby>'], e: '<ruby>桜島<rt>さくらじま</rt></ruby>はもともと<ruby>島<rt>しま</rt></ruby>でしたが、<ruby>噴火<rt>ふんか</rt></ruby>の<ruby>溶岩<rt>ようがん</rt></ruby>で<ruby>大隅半島<rt>おおすみはんとう</rt></ruby>とつながりました。' },
+            { id: 13, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>や<ruby>宮崎県<rt>みやざきけん</rt></ruby>にひろがる、<ruby>火山灰<rt>かざんばい</rt></ruby>がつもってできた<ruby>台地<rt>だいち</rt></ruby>を何といいますか。', c: ['<ruby>シラス台地<rt>しらすだいち</rt></ruby>', '<ruby>牧之原台地<rt>まきのはらだいち</rt></ruby>', '<ruby>武蔵野台地<rt>むさしのだいち</rt></ruby>', '<ruby>下総台地<rt>しもうさだいち</rt></ruby>'], e: '<ruby>シラス台地<rt>しらすだいち</rt></ruby>は<ruby>水<rt>みず</rt></ruby>はけがよいため、さつまいもやお<ruby>茶<rt>ちゃ</rt></ruby>・<ruby>畜産<rt>ちくさん</rt></ruby>がさかんです。' },
+            { id: 14, u: 1, q: '<ruby>宮崎県<rt>みやざきけん</rt></ruby>の<ruby>宮崎平野<rt>みやざきへいや</rt></ruby>で、ビニールハウスをつかい<ruby>冬<rt>ふゆ</rt></ruby>や<ruby>春<rt>はる</rt></ruby>に<ruby>早<rt>はや</rt></ruby>く<ruby>野菜<rt>やさい</rt></ruby>を出荷する農業は何ですか。', c: ['<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>抑制栽培<rt>よくせいさいばい</rt></ruby>', '<ruby>輪作<rt>りんさく</rt></ruby>', '<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>'], e: '<ruby>温暖<rt>おんだん</rt></ruby>な気候をいかし、きゅうりやピーマンなどを冬から春に出荷する<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>がさかんです。' },
+            { id: 15, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>は、1<ruby>年中<rt>ねんじゅう</rt></ruby>あたたかく<ruby>雨<rt>あめ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>い何という<ruby>気候<rt>きこう</rt></ruby>ですか。', c: ['<ruby>亜熱帯<rt>あねったい</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>', '<ruby>亜寒帯<rt>あかんたい</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>', '<ruby>内陸性<rt>ないりくせい</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>', '<ruby>日本海側<rt>にほんかいがわ</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>'], e: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>は<ruby>黒潮<rt>くろしお</rt></ruby>のえいきょうもあり、<ruby>冬<rt>ふゆ</rt></ruby>でも20<ruby>度<rt>ど</rt></ruby>ちかくある<ruby>亜熱帯<rt>あねったい</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>です。' },
+            { id: 16, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>や<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の南の島々でさかんに栽培される、<ruby>砂糖<rt>さとう</rt></ruby>の原料になる植物は何ですか。', c: ['さとうきび', 'てんさい', 'りんご', 'そば'], e: 'さとうきびの生産量は<ruby>沖縄県<rt>おきなわけん</rt></ruby>が<ruby>全国<rt>ぜんこく</rt></ruby>1<ruby>位<rt>い</rt></ruby>、<ruby>鹿児島県<rt>かごしまけん</rt></ruby>が2<ruby>位<rt>い</rt></ruby>です。' },
+            { id: 17, u: 1, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>の<ruby>生産量<rt>せいさんりょう</rt></ruby>が<ruby>全国<rt>ぜんこく</rt></ruby>1<ruby>位<rt>い</rt></ruby>の農産物の組み合わせはどれですか。', c: ['さつまいも（<ruby>鹿児島<rt>かごしま</rt></ruby>）・トマト（<ruby>熊本<rt>くまもと</rt></ruby>）・しいたけ（<ruby>大分<rt>おおいた</rt></ruby>）', 'りんご・さくらんぼ・ラフランス', 'レタス・はくさい・キャベツ', 'じゃがいも・たまねぎ・てんさい'], e: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>のさつまいも、<ruby>熊本県<rt>くまもとけん</rt></ruby>のトマト、<ruby>大分県<rt>おおいたけん</rt></ruby>の乾しいたけは<ruby>日本一<rt>にほんいち</rt></ruby>です。' },
+            { id: 18, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>と<ruby>宮崎県<rt>みやざきけん</rt></ruby>でとてもさかんな産業は何ですか。', c: ['<ruby>畜産業<rt>ちくさんぎょう</rt></ruby>（ブタ・<ruby>肉用牛<rt>にくようぎゅう</rt></ruby>・ブロイラーの飼育）', '<ruby>石油化学工業<rt>せきゆかがくこうぎょう</rt></ruby>', '<ruby>時計工業<rt>とけいこうぎょう</rt></ruby>', '<ruby>毛織物工業<rt>けおりものこうぎょう</rt></ruby>'], e: '<ruby>シラス台地<rt>しらすだいち</rt></ruby>の広い土地をいかし、ブタや肉用牛、にわとりの飼育が<ruby>全国<rt>ぜんこく</rt></ruby>トップクラスです。' },
+            { id: 19, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>北九州市<rt>きたきゅうしゅうし</rt></ruby>を中心にひろがる、1901<ruby>年<rt>ねん</rt></ruby>の<ruby>八幡製鉄所<rt>やはたせいてつしょ</rt></ruby>から発展した工業地帯は何ですか。', c: ['<ruby>北九州工業地帯<rt>きたきゅうしゅうこうぎょうちたい</rt></ruby>', '<ruby>京浜工業地帯<rt>けいひんこうぎょうちたい</rt></ruby>', '<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>', '<ruby>中京工業地帯<rt>ちゅうきょうこうぎょうちたい</rt></ruby>'], e: '近くの<ruby>筑豊炭田<rt>ちくほうたんでん</rt></ruby>の石炭を利用して<ruby>鉄鋼業<rt>てっこうぎょう</rt></ruby>が発展し、今は環境技術（エコタウン）でも有名です。' },
+            { id: 20, u: 1, q: '<ruby>九州<rt>きゅうしゅう</rt></ruby>には半導体の工場が多く集まっていることから、何というニックネームでよばれますか。', c: ['<ruby>シリコンアイランド<rt>しりこんあいらんど</rt></ruby>', '<ruby>東洋のスイス<rt>とうようのすいす</rt></ruby>', '<ruby>天下の台所<rt>てんかのだいどころ</rt></ruby>', '<ruby>日本の屋根<rt>にほんのやね</rt></ruby>'], e: '半導体の材料であるシリコンと島（アイランド）をあわせて<ruby>シリコンアイランド<rt>しりこんあいらんど</rt></ruby>とよばれます。' },
+            { id: 21, u: 1, q: '<ruby>佐賀県<rt>さがけん</rt></ruby>の<ruby>有田町<rt>ありたちょう</rt></ruby>や<ruby>伊万里市<rt>いまりし</rt></ruby>でつくられる、日本で最初に磁器がつくられた焼き物は何ですか。', c: ['<ruby>有田焼<rt>ありたやき</rt></ruby>（<ruby>伊万里焼<rt>いまりやき</rt></ruby>）', '<ruby>瀬戸焼<rt>せとやき</rt></ruby>', '<ruby>備前焼<rt>びぜんやき</rt></ruby>', '<ruby>九谷焼<rt>くたにやき</rt></ruby>'], e: '<ruby>伊万里港<rt>いまりこう</rt></ruby>から<ruby>ヨーロッパ<rt>よーろっぱ</rt></ruby>へも輸出された美しい磁器です。' },
+            { id: 22, u: 1, q: '<ruby>佐賀県<rt>さがけん</rt></ruby>と<ruby>福岡県<rt>ふくおかけん</rt></ruby>などに面し、<ruby>干満<rt>かんまん</rt></ruby>の差が日本一大きく「<ruby>のり<rt>のり</rt></ruby>」の養殖がさかんな海はどこですか。', c: ['<ruby>有明海<rt>ありあけかい</rt></ruby>', '<ruby>東京湾<rt>とうきょうわん</rt></ruby>', '<ruby>駿河湾<rt>するがわん</rt></ruby>', '<ruby>富山湾<rt>とやまわん</rt></ruby>'], e: '<ruby>有明海<rt>ありあけかい</rt></ruby>は潮が引くと広大な<ruby>干潟<rt>ひがた</rt></ruby>があらわれ、ムツゴロウなどの生き物もすんでいます。' },
+            { id: 23, u: 1, q: '<ruby>長崎県<rt>ながさきけん</rt></ruby>は、日本でもっとも何が多い県ですか。', c: ['<ruby>島<rt>しま</rt></ruby>の数（<ruby>対馬<rt>つしま</rt></ruby>・<ruby>壱岐<rt>いき</rt></ruby>・<ruby>五島列島<rt>ごとうれっとう</rt></ruby>など）', '山の高さ', '川の長さ', '人口'], e: '<ruby>長崎県<rt>ながさきけん</rt></ruby>は日本でいちばん島が多く、入り組んだ<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>がつづいています。' },
+            { id: 24, u: 1, q: '<ruby>江戸時代<rt>えどじだい</rt></ruby>に鎖国をしていた日本が、外国との貿易の窓口として<ruby>長崎<rt>ながさき</rt></ruby>につくった人工島は何ですか。', c: ['<ruby>出島<rt>でじま</rt></ruby>', '<ruby>淡路島<rt>あわじしま</rt></ruby>', '<ruby>江の島<rt>えのしま</rt></ruby>', '<ruby>沖島<rt>おきしま</rt></ruby>'], e: '<ruby>長崎市<rt>ながさきし</rt></ruby>の<ruby>出島<rt>でじま</rt></ruby>を通じて、オランダや中国と貿易をしていました。' },
+            { id: 25, u: 1, q: '<ruby>大分県<rt>おおいたけん</rt></ruby>の<ruby>別府市<rt>べっぷし</rt></ruby>や<ruby>由布市<rt>ゆふし</rt></ruby>（<ruby>湯布院<rt>ゆふいん</rt></ruby>）で、日本一をほこるものは何ですか。', c: ['<ruby>温泉<rt>おんせん</rt></ruby>の<ruby>湧出量<rt>ゆうしゅつりょう</rt></ruby>と源泉の数', 'りんごの収穫量', 'スキー場の数', '雪の積もる深さ'], e: '<ruby>大分県<rt>おおいたけん</rt></ruby>は「おんせん県」とよばれるほど<ruby>温泉<rt>おんせん</rt></ruby>が豊富です。' },
+            { id: 26, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>にある、<ruby>樹齢<rt>じゅれい</rt></ruby>数千年の<ruby>縄文杉<rt>じょうもんすぎ</rt></ruby>などで知られる<ruby>世界自然遺産<rt>せかいしぜんいさん</rt></ruby>の島はどこですか。', c: ['<ruby>屋久島<rt>やくしま</rt></ruby>', '<ruby>種子島<rt>たねがしま</rt></ruby>', '<ruby>奄美大島<rt>あまみおおしま</rt></ruby>', '<ruby>佐渡島<rt>さどがしま</rt></ruby>'], e: '「ひと月に35日雨が降る」といわれるほど雨が多く、豊かな森が育つ<ruby>屋久島<rt>やくしま</rt></ruby>です。' },
+            { id: 27, u: 1, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>種子島<rt>たねがしま</rt></ruby>にある、日本の宇宙開発の重要な施設は何ですか。', c: ['<ruby>種子島宇宙センター<rt>たねがしまうちゅうせんたー</rt></ruby>（ロケット発射場）', '原子力発電所', '国際空港', '新幹線基地'], e: '日本の大型ロケットの打ち上げがおこなわれる<ruby>宇宙センター<rt>うちゅうせんたー</rt></ruby>があります。' },
+            { id: 28, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>の<ruby>那覇市<rt>なはし</rt></ruby>にある、かつての<ruby>琉球王国<rt>りゅうきゅうおうこく</rt></ruby>の王宮であった世界遺産は何ですか。', c: ['<ruby>首里城<rt>しゅりじょう</rt></ruby>', '<ruby>姫路城<rt>ひめじじょう</rt></ruby>', '<ruby>熊本城<rt>くまもとじょう</rt></ruby>', '<ruby>名古屋城<rt>なごやじょう</rt></ruby>'], e: '<ruby>琉球王国<rt>りゅうきゅうおうこく</rt></ruby>の政治と文化の中心だった<ruby>首里城<rt>しゅりじょう</rt></ruby>は、現在も復元工事がすすめられています。' },
+            { id: 29, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>の<ruby>海<rt>うみ</rt></ruby>にひろがる、たくさんの魚たちのすみかになっている地形は何ですか。', c: ['<ruby>サンゴ礁<rt>さんごしょう</rt></ruby>', '<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>', '<ruby>砂丘<rt>さきゅう</rt></ruby>', '<ruby>氷河<rt>ひょうが</rt></ruby>'], e: 'あたたかく透明度の高い<ruby>沖縄<rt>おきなわ</rt></ruby>の海には美しい<ruby>サンゴ礁<rt>さんごしょう</rt></ruby>がひろがっています。' },
+            { id: 30, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>や<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>奄美大島<rt>あまみおおしま</rt></ruby>などで、台風や強い日差しから家をまもる工夫はどれですか。', c: ['<ruby>サンゴ<rt>さんご</rt></ruby>の<ruby>石垣<rt>いしがき</rt></ruby>やフクギの屋敷林で家を囲み、<ruby>赤瓦<rt>あかがわら</rt></ruby>をしっくいで固める', '屋根を急な三角形にして雪を落とす', '地面から3メートル高い床にする', 'すべての窓をなくす'], e: '台風の強風や塩害から家を守るための先人の知恵です。' },
+            { id: 31, u: 1, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>の<ruby>日本最西端<rt>にほんさいせいたん</rt></ruby>の島は、<ruby>沖縄県<rt>おきなわけん</rt></ruby>のどの島ですか。', c: ['<ruby>与那国島<rt>よなぐにじま</rt></ruby>', '<ruby>石垣島<rt>いしがきじま</rt></ruby>', '<ruby>宮古島<rt>みやこじま</rt></ruby>', '<ruby>久米島<rt>くめじま</rt></ruby>'], e: '台湾のすぐ近くにある<ruby>与那国島<rt>よなぐにじま</rt></ruby>が日本最西端です。' },
+            { id: 32, u: 1, q: '<ruby>熊本県<rt>くまもとけん</rt></ruby>の<ruby>八代平野<rt>やつしろへいや</rt></ruby>で生産が<ruby>日本一<rt>にほんいち</rt></ruby>（全国の約9割）の、たたみの材料になる植物は何ですか。', c: ['いぐさ', 'さとうきび', 'てんさい', 'いね'], e: '<ruby>八代市<rt>やつしろし</rt></ruby>周辺ではたたみ表につかう「いぐさ」の栽培が日本一です。' },
+            { id: 33, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>八女市<rt>やめし</rt></ruby>周辺や<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>知覧<rt>ちらん</rt></ruby>などで生産がさかんな農産物は何ですか。', c: ['<ruby>茶<rt>ちゃ</rt></ruby>（<ruby>八女茶<rt>やめちゃ</rt></ruby>・<ruby>知覧茶<rt>ちらんちゃ</rt></ruby>）', 'りんご', 'さくらんぼ', 'メロン'], e: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>は<ruby>静岡県<rt>しずおかけん</rt></ruby>とならぶ全国トップクラスのお茶の産地です。' },
+            { id: 34, u: 1, q: '<ruby>長崎県<rt>ながさきけん</rt></ruby>の<ruby>佐世保市<rt>させぼし</rt></ruby>や<ruby>長崎市<rt>ながさきし</rt></ruby>で、江戸時代からさかんな工業は何ですか。', c: ['<ruby>造船業<rt>ぞうせんぎょう</rt></ruby>（大きな船をつくる工業）', '自動車工業', '精密機械工業', '毛織物工業'], e: '天然の良港に恵まれた<ruby>長崎<rt>ながさき</rt></ruby>・<ruby>佐世保<rt>させぼ</rt></ruby>は大きな船をつくる<ruby>造船業<rt>ぞうせんぎょう</rt></ruby>がさかんです。' },
+            { id: 35, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>博多織<rt>はかたおり</rt></ruby>や<ruby>久留米絣<rt>くるめがすり</rt></ruby>はどのような<ruby>伝統工芸品<rt>でんとうこうげいひん</rt></ruby>ですか。', c: ['<ruby>織物<rt>おりもの</rt></ruby>', '<ruby>焼き物<rt>やきもの</rt></ruby>', '<ruby>漆器<rt>しっき</rt></ruby>', '<ruby>刃物<rt>はもの</rt></ruby>'], e: '<ruby>博多織<rt>はかたおり</rt></ruby>や<ruby>久留米絣<rt>くるめがすり</rt></ruby>は<ruby>福岡県<rt>ふくおかけん</rt></ruby>を代表する伝統の織物です。' },
+            { id: 36, u: 1, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>で伝統的につくられる、あざやかな色で模様をそめた染物は何ですか。', c: ['<ruby>琉球紅型<rt>りゅうきゅうびんがた</rt></ruby>', '<ruby>京友禅<rt>きょうゆうぜん</rt></ruby>', '<ruby>加賀友禅<rt>かがゆうぜん</rt></ruby>', '<ruby>江戸切子<rt>えどきりこ</rt></ruby>'], e: '南国らしい色鮮やかな<ruby>琉球紅型<rt>りゅうきゅうびんがた</rt></ruby>や<ruby>壺屋焼<rt>つぼややき</rt></ruby>が有名です。' },
+            { id: 37, u: 1, q: '<ruby>熊本県<rt>くまもとけん</rt></ruby>の<ruby>水俣市<rt>みなまたし</rt></ruby>で1950〜60<ruby>年代<rt>ねんだい</rt></ruby>におきた、工場排水による<ruby>公害病<rt>こうがいびょう</rt></ruby>は何ですか。', c: ['<ruby>水俣病<rt>みなまたびょう</rt></ruby>', '<ruby>四日市ぜんそく<rt>よっかいちぜんそく</rt></ruby>', '<ruby>イタイイタイ病<rt>いたいいたいびょう</rt></ruby>', '<ruby>足尾鉱毒事件<rt>あしおこうどくじけん</rt></ruby>'], e: '水銀をふくむ排水が海に流されたことでおきた公害で、今は環境モデル都市として再生しています。' },
+            { id: 38, u: 1, q: '<ruby>福岡県<rt>ふくおかけん</rt></ruby>の<ruby>北九州市<rt>きたきゅうしゅうし</rt></ruby>と<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>下関市<rt>しものせきし</rt></ruby>をへだてる海峡は何ですか。', c: ['<ruby>関門海峡<rt>かんもんかいきょう</rt></ruby>', '<ruby>明石海峡<rt>あかしかいきょう</rt></ruby>', '<ruby>津軽海峡<rt>つがるかいきょう</rt></ruby>', '<ruby>鳴門海峡<rt>なるとかいきょう</rt></ruby>'], e: '<ruby>本州<rt>ほんしゅう</rt></ruby>と<ruby>九州<rt>きゅうしゅう</rt></ruby>は<ruby>関門橋<rt>かんもんきょう</rt></ruby>や海底トンネルでつながっています。' },
+            { id: 39, u: 1, q: '<ruby>宮崎県<rt>みやざきけん</rt></ruby>の<ruby>日南海岸<rt>にちなんかいがん</rt></ruby>や<ruby>沖縄県<rt>おきなわけん</rt></ruby>などで栽培がさかんな南国の果物はどれですか。', c: ['マンゴー・パイナップル', 'りんご・さくらんぼ', 'ぶどう・もも', 'なし・かき'], e: 'あたたかい気候をいかしてマンゴーやパイナップルがつくられています。' },
+            { id: 40, u: 1, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>と<ruby>沖縄県<rt>おきなわけん</rt></ruby>をあわせると、全部でいくつの県がありますか。', c: ['8<ruby>県<rt>けん</rt></ruby>', '6<ruby>県<rt>けん</rt></ruby>', '7<ruby>県<rt>けん</rt></ruby>', '9<ruby>県<rt>けん</rt></ruby>'], e: '<ruby>福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄<rt>ふくおか・さが・ながさき・くまもと・おおいた・みやざき・かごしま・おきなわ</rt></ruby>の8県です。' },
+
+            // ================= 第2回：中国・四国地方（id: 41〜80） =================
+            { id: 41, u: 2, q: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>鳥取市<rt>とっとりし</rt></ruby>', '<ruby>米子市<rt>よなごし</rt></ruby>', '<ruby>倉吉市<rt>くらよしし</rt></ruby>', '<ruby>境港市<rt>さかいみなとし</rt></ruby>'], e: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>鳥取市<rt>とっとりし</rt></ruby>です。' },
+            { id: 42, u: 2, q: '<ruby>島根県<rt>しまねけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>松江市<rt>まつえし</rt></ruby>', '<ruby>出雲市<rt>いずもし</rt></ruby>', '<ruby>浜田市<rt>はまだし</rt></ruby>', '<ruby>益田市<rt>ますだし</rt></ruby>'], e: '<ruby>宍道湖<rt>しんじこ</rt></ruby>のほとりにある<ruby>松江市<rt>まつえし</rt></ruby>が<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>です。' },
+            { id: 43, u: 2, q: '<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>岡山市<rt>おかやまし</rt></ruby>', '<ruby>倉敷市<rt>くらしきし</rt></ruby>', '<ruby>津山市<rt>つやまし</rt></ruby>', '<ruby>玉野市<rt>たまのし</rt></ruby>'], e: '<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>岡山市<rt>おかやまし</rt></ruby>です。' },
+            { id: 44, u: 2, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>広島市<rt>ひろしまし</rt></ruby>', '<ruby>福山市<rt>ふくやまし</rt></ruby>', '<ruby>呉市<rt>くれし</rt></ruby>', '<ruby>尾道市<rt>おのみちし</rt></ruby>'], e: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>広島市<rt>ひろしまし</rt></ruby>です。' },
+            { id: 45, u: 2, q: '<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>山口市<rt>やまぐちし</rt></ruby>', '<ruby>下関市<rt>しものせきし</rt></ruby>', '<ruby>宇部市<rt>うべし</rt></ruby>', '<ruby>岩国市<rt>いわくにし</rt></ruby>'], e: '<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>山口市<rt>やまぐちし</rt></ruby>です。' },
+            { id: 46, u: 2, q: '<ruby>徳島県<rt>とくしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>徳島市<rt>とくしまし</rt></ruby>', '<ruby>鳴門市<rt>なるとし</rt></ruby>', '<ruby>阿南市<rt>あなんし</rt></ruby>', '<ruby>吉野川市<rt>よしのがわし</rt></ruby>'], e: '<ruby>徳島県<rt>とくしまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>徳島市<rt>とくしまし</rt></ruby>です。' },
+            { id: 47, u: 2, q: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>高松市<rt>たかまつし</rt></ruby>', '<ruby>丸亀市<rt>まるがめし</rt></ruby>', '<ruby>坂出市<rt>さかいでし</rt></ruby>', '<ruby>観音寺市<rt>かんおんじし</rt></ruby>'], e: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>高松市<rt>たかまつし</rt></ruby>です。' },
+            { id: 48, u: 2, q: '<ruby>愛媛県<rt>えひめけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>松山市<rt>まつやまし</rt></ruby>', '<ruby>今治市<rt>いまばりし</rt></ruby>', '<ruby>新居浜市<rt>にいはまし</rt></ruby>', '<ruby>宇和島市<rt>うわじまし</rt></ruby>'], e: '<ruby>愛媛県<rt>えひめけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>松山市<rt>まつやまし</rt></ruby>です。' },
+            { id: 49, u: 2, q: '<ruby>高知県<rt>こうちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>高知市<rt>こうちし</rt></ruby>', '<ruby>南国市<rt>なんこくし</rt></ruby>', '<ruby>四万十市<rt>しまんとし</rt></ruby>', '<ruby>室戸市<rt>むろとし</rt></ruby>'], e: '<ruby>高知県<rt>こうちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>高知市<rt>こうちし</rt></ruby>です。' },
+            { id: 50, u: 2, q: '<ruby>中国地方<rt>ちゅうごくちほう</rt></ruby>の<ruby>日本海側<rt>にほんかいがわ</rt></ruby>（<ruby>鳥取<rt>とっとり</rt></ruby>・<ruby>島根<rt>しまね</rt></ruby>など）は<ruby>山陰<rt>さんいん</rt></ruby>、では<ruby>瀬戸内海側<rt>せとないかいがわ</rt></ruby>（<ruby>岡山<rt>おかやま</rt></ruby>・<ruby>広島<rt>ひろしま</rt></ruby>・<ruby>山口<rt>やまぐち</rt></ruby>）は何とよばれますか。', c: ['<ruby>山陽<rt>さんよう</rt></ruby>', '<ruby>北陸<rt>ほくりく</rt></ruby>', '<ruby>東海<rt>とうかい</rt></ruby>', '<ruby>南紀<rt>なんき</rt></ruby>'], e: '<ruby>中国山地<rt>ちゅうごくさんち</rt></ruby>を境に、<ruby>北<rt>きた</rt></ruby>が<ruby>山陰<rt>さんいん</rt></ruby>、<ruby>南<rt>みなみ</rt></ruby>が<ruby>山陽<rt>さんよう</rt></ruby>とよばれます。' },
+            { id: 51, u: 2, q: '<ruby>瀬戸内海<rt>せとないかい</rt></ruby>沿岸の<ruby>気候<rt>きこう</rt></ruby>（<ruby>瀬戸内の気候<rt>せとうちのきこう</rt></ruby>）の<ruby>特徴<rt>とくちょう</rt></ruby>はどれですか。', c: ['1<ruby>年<rt>ねん</rt></ruby>をとおして<ruby>晴<rt>は</rt></ruby>れの日が多く、<ruby>雨<rt>あめ</rt></ruby>がすくない', '冬に毎日大雪がつもる', '1年中いつも雨がふっている', '夏でも氷がはる'], e: '<ruby>中国山地<rt>ちゅうごくさんち</rt></ruby>と<ruby>四国山地<rt>しこくさんち</rt></ruby>に季節風がさえぎられるため、雨が少ない気候です。' },
+            { id: 52, u: 2, q: '<ruby>香川県<rt>かがわけん</rt></ruby>に「ため池」がとても多くつくられている<ruby>理由<rt>りゆう</rt></ruby>は何ですか。', c: ['<ruby>雨<rt>あめ</rt></ruby>がすくなく、大きな川もすくないため、水をたくわえる必要があったから', '魚をたくさん飼うため', 'スケート場にするため', '雪をためるため'], e: '<ruby>満濃池<rt>まんのういけ</rt></ruby>など約1万4000ものため池や、<ruby>吉野川<rt>よしのがわ</rt></ruby>から水をひく<ruby>香川用水<rt>かがわようすい</rt></ruby>が農業をささえています。' },
+            { id: 53, u: 2, q: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>の<ruby>日本海側<rt>にほんかいがわ</rt></ruby>にある、風と波によってできた広大な砂の丘は何ですか。', c: ['<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>', '<ruby>九十九里浜<rt>くじゅうくりはま</rt></ruby>', '<ruby>天橋立<rt>あまのはしだて</rt></ruby>', '<ruby>白良浜<rt>しららはま</rt></ruby>'], e: '<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>の周辺では砂地をいかした「らっきょう」や「二十世紀なし」の栽培がさかんです。' },
+            { id: 54, u: 2, q: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>の<ruby>人口<rt>じんこう</rt></ruby>は<ruby>全国<rt>ぜんこく</rt></ruby>47<ruby>都道府県<rt>とどうふけん</rt></ruby>のなかでどのくらいですか。', c: ['<ruby>全国<rt>ぜんこく</rt></ruby>でいちばんすくない（47<ruby>位<rt>い</rt></ruby>）', '全国でいちばん多い（1位）', '全国で10位', '東京都と同じ'], e: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>は人口が全国最少（約54万人）です。' },
+            { id: 55, u: 2, q: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>は<ruby>全国<rt>ぜんこく</rt></ruby>47<ruby>都道府県<rt>とどうふけん</rt></ruby>のなかでどのくらいですか。', c: ['<ruby>全国<rt>ぜんこく</rt></ruby>でいちばんせまい（47<ruby>位<rt>い</rt></ruby>）', '全国でいちばんひろい（1位）', '全国で2番目にひろい', '北海道と同じ'], e: '<ruby>香川県<rt>かがわけん</rt></ruby>は日本でいちばん面積がせまい県です。' },
+            { id: 56, u: 2, q: '<ruby>島根県<rt>しまねけん</rt></ruby>の<ruby>出雲市<rt>いずもし</rt></ruby>にある、<ruby>縁結<rt>えんむす</rt></ruby>びの神様として有名なしめ縄の大きな神社は何ですか。', c: ['<ruby>出雲大社<rt>いずもたいしゃ</rt></ruby>', '<ruby>伊勢神宮<rt>いせじんぐう</rt></ruby>', '<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>', '<ruby>金刀比羅宮<rt>ことひらぐう</rt></ruby>'], e: '旧暦の10月には全国の神様が集まることから<ruby>出雲<rt>いずも</rt></ruby>では「<ruby>神在月<rt>かみありづき</rt></ruby>」とよばれます。' },
+            { id: 57, u: 2, q: '<ruby>島根県<rt>しまねけん</rt></ruby>の<ruby>大田市<rt>おおだし</rt></ruby>にある、戦国時代から江戸時代にかけて世界の銀の約3分の1を産出した世界遺産は何ですか。', c: ['<ruby>石見銀山<rt>いわみぎんざん</rt></ruby>', '<ruby>佐渡金山<rt>さどきんざん</rt></ruby>', '<ruby>足尾銅山<rt>あしおどうざん</rt></ruby>', '<ruby>別子銅山<rt>べっしどうざん</rt></ruby>'], e: '自然環境と調和した鉱山遺跡として<ruby>世界文化遺産<rt>せかいぶんかいさん</rt></ruby>に登録されています。' },
+            { id: 58, u: 2, q: '<ruby>岡山県<rt>おかやまけん</rt></ruby>で生産がさかんな、あまくておいしい2つの<ruby>果物<rt>くだもの</rt></ruby>は何ですか。', c: ['<ruby>白桃<rt>はくとう</rt></ruby>（もも）・マスカット（ぶどう）', 'りんご・さくらんぼ', 'パイナップル・マンゴー', 'みかん・うめ'], e: '晴れの国おかやまの温暖な気候をいかし、<ruby>白桃<rt>はくとう</rt></ruby>やマスカットの栽培がさかんです。' },
+            { id: 59, u: 2, q: '<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>倉敷市<rt>くらしきし</rt></ruby>（<ruby>児島<rt>こじま</rt></ruby>）で生産が<ruby>日本一<rt>にほんいち</rt></ruby>の衣類は何ですか。', c: ['ジーンズ・学生服', '靴下', '足袋', 'スキーウェア'], e: '国産ジーンズ発祥の地として有名な<ruby>倉敷市児島<rt>くらしきしこじま</rt></ruby>には、白壁の町並みの美観地区もあります。' },
+            { id: 60, u: 2, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>廿日市市<rt>はつかいちし</rt></ruby>にある、<ruby>海<rt>うみ</rt></ruby>の中に立つ赤い<ruby>大鳥居<rt>おおとりい</rt></ruby>で有名な世界遺産は何ですか。', c: ['<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>（<ruby>宮島<rt>みやじま</rt></ruby>）', '<ruby>出雲大社<rt>いずもたいしゃ</rt></ruby>', '<ruby>東大寺<rt>とうだいじ</rt></ruby>', '<ruby>日光東照宮<rt>にっこうとうしょうぐう</rt></ruby>'], e: '<ruby>宮島<rt>みやじま</rt></ruby>（<ruby>厳島<rt>いつくしま</rt></ruby>）は<ruby>日本三景<rt>にほんさんけい</rt></ruby>のひとつで、世界文化遺産でもあります。' },
+            { id: 61, u: 2, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>が<ruby>生産量<rt>せいさんりょう</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>1<ruby>位<rt>い</rt></ruby>をほこる、おだやかな<ruby>瀬戸内海<rt>せとないかい</rt></ruby>で養殖される海産物は何ですか。', c: ['カキ（<ruby>牡蠣<rt>かき</rt></ruby>）・レモン（果物）', 'サケ・コンブ', 'ホタテ・ウニ', 'ハタハタ'], e: '<ruby>広島県<rt>ひろしまけん</rt></ruby>はカキの養殖量とレモンの生産量が<ruby>日本一<rt>にほんいち</rt></ruby>です。' },
+            { id: 62, u: 2, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>広島市<rt>ひろしまし</rt></ruby>や<ruby>府中町<rt>ふちゅうちょう</rt></ruby>でとてもさかんな工業は何ですか。', c: ['<ruby>自動車工業<rt>じどうしゃこうぎょう</rt></ruby>・<ruby>造船業<rt>ぞうせんぎょう</rt></ruby>', '時計工業', '毛織物工業', '製紙業'], e: '大手の自動車メーカーの本社・工場があり、<ruby>瀬戸内工業地域<rt>せとうちこうぎょうちいき</rt></ruby>の中心となっています。' },
+            { id: 63, u: 2, q: '<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>美祢市<rt>みねし</rt></ruby>にある、石灰岩の台地「<ruby>秋吉台<rt>あきよしだい</rt></ruby>」の地下にある日本最大級の鍾乳洞は何ですか。', c: ['<ruby>秋芳洞<rt>あきよしどう</rt></ruby>', '<ruby>大谷資料館<rt>おおやしりょうかん</rt></ruby>', '<ruby>青の洞窟<rt>あおのどうくつ</rt></ruby>', '<ruby>鳴沢氷穴<rt>なるさわひょうけつ</rt></ruby>'], e: 'カルスト台地である<ruby>秋吉台<rt>あきよしだい</rt></ruby>と、その地下の<ruby>秋芳洞<rt>あきよしどう</rt></ruby>が有名です。' },
+            { id: 64, u: 2, q: '<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>下関市<rt>しものせきし</rt></ruby>で水揚げ・加工が<ruby>日本一<rt>にほんいち</rt></ruby>の高級魚は何ですか。', c: ['フグ（<ruby>下関<rt>しものせき</rt></ruby>では「ふく」とよぶ）', 'サンマ', 'サケ', 'ワカサギ'], e: '<ruby>下関市<rt>しものせきし</rt></ruby>の南風泊市場はフグの取扱量が日本一です。' },
+            { id: 65, u: 2, q: '<ruby>本州<rt>ほんしゅう</rt></ruby>と<ruby>四国<rt>しこく</rt></ruby>をむすぶ3つのルートの橋（<ruby>本州四国連絡橋<rt>ほんしゅうしこくれんらくきょう</rt></ruby>）の組み合わせとして正しいものはどれですか。', c: ['<ruby>明石海峡大橋<rt>あかしかいきょうおおはし</rt></ruby>・<ruby>瀬戸大橋<rt>せとおおはし</rt></ruby>・<ruby>しまなみ海道<rt>しまなみかいどう</rt></ruby>', '<ruby>関門橋<rt>かんもんきょう</rt></ruby>・<ruby>東京湾アクアライン<rt>とうきょうわんあくあらいん</rt></ruby>', '<ruby>渡月橋<rt>とげつきょう</rt></ruby>・<ruby>日本橋<rt>にほんばし</rt></ruby>', '<ruby>レインボーブリッジ<rt>れいんぼーぶりっじ</rt></ruby>・<ruby>横浜ベイブリッジ<rt>よこはまべいぶりっじ</rt></ruby>'], e: '<ruby>神戸・鳴門ルート<rt>こうべ・なるとるーと</rt></ruby>、<ruby>児島・坂出ルート<rt>こじま・さかいでるーと</rt></ruby>、<ruby>尾道・今治ルート<rt>おのみち・いまばりるーと</rt></ruby>の3本があります。' },
+            { id: 66, u: 2, q: '<ruby>愛媛県<rt>えひめけん</rt></ruby>が<ruby>生産量<rt>せいさんりょう</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>トップクラスの果物は何ですか。', c: ['みかん・いよかんなどの<ruby>かんきつ類<rt>かんきつるい</rt></ruby>', 'りんご', 'さくらんぼ', 'パイナップル'], e: '<ruby>宇和海<rt>うわかい</rt></ruby>に面した段々畑で、太陽の光と海からの反射光をたっぷりあびてみかんが育ちます。' },
+            { id: 67, u: 2, q: '<ruby>愛媛県<rt>えひめけん</rt></ruby>の<ruby>今治市<rt>いまばりし</rt></ruby>で生産が<ruby>日本一<rt>にほんいち</rt></ruby>の繊維製品は何ですか。', c: ['タオル（<ruby>今治タオル<rt>いまばりたおる</rt></ruby>）', 'ジーンズ', 'ネクタイ', '靴下'], e: '<ruby>蒼社川<rt>そうじゃがわ</rt></ruby>の良質な水をつかってつくられる<ruby>今治タオル<rt>いまばりたおる</rt></ruby>は世界でも人気です。' },
+            { id: 68, u: 2, q: '<ruby>高知県<rt>こうちけん</rt></ruby>の<ruby>高知平野<rt>こうちへいや</rt></ruby>で、温暖な気候をいかしてビニールハウスで冬から春に育てる野菜は何ですか。', c: ['なす・ピーマン・しょうが（<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>）', 'りんご', 'じゃがいも', 'てんさい'], e: '<ruby>黒潮<rt>くろしお</rt></ruby>の影響で冬でもあたたかく、なすやしょうがの生産が日本一です。' },
+            { id: 69, u: 2, q: '<ruby>高知県<rt>こうちけん</rt></ruby>の<ruby>西部<rt>せいぶ</rt></ruby>を流れ、ダムが少なく「日本最後の清流」とよばれる川は何ですか。', c: ['<ruby>四万十川<rt>しまんとがわ</rt></ruby>', '<ruby>吉野川<rt>よしのがわ</rt></ruby>', '<ruby>信濃川<rt>しなのがわ</rt></ruby>', '<ruby>利根川<rt>とねがわ</rt></ruby>'], e: '増水時に水の下にしずむ「<ruby>沈下橋<rt>ちんかばし</rt></ruby>」でも有名な<ruby>四万十川<rt>しまんとがわ</rt></ruby>です。' },
+            { id: 70, u: 2, q: '<ruby>徳島県<rt>とくしまけん</rt></ruby>を東西に流れる、別名「<ruby>四国三郎<rt>しこくさぶろう</rt></ruby>」とよばれる大きな川は何ですか。', c: ['<ruby>吉野川<rt>よしのがわ</rt></ruby>', '<ruby>四万十川<rt>しまんとがわ</rt></ruby>', '<ruby>太田川<rt>おおたがわ</rt></ruby>', '<ruby>江の川<rt>ごうのかわ</rt></ruby>'], e: '<ruby>徳島平野<rt>とくしまへいや</rt></ruby>をつくる<ruby>吉野川<rt>よしのがわ</rt></ruby>は、流域で「すだち」や「なると金時」の栽培がさかんです。' },
+            { id: 71, u: 2, q: '<ruby>徳島県<rt>とくしまけん</rt></ruby>の<ruby>鳴門市<rt>なるとし</rt></ruby>と<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>淡路島<rt>あわじしま</rt></ruby>のあいだの海峡で見られる自然現象は何ですか。', c: ['<ruby>鳴門のうずしお<rt>なるとのうずしお</rt></ruby>', '流氷', 'ダイヤモンドダスト', 'しんきろう'], e: '<ruby>瀬戸内海<rt>せとないかい</rt></ruby>と<ruby>太平洋<rt>たいへいよう</rt></ruby>の潮の満ち引きの差によって大きな<ruby>うずしお<rt>うずしお</rt></ruby>が発生します。' },
+            { id: 72, u: 2, q: '<ruby>徳島市<rt>とくしまし</rt></ruby>で毎年8月におこなわれる、400年以上の歴史をもつ有名な踊りは何ですか。', c: ['<ruby>阿波おどり<rt>あわおどり</rt></ruby>', '<ruby>よさこい祭り<rt>よさこいまつり</rt></ruby>', '<ruby>祇園祭<rt>ぎおんまつり</rt></ruby>', '<ruby>郡上おどり<rt>ぐじょうおどり</rt></ruby>'], e: '「踊る阿呆に見る阿呆」のかけ声で有名な<ruby>阿波おどり<rt>あわおどり</rt></ruby>です。' },
+            { id: 73, u: 2, q: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>名物<rt>めいぶつ</rt></ruby>である、コシの強い有名なめんるいは何ですか。', c: ['<ruby>讃岐うどん<rt>さぬきうどん</rt></ruby>', '<ruby>三輪そうめん<rt>みわそうめん</rt></ruby>', '<ruby>越前おろしそば<rt>えちぜんおろしそば</rt></ruby>', '<ruby>ほうとう<rt>ほうとう</rt></ruby>'], e: '雨の少ない気候が小麦の栽培に適していたため、<ruby>讃岐うどん<rt>さぬきうどん</rt></ruby>が名物になりました。' },
+            { id: 74, u: 2, q: '<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>倉敷市水島<rt>くらしきしみずしま</rt></ruby>でとてもさかんな工業は何ですか。', c: ['<ruby>石油化学工業<rt>せきゆかがくこうぎょう</rt></ruby>・<ruby>鉄鋼業<rt>てっこうぎょう</rt></ruby>（<ruby>水島臨海工業地域<rt>みずしまりんかいこうぎょうちいき</rt></ruby>）', '時計工業', '和紙づくり', 'りんごジュース加工'], e: '遠浅の海をうめたてて大規模なコンビナートがつくられました。' },
+            { id: 75, u: 2, q: '<ruby>島根県<rt>しまねけん</rt></ruby>の<ruby>松江市<rt>まつえし</rt></ruby>と<ruby>出雲市<rt>いずもし</rt></ruby>にまたがる、ヤマトシジミの漁獲量が日本一の汽水湖は何ですか。', c: ['<ruby>宍道湖<rt>しんじこ</rt></ruby>', '<ruby>琵琶湖<rt>びわこ</rt></ruby>', '<ruby>霞ヶ浦<rt>かすみがうら</rt></ruby>', '<ruby>諏訪湖<rt>すわこ</rt></ruby>'], e: '海水と淡水がまじる<ruby>宍道湖<rt>しんじこ</rt></ruby>はシジミの漁獲量が日本一です。' },
+            { id: 76, u: 2, q: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>小豆島<rt>しょうどしま</rt></ruby>で、瀬戸内の温暖な気候をいかして日本一栽培されている木の実（油の原料）は何ですか。', c: ['オリーブ', 'くるみ', 'くり', 'ココナッツ'], e: '<ruby>小豆島<rt>しょうどしま</rt></ruby>は日本のオリーブ栽培発祥の地として有名です。' },
+            { id: 77, u: 2, q: '<ruby>愛媛県<rt>えひめけん</rt></ruby>の<ruby>松山市<rt>まつやまし</rt></ruby>にある、日本最古の温泉のひとつといわれる有名な温泉はどこですか。', c: ['<ruby>道後温泉<rt>どうごおんせん</rt></ruby>', '<ruby>草津温泉<rt>くさつおんせん</rt></ruby>', '<ruby>別府温泉<rt>べっぷおんせん</rt></ruby>', '<ruby>登別温泉<rt>のぼりべつおんせん</rt></ruby>'], e: '夏目漱石の小説『坊っちゃん』にも登場する<ruby>道後温泉<rt>どうごおんせん</rt></ruby>が有名です。' },
+            { id: 78, u: 2, q: '<ruby>高知県<rt>こうちけん</rt></ruby>で黒潮にのってやってくる魚を一本釣りでとる漁業がさかんな魚は何ですか。', c: ['カツオ（<ruby>カツオのたたき<rt>かつおのたたき</rt></ruby>が名物）', 'サケ', 'ホッケ', 'ズワイガニ'], e: '春に北上する「初ガツオ」と秋に南下する「戻りガツオ」が有名です。' },
+            { id: 79, u: 2, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>広島市<rt>ひろしまし</rt></ruby>にある、1945<ruby>年<rt>ねん</rt></ruby>の原爆の悲惨さと平和の大切さを伝える世界遺産は何ですか。', c: ['<ruby>原爆ドーム<rt>げんばくどーむ</rt></ruby>', '<ruby>太陽の塔<rt>たいようのとう</rt></ruby>', '<ruby>五重塔<rt>ごじゅうのとう</rt></ruby>', '<ruby>金閣寺<rt>きんかくじ</rt></ruby>'], e: '<ruby>平和記念公園<rt>へいわきねんこうえん</rt></ruby>にある<ruby>原爆ドーム<rt>げんばくどーむ</rt></ruby>は世界文化遺産に登録されています。' },
+            { id: 80, u: 2, q: '<ruby>中国地方<rt>ちゅうごくちほう</rt></ruby>（5県）と<ruby>四国地方<rt>しこくちほう</rt></ruby>（4県）をあわせると、全部でいくつの県がありますか。', c: ['9<ruby>県<rt>けん</rt></ruby>', '7<ruby>県<rt>けん</rt></ruby>', '8<ruby>県<rt>けん</rt></ruby>', '10<ruby>県<rt>けん</rt></ruby>'], e: '<ruby>中国地方<rt>ちゅうごくちほう</rt></ruby>5県＋<ruby>四国地方<rt>しこくちほう</rt></ruby>4県＝あわせて9県です。' },
+
+            // ================= 第3回：近畿地方（id: 81〜120） =================
+            { id: 81, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>津市<rt>つし</rt></ruby>', '<ruby>四日市市<rt>よっかいちし</rt></ruby>', '<ruby>伊勢市<rt>いせし</rt></ruby>', '<ruby>松阪市<rt>まつさかし</rt></ruby>'], e: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は日本でいちばん名前の短い<ruby>津市<rt>つし</rt></ruby>です。' },
+            { id: 82, u: 3, q: '<ruby>滋賀県<rt>しがけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>大津市<rt>おおつし</rt></ruby>', '<ruby>彦根市<rt>ひこねし</rt></ruby>', '<ruby>草津市<rt>くさつし</rt></ruby>', '<ruby>長浜市<rt>ながはまし</rt></ruby>'], e: '<ruby>滋賀県<rt>しがけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>大津市<rt>おおつし</rt></ruby>です。' },
+            { id: 83, u: 3, q: '<ruby>京都府<rt>きょうとふ</rt></ruby>の<ruby>府庁所在地<rt>ふちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>京都市<rt>きょうとし</rt></ruby>', '<ruby>宇治市<rt>うじし</rt></ruby>', '<ruby>舞鶴市<rt>まいづるし</rt></ruby>', '<ruby>亀岡市<rt>かめおかし</rt></ruby>'], e: '<ruby>京都府<rt>きょうとふ</rt></ruby>の<ruby>府庁所在地<rt>ふちょうしょざいち</rt></ruby>は<ruby>京都市<rt>きょうとし</rt></ruby>です。' },
+            { id: 84, u: 3, q: '<ruby>大阪府<rt>おおさかふ</rt></ruby>の<ruby>府庁所在地<rt>ふちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>大阪市<rt>おおさかし</rt></ruby>', '<ruby>堺市<rt>さかいし</rt></ruby>', '<ruby>東大阪市<rt>ひがしおおさかし</rt></ruby>', '<ruby>吹田市<rt>すいたし</rt></ruby>'], e: '<ruby>大阪府<rt>おおさかふ</rt></ruby>の<ruby>府庁所在地<rt>ふちょうしょざいち</rt></ruby>は<ruby>大阪市<rt>おおさかし</rt></ruby>です。' },
+            { id: 85, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>神戸市<rt>こうべし</rt></ruby>', '<ruby>姫路市<rt>ひめじし</rt></ruby>', '<ruby>尼崎市<rt>あまがさきし</rt></ruby>', '<ruby>明石市<rt>あかしし</rt></ruby>'], e: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>神戸市<rt>こうべし</rt></ruby>です。' },
+            { id: 86, u: 3, q: '<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>奈良市<rt>ならし</rt></ruby>', '<ruby>橿原市<rt>かしはらし</rt></ruby>', '<ruby>生駒市<rt>いこまし</rt></ruby>', '<ruby>天理市<rt>てんりし</rt></ruby>'], e: '<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>奈良市<rt>ならし</rt></ruby>です。' },
+            { id: 87, u: 3, q: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>和歌山市<rt>わかやまし</rt></ruby>', '<ruby>田辺市<rt>たなべし</rt></ruby>', '<ruby>新宮市<rt>しんぐうし</rt></ruby>', '<ruby>海南市<rt>かいなんし</rt></ruby>'], e: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>和歌山市<rt>わかやまし</rt></ruby>です。' },
+            { id: 88, u: 3, q: '<ruby>滋賀県<rt>しがけん</rt></ruby>にある、<ruby>日本一<rt>にほんいち</rt></ruby><ruby>面積<rt>めんせき</rt></ruby>の広い<ruby>湖<rt>みずうみ</rt></ruby>は何ですか。', c: ['<ruby>琵琶湖<rt>びわこ</rt></ruby>', '<ruby>霞ヶ浦<rt>かすみがうら</rt></ruby>', '<ruby>浜名湖<rt>はまなこ</rt></ruby>', '<ruby>サロマ湖<rt>さろまこ</rt></ruby>'], e: '<ruby>琵琶湖<rt>びわこ</rt></ruby>は<ruby>滋賀県<rt>しがけん</rt></ruby>の面積の約6分の1をしめ、京阪神の生活用水をささえています。' },
+            { id: 89, u: 3, q: '<ruby>琵琶湖<rt>びわこ</rt></ruby>から流れ出て、<ruby>京都府<rt>きょうとふ</rt></ruby>・<ruby>大阪府<rt>おおさかふ</rt></ruby>を通って<ruby>大阪湾<rt>おおさかわん</rt></ruby>にそそぐ川は何ですか。', c: ['<ruby>淀川<rt>よどがわ</rt></ruby>（上流は<ruby>瀬田川<rt>せたがわ</rt></ruby>・<ruby>宇治川<rt>うじがわ</rt></ruby>）', '<ruby>紀の川<rt>きのかわ</rt></ruby>', '<ruby>木曽川<rt>きそがわ</rt></ruby>', '<ruby>利根川<rt>とねがわ</rt></ruby>'], e: '<ruby>琵琶湖<rt>びわこ</rt></ruby>から流れ出る唯一の川が<ruby>淀川<rt>よどがわ</rt></ruby>水系です。' },
+            { id: 90, u: 3, q: '<ruby>日本最大<rt>にほんさいだい</rt></ruby>の半島である<ruby>紀伊半島<rt>きいはんとう</rt></ruby>の中央につらなり、林業がさかんな山地は何ですか。', c: ['<ruby>紀伊山地<rt>きいさんち</rt></ruby>', '<ruby>中国山地<rt>ちゅうごくさんち</rt></ruby>', '<ruby>四国山地<rt>しこくさんち</rt></ruby>', '<ruby>飛騨山脈<rt>ひださんみゃく</rt></ruby>'], e: '<ruby>吉野杉<rt>よしのすぎ</rt></ruby>や<ruby>尾鷲ヒノキ<rt>おわせひのき</rt></ruby>などの林業がさかんです。' },
+            { id: 91, u: 3, q: '<ruby>京都府<rt>きょうとふ</rt></ruby>の宮津湾にある、<ruby>日本三景<rt>にほんさんけい</rt></ruby>のひとつである砂州は何ですか。', c: ['<ruby>天橋立<rt>あまのはしだて</rt></ruby>', '<ruby>松島<rt>まつしま</rt></ruby>', '<ruby>厳島<rt>いつくしま</rt></ruby>', '<ruby>東尋坊<rt>とうじんぼう</rt></ruby>'], e: '約3.6kmの松並木がつづく<ruby>天橋立<rt>あまのはしだて</rt></ruby>は<ruby>日本三景<rt>にほんさんけい</rt></ruby>のひとつです。' },
+            { id: 92, u: 3, q: '<ruby>京都市<rt>きょうとし</rt></ruby>で伝統的につくられる、高級な織物と染物の組み合わせはどれですか。', c: ['<ruby>西陣織<rt>にしじんおり</rt></ruby>・<ruby>京友禅<rt>きょうゆうぜん</rt></ruby>', '<ruby>輪島塗<rt>わじまぬり</rt></ruby>・<ruby>九谷焼<rt>くたにやき</rt></ruby>', '<ruby>南部鉄器<rt>なんぶてっき</rt></ruby>・<ruby>こけし<rt>こけし</rt></ruby>', '<ruby>有田焼<rt>ありたやき</rt></ruby>・<ruby>博多人形<rt>はかたにんぎょう</rt></ruby>'], e: '千年以上の都の歴史の中で<ruby>西陣織<rt>にしじんおり</rt></ruby>や<ruby>京友禅<rt>きょうゆうぜん</rt></ruby>、<ruby>清水焼<rt>きよみずやき</rt></ruby>が発展しました。' },
+            { id: 93, u: 3, q: '<ruby>京都府<rt>きょうとふ</rt></ruby>の<ruby>宇治市<rt>うじし</rt></ruby>で生産がさかんな飲み物の原料は何ですか。', c: ['<ruby>茶<rt>ちゃ</rt></ruby>（<ruby>宇治茶<rt>うじちゃ</rt></ruby>）', 'りんご', 'みかん', 'コーヒー豆'], e: '<ruby>宇治市<rt>うじし</rt></ruby>には10円玉にえがかれている<ruby>平等院鳳凰堂<rt>びょうどういんほうおうどう</rt></ruby>もあります。' },
+            { id: 94, u: 3, q: '<ruby>大阪府<rt>おおさかふ</rt></ruby>から<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の大阪湾岸にひろがる、中小工場も多い工業地帯は何ですか。', c: ['<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>', '<ruby>京浜工業地帯<rt>けいひんこうぎょうちたい</rt></ruby>', '<ruby>中京工業地帯<rt>ちゅうきょうこうぎょうちたい</rt></ruby>', '<ruby>北九州工業地帯<rt>きたきゅうしゅうこうぎょうちたい</rt></ruby>'], e: '<ruby>東大阪市<rt>ひがしおおさかし</rt></ruby>などの技術力の高い中小工場も<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>をささえています。' },
+            { id: 95, u: 3, q: '<ruby>大阪府<rt>おおさかふ</rt></ruby>の<ruby>堺市<rt>さかいし</rt></ruby>にある、<ruby>日本最大<rt>にほんさいだい</rt></ruby>の前方後円墳（世界遺産）は何ですか。', c: ['<ruby>大仙古墳<rt>だいせんこふん</rt></ruby>（<ruby>仁徳天皇陵<rt>にんとくてんのうりょう</rt></ruby>）', '<ruby>高松塚古墳<rt>たかまつづかこふん</rt></ruby>', '<ruby>登呂遺跡<rt>とろいせき</rt></ruby>', '<ruby>吉野ヶ里遺跡<rt>よしのがりいせき</rt></ruby>'], e: '<ruby>堺市<rt>さかいし</rt></ruby>は<ruby>大仙古墳<rt>だいせんこふん</rt></ruby>や伝統工芸の<ruby>堺打刃物<rt>さかいうちはもの</rt></ruby>（包丁）でも有名です。' },
+            { id: 96, u: 3, q: '<ruby>大阪湾<rt>おおさかわん</rt></ruby>の人工島につくられた、24時間離着陸できる海上空港は何ですか。', c: ['<ruby>関西国際空港<rt>かんさいこくさいくうこう</rt></ruby>', '<ruby>中部国際空港<rt>ちゅうぶこくさいくうこう</rt></ruby>', '<ruby>羽田空港<rt>はねだくうこう</rt></ruby>', '<ruby>成田国際空港<rt>なりたこくさいくうこう</rt></ruby>'], e: '騒音問題をおさえるため、海のうめたて地につくられた海上空港です。' },
+            { id: 97, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>姫路市<rt>ひめじし</rt></ruby>にある、白く美しい姿から「白鷺城」とよばれる世界遺産は何ですか。', c: ['<ruby>姫路城<rt>ひめじじょう</rt></ruby>', '<ruby>大阪城<rt>おおさかじょう</rt></ruby>', '<ruby>松本城<rt>まつもとじょう</rt></ruby>', '<ruby>彦根城<rt>ひこねじょう</rt></ruby>'], e: '奈良県の<ruby>法隆寺<rt>ほうりゅうじ</rt></ruby>とともに日本で最初に世界文化遺産に登録されました。' },
+            { id: 98, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>明石市<rt>あかしし</rt></ruby>を通る、日本の標準時の基準となる子午線は<ruby>東経<rt>とうけい</rt></ruby>何<ruby>度<rt>ど</rt></ruby>ですか。', c: ['<ruby>東経<rt>とうけい</rt></ruby>135<ruby>度<rt>ど</rt></ruby>', '<ruby>東経<rt>とうけい</rt></ruby>140<ruby>度<rt>ど</rt></ruby>', '<ruby>東経<rt>とうけい</rt></ruby>130<ruby>度<rt>ど</rt></ruby>', '<ruby>東経<rt>とうけい</rt></ruby>125<ruby>度<rt>ど</rt></ruby>'], e: '<ruby>明石市<rt>あかしし</rt></ruby>は「時のまち」として知られています。' },
+            { id: 99, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>淡路島<rt>あわじしま</rt></ruby>で栽培がとてもさかんな野菜は何ですか。', c: ['たまねぎ', 'じゃがいも', 'はくさい', 'さとうきび'], e: '<ruby>神戸市<rt>こうべし</rt></ruby>と<ruby>淡路島<rt>あわじしま</rt></ruby>は世界最大級のつり橋「<ruby>明石海峡大橋<rt>あかしかいきょうおおはし</rt></ruby>」で結ばれています。' },
+            { id: 100, u: 3, q: '<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>奈良市<rt>ならし</rt></ruby>と<ruby>斑鳩町<rt>いかるがちょう</rt></ruby>にある、有名な2つの世界遺産のお寺は何ですか。', c: ['<ruby>東大寺<rt>とうだいじ</rt></ruby>（大仏）と<ruby>法隆寺<rt>ほうりゅうじ</rt></ruby>（世界最古の木造建築）', '<ruby>金閣寺<rt>きんかくじ</rt></ruby>と<ruby>銀閣寺<rt>ぎんかくじ</rt></ruby>', '<ruby>延暦寺<rt>えんりゃくじ</rt></ruby>と<ruby>金剛峯寺<rt>こんごうぶじ</rt></ruby>', '<ruby>浅草寺<rt>せんそうじ</rt></ruby>と<ruby>善光寺<rt>ぜんこうじ</rt></ruby>'], e: '710年に<ruby>平城京<rt>へいじょうきょう</rt></ruby>がおかれた奈良には多くの歴史遺産がのこっています。' },
+            { id: 101, u: 3, q: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>が<ruby>生産量<rt>せいさんりょう</rt></ruby><ruby>全国<rt>ぜんこく</rt></ruby>1<ruby>位<rt>い</rt></ruby>をほこる果物の組み合わせはどれですか。', c: ['みかん・うめ・かき', 'りんご・ぶどう・もも', 'さくらんぼ・なし・メロン', 'マンゴー・パイナップル'], e: '<ruby>紀の川<rt>きのかわ</rt></ruby>や<ruby>有田川<rt>ありだがわ</rt></ruby>の傾斜地をいかした果樹栽培がさかんです。' },
+            { id: 102, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>志摩半島<rt>しまはんとう</rt></ruby>の<ruby>英虞湾<rt>あごわん</rt></ruby>などでさかんな養殖業は何ですか。', c: ['<ruby>真珠<rt>しんじゅ</rt></ruby>（アコヤガイ）', 'ホタテガイ', 'サケ', 'コンブ'], e: '入り組んだ<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>の波のおだやかさをいかして<ruby>真珠<rt>しんじゅ</rt></ruby>を育てています。' },
+            { id: 103, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>四日市市<rt>よっかいちし</rt></ruby>でさかんな工業は何ですか。', c: ['<ruby>石油化学工業<rt>せきゆかがくこうぎょう</rt></ruby>', '時計工業', '造船業', '製紙業'], e: '<ruby>四日市市<rt>よっかいちし</rt></ruby>は日本で最初に石油化学コンビナートがつくられた町です。' },
+            { id: 104, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>伊勢市<rt>いせし</rt></ruby>にある、20年に1度社殿をたてかえる有名な神社は何ですか。', c: ['<ruby>伊勢神宮<rt>いせじんぐう</rt></ruby>', '<ruby>出雲大社<rt>いずもたいしゃ</rt></ruby>', '<ruby>熱田神宮<rt>あつたじんぐう</rt></ruby>', '<ruby>八坂神社<rt>やさかじんじゃ</rt></ruby>'], e: '内宮と外宮からなる<ruby>伊勢神宮<rt>いせじんぐう</rt></ruby>は古くから多くの参拝客がおとずれます。' },
+            { id: 105, u: 3, q: '<ruby>滋賀県<rt>しがけん</rt></ruby>の<ruby>甲賀市<rt>こうかし</rt></ruby>でつくられる、たぬきの置物で有名な焼き物は何ですか。', c: ['<ruby>信楽焼<rt>しがらきやき</rt></ruby>', '<ruby>清水焼<rt>きよみずやき</rt></ruby>', '<ruby>美濃焼<rt>みのやき</rt></ruby>', '<ruby>常滑焼<rt>とこなめやき</rt></ruby>'], e: '<ruby>信楽焼<rt>しがらきやき</rt></ruby>は日本六古窯のひとつです。' },
+            { id: 106, u: 3, q: '<ruby>近畿地方<rt>きんきちほう</rt></ruby>の<ruby>北部<rt>ほくぶ</rt></ruby>（<ruby>京都府<rt>きょうとふ</rt></ruby>・<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>日本海側<rt>にほんかいがわ</rt></ruby>や<ruby>滋賀県北部<rt>しがけんほくぶ</rt></ruby>）の気候の特徴は何ですか。', c: ['<ruby>冬<rt>ふゆ</rt></ruby>に北西の季節風がふき、<ruby>雪<rt>ゆき</rt></ruby>や<ruby>雨<rt>あめ</rt></ruby>がとても多い', '1年中まったく雨がふらない', '冬でも真夏のように暑い', '台風がまったく来ない'], e: '近畿地方は北の日本海側・中央の瀬戸内海側・南の太平洋側で気候が大きく異なります。' },
+            { id: 107, u: 3, q: '<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>南部<rt>なんぶ</rt></ruby>と<ruby>三重県<rt>みえけん</rt></ruby>の県境にある、日本でも雨がとても多い山はどこですか。', c: ['<ruby>大台ヶ原山<rt>おおだいがはらやま</rt></ruby>', '<ruby>富士山<rt>ふじさん</rt></ruby>', '<ruby>筑波山<rt>つくばさん</rt></ruby>', '<ruby>浅間山<rt>あさまやま</rt></ruby>'], e: '太平洋からの湿った風が紀伊山地にぶつかるため、大雨がふります。' },
+            { id: 108, u: 3, q: '<ruby>大阪府<rt>おおさかふ</rt></ruby>が江戸時代に全国の米や特産物が集まる商業の中心だったことから、何とよばれましたか。', c: ['<ruby>天下の台所<rt>てんかのだいどころ</rt></ruby>', '<ruby>東洋のスイス<rt>とうようのすいす</rt></ruby>', '<ruby>日本の屋根<rt>にほんのやね</rt></ruby>', '<ruby>火の国<rt>ひのくに</rt></ruby>'], e: '淀川や大阪湾の水運をいかして商業が大きく発展しました。' },
+            { id: 109, u: 3, q: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>南端<rt>なんたん</rt></ruby>にある、<ruby>本州最南端<rt>ほんしゅうさいなんたん</rt></ruby>の岬はどこですか。', c: ['<ruby>潮岬<rt>しおのみさき</rt></ruby>', '<ruby>大間崎<rt>おおまざき</rt></ruby>', '<ruby>宗谷岬<rt>そうやみさき</rt></ruby>', '<ruby>足摺岬<rt>あしずりみさき</rt></ruby>'], e: '<ruby>串本町<rt>くしもとちょう</rt></ruby>の<ruby>潮岬<rt>しおのみさき</rt></ruby>の沖合にはあたたかい<ruby>黒潮<rt>くろしお</rt></ruby>が流れています。' },
+            { id: 110, u: 3, q: '<ruby>近畿地方<rt>きんきちほう</rt></ruby>は全部でいくつの府県からなりますか。', c: ['2<ruby>府<rt>ふ</rt></ruby>5<ruby>県<rt>けん</rt></ruby>（計7<ruby>府県<rt>ふけん</rt></ruby>）', '1都6県', '2府4県', '8県'], e: '<ruby>京都府・大阪府<rt>きょうとふ・おおさかふ</rt></ruby>の2府と、<ruby>三重・滋賀・兵庫・奈良・和歌山<rt>みえ・しが・ひょうご・なら・わかやま</rt></ruby>の5県です。' },
+            { id: 111, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>豊岡市<rt>とよおかし</rt></ruby>で野生復帰のとりくみがおこなわれている特別天然記念物の鳥は何ですか。', c: ['コウノトリ', 'トキ', 'ペンギン', 'ダチョウ'], e: '農薬を減らしたお米づくりなど、生き物と共生する農業がすすめられています。' },
+            { id: 112, u: 3, q: '<ruby>奈良県<rt>ならけん</rt></ruby>は海とのつながりで見るとどのような県ですか。', c: ['海に面していない<ruby>内陸県<rt>ないりくけん</rt></ruby>（滋賀県も内陸県）', '太平洋に面している', '日本海に面している', '瀬戸内海に面している'], e: '近畿地方にある2つの海なし県は<ruby>滋賀県<rt>しがけん</rt></ruby>と<ruby>奈良県<rt>ならけん</rt></ruby>です。' },
+            { id: 113, u: 3, q: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>高野山<rt>こうやさん</rt></ruby>や<ruby>熊野古道<rt>くまのこどう</rt></ruby>は、何として世界に認められていますか。', c: ['<ruby>世界文化遺産<rt>せかいぶんかいさん</rt></ruby>（紀伊山地の霊場と参詣道）', '世界自然遺産', '日本三景', '日本三名園'], e: '和歌山・奈良・三重にまたがる信仰の道と霊場が世界遺産に登録されています。' },
+            { id: 114, u: 3, q: '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>神戸市<rt>こうべし</rt></ruby>と<ruby>大阪市<rt>おおさかし</rt></ruby>に共通する、明治時代から発展した重要な施設は何ですか。', c: ['外国と貿易をおこなう<ruby>国際貿易港<rt>こくさいぼうえきこう</rt></ruby>（<ruby>神戸港<rt>こうべこう</rt></ruby>・<ruby>大阪港<rt>おおさかこう</rt></ruby>）', '大規模なスキー場', '広大な牧場', '炭鉱'], e: '日本の貿易をささえる重要な港として発展しました。' },
+            { id: 115, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>松阪市<rt>まつさかし</rt></ruby>、兵庫県、滋賀県でそれぞれ有名なブランド牛の組み合わせはどれですか。', c: ['<ruby>松阪牛<rt>まつさかうし</rt></ruby>・<ruby>神戸ビーフ<rt>こうべびーふ</rt></ruby>・<ruby>近江牛<rt>おうみうし</rt></ruby>', '前沢牛・米沢牛・仙台牛', '宮崎牛・佐賀牛・石垣牛', '飛騨牛・能登牛・若狭牛'], e: '日本三大和牛がすべて近畿地方にそろっています。' },
+            { id: 116, u: 3, q: '<ruby>滋賀県<rt>しがけん</rt></ruby>の<ruby>彦根市<rt>ひこねし</rt></ruby>にある、江戸時代の天守がのこる国宝のお城は何ですか。', c: ['<ruby>彦根城<rt>ひこねじょう</rt></ruby>', '<ruby>大阪城<rt>おおさかじょう</rt></ruby>', '<ruby>名古屋城<rt>なごやじょう</rt></ruby>', '<ruby>首里城<rt>しゅりじょう</rt></ruby>'], e: '琵琶湖のほとりにたつ<ruby>彦根城<rt>ひこねじょう</rt></ruby>は国宝5城のひとつです。' },
+            { id: 117, u: 3, q: '<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>那智勝浦町<rt>なちかつうらちょう</rt></ruby>にある、一段の滝としては日本一の落差（133m）をもつ滝は何ですか。', c: ['<ruby>那智の滝<rt>なちのたき</rt></ruby>', '<ruby>華厳の滝<rt>けごんのたき</rt></ruby>', '<ruby>袋田の滝<rt>ふくろだのたき</rt></ruby>', '<ruby>白糸の滝<rt>しらいとのたき</rt></ruby>'], e: '<ruby>熊野那智大社<rt>くまのなちたいしゃ</rt></ruby>の近くにある名瀑です。' },
+            { id: 118, u: 3, q: '<ruby>京都府<rt>きょうとふ</rt></ruby>の<ruby>伊根町<rt>いねちょう</rt></ruby>で見られる、1階が船の車庫になっている伝統的な建物は何ですか。', c: ['<ruby>舟屋<rt>ふなや</rt></ruby>', '<ruby>合掌造り<rt>がっしょうづくり</rt></ruby>', '<ruby>高床倉庫<rt>たかゆかそうこ</rt></ruby>', '<ruby>校倉造り<rt>あぜくらづくり</rt></ruby>'], e: '海ぎわに230軒ほどの<ruby>舟屋<rt>ふなや</rt></ruby>がたちならんでいます。' },
+            { id: 119, u: 3, q: '<ruby>三重県<rt>みえけん</rt></ruby>の<ruby>志摩地方<rt>しまちほう</rt></ruby>で、素もぐりでアワビやサザエをとる女性を何といいますか。', c: ['<ruby>海女<rt>あま</rt></ruby>', '<ruby>女将<rt>おかみ</rt></ruby>', '<ruby>舞妓<rt>まいこ</rt></ruby>', '<ruby>巫女<rt>みこ</rt></ruby>'], e: '海の資源をとりすぎないようルールを守って漁をおこなっています。' },
+            { id: 120, u: 3, q: '<ruby>大阪府<rt>おおさかふ</rt></ruby>の<ruby>大都市<rt>だいとし</rt></ruby>のまわりで、新鮮な野菜や花をつくってすぐに出荷する農業を何といいますか。', c: ['<ruby>近郊農業<rt>きんこうのうぎょう</rt></ruby>', '<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>', '<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>', '<ruby>遊牧<rt>ゆうぼく</rt></ruby>'], e: '<ruby>水なす<rt>みずなす</rt></ruby>や<ruby>しゅんぎく<rt>しゅんぎく</rt></ruby>などを大消費地の近くで育てています。' },
+
+            // ================= 第4回：中部地方（id: 121〜160） =================
+            { id: 121, u: 4, q: '<ruby>新潟県<rt>にいがたけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>新潟市<rt>にいがたし</rt></ruby>', '<ruby>長岡市<rt>ながおかし</rt></ruby>', '<ruby>上越市<rt>じょうえつし</rt></ruby>', '<ruby>佐渡市<rt>さどし</rt></ruby>'], e: '<ruby>新潟県<rt>にいがたけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>新潟市<rt>にいがたし</rt></ruby>です。' },
+            { id: 122, u: 4, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>富山市<rt>とやまし</rt></ruby>', '<ruby>高岡市<rt>たかおかし</rt></ruby>', '<ruby>魚津市<rt>うおづし</rt></ruby>', '<ruby>黒部市<rt>くろべし</rt></ruby>'], e: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>富山市<rt>とやまし</rt></ruby>です。' },
+            { id: 123, u: 4, q: '<ruby>石川県<rt>いしかわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>金沢市<rt>かなざわし</rt></ruby>', '<ruby>小松市<rt>こまつし</rt></ruby>', '<ruby>輪島市<rt>わじまし</rt></ruby>', '<ruby>加賀市<rt>かがし</rt></ruby>'], e: '<ruby>石川県<rt>いしかわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>金沢市<rt>かなざわし</rt></ruby>です。' },
+            { id: 124, u: 4, q: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>福井市<rt>ふくいし</rt></ruby>', '<ruby>敦賀市<rt>つるがし</rt></ruby>', '<ruby>鯖江市<rt>さばえし</rt></ruby>', '<ruby>越前市<rt>えちぜんし</rt></ruby>'], e: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>福井市<rt>ふくいし</rt></ruby>です。' },
+            { id: 125, u: 4, q: '<ruby>山梨県<rt>やまなしけん</rt></ruby>・<ruby>長野県<rt>ながのけん</rt></ruby>・<ruby>岐阜県<rt>ぎふけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の正しい組み合わせはどれですか。', c: ['<ruby>甲府市<rt>こうふし</rt></ruby>・<ruby>長野市<rt>ながのし</rt></ruby>・<ruby>岐阜市<rt>ぎふし</rt></ruby>', '<ruby>富士吉田市<rt>ふじよしだし</rt></ruby>・<ruby>松本市<rt>まつもとし</rt></ruby>・<ruby>高山市<rt>たかやまし</rt></ruby>', '<ruby>甲府市<rt>こうふし</rt></ruby>・<ruby>松本市<rt>まつもとし</rt></ruby>・<ruby>大垣市<rt>おおがきし</rt></ruby>', '<ruby>大月市<rt>おおつきし</rt></ruby>・<ruby>上田市<rt>うえだし</rt></ruby>・<ruby>岐阜市<rt>ぎふし</rt></ruby>'], e: '山梨は<ruby>甲府市<rt>こうふし</rt></ruby>、長野は<ruby>長野市<rt>ながのし</rt></ruby>、岐阜は<ruby>岐阜市<rt>ぎふし</rt></ruby>で、3県とも海なし県です。' },
+            { id: 126, u: 4, q: '<ruby>静岡県<rt>しずおかけん</rt></ruby>と<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の組み合わせはどれですか。', c: ['<ruby>静岡市<rt>しずおかし</rt></ruby>と<ruby>名古屋市<rt>なごやし</rt></ruby>', '<ruby>浜松市<rt>はままつし</rt></ruby>と<ruby>豊田市<rt>とよたし</rt></ruby>', '<ruby>静岡市<rt>しずおかし</rt></ruby>と<ruby>岡崎市<rt>おかざきし</rt></ruby>', '<ruby>沼津市<rt>ぬまづし</rt></ruby>と<ruby>名古屋市<rt>なごやし</rt></ruby>'], e: '静岡は<ruby>静岡市<rt>しずおかし</rt></ruby>、愛知は<ruby>名古屋市<rt>なごやし</rt></ruby>です。' },
+            { id: 127, u: 4, q: '<ruby>中部地方<rt>ちゅうぶちほう</rt></ruby>は大きく3つの地域に分けられます。日本海側の「<ruby>北陸<rt>ほくりく</rt></ruby>」、太平洋側の「<ruby>東海<rt>とうかい</rt></ruby>」、では内陸の山がちな地域は何とよばれますか。', c: ['<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>', '<ruby>山陰<rt>さんいん</rt></ruby>', '<ruby>北関東<rt>きたかんとう</rt></ruby>', '<ruby>南紀<rt>なんき</rt></ruby>'], e: '<ruby>北陸<rt>ほくりく</rt></ruby>（新潟・富山・石川・福井）、<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>（山梨・長野・岐阜北部）、<ruby>東海<rt>とうかい</rt></ruby>（静岡・愛知・岐阜南部）に分かれます。' },
+            { id: 128, u: 4, q: '<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>にそびえる3000m級の3つの山脈（<ruby>飛騨<rt>ひだ</rt></ruby>・<ruby>木曽<rt>きそ</rt></ruby>・<ruby>赤石<rt>あかいし</rt></ruby>）の総称は何ですか。', c: ['<ruby>日本アルプス<rt>にほんあるぷす</rt></ruby>', '<ruby>奥羽山脈<rt>おううさんみゃく</rt></ruby>', '<ruby>鈴鹿山脈<rt>すずかさんみゃく</rt></ruby>', '<ruby>日高山脈<rt>ひだかさんみゃく</rt></ruby>'], e: '高い山々がつらなるため、中部地方は「<ruby>日本の屋根<rt>にほんのやね</rt></ruby>」ともよばれます。' },
+            { id: 129, u: 4, q: '<ruby>長野県<rt>ながのけん</rt></ruby>から<ruby>新潟県<rt>にいがたけん</rt></ruby>へ流れ、日本海へそそぐ<ruby>日本一<rt>にほんいち</rt></ruby>長い川は何ですか。', c: ['<ruby>信濃川<rt>しなのがわ</rt></ruby>（長野県内では<ruby>千曲川<rt>ちくまがわ</rt></ruby>）', '<ruby>利根川<rt>とねがわ</rt></ruby>', '<ruby>石狩川<rt>いしかりがわ</rt></ruby>', '<ruby>木曽川<rt>きそがわ</rt></ruby>'], e: '<ruby>信濃川<rt>しなのがわ</rt></ruby>の下流にひろがる<ruby>越後平野<rt>えちごへいや</rt></ruby>は日本一の米どころです。' },
+            { id: 130, u: 4, q: '<ruby>新潟県<rt>にいがたけん</rt></ruby>や<ruby>富山県<rt>とやまけん</rt></ruby>などの<ruby>北陸地方<rt>ほくりくちほう</rt></ruby>で、お米づくり（<ruby>稲作<rt>いなさく</rt></ruby>）がとてもさかんな理由は何ですか。', c: ['冬のたくさんの雪が春にとけて<ruby>豊かな水<rt>ゆたかなみず</rt></ruby>となり、夏は気温が上がって日照時間が長くなるから', '1年中まったく雪がふらないから', '砂漠があるから', '海水でイネを育てるから'], e: '「コシヒカリ」などの美味しいお米がつくられる日本有数の<ruby>単作地帯<rt>たんさくちたい</rt></ruby>です。' },
+            { id: 131, u: 4, q: '<ruby>山梨県<rt>やまなしけん</rt></ruby>の<ruby>甲府盆地<rt>こうふぼんち</rt></ruby>と<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>長野盆地<rt>ながのぼんち</rt></ruby>で生産がさかんな果物の組み合わせはどれですか。', c: ['山梨は<ruby>ぶどう・もも<rt>ぶどう・もも</rt></ruby>（全国1位）、長野は<ruby>りんご<rt>りんご</rt></ruby>（全国2位）', '山梨はみかん、長野はパイナップル', 'どちらもさとうきび', 'どちらもバナナ'], e: '水はけのよい<ruby>扇状地<rt>せんじょうち</rt></ruby>と、昼と夜の気温差が大きい内陸の気候が甘い果物を育てます。' },
+            { id: 132, u: 4, q: '<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>野辺山原<rt>のべやまはら</rt></ruby>や<ruby>菅平<rt>すがだいら</rt></ruby>など、標高の高い涼しい土地で夏にレタスやキャベツを育てる農業は何ですか。', c: ['<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>（<ruby>抑制栽培<rt>よくせいさいばい</rt></ruby>）', '<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>近郊農業<rt>きんこうのうぎょう</rt></ruby>', '<ruby>二毛作<rt>にもうさく</rt></ruby>'], e: '平地で野菜が少なくなる暑い夏に出荷して高く売ることができます。' },
+            { id: 133, u: 4, q: '<ruby>静岡県<rt>しずおかけん</rt></ruby>の<ruby>牧之原台地<rt>まきのはらだいち</rt></ruby>などで生産が<ruby>日本一<rt>にほんいち</rt></ruby>の農産物は何ですか。', c: ['<ruby>茶<rt>ちゃ</rt></ruby>（<ruby>静岡茶<rt>しずおかちゃ</rt></ruby>）', 'りんご', 'こんにゃくいも', 'らっかせい'], e: '温暖な気候と水はけのよい台地でお茶の栽培がさかんです。' },
+            { id: 134, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>と<ruby>岐阜県<rt>ぎふけん</rt></ruby>にひろがり、<ruby>木曽川<rt>きそがわ</rt></ruby>・<ruby>長良川<rt>ながらがわ</rt></ruby>・<ruby>揖斐川<rt>いびがわ</rt></ruby>（木曽三川）が流れる平野は何ですか。', c: ['<ruby>濃尾平野<rt>のうびへいや</rt></ruby>', '<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>越後平野<rt>えちごへいや</rt></ruby>', '<ruby>大阪平野<rt>おおさかへいや</rt></ruby>'], e: '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>の低地では、洪水から村をまもるためにまわりを堤防でかこんだ「<ruby>輪中<rt>わじゅう</rt></ruby>」がつくられました。' },
+            { id: 135, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>を中心にひろがる、日本の工業生産額が第1位の工業地帯は何ですか。', c: ['<ruby>中京工業地帯<rt>ちゅうきょうこうぎょうちたい</rt></ruby>', '<ruby>京浜工業地帯<rt>けいひんこうぎょうちたい</rt></ruby>', '<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>', '<ruby>北九州工業地帯<rt>きたきゅうしゅうこうぎょうちたい</rt></ruby>'], e: '<ruby>豊田市<rt>とよたし</rt></ruby>を中心とする<ruby>自動車工業<rt>じどうしゃこうぎょう</rt></ruby>がとくにさかんです。' },
+            { id: 136, u: 4, q: '<ruby>静岡県<rt>しずおかけん</rt></ruby>の<ruby>浜松市<rt>はままつし</rt></ruby>と<ruby>富士市<rt>ふじし</rt></ruby>でそれぞれさかんな工業の組み合わせはどれですか。', c: ['<ruby>浜松市<rt>はままつし</rt></ruby>は<ruby>楽器・オートバイ<rt>がっき・おーとばい</rt></ruby>、<ruby>富士市<rt>ふじし</rt></ruby>は<ruby>製紙・パルプ<rt>せいし・ぱるぷ</rt></ruby>', '浜松市は造船、富士市は時計', 'どちらも石油化学', 'どちらも毛織物'], e: '富士市は富士山のゆたかな湧き水をつかって紙づくりが発達しました。' },
+            { id: 137, u: 4, q: '<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>諏訪湖<rt>すわこ</rt></ruby>周辺（<ruby>諏訪市<rt>すわし</rt></ruby>・<ruby>岡谷市<rt>おかやし</rt></ruby>）でさかんな工業は何ですか。', c: ['<ruby>精密機械工業<rt>せいみつきかいこうぎょう</rt></ruby>（時計・カメラ・電子部品）', '造船業', '鉄鋼業', '水産加工業'], e: 'きれいな水と空気をいかして発達し、「東洋のスイス」とよばれました。' },
+            { id: 138, u: 4, q: '<ruby>岐阜県<rt>ぎふけん</rt></ruby>の<ruby>白川村<rt>しらかわむら</rt></ruby>（<ruby>白川郷<rt>しらかわごう</rt></ruby>）にある、急な三角形の屋根をもつ世界遺産の集落は何ですか。', c: ['<ruby>合掌造り<rt>がっしょうづくり</rt></ruby>', '<ruby>舟屋<rt>ふなや</rt></ruby>', '<ruby>校倉造り<rt>あぜくらづくり</rt></ruby>', '<ruby>竪穴住居<rt>たてあなじゅうきょ</rt></ruby>'], e: '重い雪を落としやすくし、屋根裏で養蚕をおこなうための工夫です。' },
+            { id: 139, u: 4, q: '<ruby>石川県<rt>いしかわけん</rt></ruby>の<ruby>輪島塗<rt>わじまぬり</rt></ruby>・<ruby>金沢箔<rt>かなざわはく</rt></ruby>・<ruby>九谷焼<rt>くたにやき</rt></ruby>や、<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>鯖江市<rt>さばえし</rt></ruby>のめがねフレームなど、北陸で伝統工芸や地場産業が発達した理由は何ですか。', c: ['冬に雪が多く外での農作業ができない間、屋内で手先の技術を生かした仕事が育ったから', '1年中真夏で外に出られないから', '海がないから', '外国からすべて運ばれたから'], e: '雪国のくらしの知恵から多くの優れた伝統工芸がうまれました。' },
+            { id: 140, u: 4, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>富山湾<rt>とやまわん</rt></ruby>でとれる名産の水産物は何ですか。', c: ['ホタルイカ・シロエビ・ブリ', 'サンマ・ホッケ', 'クジラ・フグ', 'イセエビ・カツオ'], e: '急に深くなる<ruby>富山湾<rt>とやまわん</rt></ruby>は「天然のいけす」とよばれ、春にはホタルイカやシロエビがとれます。' },
+            { id: 141, u: 4, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>黒部川<rt>くろべがわ</rt></ruby>上流にある、日本一高さ（186m）のあるアーチ式ダムは何ですか。', c: ['<ruby>黒部ダム<rt>くろべだむ</rt></ruby>', '<ruby>八ッ場ダム<rt>やんばだむ</rt></ruby>', '<ruby>宮ヶ瀬ダム<rt>みやがせだむ</rt></ruby>', '<ruby>徳山ダム<rt>とくやまだむ</rt></ruby>'], e: '雪どけ水と急な流れをいかした水力発電がさかんです。' },
+            { id: 142, u: 4, q: '<ruby>石川県<rt>いしかわけん</rt></ruby>の<ruby>金沢市<rt>かなざわし</rt></ruby>にある、<ruby>日本三名園<rt>にほんさんめいえん</rt></ruby>のひとつである美しい庭園は何ですか。', c: ['<ruby>兼六園<rt>けんろくえん</rt></ruby>', '<ruby>偕楽園<rt>かいらくえん</rt></ruby>', '<ruby>後楽園<rt>こうらくえん</rt></ruby>', '<ruby>新宿御苑<rt>しんじゅくぎょえん</rt></ruby>'], e: '冬の雪の重みから木の枝をまもる「雪つり」でも有名です。' },
+            { id: 143, u: 4, q: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>勝山市<rt>かつやまし</rt></ruby>でたくさん化石が発見され、大きな博物館があるものは何ですか。', c: ['<ruby>恐竜<rt>きょうりゅう</rt></ruby>', 'マンモス', '三葉虫だけ', 'クジラだけ'], e: '<ruby>福井県立恐竜博物館<rt>ふくいけんりつきょうりゅうはくぶつかん</rt></ruby>がある「恐竜王国」として有名です。' },
+            { id: 144, u: 4, q: '<ruby>静岡県<rt>しずおかけん</rt></ruby>の<ruby>浜名湖<rt>はまなこ</rt></ruby>と<ruby>焼津港<rt>やいづこう</rt></ruby>でそれぞれさかんな水産業は何ですか。', c: ['<ruby>浜名湖<rt>はまなこ</rt></ruby>は<ruby>ウナギの養殖<rt>うなぎのようしょく</rt></ruby>、<ruby>焼津港<rt>やいづこう</rt></ruby>は<ruby>カツオ・マグロの水揚げ<rt>かつお・まぐろのみずあげ</rt></ruby>', 'どちらもサケ漁', 'どちらも真珠養殖', 'どちらもサンマ漁'], e: '<ruby>静岡県<rt>しずおかけん</rt></ruby>は養殖業も遠洋漁業もとてもさかんです。' },
+            { id: 145, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>瀬戸市<rt>せとし</rt></ruby>や<ruby>岐阜県<rt>ぎふけん</rt></ruby>の<ruby>多治見市<rt>たじみし</rt></ruby>でつくられる、全国シェアトップクラスの工芸品は何ですか。', c: ['<ruby>焼き物<rt>やきもの</rt></ruby>（<ruby>瀬戸焼<rt>せとやき</rt></ruby>・<ruby>美濃焼<rt>みのやき</rt></ruby>）', '漆器', '和紙', 'ガラス細工'], e: '陶磁器のことを「せともの」とよぶほど生産がさかんです。' },
+            { id: 146, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>渥美半島<rt>あつみはんとう</rt></ruby>（<ruby>田原市<rt>たはらし</rt></ruby>など）で、夜に電灯をつけて開花時期を調整して育てる花は何ですか。', c: ['<ruby>電照菊<rt>でんしょうぎく</rt></ruby>', 'チューリップ', 'ヒマワリ', 'アサガオ'], e: '<ruby>愛知県<rt>あいちけん</rt></ruby>は花の生産量が<ruby>日本一<rt>にほんいち</rt></ruby>です。' },
+            { id: 147, u: 4, q: '<ruby>新潟県<rt>にいがたけん</rt></ruby>の<ruby>佐渡島<rt>さどがしま</rt></ruby>で野生復帰のとりくみがおこなわれている特別天然記念物の鳥は何ですか。', c: ['トキ', 'コウノトリ', 'ライチョウ', 'タンチョウ'], e: '美しい羽の色（朱鷺色）をもつトキの保護と自然放鳥がおこなわれています。' },
+            { id: 148, u: 4, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>神通川<rt>じんづうがわ</rt></ruby>流域でかつておきた、鉱山からのカドミウムによる公害病は何ですか。', c: ['<ruby>イタイイタイ病<rt>いたいいたいびょう</rt></ruby>', '<ruby>水俣病<rt>みなまたびょう</rt></ruby>', '<ruby>四日市ぜんそく<rt>よっかいちぜんそく</rt></ruby>', '<ruby>新潟水俣病<rt>にいがたみなまたびょう</rt></ruby>'], e: '日本の四大公害病のひとつとして、環境をまもる大切な教訓となっています。' },
+            { id: 149, u: 4, q: '<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>松本市<rt>まつもとし</rt></ruby>にある、黒い壁が特徴の国宝のお城は何ですか。', c: ['<ruby>松本城<rt>まつもとじょう</rt></ruby>', '<ruby>姫路城<rt>ひめじじょう</rt></ruby>', '<ruby>名古屋城<rt>なごやじょう</rt></ruby>', '<ruby>大阪城<rt>おおさかじょう</rt></ruby>'], e: '北アルプスを背景にたつ<ruby>松本城<rt>まつもとじょう</rt></ruby>は「烏城（からすじょう）」ともよばれます。' },
+            { id: 150, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>名古屋市<rt>なごやし</rt></ruby>にある、金のしゃちほこで有名なお城は何ですか。', c: ['<ruby>名古屋城<rt>なごやじょう</rt></ruby>', '<ruby>犬山城<rt>いぬやまじょう</rt></ruby>', '<ruby>岐阜城<rt>ぎふじょう</rt></ruby>', '<ruby>浜松城<rt>はままつじょう</rt></ruby>'], e: '徳川家康が築いた<ruby>名古屋城<rt>なごやじょう</rt></ruby>が有名です。' },
+            { id: 151, u: 4, q: '<ruby>山梨県<rt>やまなしけん</rt></ruby>の<ruby>富士山<rt>ふじさん</rt></ruby>のふもとにある5つの湖（山中湖・河口湖など）の総称は何ですか。', c: ['<ruby>富士五湖<rt>ふじごこ</rt></ruby>', '<ruby>三方五湖<rt>みかたごこ</rt></ruby>', '<ruby>琵琶湖<rt>びわこ</rt></ruby>', '<ruby>五色沼<rt>ごしきぬま</rt></ruby>'], e: '<ruby>富士山<rt>ふじさん</rt></ruby>とともに世界文化遺産の構成資産になっています。' },
+            { id: 152, u: 4, q: '<ruby>岐阜県<rt>ぎふけん</rt></ruby>の<ruby>長良川<rt>ながらがわ</rt></ruby>で、ウという鳥をつかってアユをとる伝統の漁法は何ですか。', c: ['<ruby>鵜飼<rt>うかい</rt></ruby>', '<ruby>地引網漁<rt>じびきあみりょう</rt></ruby>', '<ruby>定置網漁<rt>ていちあみりょう</rt></ruby>', '<ruby>一本釣り<rt>いっぽんづり</rt></ruby>'], e: '1300年以上の歴史をもつ<ruby>長良川の鵜飼<rt>ながらがわのうかい</rt></ruby>が有名です。' },
+            { id: 153, u: 4, q: '<ruby>新潟県<rt>にいがたけん</rt></ruby>の<ruby>燕市<rt>つばめし</rt></ruby>・<ruby>三条市<rt>さんじょうし</rt></ruby>でとてもさかんな地場産業は何ですか。', c: ['<ruby>金属洋食器<rt>きんぞくようしょっき</rt></ruby>（スプーン・フォーク）・<ruby>金物<rt>かなもの</rt></ruby>づくり', 'みかん栽培', '真珠養殖', 'ガラス細工'], e: '和釘づくりから発展し、今では世界中で使われる高級カトラリーをつくっています。' },
+            { id: 154, u: 4, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>砺波平野<rt>となみへいや</rt></ruby>で見られる、防風林にかこまれた家が田んぼの中に点在する集落は何ですか。', c: ['<ruby>散居村<rt>さんきょそん</rt></ruby>', '<ruby>輪中<rt>わじゅう</rt></ruby>', '<ruby>舟屋<rt>ふなや</rt></ruby>', '<ruby>宿場町<rt>しゅくばまち</rt></ruby>'], e: '自分の田んぼの管理をしやすくし、強い風から家をまもる知恵です。' },
+            { id: 155, u: 4, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>知多半島<rt>ちたはんとう</rt></ruby>に木曽川から水をひくために作られた用水路は何ですか。', c: ['<ruby>愛知用水<rt>あいちようすい</rt></ruby>', '<ruby>見沼代用水<rt>みぬまだいようすい</rt></ruby>', '<ruby>安積疏水<rt>あさかそすい</rt></ruby>', '<ruby>香川用水<rt>かがわようすい</rt></ruby>'], e: '農業用水だけでなく、工業用水や生活用水としても役立っています。' },
+            { id: 156, u: 4, q: '<ruby>石川県<rt>いしかわけん</rt></ruby>の<ruby>能登半島<rt>のとはんとう</rt></ruby>にある、千枚以上の小さな水田がつらなる名所は何ですか。', c: ['<ruby>白米千枚田<rt>しろよねせんまいだ</rt></ruby>', '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>', '<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>石狩平野<rt>いしかりへいや</rt></ruby>'], e: '日本海に面した斜面に作られた美しい<ruby>棚田<rt>たなだ</rt></ruby>です。' },
+            { id: 157, u: 4, q: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>坂井市<rt>さかいし</rt></ruby>にある、ごつごつした柱状の岩が断崖をつくる景勝地はどこですか。', c: ['<ruby>東尋坊<rt>とうじんぼう</rt></ruby>', '<ruby>天橋立<rt>あまのはしだて</rt></ruby>', '<ruby>松島<rt>まつしま</rt></ruby>', '<ruby>三保松原<rt>みほのまつばら</rt></ruby>'], e: '日本海の荒波にけずられてできた<ruby>東尋坊<rt>とうじんぼう</rt></ruby>が有名です。' },
+            { id: 158, u: 4, q: '<ruby>長野県<rt>ながのけん</rt></ruby>が接している都道府県の数はいくつですか。', c: ['8<ruby>県<rt>けん</rt></ruby>（全国でいちばん多い）', '1県', '3県', '12県'], e: '日本のまん中に位置するため、8つもの県と隣り合っています。' },
+            { id: 159, u: 4, q: '<ruby>静岡県<rt>しずおかけん</rt></ruby>の<ruby>三保松原<rt>みほのまつばら</rt></ruby>は、どの世界遺産の構成資産にふくまれていますか。', c: ['<ruby>富士山<rt>ふじさん</rt></ruby>', '<ruby>白川郷<rt>しらかわごう</rt></ruby>', '<ruby>平泉<rt>ひらいずみ</rt></ruby>', '<ruby>知床<rt>しれとこ</rt></ruby>'], e: '浮世絵などにも多くえがかれた名勝です。' },
+            { id: 160, u: 4, q: '<ruby>中部地方<rt>ちゅうぶちほう</rt></ruby>は全部でいくつの県からなりますか。', c: ['9<ruby>県<rt>けん</rt></ruby>', '7<ruby>県<rt>けん</rt></ruby>', '8<ruby>県<rt>けん</rt></ruby>', '10<ruby>県<rt>けん</rt></ruby>'], e: '<ruby>新潟・富山・石川・福井・山梨・長野・岐阜・静岡・愛知<rt>にいがた・とやま・いしかわ・ふくい・やまなし・ながの・ぎふ・しずおか・あいち</rt></ruby>の9県です。' },
+
+            // ================= 第5回：関東地方（id: 161〜200） =================
+            { id: 161, u: 5, q: '<ruby>茨城県<rt>いばらきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>水戸市<rt>みとし</rt></ruby>', '<ruby>つくば市<rt>つくばし</rt></ruby>', '<ruby>日立市<rt>ひたちし</rt></ruby>', '<ruby>土浦市<rt>つちうらし</rt></ruby>'], e: '<ruby>茨城県<rt>いばらきけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>水戸市<rt>みとし</rt></ruby>です。' },
+            { id: 162, u: 5, q: '<ruby>栃木県<rt>とちぎけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>宇都宮市<rt>うつのみやし</rt></ruby>', '<ruby>小山市<rt>おやまし</rt></ruby>', '<ruby>栃木市<rt>とちぎし</rt></ruby>', '<ruby>日光市<rt>にっこうし</rt></ruby>'], e: '<ruby>栃木県<rt>とちぎけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>宇都宮市<rt>うつのみやし</rt></ruby>です。' },
+            { id: 163, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>前橋市<rt>まえばしし</rt></ruby>', '<ruby>高崎市<rt>たかさきし</rt></ruby>', '<ruby>太田市<rt>おおたし</rt></ruby>', '<ruby>桐生市<rt>きりゅうし</rt></ruby>'], e: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>前橋市<rt>まえばしし</rt></ruby>です。' },
+            { id: 164, u: 5, q: '<ruby>埼玉県<rt>さいたまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>さいたま市<rt>さいたまし</rt></ruby>', '<ruby>川口市<rt>かわぐちし</rt></ruby>', '<ruby>川越市<rt>かわごえし</rt></ruby>', '<ruby>所沢市<rt>ところざわし</rt></ruby>'], e: '<ruby>埼玉県<rt>さいたまけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はひらがなの<ruby>さいたま市<rt>さいたまし</rt></ruby>です。' },
+            { id: 165, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>千葉市<rt>ちばし</rt></ruby>', '<ruby>船橋市<rt>ふなばしし</rt></ruby>', '<ruby>成田市<rt>なりたし</rt></ruby>', '<ruby>銚子市<rt>ちょうしし</rt></ruby>'], e: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>千葉市<rt>ちばし</rt></ruby>です。' },
+            { id: 166, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>都庁所在地<rt>とちょうしょざいち</rt></ruby>（23区内）はどこですか。', c: ['<ruby>新宿区<rt>しんじゅくく</rt></ruby>（<ruby>東京<rt>とうきょう</rt></ruby>）', '<ruby>千代田区<rt>ちよだく</rt></ruby>', '<ruby>八王子市<rt>はちおうじし</rt></ruby>', '<ruby>渋谷区<rt>しぶやく</rt></ruby>'], e: '<ruby>東京都庁<rt>とうきょうとちょう</rt></ruby>は<ruby>新宿区<rt>しんじゅくく</rt></ruby>にあります。' },
+            { id: 167, u: 5, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか。', c: ['<ruby>横浜市<rt>よこはまし</rt></ruby>', '<ruby>川崎市<rt>かわさきし</rt></ruby>', '<ruby>相模原市<rt>さがみはらし</rt></ruby>', '<ruby>鎌倉市<rt>かまくらし</rt></ruby>'], e: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>は<ruby>横浜市<rt>よこはまし</rt></ruby>です。' },
+            { id: 168, u: 5, q: '<ruby>関東地方<rt>かんとうちほう</rt></ruby>にひろがる、<ruby>日本一<rt>にほんいち</rt></ruby>面積が広い平野は何ですか。', c: ['<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>', '<ruby>石狩平野<rt>いしかりへいや</rt></ruby>', '<ruby>大阪平野<rt>おおさかへいや</rt></ruby>'], e: '<ruby>関東平野<rt>かんとうへいや</rt></ruby>には日本の人口の約3分の1が集中しています。' },
+            { id: 169, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>から流れ出て<ruby>関東平野<rt>かんとうへいや</rt></ruby>を通り、<ruby>銚子市<rt>ちょうしし</rt></ruby>で太平洋にそそぐ<ruby>流域面積日本一<rt>りゅういきめんせきにほんいち</rt></ruby>の川は何ですか。', c: ['<ruby>利根川<rt>とねがわ</rt></ruby>', '<ruby>信濃川<rt>しなのがわ</rt></ruby>', '<ruby>多摩川<rt>たまがわ</rt></ruby>', '<ruby>荒川<rt>あらかわ</rt></ruby>'], e: '<ruby>利根川<rt>とねがわ</rt></ruby>は「坂東太郎」とよばれ、流域面積（川に水が集まる広さ）が日本一です。' },
+            { id: 170, u: 5, q: '<ruby>関東地方<rt>かんとうちほう</rt></ruby>にある3つの「海なし県（内陸県）」の組み合わせはどれですか。', c: ['<ruby>栃木県<rt>とちぎけん</rt></ruby>・<ruby>群馬県<rt>ぐんまけん</rt></ruby>・<ruby>埼玉県<rt>さいたまけん</rt></ruby>', '茨城県・千葉県・神奈川県', '東京都・神奈川県・千葉県', '栃木県・茨城県・埼玉県'], e: '海のない<ruby>栃木・群馬・埼玉<rt>とちぎ・ぐんま・さいたま</rt></ruby>の3県は海なし県です。' },
+            { id: 171, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>のまわり（千葉・埼玉・神奈川・茨城など）で、新鮮な野菜や果物を大消費地へすぐ出荷する農業を何といいますか。', c: ['<ruby>近郊農業<rt>きんこうのうぎょう</rt></ruby>', '<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>', '<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>'], e: '大都市に近いため輸送時間が短く、新鮮な野菜を届けられます。' },
+            { id: 172, u: 5, q: '<ruby>東京湾<rt>とうきょうわん</rt></ruby>の西側（東京〜川崎〜横浜）と、東側（千葉県の湾岸）にひろがる工業地域・地帯の組み合わせはどれですか。', c: ['西側が<ruby>京浜工業地帯<rt>けいひんこうぎょうちたい</rt></ruby>、東側が<ruby>京葉工業地域<rt>けいようこうぎょうちたい</rt></ruby>', '西側が阪神工業地帯、東側が中京工業地帯', '西側が北関東工業地域、東側が鹿島臨海工業地域', 'どちらも北九州工業地帯'], e: '東京湾岸には日本の工業をリードする工場やコンビナートがならんでいます。' },
+            { id: 173, u: 5, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>川崎市<rt>かわさきし</rt></ruby>と<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>木更津市<rt>きさらづし</rt></ruby>を<ruby>東京湾<rt>とうきょうわん</rt></ruby>を横断してむすぶ道路は何ですか。', c: ['<ruby>東京湾アクアライン<rt>とうきょうわんあくあらいん</rt></ruby>', '<ruby>瀬戸大橋<rt>せとおおはし</rt></ruby>', '<ruby>明石海峡大橋<rt>あかしかいきょうおおはし</rt></ruby>', '<ruby>関門橋<rt>かんもんきょう</rt></ruby>'], e: '海底トンネルと橋で東京湾をつなぎ、途中にパーキングエリア「海ほたる」があります。' },
+            { id: 174, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>成田市<rt>なりたし</rt></ruby>にある空港と、<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>大田区<rt>おおたく</rt></ruby>にある空港の組み合わせはどれですか。', c: ['成田市は<ruby>成田国際空港<rt>なりたこくさいくうこう</rt></ruby>、大田区は<ruby>羽田空港<rt>はねだくうこう</rt></ruby>', '成田市は関西国際空港、大田区は中部国際空港', 'どちらも羽田空港', 'どちらも成田国際空港'], e: '成田は国際線・貿易額日本一、羽田は国内線の利用客数日本一の空港です。' },
+            { id: 175, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>の<ruby>嬬恋村<rt>つまごいむら</rt></ruby>で夏の涼しさをいかして栽培される、出荷量日本一の野菜は何ですか。', c: ['キャベツ（<ruby>高原キャベツ<rt>こうげんきゃべつ</rt></ruby>）', 'さとうきび', 'パイナップル', 'みかん'], e: '浅間山のふもとの高原で夏秋キャベツがさかんに育てられます。' },
+            { id: 176, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>の<ruby>富岡市<rt>とみおかし</rt></ruby>にある、日本の近代化をささえた生糸工場の世界遺産は何ですか。', c: ['<ruby>富岡製糸場<rt>とみおかせいしじょう</rt></ruby>', '<ruby>八幡製鉄所<rt>やはたせいてつしょ</rt></ruby>', '<ruby>石見銀山<rt>いわみぎんざん</rt></ruby>', '<ruby>首里城<rt>しゅりじょう</rt></ruby>'], e: '明治時代につくられた<ruby>富岡製糸場<rt>とみおかせいしじょう</rt></ruby>は世界文化遺産です。' },
+            { id: 177, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>で冬に北西の季節風が山をこえてふきおろす、冷たく乾燥した強い風を何といいますか。', c: ['<ruby>からっ風<rt>からっかぜ</rt></ruby>（<ruby>赤城おろし<rt>あかぎおろし</rt></ruby>）', 'やませ', '春一番', 'モンスーン'], e: '乾燥した<ruby>からっ風<rt>からっかぜ</rt></ruby>をいかして<ruby>高崎だるま<rt>たかさきだるま</rt></ruby>やこんにゃくいもの栽培が発達しました。' },
+            { id: 178, u: 5, q: '<ruby>栃木県<rt>とちぎけん</rt></ruby>が50年以上連続で生産量<ruby>日本一<rt>にほんいち</rt></ruby>をほこる果物は何ですか。', c: ['いちご', 'りんご', 'みかん', 'ぶどう'], e: '<ruby>栃木県<rt>とちぎけん</rt></ruby>は「いちご王国」として知られ、かんぴょうの生産も日本一です。' },
+            { id: 179, u: 5, q: '<ruby>栃木県<rt>とちぎけん</rt></ruby>の<ruby>日光市<rt>にっこうし</rt></ruby>にある、徳川家康をまつった世界遺産は何ですか。', c: ['<ruby>日光東照宮<rt>にっこうとうしょうぐう</rt></ruby>', '<ruby>伊勢神宮<rt>いせじんぐう</rt></ruby>', '<ruby>出雲大社<rt>いずもたいしゃ</rt></ruby>', '<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>'], e: '近くには中禅寺湖や<ruby>華厳の滝<rt>けごんのたき</rt></ruby>もあります。' },
+            { id: 180, u: 5, q: '<ruby>茨城県<rt>いばらきけん</rt></ruby>にある、日本で2番目に面積が広い湖は何ですか。', c: ['<ruby>霞ヶ浦<rt>かすみがうら</rt></ruby>', '<ruby>琵琶湖<rt>びわこ</rt></ruby>', '<ruby>浜名湖<rt>はまなこ</rt></ruby>', '<ruby>諏訪湖<rt>すわこ</rt></ruby>'], e: '<ruby>霞ヶ浦<rt>かすみがうら</rt></ruby>のまわりでは「れんこん」の栽培が日本一です。' },
+            { id: 181, u: 5, q: '<ruby>茨城県<rt>いばらきけん</rt></ruby>の<ruby>鹿嶋市<rt>かしまし</rt></ruby>などに砂浜をほりこんでつくられた工業地域は何ですか。', c: ['<ruby>鹿島臨海工業地域<rt>かしまりんかいこうぎょうちいき</rt></ruby>', '<ruby>京葉工業地域<rt>けいようこうぎょうちいき</rt></ruby>', '<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>', '<ruby>北九州工業地帯<rt>きたきゅうしゅうこうぎょうちたい</rt></ruby>'], e: 'Y字型の掘込港に製鉄所や石油化学コンビナートが集まっています。' },
+            { id: 182, u: 5, q: '<ruby>埼玉県<rt>さいたまけん</rt></ruby>の<ruby>川越市<rt>かわごえし</rt></ruby>は、江戸時代の蔵造りの町並みがのこることから何とよばれていますか。', c: ['<ruby>小江戸<rt>こえど</rt></ruby>', '<ruby>水の都<rt>みずのみやこ</rt></ruby>', '<ruby>日本の屋根<rt>にほんのやね</rt></ruby>', '<ruby>火の国<rt>ひのくに</rt></ruby>'], e: '<ruby>川越市<rt>かわごえし</rt></ruby>の蔵造りや、<ruby>秩父夜祭<rt>ちちぶよまつり</rt></ruby>、<ruby>深谷ねぎ<rt>ふかやねぎ</rt></ruby>などが有名です。' },
+            { id: 183, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>八街市<rt>やちまたし</rt></ruby>などで生産が<ruby>日本一<rt>にほんいち</rt></ruby>の農産物は何ですか。', c: ['らっかせい（ピーナッツ）', 'りんご', 'さとうきび', 'こんにゃくいも'], e: '<ruby>房総半島<rt>ぼうそうはんとう</rt></ruby>の火山灰土（関東ローム層）がらっかせいに適しています。' },
+            { id: 184, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>銚子港<rt>ちょうしこう</rt></ruby>で水揚げがさかんな理由は何ですか。', c: ['寒流の<ruby>親潮<rt>おやしお</rt></ruby>と暖流の<ruby>黒潮<rt>くろしお</rt></ruby>がぶつかる「潮目」が近くにあるから', '湖の中にあるから', 'サンゴ礁があるから', '川の上流にあるから'], e: 'イワシやサバなどの水揚げが全国トップクラスです。' },
+            { id: 185, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>南<rt>みなみ</rt></ruby>の太平洋にうかぶ、2011年に世界自然遺産に登録された島々はどこですか。', c: ['<ruby>小笠原諸島<rt>おがさわらしょとう</rt></ruby>', '<ruby>伊豆諸島<rt>いずしょとう</rt></ruby>', '<ruby>五島列島<rt>ごとうれっとう</rt></ruby>', '<ruby>隠岐諸島<rt>おきしょとう</rt></ruby>'], e: '日本最東端の<ruby>南鳥島<rt>みなみとりしま</rt></ruby>と日本最南端の<ruby>沖ノ鳥島<rt>おきのとりしま</rt></ruby>も東京都に属しています。' },
+            { id: 186, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>の都心部で、ビルやアスファルトの熱によってまわりより気温が高くなる現象は何ですか。', c: ['<ruby>ヒートアイランド現象<rt>ひーとあいらんどげんしょう</rt></ruby>', '<ruby>フェーン現象<rt>ふぇーんげんしょう</rt></ruby>', '<ruby>しんきろう<rt>しんきろう</rt></ruby>', '<ruby>からっ風<rt>からっかぜ</rt></ruby>'], e: '屋上緑化や打ち水などで対策がすすめられています。' },
+            { id: 187, u: 5, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>横浜市<rt>よこはまし</rt></ruby>が1859年に外国との貿易のためにひらいた港は何ですか。', c: ['<ruby>横浜港<rt>よこはまこう</rt></ruby>', '<ruby>神戸港<rt>こうべこう</rt></ruby>', '<ruby>長崎港<rt>ながさきこう</rt></ruby>', '<ruby>新潟港<rt>にいがたこう</rt></ruby>'], e: '<ruby>横浜港<rt>よこはまこう</rt></ruby>は日本を代表する国際貿易港として発展しました。' },
+            { id: 188, u: 5, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>鎌倉市<rt>かまくらし</rt></ruby>や<ruby>箱根町<rt>はこねまち</rt></ruby>で有名なものはどれですか。', c: ['<ruby>鎌倉大仏<rt>かまくらだいぶつ</rt></ruby>・<ruby>箱根温泉<rt>はこねおんせん</rt></ruby>（<ruby>箱根寄木細工<rt>はこねよせぎざいく</rt></ruby>）', '姫路城・有馬温泉', '東大寺・吉野山', '首里城・美ら海水族館'], e: '歴史ある鎌倉や温泉地の箱根は多くの観光客がおとずれます。' },
+            { id: 189, u: 5, q: '<ruby>茨城県<rt>いばらきけん</rt></ruby>の<ruby>つくば市<rt>つくばし</rt></ruby>は、国の研究機関や大学が集まっていることから何とよばれていますか。', c: ['<ruby>筑波研究学園都市<rt>つくばけんきゅうがくえんとし</rt></ruby>', '国際貿易港', '天下の台所', '水の都'], e: '最先端の科学技術の研究がおこなわれています。' },
+            { id: 190, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>野田市<rt>のだし</rt></ruby>や<ruby>銚子市<rt>ちょうしし</rt></ruby>で生産が<ruby>日本一<rt>にほんいち</rt></ruby>の調味料は何ですか。', c: ['しょうゆ', 'みそ', 'マヨネーズ', 'ソース'], e: '江戸へ船で運びやすかったことからしょうゆづくりがさかんになりました。' },
+            { id: 191, u: 5, q: '<ruby>栃木県<rt>とちぎけん</rt></ruby>と<ruby>群馬県<rt>ぐんまけん</rt></ruby>にまたがる、ミズバショウで有名な高層湿原はどこですか。', c: ['<ruby>尾瀬<rt>おぜ</rt></ruby>（<ruby>尾瀬ヶ原<rt>おぜがはら</rt></ruby>）', '<ruby>釧路湿原<rt>くしろしつげん</rt></ruby>', '<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>', '<ruby>秋吉台<rt>あきよしだい</rt></ruby>'], e: '福島県・新潟県にもまたがる美しい湿原です。' },
+            { id: 192, u: 5, q: '<ruby>埼玉県<rt>さいたまけん</rt></ruby>の<ruby>大田区<rt>おおたく</rt></ruby>や<ruby>東大阪市<rt>ひがしおおさかし</rt></ruby>とならんで、鋳物づくりなどのものづくりがさかんな市はどこですか。', c: ['<ruby>川口市<rt>かわぐちし</rt></ruby>', '<ruby>秩父市<rt>ちちぶし</rt></ruby>', '<ruby>深谷市<rt>ふかやし</rt></ruby>', '<ruby>加須市<rt>かぞし</rt></ruby>'], e: '<ruby>川口市<rt>かわぐちし</rt></ruby>は江戸時代からの<ruby>鋳物<rt>いもの</rt></ruby>の町として有名です。' },
+            { id: 193, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>へ通勤・通学するためにまわりの県（埼玉・千葉・神奈川など）に広がる住宅地を何といいますか。', c: ['<ruby>ベッドタウン<rt>べっどたうん</rt></ruby>（<ruby>衛星都市<rt>えいせいとし</rt></ruby>）', 'コンビナート', 'カルデラ', 'リアス海岸'], e: '昼間は東京の人口がふえ、夜はまわりの県の人口がふえます。' },
+            { id: 194, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>千代田区<rt>ちよだく</rt></ruby>にある、日本の政治の中心となる建物は何ですか。', c: ['<ruby>国会議事堂<rt>こっかいぎじどう</rt></ruby>', '<ruby>東京都庁<rt>とうきょうとちょう</rt></ruby>', '<ruby>東京スカイツリー<rt>とうきょうすかいつりー</rt></ruby>', '<ruby>浅草寺<rt>せんそうじ</rt></ruby>'], e: '法律をつくったり国の予算を決めたりする<ruby>国会議事堂<rt>こっかいぎじどう</rt></ruby>があります。' },
+            { id: 195, u: 5, q: '<ruby>群馬県<rt>ぐんまけん</rt></ruby>の<ruby>太田市<rt>おおたし</rt></ruby>や<ruby>栃木県<rt>とちぎけん</rt></ruby>の<ruby>宇都宮市<rt>うつのみやし</rt></ruby>などに広がる内陸の工業地域は何ですか。', c: ['<ruby>北関東工業地域<rt>きたかんとうこうぎょうちいき</rt></ruby>', '<ruby>京浜工業地帯<rt>けいひんこうぎょうちたい</rt></ruby>', '<ruby>京葉工業地域<rt>けいようこうぎょうちたい</rt></ruby>', '<ruby>阪神工業地帯<rt>はんしんこうぎょうちたい</rt></ruby>'], e: '高速道路の発達とともに自動車や電気機械の工場が集まりました。' },
+            { id: 196, u: 5, q: '<ruby>茨城県<rt>いばらきけん</rt></ruby>の<ruby>水戸市<rt>みとし</rt></ruby>にある、<ruby>日本三名園<rt>にほんさんめいえん</rt></ruby>のひとつでウメの名所である庭園は何ですか。', c: ['<ruby>偕楽園<rt>かいらくえん</rt></ruby>', '<ruby>兼六園<rt>けんろくえん</rt></ruby>', '<ruby>後楽園<rt>こうらくえん</rt></ruby>', '<ruby>日比谷公園<rt>ひびやこうえん</rt></ruby>'], e: '水戸の<ruby>偕楽園<rt>かいらくえん</rt></ruby>・金沢の<ruby>兼六園<rt>けんろくえん</rt></ruby>・岡山の<ruby>後楽園<rt>こうらくえん</rt></ruby>が日本三名園です。' },
+            { id: 197, u: 5, q: '<ruby>千葉県<rt>ちばけん</rt></ruby>の<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>につづく、約60kmもの長い砂浜の海岸は何ですか。', c: ['<ruby>九十九里浜<rt>くじゅうくりはま</rt></ruby>', '<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>', '<ruby>千里浜<rt>ちりはま</rt></ruby>', '<ruby>白良浜<rt>しららはま</rt></ruby>'], e: 'イワシの漁業や海水浴で有名な長い砂浜です。' },
+            { id: 198, u: 5, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>三浦半島<rt>みうらはんとう</rt></ruby>の<ruby>三崎港<rt>みさきこう</rt></ruby>で水揚げがさかんな魚は何ですか。', c: ['マグロ', 'サケ', 'ハタハタ', 'ホッケ'], e: '遠洋漁業の基地としてマグロの水揚げが有名です。' },
+            { id: 199, u: 5, q: '<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>伝統工芸品<rt>でんとうこうげいひん</rt></ruby>である、ガラスに美しい切りこみ模様を入れた工芸品は何ですか。', c: ['<ruby>江戸切子<rt>えどきりこ</rt></ruby>', '<ruby>輪島塗<rt>わじまぬり</rt></ruby>', '<ruby>南部鉄器<rt>なんぶてっき</rt></ruby>', '<ruby>有田焼<rt>ありたやき</rt></ruby>'], e: '江戸時代からつづくガラス工芸品が<ruby>江戸切子<rt>えどきりこ</rt></ruby>です。' },
+            { id: 200, u: 5, q: '<ruby>関東地方<rt>かんとうちほう</rt></ruby>は全部でいくつの都県からなりますか。', c: ['1<ruby>都<rt>と</rt></ruby>6<ruby>県<rt>けん</rt></ruby>（計7<ruby>都県<rt>とけん</rt></ruby>）', '2府5県', '8県', '9県'], e: '<ruby>東京都<rt>とうきょうと</rt></ruby>と<ruby>茨城・栃木・群馬・埼玉・千葉・神奈川<rt>いばらき・とちぎ・ぐんま・さいたま・ちば・かながわ</rt></ruby>の1都6県です。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        /**
+         * localStorage から間違えた問題IDの配列を取得
+         */
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        /**
+         * localStorage に間違えた問題IDの配列を保存
+         */
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        /**
+         * 間違えた問題の記録を追加・削除（正解したら削除）
+         */
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        /**
+         * 配列をフィッシャー・イェーツ法でランダムシャッフル（非破壊）
+         */
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        /**
+         * スタート画面・結果画面の復習ボタン表示を更新
+         */
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 まちがえた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習問題<rt>ふくしゅうもんだい</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        /**
+         * 画面切り替えヘルパー
+         */
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        /**
+         * モード1：全範囲100問チャレンジ（第1回〜第5回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+         */
+        function startAll100Mode() {
+            let selected = [];
+            for (let unit = 1; unit <= 5; unit++) {
+                const unitPool = QUESTIONS_POOL.filter(function (q) { return q.u === unit; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        /**
+         * モード2：単元別40問モード
+         */
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTIONS_POOL.filter(function (q) { return q.u === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        /**
+         * モード3：間違えた問題の復習モード
+         */
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTIONS_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        /**
+         * クイズ開始処理
+         */
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        /**
+         * 現在の問題を描画（選択肢も毎回ランダムシャッフル）
+         */
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            // 上部ステータスとプログレスバー更新
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_NAMES[item.u] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            // 問題文表示
+            document.getElementById('question-text').innerHTML = item.q;
+
+            // 解説パネルを隠す
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            // 選択肢をシャッフル（index === 0 が正答）
+            const choiceObjs = item.c.map(function (text, idx) {
+                return { text: text, isCorrect: idx === 0 };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * 選択肢タップ時の正誤判定と解説表示
+         */
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            // すべての選択肢ボタンを無効化し、正答・誤答の色を反映
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            // 判定バッジと解説を表示
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ せいかい！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.e;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        /**
+         * 次の問題へ進む、または結果画面へ遷移
+         */
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        /**
+         * 結果画面の表示
+         */
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby>せいかい！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！まちがえた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        /**
+         * スタート画面へ戻る
+         */
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        // 初期表示時の復習件数反映
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>
