@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小4 社会（下巻）第16回〜第18回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #f0fdf4;
+            background-image: radial-gradient(#bbf7d0 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #14532d;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（社会＝緑系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #15803d;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(22, 163, 74, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #15803d;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #f0fdf4;
+            border: 1.5px solid #bbf7d0;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #86efac;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #14532d;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+        }
+        .unit-btn.full-span {
+            grid-column: span 2;
+        }
+        .unit-count-tag {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #bbf7d0;
+            color: #16a34a;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #dcfce7;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #bbf7d0;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #15803d;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
+            color: #14532d;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #16a34a;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #dcfce7;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #16a34a;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #14532d;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #14532d;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #dcfce7;
+            border: 1.5px solid #86efac;
+            color: #15803d;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #16a34a;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(20, 83, 45, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #15803d;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #bbf7d0;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #15803d;
+        }
+        .score-box {
+            background-color: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #16a34a;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #14532d;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #14532d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .unit-stat-item.full-span {
+            grid-column: span 2;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（社会＝緑系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s4.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>16〜18<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    📗 <ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>16<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>・<ruby>食料自給率<rt>しょくりょうじきゅうりつ</rt></ruby>・<ruby>森林<rt>しんりん</rt></ruby>と<ruby>林業<rt>りんぎょう</rt></ruby>
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>120<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく60<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲60問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll60Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>60<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(16)">
+                    <span><ruby>第<rt>だい</rt></ruby>16<ruby>回<rt>かい</rt></ruby> よい<ruby>作物<rt>さくもつ</rt></ruby>・<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(17)">
+                    <span><ruby>第<rt>だい</rt></ruby>17<ruby>回<rt>かい</rt></ruby> <ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>・<ruby>自給率<rt>じきゅうりつ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn full-span r-sm" onclick="startUnitMode(18)">
+                    <span><ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby> <ruby>森林<rt>しんりん</rt></ruby>とともに<ruby>生<rt>い</rt></ruby>きる（<ruby>森林<rt>しんりん</rt></ruby>と<ruby>林業<rt>りんぎょう</rt></ruby>）</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 60</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>16<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 60</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s4.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小4 社会 下巻 第16回〜第18回）
+        const STORAGE_KEY = 's4shakai_2_16_18_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            16: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>16<ruby>回<rt>かい</rt></ruby> よい<ruby>作物<rt>さくもつ</rt></ruby>・<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>',
+            17: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>17<ruby>回<rt>かい</rt></ruby> <ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>・<ruby>自給率<rt>じきゅうりつ</rt></ruby>',
+            18: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby> <ruby>森林<rt>しんりん</rt></ruby>とともに<ruby>生<rt>い</rt></ruby>きる'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            16: '<ruby>第<rt>だい</rt></ruby>16<ruby>回<rt>かい</rt></ruby> よい<ruby>作物<rt>さくもつ</rt></ruby>・<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>工夫<rt>くふう</rt></ruby>',
+            17: '<ruby>第<rt>だい</rt></ruby>17<ruby>回<rt>かい</rt></ruby> <ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>・<ruby>自給率<rt>じきゅうりつ</rt></ruby>',
+            18: '<ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby> <ruby>森林<rt>しんりん</rt></ruby>とともに<ruby>生<rt>い</rt></ruby>きる'
+        };
+
+        /**
+         * 全120問データベース（各回40問 × 3回 ＝ 120問）
+         * id: 1〜40 (第16回), 41〜80 (第17回), 81〜120 (第18回)
+         */
+        const QUESTION_POOL = [
+            // ================= 第16回：よい作物、多くの作物をつくるには？（id: 1〜40） =================
+            { id: 1, unit: 16, q: '<ruby>山<rt>やま</rt></ruby>や<ruby>荒<rt>あ</rt></ruby>れ<ruby>地<rt>ち</rt></ruby>などを<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>いて、<ruby>新<rt>あたら</rt></ruby>しく<ruby>田畑<rt>たはた</rt></ruby>をつくることを何といいますか。', choices: ['<ruby>開拓<rt>かいたく</rt></ruby>', '<ruby>干拓<rt>かんたく</rt></ruby>', '<ruby>客土<rt>きゃくど</rt></ruby>', '<ruby>耕地整理<rt>こうちせいり</rt></ruby>'], answer: 0, exp: '<ruby>荒<rt>あ</rt></ruby>れ<ruby>地<rt>ち</rt></ruby>などを<ruby>切<rt>き</rt></ruby>り<ruby>開<rt>ひら</rt></ruby>くことを<ruby>開拓<rt>かいたく</rt></ruby>といいます。' },
+            { id: 2, unit: 16, q: '1950<ruby>年代<rt>ねんだい</rt></ruby>に<ruby>本格的<rt>ほんかくてき</rt></ruby>に<ruby>開拓<rt>かいたく</rt></ruby>された<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>根釧台地<rt>こんせんだいち</rt></ruby>では、どのような<ruby>農業<rt>のうぎょう</rt></ruby>がさかんになりましたか。', choices: ['<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>酪農<rt>らくのう</rt></ruby>', '<ruby>稲作<rt>いなさく</rt></ruby>', 'みかん<ruby>栽培<rt>さいばい</rt></ruby>'], answer: 1, exp: '<ruby>根釧台地<rt>こんせんだいち</rt></ruby>では<ruby>酪農<rt>らくのう</rt></ruby>、<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>野辺山原<rt>のべやまはら</rt></ruby>では<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>がさかんになりました。' },
+            { id: 3, unit: 16, q: '<ruby>海<rt>うみ</rt></ruby>や<ruby>湖<rt>みずうみ</rt></ruby>などに<ruby>堤防<rt>ていぼう</rt></ruby>をつくり、その<ruby>内側<rt>うちがわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>干<rt>ほ</rt></ruby>し<ruby>上<rt>あ</rt></ruby>げて<ruby>新<rt>あたら</rt></ruby>しい<ruby>耕地<rt>こうち</rt></ruby>をつくることを何といいますか。', choices: ['<ruby>開拓<rt>かいたく</rt></ruby>', '<ruby>客土<rt>きゃくど</rt></ruby>', '<ruby>干拓<rt>かんたく</rt></ruby>', '<ruby>暗きょ排水<rt>あんきょはいすい</rt></ruby>'], answer: 2, exp: '<ruby>干拓地<rt>かんたくち</rt></ruby>は<ruby>海面<rt>かいめん</rt></ruby>よりも<ruby>低<rt>ひく</rt></ruby>く、おもに<ruby>耕地<rt>こうち</rt></ruby>として<ruby>使<rt>つか</rt></ruby>われます。' },
+            { id: 4, unit: 16, q: 'かつて<ruby>日本<rt>にほん</rt></ruby>で2<ruby>番目<rt>ばんめ</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きかった<ruby>湖<rt>みずうみ</rt></ruby>を<ruby>オランダ<rt>おらんだ</rt></ruby>の<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>入<rt>い</rt></ruby>れて<ruby>干拓<rt>かんたく</rt></ruby>し、1964<ruby>年<rt>ねん</rt></ruby>にできた<ruby>秋田県<rt>あきたけん</rt></ruby>の<ruby>村<rt>むら</rt></ruby>は何ですか。', choices: ['<ruby>八郎潟<rt>はちろうがた</rt></ruby>を<ruby>干拓<rt>かんたく</rt></ruby>してできた<ruby>白川村<rt>しらかわむら</rt></ruby>', '<ruby>琵琶湖<rt>びわこ</rt></ruby>を<ruby>干拓<rt>かんたく</rt></ruby>してできた<ruby>大潟村<rt>おおがたむら</rt></ruby>', '<ruby>霞ヶ浦<rt>かすみがうら</rt></ruby>を<ruby>干拓<rt>かんたく</rt></ruby>してできた<ruby>嬬恋村<rt>つまごいむら</rt></ruby>', '<ruby>八郎潟<rt>はちろうがた</rt></ruby>を<ruby>干拓<rt>かんたく</rt></ruby>してできた<ruby>大潟村<rt>おおがたむら</rt></ruby>'], answer: 3, exp: '<ruby>秋田県<rt>あきたけん</rt></ruby>の<ruby>八郎潟<rt>はちろうがた</rt></ruby>を<ruby>干拓<rt>かんたく</rt></ruby>してできた<ruby>大潟村<rt>おおがたむら</rt></ruby>では、<ruby>大規模<rt>だいきぼ</rt></ruby>な<ruby>稲作<rt>いなさく</rt></ruby>がおこなわれています。' },
+            { id: 5, unit: 16, q: '<ruby>八郎潟<rt>はちろうがた</rt></ruby>のほかに、<ruby>干拓<rt>かんたく</rt></ruby>がおこなわれた<ruby>地域<rt>ちいき</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>九州<rt>きゅうしゅう</rt></ruby>の<ruby>有明海<rt>ありあけかい</rt></ruby>・<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>児島湾<rt>こじまわん</rt></ruby>', '<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>根釧台地<rt>こんせんだいち</rt></ruby>・<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>野辺山原<rt>のべやまはら</rt></ruby>', '<ruby>静岡県<rt>しずおかけん</rt></ruby>の<ruby>牧之原台地<rt>まきのはらだいち</rt></ruby>・<ruby>鹿児島県<rt>かごしまけん</rt></ruby>の<ruby>シラス台地<rt>しらすだいち</rt></ruby>', '<ruby>山梨県<rt>やまなしけん</rt></ruby>の<ruby>甲府盆地<rt>こうふぼんち</rt></ruby>・<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>奈良盆地<rt>ならぼんち</rt></ruby>'], answer: 0, exp: '<ruby>九州<rt>きゅうしゅう</rt></ruby>の<ruby>有明海<rt>ありあけかい</rt></ruby>や<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>児島湾<rt>こじまわん</rt></ruby>でも<ruby>干拓<rt>かんたく</rt></ruby>がおこなわれてきました。' },
+            { id: 6, unit: 16, q: '<ruby>一年中<rt>いちねんじゅう</rt></ruby><ruby>泥<rt>どろ</rt></ruby>のある「<ruby>湿田<rt>しつでん</rt></ruby>」と、<ruby>水<rt>みず</rt></ruby>を<ruby>完全<rt>かんぜん</rt></ruby>にぬくことができる「<ruby>乾田<rt>かんでん</rt></ruby>」のちがいとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>湿田<rt>しつでん</rt></ruby>のほうが<ruby>大型<rt>おおがた</rt></ruby>の<ruby>農業機械<rt>のうぎょうきかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いやすい', '<ruby>乾田<rt>かんでん</rt></ruby>では<ruby>大型<rt>おおがた</rt></ruby>の<ruby>農業機械<rt>のうぎょうきかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うことができ、<ruby>稲<rt>いね</rt></ruby>の<ruby>あと<rt>あと</rt></ruby>に<ruby>畑作<rt>はたさく</rt></ruby>もできる', '<ruby>湿田<rt>しつでん</rt></ruby>では<ruby>水<rt>みず</rt></ruby>を<ruby>完全<rt>かんぜん</rt></ruby>にぬくことができる', '<ruby>乾田<rt>かんでん</rt></ruby>では<ruby>大型機械<rt>おおがたきかい</rt></ruby>が<ruby>泥<rt>どろ</rt></ruby>にしずむ'], answer: 1, exp: '<ruby>新潟県<rt>にいがたけん</rt></ruby>の<ruby>信濃川下流域<rt>しなのがわかりゅういき</rt></ruby>の<ruby>越後平野<rt>えちごへいや</rt></ruby>では、<ruby>分水路<rt>ぶんすいろ</rt></ruby>や<ruby>暗きょ排水<rt>あんきょはいすい</rt></ruby>によって<ruby>湿田<rt>しつでん</rt></ruby>が<ruby>乾田<rt>かんでん</rt></ruby>につくり<ruby>変<rt>か</rt></ruby>えられました。' },
+            { id: 7, unit: 16, q: '<ruby>田畑<rt>たはた</rt></ruby>の<ruby>境界<rt>きょうかい</rt></ruby>や<ruby>農道<rt>のうどう</rt></ruby>・<ruby>用水路<rt>ようすいろ</rt></ruby>などをまっすぐにして、<ruby>大型<rt>おおがた</rt></ruby>の<ruby>農業機械<rt>のうぎょうきかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いやすくすることを何といいますか。', choices: ['<ruby>客土<rt>きゃくど</rt></ruby>', '<ruby>輪作<rt>りんさく</rt></ruby>', '<ruby>耕地整理<rt>こうちせいり</rt></ruby>', '<ruby>焼畑<rt>やきはた</rt></ruby>'], answer: 2, exp: 'いびつでせまかった<ruby>田畑<rt>たはた</rt></ruby>を<ruby>四角<rt>しかく</rt></ruby>く<ruby>広<rt>ひろ</rt></ruby>く整えることで、<ruby>作業<rt>さぎょう</rt></ruby>の<ruby>効率<rt>こうりつ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がります。' },
+            { id: 8, unit: 16, q: '<ruby>泥炭地<rt>でいたんち</rt></ruby>などの<ruby>質<rt>しつ</rt></ruby>のよくない<ruby>土<rt>つち</rt></ruby>に、よその<ruby>土地<rt>とち</rt></ruby>のよい<ruby>土<rt>つち</rt></ruby>をまぜたり<ruby>入<rt>い</rt></ruby>れかえたりすることを何といい、どの<ruby>平野<rt>へいや</rt></ruby>でおこなわれましたか。', choices: ['<ruby>干拓<rt>かんたく</rt></ruby>・<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>開拓<rt>かいたく</rt></ruby>・<ruby>濃尾平野<rt>のうびへいや</rt></ruby>', '<ruby>二毛作<rt>にもうさく</rt></ruby>・<ruby>筑紫平野<rt>つくしへいや</rt></ruby>', '<ruby>客土<rt>きゃくど</rt></ruby>・<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>石狩平野<rt>いしかりへいや</rt></ruby>'], answer: 3, exp: '<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>石狩平野<rt>いしかりへいや</rt></ruby>は、<ruby>客土<rt>きゃくど</rt></ruby>によって<ruby>日本有数<rt>にほんゆうすう</rt></ruby>の<ruby>水田地帯<rt>すいでんちたい</rt></ruby>になりました。' },
+            { id: 9, unit: 16, q: '<ruby>雨<rt>あめ</rt></ruby>の<ruby>少<rt>すく</rt></ruby>ない<ruby>瀬戸内海沿岸<rt>せとないかいえんがん</rt></ruby>の<ruby>讃岐平野<rt>さぬきへいや</rt></ruby>や<ruby>奈良県<rt>ならけん</rt></ruby>の<ruby>盆地<rt>ぼんち</rt></ruby>などで、<ruby>かんがい<rt>かんがい</rt></ruby>のために<ruby>昔<rt>むかし</rt></ruby>からつくられてきたものは何ですか。', choices: ['ため<ruby>池<rt>いけ</rt></ruby>', '<ruby>輪中<rt>わじゅう</rt></ruby>', '<ruby>棚田<rt>たなだ</rt></ruby>', '<ruby>砂丘<rt>さきゅう</rt></ruby>'], answer: 0, exp: '<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>讃岐平野<rt>さぬきへいや</rt></ruby>のほか、<ruby>兵庫県<rt>ひょうごけん</rt></ruby>・<ruby>広島県<rt>ひろしまけん</rt></ruby>・<ruby>岡山県<rt>おかやまけん</rt></ruby>などにも<ruby>多<rt>おお</rt></ruby>くのため<ruby>池<rt>いけ</rt></ruby>があります。' },
+            { id: 10, unit: 16, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>にひかれている3つの<ruby>用水<rt>ようすい</rt></ruby>（<ruby>明治用水<rt>めいじようすい</rt></ruby>・<ruby>愛知用水<rt>あいちようすい</rt></ruby>・<ruby>豊川用水<rt>とよがわようすい</rt></ruby>）の<ruby>水源<rt>すいげん</rt></ruby>となっている<ruby>川<rt>かわ</rt></ruby>の<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>明治用水<rt>めいじようすい</rt></ruby>：<ruby>木曽川<rt>きそがわ</rt></ruby>、<ruby>愛知用水<rt>あいちようすい</rt></ruby>：<ruby>天竜川<rt>てんりゅうがわ</rt></ruby>、<ruby>豊川用水<rt>とよがわようすい</rt></ruby>：<ruby>矢作川<rt>やはぎがわ</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>：<ruby>矢作川<rt>やはぎがわ</rt></ruby>、<ruby>愛知用水<rt>あいちようすい</rt></ruby>：<ruby>木曽川<rt>きそがわ</rt></ruby>、<ruby>豊川用水<rt>とよがわようすい</rt></ruby>：<ruby>天竜川<rt>てんりゅうがわ</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>：<ruby>吉野川<rt>よしのがわ</rt></ruby>、<ruby>愛知用水<rt>あいちようすい</rt></ruby>：<ruby>信濃川<rt>しなのがわ</rt></ruby>、<ruby>豊川用水<rt>とよがわようすい</rt></ruby>：<ruby>利根川<rt>とねがわ</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>：<ruby>天竜川<rt>てんりゅうがわ</rt></ruby>、<ruby>愛知用水<rt>あいちようすい</rt></ruby>：<ruby>矢作川<rt>やはぎがわ</rt></ruby>、<ruby>豊川用水<rt>とよがわようすい</rt></ruby>：<ruby>木曽川<rt>きそがわ</rt></ruby>'], answer: 1, exp: '<ruby>明治用水<rt>めいじようすい</rt></ruby>は<ruby>矢作川<rt>やはぎがわ</rt></ruby>から<ruby>岡崎平野<rt>おかざきへいや</rt></ruby>へ、<ruby>愛知用水<rt>あいちようすい</rt></ruby>は<ruby>木曽川<rt>きそがわ</rt></ruby>から<ruby>知多半島<rt>ちたはんとう</rt></ruby>へ、<ruby>豊川用水<rt>とよがわようすい</rt></ruby>は<ruby>天竜川<rt>てんりゅうがわ</rt></ruby>から<ruby>渥美半島<rt>あつみはんとう</rt></ruby>へ<ruby>水<rt>みず</rt></ruby>を<ruby>送<rt>おく</rt></ruby>っています。' },
+            { id: 11, unit: 16, q: '<ruby>福島県<rt>ふくしまけん</rt></ruby>で、<ruby>猪苗代湖<rt>いなわしろこ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>郡山盆地<rt>こおりやまぼんち</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>るためにつくられた<ruby>用水路<rt>ようすいろ</rt></ruby>は何ですか。', choices: ['<ruby>香川用水<rt>かがわようすい</rt></ruby>', '<ruby>愛知用水<rt>あいちようすい</rt></ruby>', '<ruby>安積疏水<rt>あさかそすい</rt></ruby>', '<ruby>見沼代用水<rt>みぬまだいようすい</rt></ruby>'], answer: 2, exp: '<ruby>明治時代<rt>めいじじだい</rt></ruby>に<ruby>奥羽山脈<rt>おううさんみゃく</rt></ruby>にトンネルをほってつくられた<ruby>安積疏水<rt>あさかそすい</rt></ruby>によって、<ruby>郡山盆地<rt>こおりやまぼんち</rt></ruby>が豊かな<ruby>水田地帯<rt>すいでんちたい</rt></ruby>になりました。' },
+            { id: 12, unit: 16, q: '<ruby>高知県<rt>こうちけん</rt></ruby>から<ruby>徳島県<rt>とくしまけん</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れる<ruby>吉野川<rt>よしのがわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き、<ruby>香川県<rt>かがわけん</rt></ruby>の<ruby>讃岐平野<rt>さぬきへいや</rt></ruby>に<ruby>送<rt>おく</rt></ruby>っている<ruby>用水路<rt>ようすいろ</rt></ruby>は何ですか。', choices: ['<ruby>明治用水<rt>めいじようすい</rt></ruby>', '<ruby>豊川用水<rt>とよがわようすい</rt></ruby>', '<ruby>安積疏水<rt>あさかそすい</rt></ruby>', '<ruby>香川用水<rt>かがわようすい</rt></ruby>'], answer: 3, exp: '1978<ruby>年<rt>ねん</rt></ruby>に<ruby>完成<rt>かんせい</rt></ruby>した<ruby>香川用水<rt>かがわようすい</rt></ruby>により、<ruby>讃岐平野<rt>さぬきへいや</rt></ruby>の<ruby>水不足<rt>みずぶそく</rt></ruby>が大きく<ruby>改善<rt>かいぜん</rt></ruby>されました。' },
+            { id: 13, unit: 16, q: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>九頭竜川流域<rt>くずりゅうがわりゅういき</rt></ruby>で、これまでの<ruby>地上<rt>ちじょう</rt></ruby>の<ruby>用水路<rt>ようすいろ</rt></ruby>にかわって<ruby>地下<rt>ちか</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きなパイプをうめる<ruby>工事<rt>こうじ</rt></ruby>がおこなわれた<ruby>理由<rt>りゆう</rt></ruby>は何ですか。', choices: ['<ruby>生活排水<rt>せいかつはいすい</rt></ruby>による<ruby>水<rt>みず</rt></ruby>のよごれをふせぎ、<ruby>砂<rt>すな</rt></ruby>の<ruby>多<rt>おお</rt></ruby>い<ruby>土地<rt>とち</rt></ruby>にもきれいな<ruby>水<rt>みず</rt></ruby>を24<ruby>時間<rt>じかん</rt></ruby>ゆきわたらせるため', '<ruby>地下鉄<rt>ちかてつ</rt></ruby>を<ruby>走<rt>はし</rt></ruby>らせるため', '<ruby>石油<rt>せきゆ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>るため', '<ruby>雪<rt>ゆき</rt></ruby>をすてるため'], answer: 0, exp: '<ruby>地上<rt>ちじょう</rt></ruby>の<ruby>スプリンクラー<rt>すぷりんくらー</rt></ruby>やパソコン・スマートフォンでの<ruby>水管理<rt>みずかんり</rt></ruby>も可能になり、<ruby>管理時間<rt>かんりじかん</rt></ruby>が<ruby>半分<rt>はんぶん</rt></ruby>に<ruby>減<rt>へ</rt></ruby>りました。' },
+            { id: 14, unit: 16, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>稲作<rt>いなさく</rt></ruby>で、1960<ruby>年<rt>ねん</rt></ruby>（174<ruby>時間<rt>じかん</rt></ruby>）から2022<ruby>年<rt>ねん</rt></ruby>（22<ruby>時間<rt>じかん</rt></ruby>）にかけて<ruby>作業時間<rt>さぎょうじかん</rt></ruby>が大きく<ruby>短<rt>みじか</rt></ruby>くなったいちばんの<ruby>理由<rt>りゆう</rt></ruby>は何ですか。', choices: ['<ruby>稲<rt>いね</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てるのをやめたから', 'トラクター・<ruby>田植<rt>たう</rt></ruby>え<ruby>機<rt>き</rt></ruby>・コンバインなどの<ruby>大型<rt>おおがた</rt></ruby>の<ruby>農業機械<rt>のうぎょうきかい</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>まったから', '<ruby>雨<rt>あめ</rt></ruby>がふらなくなったから', '<ruby>田<rt>た</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>が100<ruby>倍<rt>ばい</rt></ruby>になったから'], answer: 1, exp: '<ruby>機械化<rt>きかいか</rt></ruby>によって<ruby>少<rt>すく</rt></ruby>ない<ruby>人手<rt>ひとで</rt></ruby>と<ruby>短<rt>みじか</rt></ruby>い<ruby>時間<rt>じかん</rt></ruby>で<ruby>作業<rt>さぎょう</rt></ruby>ができるようになりました。' },
+            { id: 15, unit: 16, q: '<ruby>大型<rt>おおがた</rt></ruby>の<ruby>農業機械<rt>のうぎょうきかい</rt></ruby>は<ruby>価格<rt>かかく</rt></ruby>や<ruby>修理代<rt>しゅうりだい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>いため、<ruby>農家<rt>のうか</rt></ruby>はどのような<ruby>工夫<rt>くふう</rt></ruby>をしていますか。', choices: ['<ruby>毎年<rt>まいとし</rt></ruby><ruby>新<rt>あたら</rt></ruby>しい<ruby>機械<rt>きかい</rt></ruby>に<ruby>買<rt>か</rt></ruby>いかえる', '<ruby>機械<rt>きかい</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずすべて<ruby>手作業<rt>てさぎょう</rt></ruby>にもどす', '<ruby>共同<rt>きょうどう</rt></ruby>で<ruby>機械<rt>きかい</rt></ruby>を<ruby>買<rt>か</rt></ruby>ったり、ほかの<ruby>農家<rt>のうか</rt></ruby>の<ruby>農作業<rt>のうさぎょう</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>き<ruby>受<rt>う</rt></ruby>けたりする', '<ruby>外国<rt>がいこく</rt></ruby>へ<ruby>機械<rt>きかい</rt></ruby>を<ruby>売<rt>う</rt></ruby>り<ruby>払<rt>はら</rt></ruby>う'], answer: 2, exp: '<ruby>機械<rt>きかい</rt></ruby>を<ruby>有効<rt>ゆうこう</rt></ruby>に<ruby>利用<rt>りよう</rt></ruby>して<ruby>費用<rt>ひよう</rt></ruby>をおさえる<ruby>工夫<rt>くふう</rt></ruby>がおこなわれています。' },
+            { id: 16, unit: 16, q: '<ruby>同<rt>おな</rt></ruby>じ<ruby>耕地<rt>こうち</rt></ruby>で1<ruby>年<rt>ねん</rt></ruby>に2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>作物<rt>さくもつ</rt></ruby>をつくることを何といいますか（<ruby>例<rt>れい</rt></ruby>：<ruby>筑紫平野<rt>つくしへいや</rt></ruby>の<ruby>稲<rt>いね</rt></ruby>と<ruby>小麦<rt>こむぎ</rt></ruby>・いぐさ）。', choices: ['<ruby>単作<rt>たんさく</rt></ruby>', '<ruby>二期作<rt>にきさく</rt></ruby>', '<ruby>輪作<rt>りんさく</rt></ruby>', '<ruby>二毛作<rt>にもうさく</rt></ruby>'], answer: 3, exp: '1<ruby>年<rt>ねん</rt></ruby>に2<ruby>種類<rt>しゅるい</rt></ruby>の<ruby>作物<rt>さくもつ</rt></ruby>をつくるのが「<ruby>二毛作<rt>にもうさく</rt></ruby>」、<ruby>同<rt>おな</rt></ruby>じ<ruby>作物<rt>さくもつ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby>つくるのが「<ruby>二期作<rt>にきさく</rt></ruby>」、1<ruby>種類<rt>しゅるい</rt></ruby>を1<ruby>回<rt>かい</rt></ruby>つくるのが「<ruby>単作<rt>たんさく</rt></ruby>」です。' },
+            { id: 17, unit: 16, q: '<ruby>同<rt>おな</rt></ruby>じ<ruby>作物<rt>さくもつ</rt></ruby>を<ruby>同<rt>おな</rt></ruby>じ<ruby>耕地<rt>こうち</rt></ruby>で1<ruby>年間<rt>ねんかん</rt></ruby>に2<ruby>回<rt>かい</rt></ruby><ruby>栽培<rt>さいばい</rt></ruby>することを何といいますか（<ruby>例<rt>れい</rt></ruby>：<ruby>茨城県<rt>いばらきけん</rt></ruby>のレタスや<ruby>長崎県<rt>ながさきけん</rt></ruby>のじゃがいも）。', choices: ['<ruby>二期作<rt>にきさく</rt></ruby>', '<ruby>二毛作<rt>にもうさく</rt></ruby>', '<ruby>単作<rt>たんさく</rt></ruby>', '<ruby>客土<rt>きゃくど</rt></ruby>'], answer: 0, exp: '<ruby>同<rt>おな</rt></ruby>じ<ruby>作物<rt>さくもつ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby>つくる場合は<ruby>二期作<rt>にきさく</rt></ruby>といいます。' },
+            { id: 18, unit: 16, q: 'ビニールハウスにセンサーを<ruby>置<rt>お</rt></ruby>いて、<ruby>温度<rt>おんど</rt></ruby>や<ruby>水分量<rt>すいぶんりょう</rt></ruby>・<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>などをコンピューターで<ruby>管理<rt>かんり</rt></ruby>し、<ruby>自動<rt>じどう</rt></ruby>で<ruby>水<rt>みず</rt></ruby>やりや<ruby>肥料<rt>ひりょう</rt></ruby>をあたえる<ruby>農業<rt>のうぎょう</rt></ruby>を何といいますか。', choices: ['<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>', '<ruby>スマート農業<rt>すまーとのうぎょう</rt></ruby>', '<ruby>遊牧<rt>ゆうぼく</rt></ruby>', '<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>'], answer: 1, exp: '<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>経験<rt>けいけん</rt></ruby>や<ruby>勘<rt>かん</rt></ruby>にたよっていた<ruby>部分<rt>ぶぶん</rt></ruby>をデータとコンピューターで<ruby>管理<rt>かんり</rt></ruby>する<ruby>工夫<rt>くふう</rt></ruby>です。' },
+            { id: 19, unit: 16, q: '<ruby>農薬<rt>のうやく</rt></ruby>や<ruby>化学肥料<rt>かがくひりょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>いすぎると、どのような<ruby>問題<rt>もんだい</rt></ruby>が<ruby>起<rt>お</rt></ruby>こるおそれがありますか。', choices: ['<ruby>作物<rt>さくもつ</rt></ruby>が100メートルまで<ruby>伸<rt>の</rt></ruby>びすぎる', '<ruby>田畑<rt>たはた</rt></ruby>が<ruby>湖<rt>みずうみ</rt></ruby>になる', '<ruby>地中<rt>ちちゅう</rt></ruby>の<ruby>微生物<rt>びせいぶつ</rt></ruby>を<ruby>減<rt>へ</rt></ruby>らし、かえって<ruby>作物<rt>さくもつ</rt></ruby>が<ruby>育<rt>そだ</rt></ruby>ちにくい<ruby>土地<rt>とち</rt></ruby>をつくり<ruby>出<rt>だ</rt></ruby>してしまう', '<ruby>雪<rt>ゆき</rt></ruby>がふらなくなる'], answer: 2, exp: '<ruby>害虫<rt>がいちゅう</rt></ruby>や<ruby>雑草<rt>ざっそう</rt></ruby>をふせぐ<ruby>役目<rt>やくめ</rt></ruby>がある<ruby>一方<rt>いっぽう</rt></ruby>で、<ruby>使<rt>つか</rt></ruby>いすぎに<ruby>注意<rt>ちゅうい</rt></ruby>が<ruby>必要<rt>ひつよう</rt></ruby>です。' },
+            { id: 20, unit: 16, q: '<ruby>農薬<rt>のうやく</rt></ruby>や<ruby>化学肥料<rt>かがくひりょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずにつくられ、<ruby>国<rt>くに</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby>をみたしている<ruby>農産物<rt>のうさんぶつ</rt></ruby>などにつけられるマークは何ですか。', choices: ['エコマーク', 'グリーンマーク', 'JISマーク', '<ruby>有機JASマーク<rt>ゆうきじゃすまーく</rt></ruby>'], answer: 3, exp: '<ruby>太陽<rt>たいよう</rt></ruby>と<ruby>雲<rt>くも</rt></ruby>を<ruby>図案化<rt>ずあんか</rt></ruby>し、<ruby>自然<rt>しぜん</rt></ruby>のめぐみによって<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>葉<rt>は</rt></ruby>が<ruby>育<rt>そだ</rt></ruby>つことをイメージしたマークです。' },
+            { id: 21, unit: 16, q: '<ruby>せまい耕地<rt>せまいこうち</rt></ruby>からより<ruby>多<rt>おお</rt></ruby>くの<ruby>収穫<rt>しゅうかく</rt></ruby>をあげるため、<ruby>多<rt>おお</rt></ruby>くの<ruby>肥料<rt>ひりょう</rt></ruby>や<ruby>手間<rt>てま</rt></ruby>をかけて<ruby>行<rt>おこな</rt></ruby>う<ruby>日本<rt>にほん</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>を何といいますか。', choices: ['<ruby>集約農業<rt>しゅうやくのうぎょう</rt></ruby>', '<ruby>粗放農業<rt>そほうのうぎょう</rt></ruby>', '<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>', '<ruby>遊牧<rt>ゆうぼく</rt></ruby>'], answer: 0, exp: '<ruby>手間<rt>てま</rt></ruby>や<ruby>肥料<rt>ひりょう</rt></ruby>を多くかけるため、<ruby>広<rt>ひろ</rt></ruby>い<ruby>土地<rt>とち</rt></ruby>で<ruby>栽培<rt>さいばい</rt></ruby>する<ruby>外国産<rt>がいこくさん</rt></ruby>の<ruby>農産物<rt>のうさんぶつ</rt></ruby>にくらべて<ruby>価格<rt>かかく</rt></ruby>が高くなっています。' },
+            { id: 22, unit: 16, q: 'ほかの<ruby>生物<rt>せいぶつ</rt></ruby>の<ruby>遺伝子<rt>いでんし</rt></ruby>を<ruby>作物<rt>さくもつ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れることで、<ruby>農薬<rt>のうやく</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>いなど<ruby>新<rt>あたら</rt></ruby>しい<ruby>性質<rt>せいしつ</rt></ruby>をもたせた<ruby>作物<rt>さくもつ</rt></ruby>を何といいますか。', choices: ['<ruby>有機農産物<rt>ゆうきのうさんぶつ</rt></ruby>', '<ruby>遺伝子組<rt>いでんしく</rt></ruby>み<ruby>換<rt>か</rt></ruby>え<ruby>作物<rt>さくもつ</rt></ruby>', '<ruby>特産物<rt>とくさんぶつ</rt></ruby>', '<ruby>工芸作物<rt>こうげいさくもつ</rt></ruby>'], answer: 1, exp: '<ruby>安全性<rt>あんぜんせい</rt></ruby>についてさまざまな<ruby>意見<rt>いけん</rt></ruby>があり、<ruby>表示<rt>ひょうじ</rt></ruby>のルールが<ruby>設<rt>もう</rt></ruby>けられています。' },
+            { id: 23, unit: 16, q: '<ruby>稲作農家<rt>いなさくのうか</rt></ruby>が出したわらやもみがらを<ruby>畜産農家<rt>ちくさんのうか</rt></ruby>が<ruby>家畜<rt>かちく</rt></ruby>の<ruby>下<rt>した</rt></ruby>にしき、<ruby>ふん尿<rt>ふんにょう</rt></ruby>とまぜてたい<ruby>肥<rt>ひ</rt></ruby>センターでたい<ruby>肥<rt>ひ</rt></ruby>にし、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>の<ruby>土<rt>つち</rt></ruby>づくりに<ruby>生<rt>い</rt></ruby>かす<ruby>環境<rt>かんきょう</rt></ruby>にやさしい<ruby>農業<rt>のうぎょう</rt></ruby>を何といいますか。', choices: ['<ruby>焼畑農業<rt>やきはたのうぎょう</rt></ruby>', '<ruby>水耕栽培<rt>すいこうさいばい</rt></ruby>', '<ruby>循環型農業<rt>じゅんかんがたのうぎょう</rt></ruby>', '<ruby>施設園芸農業<rt>しせつえんげいのうぎょう</rt></ruby>'], answer: 2, exp: 'ごみを<ruby>減<rt>へ</rt></ruby>らし、<ruby>環境<rt>かんきょう</rt></ruby>をそこなわずに<ruby>地域<rt>ちいき</rt></ruby>で<ruby>資源<rt>しげん</rt></ruby>をくり<ruby>返<rt>かえ</rt></ruby>し<ruby>利用<rt>りよう</rt></ruby>します。' },
+            { id: 24, unit: 16, q: '4<ruby>月<rt>がつ</rt></ruby>に<ruby>乾<rt>かわ</rt></ruby>いた<ruby>田<rt>た</rt></ruby>に<ruby>種<rt>たね</rt></ruby>もみをまき、<ruby>育苗<rt>いくびょう</rt></ruby>や<ruby>田植<rt>たう</rt></ruby>えをおこなわずに<ruby>手間<rt>てま</rt></ruby>や<ruby>費用<rt>ひよう</rt></ruby>をはぶく<ruby>稲作<rt>いなさく</rt></ruby>の<ruby>方法<rt>ほうほう</rt></ruby>を何といいますか。', choices: ['<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>二期作<rt>にきさく</rt></ruby>', '<ruby>水耕栽培<rt>すいこうさいばい</rt></ruby>', '<ruby>直<rt>じか</rt></ruby>まき（<ruby>乾田<rt>かんでん</rt></ruby>で<ruby>直<rt>じか</rt></ruby>まき）'], answer: 3, exp: '<ruby>芽<rt>め</rt></ruby>が<ruby>出<rt>で</rt></ruby>て<ruby>苗<rt>なえ</rt></ruby>が<ruby>育<rt>そだ</rt></ruby>ってきたら<ruby>田<rt>た</rt></ruby>に<ruby>水<rt>みず</rt></ruby>を<ruby>入<rt>い</rt></ruby>れます。' },
+            { id: 25, unit: 16, q: '<ruby>土<rt>つち</rt></ruby>を使わず、<ruby>栄養分<rt>えいようぶん</rt></ruby>をふくんだ<ruby>水<rt>みず</rt></ruby>を<ruby>用<rt>もち</rt></ruby>いて<ruby>室内<rt>しつない</rt></ruby>の<ruby>工場<rt>こうじょう</rt></ruby>などで<ruby>葉物<rt>はもの</rt></ruby>の<ruby>野菜<rt>やさい</rt></ruby>などを<ruby>育<rt>そだ</rt></ruby>てる<ruby>方法<rt>ほうほう</rt></ruby>を何といいますか。', choices: ['<ruby>水耕栽培<rt>すいこうさいばい</rt></ruby>', '<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>', '<ruby>輪作<rt>りんさく</rt></ruby>', '<ruby>干拓<rt>かんたく</rt></ruby>'], answer: 0, exp: '<ruby>気温<rt>きおん</rt></ruby>や<ruby>天候<rt>てんこう</rt></ruby>に<ruby>左右<rt>さゆう</rt></ruby>されず、<ruby>農薬<rt>のうやく</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>必要<rt>ひつよう</rt></ruby>がないため<ruby>安定<rt>あんてい</rt></ruby>して<ruby>出荷<rt>しゅっか</rt></ruby>できます。' },
+            { id: 26, unit: 16, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>国土全体<rt>こくどぜんたい</rt></ruby>にしめる<ruby>耕地<rt>こうち</rt></ruby>（<ruby>田<rt>た</rt></ruby>・<ruby>畑<rt>はたけ</rt></ruby>・<ruby>果樹園<rt>かじゅえん</rt></ruby>・<ruby>牧草地<rt>ぼくそうち</rt></ruby>）の<ruby>割合<rt>わりあい</rt></ruby>（2022<ruby>年<rt>ねん</rt></ruby>）はどのくらいですか。', choices: ['<ruby>約<rt>やく</rt></ruby>50％', '<ruby>約<rt>やく</rt></ruby>12％', '<ruby>約<rt>やく</rt></ruby>88％', '<ruby>約<rt>やく</rt></ruby>3％'], answer: 1, exp: '<ruby>森林<rt>しんりん</rt></ruby>や<ruby>住宅地<rt>じゅうたくち</rt></ruby>・<ruby>川<rt>かわ</rt></ruby>などが88％で、<ruby>耕地<rt>こうち</rt></ruby>は<ruby>約<rt>やく</rt></ruby>12％です（そのうち<ruby>田<rt>た</rt></ruby>が54％、<ruby>畑<rt>はたけ</rt></ruby>が26％）。' },
+            { id: 27, unit: 16, q: '<ruby>湿田<rt>しつでん</rt></ruby>の<ruby>土<rt>つち</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>排水管<rt>はいすいかん</rt></ruby>をうめて、<ruby>地下<rt>ちか</rt></ruby>から<ruby>余分<rt>よぶん</rt></ruby>な<ruby>水<rt>みず</rt></ruby>をぬくしくみを何といいますか。', choices: ['<ruby>客土<rt>きゃくど</rt></ruby>', '<ruby>スプリンクラー<rt>すぷりんくらー</rt></ruby>', '<ruby>暗きょ排水<rt>あんきょはいすい</rt></ruby>', '<ruby>干拓<rt>かんたく</rt></ruby>'], answer: 2, exp: '<ruby>暗きょ排水<rt>あんきょはいすい</rt></ruby>によって<ruby>湿田<rt>しつでん</rt></ruby>を<ruby>乾田<rt>かんでん</rt></ruby>に変えることができます。' },
+            { id: 28, unit: 16, q: '<ruby>新潟県<rt>にいがたけん</rt></ruby>を<ruby>流<rt>なが</rt></ruby>れる<ruby>日本一長<rt>にほんいちなが</rt></ruby>い<ruby>川<rt>かわ</rt></ruby>の<ruby>河口<rt>かこう</rt></ruby>にひろがり、<ruby>湿田<rt>しつでん</rt></ruby>が<ruby>乾田<rt>かんでん</rt></ruby>につくり<ruby>変<rt>か</rt></ruby>えられた<ruby>平野<rt>へいや</rt></ruby>は何ですか。', choices: ['<ruby>関東平野<rt>かんとうへいや</rt></ruby>', '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>', '<ruby>石狩平野<rt>いしかりへいや</rt></ruby>', '<ruby>越後平野<rt>えちごへいや</rt></ruby>'], answer: 3, exp: '<ruby>信濃川<rt>しなのがわ</rt></ruby>の<ruby>下流<rt>かりゅう</rt></ruby>にひろがる<ruby>越後平野<rt>えちごへいや</rt></ruby>では、<ruby>大河津分水路<rt>おおこうづぶんすいろ</rt></ruby>などの整備によって<ruby>日本有数<rt>にほんゆうすう</rt></ruby>の<ruby>米<rt>こめ</rt></ruby>どころになりました。' },
+            { id: 29, unit: 16, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>知多半島<rt>ちたはんとう</rt></ruby>の<ruby>南端<rt>なんたん</rt></ruby>まで<ruby>木曽川<rt>きそがわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>をひいており、<ruby>長<rt>なが</rt></ruby>さが100km<ruby>以上<rt>いじょう</rt></ruby>ある<ruby>用水路<rt>ようすいろ</rt></ruby>は何ですか。', choices: ['<ruby>愛知用水<rt>あいちようすい</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>', '<ruby>豊川用水<rt>とよがわようすい</rt></ruby>', '<ruby>香川用水<rt>かがわようすい</rt></ruby>'], answer: 0, exp: '<ruby>農業<rt>のうぎょう</rt></ruby>のほか、<ruby>工業<rt>こうぎょう</rt></ruby>や<ruby>生活<rt>せいかつ</rt></ruby>にも<ruby>使<rt>つか</rt></ruby>われています。' },
+            { id: 30, unit: 16, q: '<ruby>筑紫平野<rt>つくしへいや</rt></ruby>などでおこなわれている<ruby>二毛作<rt>にもうさく</rt></ruby>では、<ruby>稲刈<rt>いねか</rt></ruby>りの<ruby>あと<rt>あと</rt></ruby>の10<ruby>月<rt>がつ</rt></ruby>ごろにどのような<ruby>作物<rt>さくもつ</rt></ruby>が<ruby>植<rt>う</rt></ruby>えられますか。', choices: ['りんご・さくらんぼ', '<ruby>小麦<rt>こむぎ</rt></ruby>やいぐさなどの<ruby>工芸作物<rt>こうげいさくもつ</rt></ruby>・<ruby>冬野菜<rt>ふゆやさい</rt></ruby>', 'さとうきび・パイナップル', 'スイカ・メロン'], answer: 1, exp: '<ruby>せまい耕地<rt>せまいこうち</rt></ruby>を<ruby>一年中<rt>いちねんじゅう</rt></ruby><ruby>有効<rt>ゆうこう</rt></ruby>に<ruby>利用<rt>りよう</rt></ruby>する<ruby>工夫<rt>くふう</rt></ruby>です。' },
+            { id: 31, unit: 16, q: '<ruby>有機農産物<rt>ゆうきのうさんぶつ</rt></ruby>をつくる<ruby>農家<rt>のうか</rt></ruby>が<ruby>直面<rt>ちょくめん</rt></ruby>しやすい<ruby>課題<rt>かだい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>水<rt>みず</rt></ruby>がまったくいらないこと', '<ruby>収穫<rt>しゅうかく</rt></ruby>が<ruby>1<rt>いち</rt></ruby>日で<ruby>終<rt>お</rt></ruby>わること', '<ruby>農薬<rt>のうやく</rt></ruby>や<ruby>化学肥料<rt>かがくひりょう</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わないため<ruby>草取<rt>くさと</rt></ruby>りや<ruby>害虫対策<rt>がいちゅうたいさく</rt></ruby>に<ruby>手間<rt>てま</rt></ruby>がかかり、<ruby>値段<rt>ねだん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなりやすいこと', '<ruby>日光<rt>にっこう</rt></ruby>が<ruby>不要<rt>ふよう</rt></ruby>なこと'], answer: 2, exp: '<ruby>安全<rt>あんぜん</rt></ruby>や<ruby>環境<rt>かんきょう</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>と、かかる<ruby>手間<rt>てま</rt></ruby>・<ruby>費用<rt>ひよう</rt></ruby>のバランスが<ruby>大切<rt>たいせつ</rt></ruby>です。' },
+            { id: 32, unit: 16, q: '<ruby>稲作<rt>いなさく</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>で、<ruby>春<rt>はる</rt></ruby>に<ruby>田<rt>た</rt></ruby>おこしやしろかきをした<ruby>あと<rt>あと</rt></ruby>、<ruby>夏<rt>なつ</rt></ruby>から<ruby>秋<rt>あき</rt></ruby>にかけておこなわれる<ruby>作業<rt>さぎょう</rt></ruby>はどれですか。', choices: ['<ruby>苗<rt>なえ</rt></ruby>づくり', '<ruby>種<rt>たね</rt></ruby>もみまき', '<ruby>田植<rt>たう</rt></ruby>え', '<ruby>水<rt>みず</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>・<ruby>草取<rt>くさと</rt></ruby>り・<ruby>稲刈<rt>いねか</rt></ruby>りと<ruby>脱穀<rt>だっこく</rt></ruby>'], answer: 3, exp: '<ruby>現在<rt>げんざい</rt></ruby>はドローンによる<ruby>農薬散布<rt>のうやくさんぷ</rt></ruby>や<ruby>生育観察<rt>せいいくかんさつ</rt></ruby>も<ruby>広<rt>ひろ</rt></ruby>まっています。' },
+            { id: 33, unit: 16, q: '<ruby>福井県<rt>ふくいけん</rt></ruby>の<ruby>九頭竜川流域<rt>くずりゅうがわりゅういき</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>で、<ruby>地下<rt>ちか</rt></ruby>のパイプから<ruby>送<rt>おく</rt></ruby>られてきた<ruby>水<rt>みず</rt></ruby>を<ruby>自動<rt>じどう</rt></ruby>で<ruby>開<rt>あ</rt></ruby>け<ruby>閉<rt>し</rt></ruby>めして<ruby>地上<rt>ちじょう</rt></ruby>にまく<ruby>装置<rt>そうち</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>給水栓<rt>きゅうすいせん</rt></ruby>と<ruby>スプリンクラー<rt>すぷりんくらー</rt></ruby>', '<ruby>水車<rt>すいしゃ</rt></ruby>と<ruby>井戸<rt>いど</rt></ruby>', '<ruby>バケツ<rt>ばけつ</rt></ruby>と<ruby>じょうろ<rt>じょうろ</rt></ruby>', '<ruby>風車<rt>ふうしゃ</rt></ruby>と<ruby>ポンプ<rt>ぽんぷ</rt></ruby>'], answer: 0, exp: '<ruby>遠隔操作<rt>えんかくそうさ</rt></ruby>で<ruby>水量<rt>すいりょう</rt></ruby>の<ruby>管理<rt>かんり</rt></ruby>ができるようになりました。' },
+            { id: 34, unit: 16, q: '<ruby>ビニールハウス<rt>びにーるはうす</rt></ruby>の中で、<ruby>作物<rt>さくもつ</rt></ruby>の<ruby>背<rt>せ</rt></ruby>が高くなるように<ruby>成長<rt>せいちょう</rt></ruby>させる<ruby>工夫<rt>くふう</rt></ruby>をすると、どのようなよいことがありますか。', choices: ['<ruby>水<rt>みず</rt></ruby>がいらなくなる', '<ruby>同<rt>おな</rt></ruby>じ<ruby>面積<rt>めんせき</rt></ruby>でより<ruby>多<rt>おお</rt></ruby>くの<ruby>実<rt>み</rt></ruby>を<ruby>収穫<rt>しゅうかく</rt></ruby>できる', '<ruby>日光<rt>にっこう</rt></ruby>が<ruby>不要<rt>ふよう</rt></ruby>になる', '<ruby>収穫<rt>しゅうかく</rt></ruby>しなくてよくなる'], answer: 1, exp: '<ruby>立体的<rt>りったいてき</rt></ruby>に<ruby>空間<rt>くうかん</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うことで、<ruby>限<rt>かぎ</rt></ruby>られた<ruby>面積<rt>めんせき</rt></ruby>から<ruby>多<rt>おお</rt></ruby>くの<ruby>収穫<rt>しゅうかく</rt></ruby>をあげています。' },
+            { id: 35, unit: 16, q: '<ruby>長野県<rt>ながのけん</rt></ruby>の<ruby>野辺山原<rt>のべやまはら</rt></ruby>は1950<ruby>年代<rt>ねんだい</rt></ruby>に<ruby>開拓<rt>かいたく</rt></ruby>され、どのような<ruby>農業<rt>のうぎょう</rt></ruby>がさかんになりましたか。', choices: ['<ruby>稲作<rt>いなさく</rt></ruby>', '<ruby>さとうきび栽培<rt>さとうきびさいばい</rt></ruby>', '<ruby>高冷地農業<rt>こうれいちのうぎょう</rt></ruby>（レタスなどの<ruby>高原野菜<rt>こうげんやさい</rt></ruby>）', 'みかん<ruby>栽培<rt>さいばい</rt></ruby>'], answer: 2, exp: '<ruby>標高<rt>ひょうこう</rt></ruby>が<ruby>高<rt>たか</rt></ruby>く<ruby>夏<rt>なつ</rt></ruby>でも<ruby>涼<rt>すず</rt></ruby>しい<ruby>気候<rt>きこう</rt></ruby>をいかしています。' },
+            { id: 36, unit: 16, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>岡崎平野<rt>おかざきへいや</rt></ruby>に<ruby>矢作川<rt>やはぎがわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>送<rt>おく</rt></ruby>っている<ruby>用水路<rt>ようすいろ</rt></ruby>は何ですか。', choices: ['<ruby>愛知用水<rt>あいちようすい</rt></ruby>', '<ruby>豊川用水<rt>とよがわようすい</rt></ruby>', '<ruby>香川用水<rt>かがわようすい</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>'], answer: 3, exp: '<ruby>明治時代<rt>めいじじだい</rt></ruby>につくられた<ruby>明治用水<rt>めいじようすい</rt></ruby>によって、<ruby>岡崎平野<rt>おかざきへいや</rt></ruby>は豊かな<ruby>農業地帯<rt>のうぎょうちたい</rt></ruby>になりました。' },
+            { id: 37, unit: 16, q: '<ruby>愛知県<rt>あいちけん</rt></ruby>の<ruby>渥美半島<rt>あつみはんとう</rt></ruby>に<ruby>天竜川<rt>てんりゅうがわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を<ruby>豊川<rt>とよがわ</rt></ruby>に<ruby>流<rt>なが</rt></ruby>して<ruby>送<rt>おく</rt></ruby>っている<ruby>用水路<rt>ようすいろ</rt></ruby>は何ですか。', choices: ['<ruby>豊川用水<rt>とよがわようすい</rt></ruby>', '<ruby>愛知用水<rt>あいちようすい</rt></ruby>', '<ruby>明治用水<rt>めいじようすい</rt></ruby>', '<ruby>安積疏水<rt>あさかそすい</rt></ruby>'], answer: 0, exp: '<ruby>豊川用水<rt>とよがわようすい</rt></ruby>のおかげで、<ruby>渥美半島<rt>あつみはんとう</rt></ruby>ではキャベツや<ruby>電照菊<rt>でんしょうぎく</rt></ruby>の<ruby>栽培<rt>さいばい</rt></ruby>がとてもさかんになりました。' },
+            { id: 38, unit: 16, q: '<ruby>農家<rt>のうか</rt></ruby>が<ruby>農薬<rt>のうやく</rt></ruby>を使う<ruby>本来<rt>ほんらい</rt></ruby>の<ruby>目的<rt>もくてき</rt></ruby>は何ですか。', choices: ['<ruby>土<rt>つち</rt></ruby>を<ruby>黒<rt>くろ</rt></ruby>くするため', '<ruby>害虫<rt>がいちゅう</rt></ruby>や<ruby>雑草<rt>ざっそう</rt></ruby>などの<ruby>発生<rt>はっせい</rt></ruby>をふせぐため', '<ruby>水<rt>みず</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすため', '<ruby>機械<rt>きかい</rt></ruby>を<ruby>動<rt>うご</rt></ruby>かすため'], answer: 1, exp: '<ruby>農薬<rt>のうやく</rt></ruby>は<ruby>害虫<rt>がいちゅう</rt></ruby>や<ruby>病気<rt>びょうき</rt></ruby>をふせぎ、<ruby>化学肥料<rt>かがくひりょう</rt></ruby>は<ruby>耕地<rt>こうち</rt></ruby>の<ruby>栄養分<rt>えいようぶん</rt></ruby>をおぎなう<ruby>働<rt>はたら</rt></ruby>きがあります。' },
+            { id: 39, unit: 16, q: '<ruby>有機農産物<rt>ゆうきのうさんぶつ</rt></ruby>の<ruby>表示<rt>ひょうじ</rt></ruby>について、<ruby>国<rt>くに</rt></ruby>が「<ruby>有機JASマーク<rt>ゆうきじゃすまーく</rt></ruby>」を<ruby>定<rt>さだ</rt></ruby>めた<ruby>理由<rt>りゆう</rt></ruby>は何ですか。', choices: ['<ruby>外国<rt>がいこく</rt></ruby>に<ruby>売<rt>う</rt></ruby>れないようにするため', '<ruby>値段<rt>ねだん</rt></ruby>を0<ruby>円<rt>えん</rt></ruby>にするため', '「<ruby>有機<rt>ゆうき</rt></ruby>」「<ruby>無農薬<rt>むのうやく</rt></ruby>」などの<ruby>表示<rt>ひょうじ</rt></ruby>に<ruby>基準<rt>きじゅん</rt></ruby>がわかりにくいものやあいまいなものがあったため', '<ruby>野菜<rt>やさい</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>を<ruby>変<rt>か</rt></ruby>えるため'], answer: 2, exp: '<ruby>消費者<rt>しょうひしゃ</rt></ruby>が<ruby>正<rt>ただ</rt></ruby>しく<ruby>判断<rt>はんだん</rt></ruby>できるように<ruby>国<rt>くに</rt></ruby>の<ruby>基準<rt>きじゅん</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られました。' },
+            { id: 40, unit: 16, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>農業<rt>のうぎょう</rt></ruby>で、<ruby>耕地<rt>こうち</rt></ruby>の<ruby>開発<rt>かいはつ</rt></ruby>や<ruby>生産<rt>せいさん</rt></ruby>を<ruby>高<rt>たか</rt></ruby>める<ruby>工夫<rt>くふう</rt></ruby>が<ruby>進<rt>すす</rt></ruby>められてきた<ruby>理由<rt>りゆう</rt></ruby>として<ruby>最も<rt>もっとも</rt></ruby><ruby>適切<rt>てきせつ</rt></ruby>なものはどれですか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>は<ruby>平地<rt>へいち</rt></ruby>ばかりで<ruby>山<rt>やま</rt></ruby>がないから', '<ruby>外国<rt>がいこく</rt></ruby>から<ruby>食べ物<rt>たべもの</rt></ruby>をまったく<ruby>輸入<rt>ゆにゅう</rt></ruby>していないから', '<ruby>水<rt>みず</rt></ruby>がまったく<ruby>使<rt>つか</rt></ruby>えないから', '<ruby>山地<rt>さんち</rt></ruby>が多く<ruby>耕地<rt>こうち</rt></ruby>が<ruby>限<rt>かぎ</rt></ruby>られるなかで、よい<ruby>作物<rt>さくもつ</rt></ruby>を<ruby>効率<rt>こうりつ</rt></ruby>よく<ruby>安全<rt>あんぜん</rt></ruby>につくるため'], answer: 3, exp: '<ruby>土地<rt>とち</rt></ruby>の<ruby>改良<rt>かいりょう</rt></ruby>・<ruby>用水路<rt>ようすいろ</rt></ruby>・<ruby>機械化<rt>きかいか</rt></ruby>・<ruby>スマート農業<rt>すまーとのうぎょう</rt></ruby>など<ruby>多<rt>おお</rt></ruby>くの<ruby>工夫<rt>くふう</rt></ruby>が<ruby>重<rt>かさ</rt></ruby>ねられています。' },
+
+            // ================= 第17回：食べ物は日本でつくられる？（id: 41〜80） =================
+            { id: 41, unit: 17, q: '1955<ruby>年<rt>ねん</rt></ruby>と2022<ruby>年<rt>ねん</rt></ruby>をくらべて、1<ruby>人<rt>にん</rt></ruby>1<ruby>日<rt>にち</rt></ruby>あたりの<ruby>食<rt>た</rt></ruby>べる<ruby>量<rt>りょう</rt></ruby>が<ruby>半分<rt>はんぶん</rt></ruby>ほどに<ruby>減<rt>へ</rt></ruby>ったものはどれですか。', choices: ['<ruby>米<rt>こめ</rt></ruby>', '<ruby>肉類<rt>にくるい</rt></ruby>', '<ruby>たまご<rt>たまご</rt></ruby>', '<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>・<ruby>乳製品<rt>にゅうせいひん</rt></ruby>'], answer: 0, exp: '<ruby>和風<rt>わふう</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>にかわり<ruby>洋風<rt>ようふう</rt></ruby>の<ruby>食事<rt>しょくじ</rt></ruby>をする<ruby>機会<rt>きかい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えたことで、<ruby>米<rt>こめ</rt></ruby>の<ruby>消費量<rt>しょうひりょう</rt></ruby>が<ruby>減<rt>へ</rt></ruby>りました。' },
+            { id: 42, unit: 17, q: '<ruby>外国<rt>がいこく</rt></ruby>から<ruby>食品<rt>しょくひん</rt></ruby>を<ruby>輸入<rt>ゆにゅう</rt></ruby>するとき、<ruby>日本<rt>にほん</rt></ruby>で<ruby>禁止<rt>きんし</rt></ruby>されている<ruby>農薬<rt>のうやく</rt></ruby>や<ruby>病害虫<rt>びょうがいちゅう</rt></ruby>・<ruby>有害<rt>ゆうがい</rt></ruby>な<ruby>物質<rt>ぶっしつ</rt></ruby>がふくまれていないかを<ruby>港<rt>みなと</rt></ruby>や<ruby>空港<rt>くうこう</rt></ruby>で<ruby>調<rt>しら</rt></ruby>べることを何といいますか。', choices: ['<ruby>耕地整理<rt>こうちせいり</rt></ruby>', '<ruby>検疫<rt>けんえき</rt></ruby>（<ruby>検疫所<rt>けんえきじょ</rt></ruby>での<ruby>検査<rt>けんさ</rt></ruby>）', '<ruby>地産地消<rt>ちさんちしょう</rt></ruby>', '<ruby>間伐<rt>かんばつ</rt></ruby>'], answer: 1, exp: '<ruby>検疫所<rt>けんえきじょ</rt></ruby>では<ruby>輸入食品<rt>ゆにゅうしょくひん</rt></ruby>の<ruby>検査<rt>けんさ</rt></ruby>のほか、<ruby>入国<rt>にゅうこく</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>の<ruby>感染症<rt>かんせんしょう</rt></ruby>の<ruby>確認<rt>かくにん</rt></ruby>もおこなっています。' },
+            { id: 43, unit: 17, q: '<ruby>農産物<rt>のうさんぶつ</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>理由<rt>りゆう</rt></ruby>として<ruby>あてはまらない<rt>あてはまらない</rt></ruby>ものはどれですか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>の<ruby>食生活<rt>しょくせいかつ</rt></ruby>が<ruby>変化<rt>へんか</rt></ruby>して、パン・<ruby>肉類<rt>にくるい</rt></ruby>・<ruby>乳製品<rt>にゅうせいひん</rt></ruby>などを<ruby>食<rt>た</rt></ruby>べる<ruby>機会<rt>きかい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた', '<ruby>輸送技術<rt>ゆそうぎじゅつ</rt></ruby>が<ruby>発達<rt>はったつ</rt></ruby>して、<ruby>新鮮<rt>しんせん</rt></ruby>なまま<ruby>輸入<rt>ゆにゅう</rt></ruby>できるようになった', '<ruby>外国産<rt>がいこくさん</rt></ruby>のほうが<ruby>国内産<rt>こくないさん</rt></ruby>よりも<ruby>価格<rt>かかく</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くて<ruby>売<rt>う</rt></ruby>れにくいから', '<ruby>外国<rt>がいこく</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>と<ruby>取<rt>と</rt></ruby>り<ruby>決<rt>き</rt></ruby>めを<ruby>結<rt>むす</rt></ruby>んで<ruby>農産物<rt>のうさんぶつ</rt></ruby>をつくってもらうようになった'], answer: 2, exp: 'ふつう<ruby>外国産<rt>がいこくさん</rt></ruby>の<ruby>農産物<rt>のうさんぶつ</rt></ruby>のほうが<ruby>価格<rt>かかく</rt></ruby>が<ruby>安<rt>やす</rt></ruby>いことも<ruby>輸入<rt>ゆにゅう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えた<ruby>理由<rt>りゆう</rt></ruby>です。' },
+            { id: 44, unit: 17, q: '<ruby>必要<rt>ひつよう</rt></ruby>とする<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>のうち、<ruby>国内<rt>こくない</rt></ruby>で<ruby>生産<rt>せいさん</rt></ruby>されている<ruby>量<rt>りょう</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>を何といいますか。', choices: ['<ruby>耕地率<rt>こうちりつ</rt></ruby>', '<ruby>森林率<rt>しんりんりつ</rt></ruby>', '<ruby>高齢化率<rt>こうれいかりつ</rt></ruby>', '<ruby>食料自給率<rt>しょくりょうじきゅうりつ</rt></ruby>（<ruby>自給率<rt>じきゅうりつ</rt></ruby>）'], answer: 3, exp: '<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>量<rt>りょう</rt></ruby>の<ruby>半分<rt>はんぶん</rt></ruby>を<ruby>国内<rt>こくない</rt></ruby>でまかなえば<ruby>自給率<rt>じきゅうりつ</rt></ruby>は50％です。' },
+            { id: 45, unit: 17, q: '<ruby>現在<rt>げんざい</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby>の<ruby>食料全体<rt>しょくりょうぜんたい</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>（カロリーベース）はどのくらいですか。', choices: ['<ruby>約<rt>やく</rt></ruby>40％（38％ほど）', '<ruby>約<rt>やく</rt></ruby>10％', '<ruby>約<rt>やく</rt></ruby>80％', '<ruby>約<rt>やく</rt></ruby>120％'], answer: 0, exp: '<ruby>オーストラリア<rt>おーすとらりあ</rt></ruby>（173％）や<ruby>フランス<rt>ふらんす</rt></ruby>（117％）、<ruby>アメリカ<rt>あめりか</rt></ruby>（115％）などとくらべて<ruby>低<rt>ひく</rt></ruby>い<ruby>水準<rt>すいじゅん</rt></ruby>です。' },
+            { id: 46, unit: 17, q: '<ruby>今<rt>いま</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby>で、<ruby>必要<rt>ひつよう</rt></ruby>とする<ruby>量<rt>りょう</rt></ruby>を<ruby>国内<rt>こくない</rt></ruby>でほぼ<ruby>生産<rt>せいさん</rt></ruby>できている（<ruby>自給率<rt>じきゅうりつ</rt></ruby>が95％<ruby>以上<rt>いじょう</rt></ruby>）<ruby>農産物<rt>のうさんぶつ</rt></ruby>はどれですか。', choices: ['<ruby>小麦<rt>こむぎ</rt></ruby>と<ruby>大豆<rt>だいず</rt></ruby>', '<ruby>米<rt>こめ</rt></ruby>（99％）と<ruby>たまご<rt>たまご</rt></ruby>（97％）', '<ruby>くだもの<rt>くだもの</rt></ruby>と<ruby>肉類<rt>にくるい</rt></ruby>', '<ruby>野菜<rt>やさい</rt></ruby>と<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>'], answer: 1, exp: '<ruby>小麦<rt>こむぎ</rt></ruby>は15％、<ruby>大豆<rt>だいず</rt></ruby>は6％と<ruby>低<rt>ひく</rt></ruby>く、ほとんどを<ruby>輸入<rt>ゆにゅう</rt></ruby>にたよっています。' },
+            { id: 47, unit: 17, q: 'あまりに<ruby>多<rt>おお</rt></ruby>くの<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>外国<rt>がいこく</rt></ruby>にたよりすぎると、どのような<ruby>心配<rt>しんぱい</rt></ruby>がありますか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>の<ruby>米<rt>こめ</rt></ruby>が<ruby>余<rt>あま</rt></ruby>りすぎる', '<ruby>船<rt>ふね</rt></ruby>が<ruby>速<rt>はや</rt></ruby>くなりすぎる', '<ruby>輸入相手先<rt>ゆにゅうあいてさき</rt></ruby>で<ruby>自然災害<rt>しぜんさいがい</rt></ruby>や<ruby>戦争<rt>せんそう</rt></ruby>などが<ruby>起<rt>お</rt></ruby>こり<ruby>輸入<rt>ゆにゅう</rt></ruby>できなくなったとき、<ruby>食料<rt>しょくりょう</rt></ruby>が<ruby>不足<rt>ぶそく</rt></ruby>してしまうおそれがある', '<ruby>スーパー<rt>すーぱー</rt></ruby>がなくなる'], answer: 2, exp: '<ruby>安定<rt>あんてい</rt></ruby>して<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>確保<rt>かくほ</rt></ruby>するためにも<ruby>国内生産<rt>こくないせいさん</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>です。' },
+            { id: 48, unit: 17, q: '<ruby>地元<rt>じもと</rt></ruby>でつくられた<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>地元<rt>じもと</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>で<ruby>売<rt>う</rt></ruby>り、<ruby>地元<rt>じもと</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>買<rt>か</rt></ruby>って<ruby>食<rt>た</rt></ruby>べることを何といいますか。', choices: ['<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '<ruby>近郊農業<rt>きんこうのうぎょう</rt></ruby>', '<ruby>集約農業<rt>しゅうやくのうぎょう</rt></ruby>', '<ruby>地産地消<rt>ちさんちしょう</rt></ruby>'], answer: 3, exp: '<ruby>輸送<rt>ゆそう</rt></ruby>にかかるエネルギーも<ruby>減<rt>へ</rt></ruby>らせ、<ruby>新鮮<rt>しんせん</rt></ruby>で<ruby>安心<rt>あんしん</rt></ruby>な<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>食<rt>た</rt></ruby>べられます。' },
+            { id: 49, unit: 17, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>単位<rt>たんい</rt></ruby>「1ha（ヘクタール）」は、たて・よこ何メートルの<ruby>正方形<rt>せいほうけい</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>ですか。', choices: ['たて100m、<ruby>横<rt>よこ</rt></ruby>100m', 'たて10m、<ruby>横<rt>よこ</rt></ruby>10m', 'たて1000m、<ruby>横<rt>よこ</rt></ruby>1000m', 'たて1m、<ruby>横<rt>よこ</rt></ruby>1m'], answer: 0, exp: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>1<ruby>戸<rt>こ</rt></ruby>あたりの<ruby>耕地面積<rt>こうちめんせき</rt></ruby>は<ruby>平均<rt>へいきん</rt></ruby>すると<ruby>約<rt>やく</rt></ruby>3haほどです。' },
+            { id: 50, unit: 17, q: 'ここ60<ruby>年<rt>ねん</rt></ruby>ほどで、<ruby>日本<rt>にほん</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>の<ruby>数<rt>かず</rt></ruby>と<ruby>農業<rt>のうぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はどのように<ruby>変化<rt>へんか</rt></ruby>しましたか。', choices: ['<ruby>農家<rt>のうか</rt></ruby>の<ruby>数<rt>かず</rt></ruby>も<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えている', '<ruby>農家<rt>のうか</rt></ruby>の<ruby>数<rt>かず</rt></ruby>も<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>も<ruby>減<rt>へ</rt></ruby>っている（65<ruby>歳以上<rt>さいいじょう</rt></ruby>が3<ruby>分<rt>ぶん</rt></ruby>の2<ruby>以上<rt>いじょう</rt></ruby>）', '<ruby>農家<rt>のうか</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>減<rt>へ</rt></ruby>ったが、<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>えている', '<ruby>まったく<rt>まったく</rt></ruby><ruby>変<rt>か</rt></ruby>わっていない'], answer: 1, exp: '<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>担<rt>にな</rt></ruby>い<ruby>手<rt>て</rt></ruby>の<ruby>減少<rt>げんしょう</rt></ruby>と<ruby>高齢化<rt>こうれいか</rt></ruby>、<ruby>耕地面積<rt>こうちめんせき</rt></ruby>の<ruby>減少<rt>げんしょう</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きな<ruby>課題<rt>かだい</rt></ruby>です。' },
+            { id: 51, unit: 17, q: '<ruby>農業<rt>のうぎょう</rt></ruby>だけでは<ruby>生活<rt>せいかつ</rt></ruby>できないため、ほかの<ruby>仕事<rt>しごと</rt></ruby>をしながら<ruby>農業<rt>のうぎょう</rt></ruby>もおこなう<ruby>農家<rt>のうか</rt></ruby>を何といいますか。', choices: ['<ruby>専業農家<rt>せんぎょうのうか</rt></ruby>', '<ruby>酪農家<rt>らくのうか</rt></ruby>', '<ruby>兼業農家<rt>けんぎょうのうか</rt></ruby>', '<ruby>企業農家<rt>きぎょうのうか</rt></ruby>'], answer: 2, exp: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>は<ruby>規模<rt>きぼ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さく、<ruby>兼業農家<rt>けんぎょうのうか</rt></ruby>が<ruby>中心<rt>ちゅうしん</rt></ruby>です。' },
+            { id: 52, unit: 17, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>農産物<rt>のうさんぶつ</rt></ruby>が<ruby>海外<rt>かいがい</rt></ruby>でも<ruby>人気<rt>にんき</rt></ruby>となり、<ruby>輸出額<rt>ゆしゅつがく</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えてきている<ruby>理由<rt>りゆう</rt></ruby>はどれですか。', choices: ['<ruby>外国産<rt>がいこくさん</rt></ruby>より<ruby>安<rt>やす</rt></ruby>いから', '<ruby>味<rt>あじ</rt></ruby>がないから', '<ruby>保存<rt>ほぞん</rt></ruby>ができないから', '<ruby>安全<rt>あんぜん</rt></ruby>でおいしいと<ruby>世界<rt>せかい</rt></ruby>で<ruby>高<rt>たか</rt></ruby>い<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>受<rt>う</rt></ruby>け、<ruby>訪日外国人観光客<rt>ほうにちがいこくじんかんこうきゃく</rt></ruby>の<ruby>増加<rt>ぞうか</rt></ruby>や<ruby>和食<rt>わしょく</rt></ruby>ブームがあるから'], answer: 3, exp: '<ruby>魚沼産<rt>うおぬまさん</rt></ruby>コシヒカリなどの<ruby>米<rt>こめ</rt></ruby>や<ruby>果物<rt>くだもの</rt></ruby>・<ruby>牛肉<rt>ぎゅうにく</rt></ruby>などが<ruby>輸出<rt>ゆしゅつ</rt></ruby>されています。' },
+            { id: 53, unit: 17, q: '<ruby>農業<rt>のうぎょう</rt></ruby>や<ruby>農村<rt>のうそん</rt></ruby>がもたらす「<ruby>食料生産以外<rt>しょくりょうせいさんいがい</rt></ruby>のめぐみ（<ruby>多面的機能<rt>ためんてききのう</rt></ruby>）」として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>水<rt>みず</rt></ruby>をたくわえ<ruby>洪水<rt>こうずい</rt></ruby>や<ruby>土砂<rt>どしゃ</rt></ruby>くずれをふせぐ・<ruby>生物<rt>せいぶつ</rt></ruby>のすみかになる・<ruby>美<rt>うつく</rt></ruby>しい<ruby>景色<rt>けしき</rt></ruby>や<ruby>伝統文化<rt>でんとうぶんか</rt></ruby>をつくる', '<ruby>海水<rt>かいすい</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やす', '<ruby>火山<rt>かざん</rt></ruby>を<ruby>噴火<rt>ふんか</rt></ruby>させる', '<ruby>ビル<rt>びる</rt></ruby>を<ruby>建<rt>た</rt></ruby>てる'], answer: 0, exp: '<ruby>田んぼ<rt>たんぼ</rt></ruby>が<ruby>雨水<rt>あまみず</rt></ruby>を一時的にためることで、<ruby>下流<rt>かりゅう</rt></ruby>の<ruby>洪水<rt>こうずい</rt></ruby>をふせぐ<ruby>働<rt>はたら</rt></ruby>きもあります。' },
+            { id: 54, unit: 17, q: '<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>生産地<rt>せいさんち</rt></ruby>から<ruby>消費地<rt>しょうひち</rt></ruby>へ<ruby>運<rt>はこ</rt></ruby>ぶときに、<ruby>環境<rt>かんきょう</rt></ruby>へどのくらい<ruby>影響<rt>えいきょう</rt></ruby>をあたえるかを「<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>重<rt>おも</rt></ruby>さ×<ruby>運<rt>はこ</rt></ruby>んだ<ruby>距離<rt>きょり</rt></ruby>」で<ruby>考<rt>かんが</rt></ruby>える<ruby>数字<rt>すうじ</rt></ruby>を何といいますか。', choices: ['<ruby>食料自給率<rt>しょくりょうじきゅうりつ</rt></ruby>', '<ruby>フードマイレージ<rt>ふーどまいれーじ</rt></ruby>', '<ruby>バーチャルウォーター<rt>ばーちゃるうぉーたー</rt></ruby>', '<ruby>ヒートアイランド<rt>ひーとあいらんど</rt></ruby>'], answer: 1, exp: '<ruby>数字<rt>すうじ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きいほど<ruby>船<rt>ふね</rt></ruby>や<ruby>飛行機<rt>ひこうき</rt></ruby>の<ruby>燃料<rt>ねんりょう</rt></ruby>を多く<ruby>使<rt>つか</rt></ruby>い、<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>をたくさん<ruby>出<rt>だ</rt></ruby>すことになります。' },
+            { id: 55, unit: 17, q: '<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>生産<rt>せいさん</rt></ruby>するために<ruby>使<rt>つか</rt></ruby>われた<ruby>大量<rt>たいりょう</rt></ruby>の<ruby>水<rt>みず</rt></ruby>を、<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>輸入<rt>ゆにゅう</rt></ruby>するときに<ruby>同時<rt>どうじ</rt></ruby>に<ruby>輸入<rt>ゆにゅう</rt></ruby>しているという<ruby>考<rt>かんが</rt></ruby>え方を何といいますか。', choices: ['<ruby>生活用水<rt>せいかつようすい</rt></ruby>', '<ruby>工業用水<rt>こうぎょうようすい</rt></ruby>', '<ruby>仮想水<rt>かそうすい</rt></ruby>（<ruby>間接水<rt>かんせつすい</rt></ruby>）', '<ruby>地下水<rt>ちかすい</rt></ruby>'], answer: 2, exp: '<ruby>外国<rt>がいこく</rt></ruby>の<ruby>水不足<rt>みずぶそく</rt></ruby>や<ruby>環境問題<rt>かんきょうもんだい</rt></ruby>とも<ruby>深<rt>ふか</rt></ruby>く<ruby>関<rt>かか</rt></ruby>わる<ruby>考<rt>かんが</rt></ruby>え方です。' },
+            { id: 56, unit: 17, q: '<ruby>農業協同組合<rt>のうぎょうきょうどうくみあい</rt></ruby>（JA）がおこなっている、<ruby>農家<rt>のうか</rt></ruby>を<ruby>助<rt>たす</rt></ruby>ける<ruby>活動<rt>かつどう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>農家<rt>のうか</rt></ruby>の<ruby>土地<rt>とち</rt></ruby>をとりあげること', '<ruby>外国<rt>がいこく</rt></ruby>から<ruby>輸入<rt>ゆにゅう</rt></ruby>だけすること', '<ruby>機械<rt>きかい</rt></ruby>を<ruby>壊<rt>こわ</rt></ruby>すこと', '<ruby>農産物<rt>のうさんぶつ</rt></ruby>の<ruby>出荷<rt>しゅっか</rt></ruby>や<ruby>肥料・機械<rt>ひりょう・きかい</rt></ruby>の<ruby>購入<rt>こうにゅう</rt></ruby>を<ruby>共同<rt>きょうどう</rt></ruby>でおこなったり、お<ruby>金<rt>かね</rt></ruby>を<ruby>貸<rt>か</rt></ruby>し<ruby>出<rt>だ</rt></ruby>したりすること'], answer: 3, exp: '<ruby>農家<rt>のうか</rt></ruby>の<ruby>生活向上<rt>せいかつこうじょう</rt></ruby>をめざして<ruby>協力<rt>きょうりょく</rt></ruby>し<ruby>合<rt>あ</rt></ruby>う<ruby>組織<rt>そしき</rt></ruby>です。' },
+            { id: 57, unit: 17, q: '<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>共同化<rt>きょうどうか</rt></ruby>のメリットとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>価格<rt>かかく</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>機械<rt>きかい</rt></ruby>や<ruby>施設<rt>しせつ</rt></ruby>を<ruby>共同<rt>きょうどう</rt></ruby>でもち、<ruby>農作業<rt>のうさぎょう</rt></ruby>や<ruby>出荷<rt>しゅっか</rt></ruby>を<ruby>一緒<rt>いっしょ</rt></ruby>におこなうことで<ruby>負担<rt>ふたん</rt></ruby>や<ruby>費用<rt>ひよう</rt></ruby>をへらせる', '<ruby>作業時間<rt>さぎょうじかん</rt></ruby>が10<ruby>倍<rt>ばい</rt></ruby>になる', '<ruby>収穫量<rt>しゅうかくりょう</rt></ruby>が0になる', '<ruby>肥料<rt>ひりょう</rt></ruby>が<ruby>使<rt>つか</rt></ruby>えなくなる'], answer: 0, exp: '<ruby>農業<rt>のうぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>が<ruby>減<rt>へ</rt></ruby>るなかで、<ruby>共同化<rt>きょうどうか</rt></ruby>が<ruby>進<rt>すす</rt></ruby>められています。' },
+            { id: 58, unit: 17, q: '<ruby>土地<rt>とち</rt></ruby>をもっていない<ruby>人<rt>ひと</rt></ruby>でも<ruby>給料<rt>きゅうりょう</rt></ruby>や<ruby>休日<rt>きゅうじつ</rt></ruby>がある<ruby>形<rt>かたち</rt></ruby>で<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>仕事<rt>しごと</rt></ruby>にできるように、<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>専門<rt>せんもん</rt></ruby>におこなうどのような<ruby>組織<rt>そしき</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えていますか。', choices: ['<ruby>銀行<rt>ぎんこう</rt></ruby>', '<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>専門<rt>せんもん</rt></ruby>におこなう<ruby>会社<rt>かいしゃ</rt></ruby>（<ruby>農業法人<rt>のうぎょうほうじん</rt></ruby>など）', '<ruby>鉄道会社<rt>てつどうがいしゃ</rt></ruby>', '<ruby>造船会社<rt>ぞうせんがいしゃ</rt></ruby>'], answer: 1, exp: '<ruby>若<rt>わか</rt></ruby>い<ruby>世代<rt>せだい</rt></ruby>や<ruby>農家以外<rt>のうかいがい</rt></ruby>の<ruby>出身者<rt>しゅっしんしゃ</rt></ruby>でも<ruby>農業<rt>のうぎょう</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>しやすくなっています。' },
+            { id: 59, unit: 17, q: '<ruby>農家<rt>のうか</rt></ruby>が<ruby>収入<rt>しゅうにゅう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすために、<ruby>生産<rt>せいさん</rt></ruby>した<ruby>大豆<rt>だいず</rt></ruby>を<ruby>原料<rt>げんりょう</rt></ruby>に「みそ」をつくって<ruby>地域<rt>ちいき</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>や<ruby>学校給食<rt>がっこうきゅうしょく</rt></ruby>・インターネットで<ruby>売<rt>う</rt></ruby>るような<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みにはどのようなよい<ruby>点<rt>てん</rt></ruby>がありますか。', choices: ['<ruby>作物<rt>さくもつ</rt></ruby>を<ruby>捨<rt>す</rt></ruby>てられる', '<ruby>利益<rt>りえき</rt></ruby>が減る', '<ruby>利益<rt>りえき</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やせるだけでなく、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活性化<rt>かっせいか</rt></ruby>や<ruby>伝統的<rt>でんとうてき</rt></ruby>な<ruby>食文化<rt>しょくぶんか</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ることにつながる', '<ruby>外国<rt>がいこく</rt></ruby>の<ruby>文化<rt>ぶんか</rt></ruby>がなくなる'], answer: 2, exp: '<ruby>生産<rt>せいさん</rt></ruby>・<ruby>加工<rt>かこう</rt></ruby>・<ruby>販売<rt>はんばい</rt></ruby>を<ruby>一体<rt>いったい</rt></ruby>でおこなうことで<ruby>地域<rt>ちいき</rt></ruby>を<ruby>元気<rt>げんき</rt></ruby>にします。' },
+            { id: 60, unit: 17, q: '<ruby>国内生産<rt>こくないせいさん</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすために、<ruby>生産者<rt>せいさんしゃ</rt></ruby>・<ruby>店<rt>みせ</rt></ruby>・<ruby>消費者<rt>しょうひしゃ</rt></ruby>がそれぞれできる<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>生産者<rt>せいさんしゃ</rt></ruby>は<ruby>作<rt>つく</rt></ruby>らない、<ruby>店<rt>みせ</rt></ruby>は<ruby>隠<rt>かく</rt></ruby>す、<ruby>消費者<rt>しょうひしゃ</rt></ruby>は<ruby>捨<rt>す</rt></ruby>てる', '<ruby>外国産<rt>がいこくさん</rt></ruby>だけを<ruby>売<rt>う</rt></ruby>り<ruby>外国産<rt>がいこくさん</rt></ruby>だけを<ruby>買<rt>か</rt></ruby>う', '<ruby>生産者<rt>せいさんしゃ</rt></ruby>は<ruby>作<rt>つく</rt></ruby>らず<ruby>消費者<rt>しょうひしゃ</rt></ruby>は<ruby>食<rt>た</rt></ruby>べない', '<ruby>生産者<rt>せいさんしゃ</rt></ruby>は<ruby>安全<rt>あんぜん</rt></ruby>でおいしいものをつくり、<ruby>店<rt>みせ</rt></ruby>は<ruby>産地<rt>さんち</rt></ruby>や<ruby>生産者<rt>せいさんしゃ</rt></ruby>をわかりやすく<ruby>示<rt>しめ</rt></ruby>し、<ruby>消費者<rt>しょうひしゃ</rt></ruby>は<ruby>地産地消<rt>ちさんちしょう</rt></ruby>や<ruby>国産品<rt>こくさんひん</rt></ruby>の<ruby>購入<rt>こうにゅう</rt></ruby>を<ruby>心がける<rt>こころがける</rt></ruby>'], answer: 3, exp: 'それぞれの<ruby>立場<rt>たちば</rt></ruby>で<ruby>協力<rt>きょうりょく</rt></ruby>することが<ruby>大切<rt>たいせつ</rt></ruby>です。' },
+            { id: 61, unit: 17, q: '<ruby>野菜<rt>やさい</rt></ruby>の<ruby>輸入相手先<rt>ゆにゅうあいてさき</rt></ruby>として、おもに<ruby>多<rt>おお</rt></ruby>い<ruby>国<rt>くに</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>中国<rt>ちゅうごく</rt></ruby>・<ruby>アメリカ<rt>あめりか</rt></ruby>など', '<ruby>南極<rt>なんきょく</rt></ruby>・<ruby>北極<rt>ほっきょく</rt></ruby>', '<ruby>エジプト<rt>えじぷと</rt></ruby>・<ruby>ケニア<rt>けにあ</rt></ruby>', '<ruby>アイスランド<rt>あいすらんど</rt></ruby>・<ruby>グリーンランド<rt>ぐりーんらんど</rt></ruby>'], answer: 0, exp: '<ruby>ブロッコリー<rt>ぶろっこりー</rt></ruby>や<ruby>かぼちゃ<rt>かぼちゃ</rt></ruby>など<ruby>身近<rt>みぢか</rt></ruby>な<ruby>野菜<rt>やさい</rt></ruby>も<ruby>外国<rt>がいこく</rt></ruby>から<ruby>輸入<rt>ゆにゅう</rt></ruby>されています。' },
+            { id: 62, unit: 17, q: '<ruby>日本の食料自給率<rt>にほんのしょくりょうじきゅうりつ</rt></ruby>の<ruby>移<rt>うつ</rt></ruby>り<ruby>変<rt>か</rt></ruby>わり（1970<ruby>年<rt>ねん</rt></ruby>→1990<ruby>年<rt>ねん</rt></ruby>→2022<ruby>年<rt>ねん</rt></ruby>）で、<ruby>大豆<rt>だいず</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>（2022<ruby>年<rt>ねん</rt></ruby>）にあてはまる<ruby>数値<rt>すうち</rt></ruby>はどれですか。', choices: ['<ruby>大豆<rt>だいず</rt></ruby> 99％・<ruby>野菜<rt>やさい</rt></ruby> 6％', '<ruby>大豆<rt>だいず</rt></ruby> 6％・<ruby>野菜<rt>やさい</rt></ruby> 79％', '<ruby>大豆<rt>だいず</rt></ruby> 70％・<ruby>野菜<rt>やさい</rt></ruby> 39％', '<ruby>大豆<rt>だいず</rt></ruby> 53％・<ruby>野菜<rt>やさい</rt></ruby> 97％'], answer: 1, exp: '<ruby>大豆<rt>だいず</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>は6％と<ruby>低<rt>ひく</rt></ruby>く、<ruby>野菜<rt>やさい</rt></ruby>は79％です。' },
+            { id: 63, unit: 17, q: '<ruby>日本の食料自給率<rt>にほんのしょくりょうじきゅうりつ</rt></ruby>の<ruby>移<rt>うつ</rt></ruby>り<ruby>変<rt>か</rt></ruby>わりで、<ruby>小麦<rt>こむぎ</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>（2022<ruby>年<rt>ねん</rt></ruby>）はどのくらいですか。', choices: ['99％', '79％', '15％', '97％'], answer: 2, exp: '<ruby>小麦<rt>こむぎ</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>は15％ほどで、<ruby>パン<rt>ぱん</rt></ruby>や<ruby>めん類<rt>めんるい</rt></ruby>などの<ruby>原料<rt>げんりょう</rt></ruby>は<ruby>輸入<rt>ゆにゅう</rt></ruby>に<ruby>多<rt>おお</rt></ruby>くたよっています。' },
+            { id: 64, unit: 17, q: '<ruby>日本の食料自給率<rt>にほんのしょくりょうじきゅうりつ</rt></ruby>の<ruby>移<rt>うつ</rt></ruby>り<ruby>変<rt>か</rt></ruby>わり（1970<ruby>年<rt>ねん</rt></ruby>→1990<ruby>年<rt>ねん</rt></ruby>→2022<ruby>年<rt>ねん</rt></ruby>）で、<ruby>くだもの<rt>くだもの</rt></ruby>と<ruby>肉類<rt>にくるい</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>はどのように<ruby>変化<rt>へんか</rt></ruby>しましたか。', choices: ['どちらも100％以上に<ruby>増<rt>ふ</rt></ruby>えた', 'どちらも<ruby>減<rt>へ</rt></ruby>っていない', '<ruby>増<rt>ふ</rt></ruby>えたり<ruby>減<rt>へ</rt></ruby>ったりして<ruby>同<rt>おな</rt></ruby>じになった', '1970<ruby>年<rt>ねん</rt></ruby>より<ruby>下<rt>さ</rt></ruby>がり（2022<ruby>年<rt>ねん</rt></ruby>は<ruby>くだもの<rt>くだもの</rt></ruby>39％・<ruby>肉類<rt>にくるい</rt></ruby>53％）、<ruby>輸入<rt>ゆにゅう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えている'], answer: 3, exp: '<ruby>食生活<rt>しょくせいかつ</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>や<ruby>外国産<rt>がいこくさん</rt></ruby>の<ruby>増加<rt>ぞうか</rt></ruby>などにより、<ruby>品目<rt>ひんもく</rt></ruby>によっては<ruby>自給率<rt>じきゅうりつ</rt></ruby>が<ruby>低下<rt>ていか</rt></ruby>しています。' },
+            { id: 65, unit: 17, q: '<ruby>農地<rt>のうち</rt></ruby>が<ruby>減<rt>へ</rt></ruby>っている<ruby>理由<rt>りゆう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>大都市<rt>だいとし</rt></ruby>の<ruby>周辺<rt>しゅうへん</rt></ruby>で<ruby>住宅地<rt>じゅうたくち</rt></ruby>などに<ruby>変<rt>か</rt></ruby>わったり、<ruby>農業<rt>のうぎょう</rt></ruby>をやめた<ruby>人<rt>ひと</rt></ruby>の<ruby>農地<rt>のうち</rt></ruby>が<ruby>作<rt>つく</rt></ruby>られないままになったりしているから', '<ruby>砂<rt>すな</rt></ruby>が<ruby>空<rt>そら</rt></ruby>から<ruby>降<rt>ふ</rt></ruby>ってくるから', '<ruby>海<rt>うみ</rt></ruby>が<ruby>山<rt>やま</rt></ruby>に<ruby>変<rt>か</rt></ruby>わるから', '<ruby>作物<rt>さくもつ</rt></ruby>が<ruby>育<rt>そだ</rt></ruby>ちすぎるから'], answer: 0, exp: '<ruby>手入れ<rt>ていれ</rt></ruby>されなくなった<ruby>棚田<rt>たなだ</rt></ruby>や<ruby>農地<rt>のうち</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えることも<ruby>課題<rt>かだい</rt></ruby>です。' },
+            { id: 66, unit: 17, q: '<ruby>農業<rt>のうぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>の<ruby>高齢化<rt>こうれいか</rt></ruby>とは、どのような<ruby>状態<rt>じょうたい</rt></ruby>をいいますか。', choices: ['<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>ばかりになること', '65<ruby>歳以上<rt>さいいじょう</rt></ruby>の<ruby>高齢者<rt>こうれいしゃ</rt></ruby>のしめる<ruby>割合<rt>わりあい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えること', '<ruby>小学生<rt>しょうがくせい</rt></ruby>が<ruby>働<rt>はたら</rt></ruby>くこと', '<ruby>外国人<rt>がいこくじん</rt></ruby>が<ruby>帰<rt>かえ</rt></ruby>ること'], answer: 1, exp: '<ruby>後<rt>あと</rt></ruby>つぎ<ruby>不足<rt>ぶそく</rt></ruby>とあわせて、<ruby>担<rt>にな</rt></ruby>い<ruby>手<rt>て</rt></ruby>をどのように<ruby>確保<rt>かくほ</rt></ruby>するかが<ruby>大切<rt>たいせつ</rt></ruby>になっています。' },
+            { id: 67, unit: 17, q: '<ruby>国<rt>くに</rt></ruby>が<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>人手不足<rt>ひとでぶそく</rt></ruby>を<ruby>補<rt>おぎな</rt></ruby>う<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みのひとつとして<ruby>進<rt>すす</rt></ruby>めようとしているものはどれですか。', choices: ['<ruby>耕地<rt>こうち</rt></ruby>をすべて<ruby>閉鎖<rt>へいさ</rt></ruby>すること', '<ruby>収穫<rt>しゅうかく</rt></ruby>を<ruby>半分<rt>はんぶん</rt></ruby>にすること', '<ruby>農業<rt>のうぎょう</rt></ruby>を<ruby>学<rt>まな</rt></ruby>びたい<ruby>外国人<rt>がいこくじん</rt></ruby>を<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れ、<ruby>学<rt>まな</rt></ruby>びやすいしくみを<ruby>整<rt>ととの</rt></ruby>えること', '<ruby>農産物<rt>のうさんぶつ</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>を<ruby>変<rt>か</rt></ruby>えること'], answer: 2, exp: '<ruby>農作業<rt>のうさぎょう</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>いながら<ruby>学<rt>まな</rt></ruby>べるしくみづくりが<ruby>進<rt>すす</rt></ruby>められています。' },
+            { id: 68, unit: 17, q: '<ruby>農家<rt>のうか</rt></ruby>が<ruby>経営<rt>けいえい</rt></ruby>の<ruby>規模<rt>きぼ</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きくする<ruby>工夫<rt>くふう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>耕地<rt>こうち</rt></ruby>を<ruby>小<rt>ちい</rt></ruby>さく<ruby>区切<rt>くぎ</rt></ruby>りなおすこと', '<ruby>水<rt>みず</rt></ruby>を<ruby>流<rt>なが</rt></ruby>し<ruby>捨<rt>す</rt></ruby>てること', '<ruby>収穫<rt>しゅうかく</rt></ruby>を1<ruby>回<rt>かい</rt></ruby>に<ruby>減<rt>へ</rt></ruby>らすこと', '<ruby>耕地面積<rt>こうちめんせき</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やしたり、<ruby>手放<rt>てばな</rt></ruby>したくない<ruby>農家<rt>のうか</rt></ruby>から<ruby>農地<rt>のうち</rt></ruby>を<ruby>借<rt>か</rt></ruby>り<ruby>入<rt>い</rt></ruby>れたりして<ruby>安定<rt>あんてい</rt></ruby>した<ruby>収入<rt>しゅうにゅう</rt></ruby>をめざすこと'], answer: 3, exp: '<ruby>買<rt>か</rt></ruby>い<ruby>取<rt>と</rt></ruby>るよりも<ruby>借<rt>か</rt></ruby>り<ruby>入<rt>い</rt></ruby>れる<ruby>形<rt>かたち</rt></ruby>で<ruby>規模<rt>きぼ</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げる<ruby>例<rt>れい</rt></ruby>もみられます。' },
+            { id: 69, unit: 17, q: '<ruby>外国<rt>がいこく</rt></ruby>から<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>輸入<rt>ゆにゅう</rt></ruby>するとき、おもに<ruby>使<rt>つか</rt></ruby>われる<ruby>輸送手段<rt>ゆそうしゅだん</rt></ruby>はどれですか。', choices: ['<ruby>船<rt>ふね</rt></ruby>や<ruby>飛行機<rt>ひこうき</rt></ruby>', '<ruby>自転車<rt>じてんしゃ</rt></ruby>', '<ruby>手押<rt>てお</rt></ruby>し<ruby>車<rt>ぐるま</rt></ruby>', '<ruby>リヤカー<rt>りやかー</rt></ruby>'], answer: 0, exp: '<ruby>日本<rt>にほん</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>にかこまれているため、<ruby>船<rt>ふね</rt></ruby>や<ruby>飛行機<rt>ひこうき</rt></ruby>で<ruby>運<rt>はこ</rt></ruby>ばれます。' },
+            { id: 70, unit: 17, q: '1955<ruby>年<rt>ねん</rt></ruby>と2022<ruby>年<rt>ねん</rt></ruby>をくらべて、1<ruby>人<rt>にん</rt></ruby>1<ruby>日<rt>にち</rt></ruby>あたりの<ruby>食<rt>た</rt></ruby>べる<ruby>量<rt>りょう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えたものの<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>米<rt>こめ</rt></ruby>と<ruby>いも類<rt>いもるい</rt></ruby>', '<ruby>肉類<rt>にくるい</rt></ruby>と<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>・<ruby>乳製品<rt>にゅうせいひん</rt></ruby>', '<ruby>米<rt>こめ</rt></ruby>だけ', '<ruby>減<rt>へ</rt></ruby>ったものだけ'], answer: 1, exp: '<ruby>食生活<rt>しょくせいかつ</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>により、<ruby>肉類<rt>にくるい</rt></ruby>や<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>・<ruby>乳製品<rt>にゅうせいひん</rt></ruby>などを<ruby>食<rt>た</rt></ruby>べる<ruby>機会<rt>きかい</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えました。' },
+            { id: 71, unit: 17, q: '<ruby>生産者<rt>せいさんしゃ</rt></ruby>が<ruby>農産物<rt>のうさんぶつ</rt></ruby>をそのまま<ruby>売<rt>う</rt></ruby>るだけでなく、<ruby>加工<rt>かこう</rt></ruby>して<ruby>新<rt>あたら</rt></ruby>しい<ruby>商品<rt>しょうひん</rt></ruby>として<ruby>売<rt>う</rt></ruby>る<ruby>工夫<rt>くふう</rt></ruby>の<ruby>例<rt>れい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>田<rt>た</rt></ruby>を<ruby>つぶす<rt>つぶす</rt></ruby>こと', '<ruby>肥料<rt>ひりょう</rt></ruby>を<ruby>捨<rt>す</rt></ruby>てること', '<ruby>栽培<rt>さいばい</rt></ruby>した<ruby>大豆<rt>だいず</rt></ruby>を<ruby>原料<rt>げんりょう</rt></ruby>に<ruby>みそ<rt>みそ</rt></ruby>をつくり、<ruby>地元<rt>じもと</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>や<ruby>学校給食<rt>がっこうきゅうしょく</rt></ruby>・インターネットなどで<ruby>販売<rt>はんばい</rt></ruby>すること', '<ruby>すべて<rt>すべて</rt></ruby><ruby>焼<rt>や</rt></ruby>き<ruby>捨<rt>す</rt></ruby>てること'], answer: 2, exp: '<ruby>収入<rt>しゅうにゅう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすだけでなく、<ruby>地域<rt>ちいき</rt></ruby>の<ruby>活性化<rt>かっせいか</rt></ruby>や<ruby>食文化<rt>しょくぶんか</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ることにもつながります。' },
+            { id: 72, unit: 17, q: 'スーパーマーケットなどで<ruby>店<rt>みせ</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>う<ruby>工夫<rt>くふう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>産地<rt>さんち</rt></ruby>を<ruby>かくす<rt>かくす</rt></ruby>', '<ruby>国内産<rt>こくないさん</rt></ruby>を<ruby>置<rt>お</rt></ruby>かない', '<ruby>腐<rt>くさ</rt></ruby>ったものを<ruby>並<rt>なら</rt></ruby>べる', '<ruby>産地<rt>さんち</rt></ruby>や<ruby>生産者<rt>せいさんしゃ</rt></ruby>をわかりやすく<ruby>示<rt>しめ</rt></ruby>したり、<ruby>地元<rt>じもと</rt></ruby>の<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>扱<rt>あつか</rt></ruby>う<ruby>売<rt>う</rt></ruby>り<ruby>場<rt>ば</rt></ruby>をつくったりする'], answer: 3, exp: '<ruby>消費者<rt>しょうひしゃ</rt></ruby>が<ruby>安心<rt>あんしん</rt></ruby>して<ruby>国内産<rt>こくないさん</rt></ruby>や<ruby>地元産<rt>じもとさん</rt></ruby>を<ruby>選<rt>えら</rt></ruby>びやすくなります。' },
+            { id: 73, unit: 17, q: '<ruby>横浜検疫所<rt>よこはまけんえきじょ</rt></ruby>などの<ruby>検疫所<rt>けんえきじょ</rt></ruby>は、どこに<ruby>置<rt>お</rt></ruby>かれていますか。', choices: ['<ruby>全国<rt>ぜんこく</rt></ruby>のおもな<ruby>港<rt>みなと</rt></ruby>や<ruby>空港<rt>くうこう</rt></ruby>の<ruby>周辺<rt>しゅうへん</rt></ruby>', '<ruby>高い山の頂上<rt>たかいやまのちょうじょう</rt></ruby>', '<ruby>無人島<rt>むじんとう</rt></ruby>', '<ruby>砂漠<rt>さばく</rt></ruby>のまん中'], answer: 0, exp: '<ruby>海外<rt>かいがい</rt></ruby>から<ruby>入<rt>はい</rt></ruby>ってくる<ruby>食品<rt>しょくひん</rt></ruby>や<ruby>人<rt>ひと</rt></ruby>の<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>水際<rt>みずぎわ</rt></ruby>で<ruby>守<rt>まも</rt></ruby>っています。' },
+            { id: 74, unit: 17, q: '1970<ruby>年<rt>ねん</rt></ruby>から2022<ruby>年<rt>ねん</rt></ruby>にかけて、<ruby>米<rt>こめ</rt></ruby>の<ruby>食料自給率<rt>しょくりょうじきゅうりつ</rt></ruby>はどのように<ruby>変化<rt>へんか</rt></ruby>しましたか。', choices: ['0％になった', '106％から99％へと<ruby>高<rt>たか</rt></ruby>い<ruby>水準<rt>すいじゅん</rt></ruby>を<ruby>保<rt>たも</rt></ruby>っている', '10％になった', '200％になった'], answer: 1, exp: '<ruby>米<rt>こめ</rt></ruby>は<ruby>国内<rt>こくない</rt></ruby>で<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>量<rt>りょう</rt></ruby>の<ruby>大部分<rt>だいぶぶん</rt></ruby>を<ruby>自給<rt>じきゅう</rt></ruby>できています。' },
+            { id: 75, unit: 17, q: '<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>外国<rt>がいこく</rt></ruby>から<ruby>輸入<rt>ゆにゅう</rt></ruby>することの「<ruby>よい点<rt>よいてん</rt></ruby>（メリット）」として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>の<ruby>農家<rt>のうか</rt></ruby>が<ruby>消<rt>き</rt></ruby>えること', '<ruby>川<rt>かわ</rt></ruby>の<ruby>水<rt>みず</rt></ruby>がなくなること', '<ruby>旬<rt>しゅん</rt></ruby>の<ruby>時期<rt>じき</rt></ruby>にかかわらずいろいろな<ruby>農産物<rt>のうさんぶつ</rt></ruby>を<ruby>一年中<rt>いちねんじゅう</rt></ruby>・<ruby>安<rt>やす</rt></ruby>く<ruby>手<rt>て</rt></ruby>に<ruby>入<rt>い</rt></ruby>れられること', '<ruby>検査<rt>けんさ</rt></ruby>が<ruby>不要<rt>ふよう</rt></ruby>になること'], answer: 2, exp: '<ruby>季節<rt>きせつ</rt></ruby>を<ruby>問<rt>と</rt></ruby>わず<ruby>豊富<rt>ほうふ</rt></ruby>な<ruby>食材<rt>しょくざい</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>できる<ruby>利点<rt>りてん</rt></ruby>があります。' },
+            { id: 76, unit: 17, q: '<ruby>農業<rt>のうぎょう</rt></ruby>や<ruby>農村<rt>のうそん</rt></ruby>が<ruby>守<rt>まも</rt></ruby>っている<ruby>環境<rt>かんきょう</rt></ruby>の<ruby>働<rt>はたら</rt></ruby>きとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>ごみ<rt>ごみ</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすこと', '<ruby>山<rt>やま</rt></ruby>を<ruby>くずす<rt>くずす</rt></ruby>こと', '<ruby>空気<rt>くうき</rt></ruby>を<ruby>汚<rt>よご</rt></ruby>すこと', '<ruby>水<rt>みず</rt></ruby>をたくわえて<ruby>洪水<rt>こうずい</rt></ruby>や<ruby>土砂<rt>どしゃ</rt></ruby>くずれを<ruby>防<rt>ふせ</rt></ruby>ぎ、きれいな<ruby>水<rt>みず</rt></ruby>をつくり、<ruby>生き物<rt>いきもの</rt></ruby>のすみかになること'], answer: 3, exp: '<ruby>農業<rt>のうぎょう</rt></ruby>は<ruby>食料<rt>しょくりょう</rt></ruby>をつくるだけでなく、<ruby>自然環境<rt>しぜんかんきょう</rt></ruby>や<ruby>地域文化<rt>ちいきぶんか</rt></ruby>を<ruby>支<rt>ささ</rt></ruby>える<ruby>大<rt>おお</rt></ruby>きな<ruby>役割<rt>やくわり</rt></ruby>をもっています。' },
+            { id: 77, unit: 17, q: '<ruby>農産物<rt>のうさんぶつ</rt></ruby>の<ruby>輸入量<rt>ゆにゅうりょう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>（1960<ruby>年<rt>ねん</rt></ruby>〜2022<ruby>年<rt>ねん</rt></ruby>）の<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>傾向<rt>けいこう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['1960<ruby>年<rt>ねん</rt></ruby>ごろより<ruby>増<rt>ふ</rt></ruby>えて<ruby>高<rt>たか</rt></ruby>い<ruby>水準<rt>すいじゅん</rt></ruby>になっている', '0<ruby>万トン<rt>まんとん</rt></ruby>に<ruby>減<rt>へ</rt></ruby>った', '1960<ruby>年<rt>ねん</rt></ruby>が<ruby>一番多<rt>いちばんおお</rt></ruby>かった', '10000<ruby>万トン<rt>まんとん</rt></ruby>を<ruby>超<rt>こ</rt></ruby>えている'], answer: 0, exp: '<ruby>小麦<rt>こむぎ</rt></ruby>・<ruby>大豆<rt>だいず</rt></ruby>・<ruby>肉類<rt>にくるい</rt></ruby>などの<ruby>輸入<rt>ゆにゅう</rt></ruby>が<ruby>食生活<rt>しょくせいかつ</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>とともに<ruby>増<rt>ふ</rt></ruby>えてきました。' },
+            { id: 78, unit: 17, q: '<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えることによる<ruby>安全面<rt>あんぜんめん</rt></ruby>での<ruby>心配<rt>しんぱい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>の<ruby>店<rt>みせ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えること', '<ruby>外国<rt>がいこく</rt></ruby>でどのようにつくられたか<ruby>分<rt>わ</rt></ruby>かりにくく、<ruby>農薬<rt>のうやく</rt></ruby>や<ruby>保存<rt>ほぞん</rt></ruby>などの<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>心配<rt>しんぱい</rt></ruby>する<ruby>声<rt>こえ</rt></ruby>があること', '<ruby>旬<rt>しゅん</rt></ruby>が<ruby>来<rt>く</rt></ruby>ること', '<ruby>お<rt>お</rt></ruby><ruby>金<rt>かね</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えること'], answer: 1, exp: '<ruby>検疫<rt>けんえき</rt></ruby>や<ruby>表示<rt>ひょうじ</rt></ruby>などによって<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめる<ruby>仕組<rt>しく</rt></ruby>みが<ruby>重要<rt>じゅうよう</rt></ruby>です。' },
+            { id: 79, unit: 17, q: '<ruby>農家<rt>のうか</rt></ruby>が<ruby>後<rt>あと</rt></ruby>つぎが<ruby>不足<rt>ぶそく</rt></ruby>している<ruby>背景<rt>はいけい</rt></ruby>のひとつとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>農業<rt>のうぎょう</rt></ruby>の<ruby>収入<rt>しゅうにゅう</rt></ruby>が1<ruby>日<rt>にち</rt></ruby>1<ruby>億円<rt>おくえん</rt></ruby>あること', '<ruby>休<rt>やす</rt></ruby>みが300<ruby>日<rt>にち</rt></ruby>あること', '<ruby>耕地面積<rt>こうちめんせき</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さく<ruby>農業<rt>のうぎょう</rt></ruby>だけで<ruby>安定<rt>あんてい</rt></ruby>した<ruby>収入<rt>しゅうにゅう</rt></ruby>を<ruby>得<rt>え</rt></ruby>にくいことや、<ruby>重労働<rt>じゅうろうどう</rt></ruby>・<ruby>天候<rt>てんこう</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>などを<ruby>受<rt>う</rt></ruby>けやすいこと', '<ruby>作業<rt>さぎょう</rt></ruby>が0<ruby>分<rt>ふん</rt></ruby>でおわること'], answer: 2, exp: '<ruby>規模拡大<rt>きぼかくだい</rt></ruby>や<ruby>機械化<rt>きかいか</rt></ruby>・<ruby>加工販売<rt>かこうはんばい</rt></ruby>などの<ruby>工夫<rt>くふう</rt></ruby>が<ruby>進<rt>すす</rt></ruby>められています。' },
+            { id: 80, unit: 17, q: '<ruby>食料<rt>しょくりょう</rt></ruby>の<ruby>輸入<rt>ゆにゅう</rt></ruby>と<ruby>国内生産<rt>こくないせいさん</rt></ruby>について、<ruby>私<rt>わたし</rt></ruby>たちのくらしと<ruby>未来<rt>みらい</rt></ruby>のために<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>考<rt>かんが</rt></ruby>え方はどれですか。', choices: ['<ruby>輸入<rt>ゆにゅう</rt></ruby>だけにたより<ruby>国内農業<rt>こくないのうぎょう</rt></ruby>は<ruby>気<rt>き</rt></ruby>にしない', '<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>さず<ruby>捨<rt>す</rt></ruby>てる', '<ruby>価格<rt>かかく</rt></ruby>だけしか<ruby>見<rt>み</rt></ruby>ない', '<ruby>輸入<rt>ゆにゅう</rt></ruby>の<ruby>よさ<rt>よさ</rt></ruby>と<ruby>課題<rt>かだい</rt></ruby>を<ruby>知<rt>し</rt></ruby>り、<ruby>国内生産<rt>こくないせいさん</rt></ruby>や<ruby>地産地消<rt>ちさんちしょう</rt></ruby>・<ruby>環境<rt>かんきょう</rt></ruby>への<ruby>配慮<rt>はいりょ</rt></ruby>をバランスよく<ruby>考<rt>かんが</rt></ruby>えること'], answer: 3, exp: '<ruby>安全<rt>あんぜん</rt></ruby>でおいしい<ruby>食料<rt>しょくりょう</rt></ruby>を<ruby>未来<rt>みらい</rt></ruby>へつなぐために<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>視点<rt>してん</rt></ruby>です。' },
+
+            // ================= 第18回：森林とともに生きる（id: 81〜120） =================
+            { id: 81, unit: 18, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>森林<rt>しんりん</rt></ruby>は、<ruby>国土面積<rt>こくどめんせき</rt></ruby>のどのくらいの<ruby>割合<rt>わりあい</rt></ruby>をしめていますか。', choices: ['<ruby>約<rt>やく</rt></ruby>3<ruby>分<rt>ぶん</rt></ruby>の2（66％ほど）', '<ruby>約<rt>やく</rt></ruby>10％', '<ruby>約<rt>やく</rt></ruby>95％', '<ruby>約<rt>やく</rt></ruby>5％'], answer: 0, exp: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>国土<rt>こくど</rt></ruby>の<ruby>約<rt>やく</rt></ruby>3<ruby>分<rt>ぶん</rt></ruby>の2は<ruby>森林<rt>しんりん</rt></ruby>で、<ruby>世界<rt>せかい</rt></ruby>でも<ruby>森林<rt>しんりん</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い<ruby>国<rt>くに</rt></ruby>です。' },
+            { id: 82, unit: 18, q: '<ruby>人<rt>ひと</rt></ruby>が<ruby>植林<rt>しょくりん</rt></ruby>して<ruby>育<rt>そだ</rt></ruby>てた<ruby>森林<rt>しんりん</rt></ruby>を何といいますか。', choices: ['<ruby>天然林<rt>てんねんりん</rt></ruby>', '<ruby>人工林<rt>じんこうりん</rt></ruby>', '<ruby>雑木林<rt>ぞうきばやし</rt></ruby>', '<ruby>魚付林<rt>うおつきりん</rt></ruby>'], answer: 1, exp: '<ruby>森林面積<rt>しんりんめんせき</rt></ruby>では<ruby>天然林<rt>てんねんりん</rt></ruby>のほうが<ruby>多<rt>おお</rt></ruby>く、<ruby>木<rt>き</rt></ruby>の<ruby>量<rt>りょう</rt></ruby>（<ruby>蓄積<rt>ちくせき</rt></ruby>）では<ruby>人工林<rt>じんこうりん</rt></ruby>のほうが<ruby>多<rt>おお</rt></ruby>くなっています。' },
+            { id: 83, unit: 18, q: '<ruby>細長<rt>ほそなが</rt></ruby>い<ruby>葉<rt>は</rt></ruby>をもつ<ruby>木<rt>き</rt></ruby>（<ruby>針葉樹<rt>しんようじゅ</rt></ruby>）と、<ruby>幅<rt>はば</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>い<ruby>葉<rt>は</rt></ruby>をもつ<ruby>木<rt>き</rt></ruby>（<ruby>広葉樹<rt>こうようじゅ</rt></ruby>）の<ruby>正<rt>ただ</rt></ruby>しい<ruby>例<rt>れい</rt></ruby>はどれですか。', choices: ['<ruby>針葉樹<rt>しんようじゅ</rt></ruby>はぶな・かし、<ruby>広葉樹<rt>こうようじゅ</rt></ruby>はすぎ・まつ', '<ruby>針葉樹<rt>しんようじゅ</rt></ruby>は<ruby>竹<rt>たけ</rt></ruby>だけ、<ruby>広葉樹<rt>こうようじゅ</rt></ruby>は<ruby>海藻<rt>かいそう</rt></ruby>', '<ruby>針葉樹<rt>しんようじゅ</rt></ruby>はすぎ・まつ・ひのき、<ruby>広葉樹<rt>こうようじゅ</rt></ruby>はぶな・かし・しい', '<ruby>針葉樹<rt>しんようじゅ</rt></ruby>は<ruby>草<rt>くさ</rt></ruby>、<ruby>広葉樹<rt>こうようじゅ</rt></ruby>は<ruby>花<rt>はな</rt></ruby>'], answer: 2, exp: '<ruby>針葉樹<rt>しんようじゅ</rt></ruby>は<ruby>広葉樹<rt>こうようじゅ</rt></ruby>よりもはやくまっすぐにのびるため、<ruby>木材生産<rt>もくざいせいさん</rt></ruby><ruby>目的<rt>もくてき</rt></ruby>で<ruby>多<rt>おお</rt></ruby>く<ruby>植<rt>う</rt></ruby>えられてきました。' },
+            { id: 84, unit: 18, q: '<ruby>雨<rt>あめ</rt></ruby>や<ruby>雪<rt>ゆき</rt></ruby>をいったん<ruby>森林<rt>しんりん</rt></ruby>にたくわえ、<ruby>地下<rt>ちか</rt></ruby>を<ruby>通<rt>とお</rt></ruby>って<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>川<rt>かわ</rt></ruby>などに<ruby>流<rt>なが</rt></ruby>れ<ruby>出<rt>だ</rt></ruby>す<ruby>働<rt>はたら</rt></ruby>きから、<ruby>森林<rt>しんりん</rt></ruby>は何とよばれていますか。', choices: ['<ruby>鉄<rt>てつ</rt></ruby>のダム', '<ruby>砂<rt>すな</rt></ruby>のダム', '<ruby>氷<rt>こおり</rt></ruby>のダム', '<ruby>緑<rt>みどり</rt></ruby>のダム'], answer: 3, exp: '<ruby>緑<rt>みどり</rt></ruby>のダムの<ruby>働<rt>はたら</rt></ruby>きにより、<ruby>洪水<rt>こうずい</rt></ruby>や<ruby>渇水<rt>かっすい</rt></ruby>を<ruby>やわらげ</ruby>、きれいな<ruby>水<rt>みず</rt></ruby>が<ruby>保<rt>たも</rt></ruby>たれます。' },
+            { id: 85, unit: 18, q: '<ruby>魚<rt>さかな</rt></ruby>のすみかをつくり<ruby>出<rt>だ</rt></ruby>すための<ruby>森林<rt>しんりん</rt></ruby>をとくに何といいますか。', choices: ['<ruby>魚付林<rt>うおつきりん</rt></ruby>', '<ruby>防風林<rt>ぼうふうりん</rt></ruby>', '<ruby>防砂林<rt>ぼうさりん</rt></ruby>', '<ruby>人工林<rt>じんこうりん</rt></ruby>'], answer: 0, exp: '<ruby>魚付林<rt>うおつきりん</rt></ruby>は<ruby>水産業<rt>すいさんぎょう</rt></ruby>とも<ruby>深<rt>ふか</rt></ruby>く<ruby>関<rt>かか</rt></ruby>わっています。' },
+            { id: 86, unit: 18, q: '<ruby>森林<rt>しんりん</rt></ruby>が<ruby>空気中<rt>くうきちゅう</rt></ruby>の<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>を<ruby>吸収<rt>きゅうしゅう</rt></ruby>することで、どのような<ruby>地球環境<rt>ちきゅうかんきょう</rt></ruby>の<ruby>働<rt>はたら</rt></ruby>きがありますか。', choices: ['<ruby>地震<rt>じしん</rt></ruby>を<ruby>起<rt>お</rt></ruby>こすこと', '<ruby>地球温暖化<rt>ちきゅうおんだんか</rt></ruby>をおさえること', '<ruby>海<rt>うみ</rt></ruby>を<ruby>干上<rt>ひあ</rt></ruby>がらせること', '<ruby>風<rt>かぜ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めること'], answer: 1, exp: '<ruby>光合成<rt>こうごうせい</rt></ruby>によって<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>を<ruby>吸収<rt>きゅうしゅう</rt></ruby>し、<ruby>酸素<rt>さんそ</rt></ruby>やきれいな<ruby>空気<rt>くうき</rt></ruby>をつくります。' },
+            { id: 87, unit: 18, q: '<ruby>人間<rt>にんげん</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>や<ruby>活動<rt>かつどう</rt></ruby>に<ruby>役立<rt>やくだ</rt></ruby>っている<ruby>森林<rt>しんりん</rt></ruby>のうち、とくに<ruby>重要<rt>じゅうよう</rt></ruby>なものは<ruby>国<rt>くに</rt></ruby>などが<ruby>保護<rt>ほご</rt></ruby>しています。これを何といいますか。', choices: ['<ruby>観光林<rt>かんこうりん</rt></ruby>', '<ruby>街路樹<rt>がいろじゅ</rt></ruby>', '<ruby>保安林<rt>ほあんりん</rt></ruby>', '<ruby>果樹園<rt>かじゅえん</rt></ruby>'], answer: 2, exp: '<ruby>東京都水道局<rt>とうきょうとすいどうきょく</rt></ruby>は<ruby>多摩川<rt>たまがわ</rt></ruby>の<ruby>上流<rt>じょうりゅう</rt></ruby>（<ruby>奥多摩湖<rt>おくたまこ</rt></ruby>の<ruby>周辺<rt>しゅうへん</rt></ruby>など）に<ruby>広<rt>ひろ</rt></ruby>がる<ruby>森林<rt>しんりん</rt></ruby>を<ruby>水源林<rt>すいげんりん</rt></ruby>として<ruby>保護<rt>ほご</rt></ruby>しています。' },
+            { id: 88, unit: 18, q: '<ruby>国<rt>くに</rt></ruby>が<ruby>国産<rt>こくさん</rt></ruby>の<ruby>木材<rt>もくざい</rt></ruby>を<ruby>積極的<rt>せっきょくてき</rt></ruby>に<ruby>利用<rt>りよう</rt></ruby>することをよびかける<ruby>運動<rt>うんどう</rt></ruby>を何といいますか。', choices: ['<ruby>植林運動<rt>しょくりんうんどう</rt></ruby>', '<ruby>緑化運動<rt>りょくかうんどう</rt></ruby>', '<ruby>節約運動<rt>せつやくうんどう</rt></ruby>', '<ruby>木<rt>き</rt></ruby>づかい<ruby>運動<rt>うんどう</rt></ruby>'], answer: 3, exp: '<ruby>木材<rt>もくざい</rt></ruby>が<ruby>使<rt>つか</rt></ruby>われると、<ruby>人工林<rt>じんこうりん</rt></ruby>が<ruby>整備<rt>せいび</rt></ruby>され<ruby>森林<rt>しんりん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>っていくことにもつながります。' },
+            { id: 89, unit: 18, q: '<ruby>昔<rt>むかし</rt></ruby>から<ruby>村<rt>むら</rt></ruby>や<ruby>田畑<rt>たはた</rt></ruby>のまわりに<ruby>見<rt>み</rt></ruby>られ、<ruby>人々<rt>ひとびと</rt></ruby>によって<ruby>守<rt>まも</rt></ruby>り<ruby>育<rt>そだ</rt></ruby>てられてきた<ruby>山<rt>やま</rt></ruby>を何といいますか。', choices: ['<ruby>里山<rt>さとやま</rt></ruby>', '<ruby>高山<rt>こうざん</rt></ruby>', '<ruby>火山<rt>かざん</rt></ruby>', '<ruby>霊山<rt>れいざん</rt></ruby>'], answer: 0, exp: '<ruby>雑木林<rt>ぞうきばやし</rt></ruby>の<ruby>木<rt>き</rt></ruby>を<ruby>薪<rt>まき</rt></ruby>や<ruby>炭<rt>すみ</rt></ruby>の<ruby>燃料<rt>ねんりょう</rt></ruby>にしたり、<ruby>落<rt>お</rt></ruby>ち<ruby>葉<rt>ば</rt></ruby>を<ruby>肥料<rt>ひりょう</rt></ruby>にしたりして<ruby>利用<rt>りよう</rt></ruby>してきました。' },
+            { id: 90, unit: 18, q: '<ruby>家<rt>いえ</rt></ruby>の<ruby>西側<rt>にしがわ</rt></ruby>や<ruby>北側<rt>きたがわ</rt></ruby>に<ruby>植<rt>う</rt></ruby>えられ、<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>季節風<rt>きせつふう</rt></ruby>から<ruby>家<rt>いえ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>森林<rt>しんりん</rt></ruby>や、<ruby>海岸<rt>かいがん</rt></ruby>の<ruby>砂<rt>すな</rt></ruby>から<ruby>家<rt>いえ</rt></ruby>や<ruby>畑<rt>はた</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>森林<rt>しんりん</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>魚付林<rt>うおつきりん</rt></ruby>と<ruby>水源林<rt>すいげんりん</rt></ruby>', '<ruby>防風林<rt>ぼうふうりん</rt></ruby>（<ruby>屋敷林<rt>やしきりん</rt></ruby>など）と<ruby>防砂林<rt>ぼうさりん</rt></ruby>', '<ruby>人工林<rt>じんこうりん</rt></ruby>と<ruby>天然林<rt>てんねんりん</rt></ruby>', '<ruby>街路樹<rt>がいろじゅ</rt></ruby>と<ruby>公園<rt>こうえん</rt></ruby>'], answer: 1, exp: '<ruby>自然<rt>しぜん</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>利用<rt>りよう</rt></ruby>して<ruby>災害<rt>さいがい</rt></ruby>や<ruby>風砂<rt>ふうさ</rt></ruby>からくらしを<ruby>守<rt>まも</rt></ruby>る<ruby>森林<rt>しんりん</rt></ruby>です。' },
+            { id: 91, unit: 18, q: '<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>で、「<ruby>木<rt>き</rt></ruby>の<ruby>成長<rt>せいちょう</rt></ruby>をさまたげる<ruby>雑草<rt>ざっそう</rt></ruby>を<ruby>刈<rt>か</rt></ruby>り<ruby>取<rt>と</rt></ruby>る<ruby>作業<rt>さぎょう</rt></ruby>」と「<ruby>日当<rt>ひあ</rt></ruby>たりをよくするため、<ruby>成長<rt>せいちょう</rt></ruby>の<ruby>悪<rt>わる</rt></ruby>い<ruby>木<rt>き</rt></ruby>を<ruby>切<rt>き</rt></ruby>る<ruby>作業<rt>さぎょう</rt></ruby>」の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>植林<rt>しょくりん</rt></ruby>と<ruby>枝打<rt>えだう</rt></ruby>ち', '<ruby>伐採<rt>ばっさい</rt></ruby>と<ruby>運搬<rt>うんぱん</rt></ruby>', '<ruby>下草刈<rt>したくさか</rt></ruby>りと<ruby>間伐<rt>かんばつ</rt></ruby>', '<ruby>苗木<rt>なえぎ</rt></ruby>づくりと<ruby>製材<rt>せいざい</rt></ruby>'], answer: 2, exp: '<ruby>苗木<rt>なえぎ</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てる→<ruby>植林<rt>しょくりん</rt></ruby>→<ruby>下草刈<rt>したくさか</rt></ruby>り→<ruby>枝打<rt>えだう</rt></ruby>ち・<ruby>間伐<rt>かんばつ</rt></ruby>→<ruby>伐採<rt>ばっさい</rt></ruby>と<ruby>運搬<rt>うんぱん</rt></ruby>と<ruby>長<rt>なが</rt></ruby>い<ruby>年月<rt>ねんげつ</rt></ruby>をかけて<ruby>育<rt>そだ</rt></ruby>てます。' },
+            { id: 92, unit: 18, q: '<ruby>節<rt>ふし</rt></ruby>のない<ruby>良質<rt>りょうしつ</rt></ruby>な<ruby>木材<rt>もくざい</rt></ruby>をつくるために、<ruby>木<rt>き</rt></ruby>の<ruby>下枝<rt>したえだ</rt></ruby>を<ruby>切<rt>き</rt></ruby>り<ruby>落<rt>お</rt></ruby>とす<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>は何ですか。', choices: ['<ruby>植林<rt>しょくりん</rt></ruby>', '<ruby>下草刈<rt>したくさか</rt></ruby>り', '<ruby>間伐<rt>かんばつ</rt></ruby>', '<ruby>枝打<rt>えだう</rt></ruby>ち'], answer: 3, exp: '20〜50<ruby>年<rt>ねん</rt></ruby>ごろにかけて<ruby>枝打<rt>えだう</rt></ruby>ちや<ruby>間伐<rt>かんばつ</rt></ruby>などの<ruby>手入れ<rt>ていれ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>います。' },
+            { id: 93, unit: 18, q: '<ruby>現在<rt>げんざい</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby>で、<ruby>国産<rt>こくさん</rt></ruby>の<ruby>木材<rt>もくざい</rt></ruby>と<ruby>外国<rt>がいこく</rt></ruby>から<ruby>輸入<rt>ゆにゅう</rt></ruby>された<ruby>木材<rt>もくざい</rt></ruby>のうち、どちらが<ruby>多<rt>おお</rt></ruby>く<ruby>使<rt>つか</rt></ruby>われていますか。', choices: ['<ruby>外国<rt>がいこく</rt></ruby>から<ruby>輸入<rt>ゆにゅう</rt></ruby>された<ruby>木材<rt>もくざい</rt></ruby>（ただし<ruby>国産材<rt>こくさんざい</rt></ruby>の<ruby>生産<rt>せいさん</rt></ruby>・<ruby>自給率<rt>じきゅうりつ</rt></ruby>は<ruby>増<rt>ふ</rt></ruby>えてきている）', '<ruby>国産<rt>こくさん</rt></ruby>の<ruby>木材<rt>もくざい</rt></ruby>が99％', '<ruby>どちらも<rt>どちらも</rt></ruby>0<ruby>立方メートル<rt>りっぽうめーとる</rt></ruby>', '<ruby>木材<rt>もくざい</rt></ruby>はまったく<ruby>使<rt>つか</rt></ruby>われていない'], answer: 0, exp: '2000<ruby>年代<rt>ねんだい</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>国内<rt>こくない</rt></ruby>の<ruby>木材生産量<rt>もくざいせいさんりょう</rt></ruby>や<ruby>自給率<rt>じきゅうりつ</rt></ruby>は<ruby>上<rt>あ</rt></ruby>がってきています。' },
+            { id: 94, unit: 18, q: '<ruby>木曽ひのき<rt>きそひのき</rt></ruby>（<ruby>長野県<rt>ながのけん</rt></ruby>）と<ruby>吉野すぎ<rt>よしのすぎ</rt></ruby>（<ruby>奈良県<rt>ならけん</rt></ruby>）は、<ruby>日本<rt>にほん</rt></ruby>のどのようなものとして<ruby>有名<rt>ゆうめい</rt></ruby>ですか。', choices: ['<ruby>日本<rt>にほん</rt></ruby>の<ruby>大<rt>おお</rt></ruby>きな<ruby>湖<rt>みずうみ</rt></ruby>', '<ruby>日本<rt>にほん</rt></ruby>の<ruby>代表的<rt>だいひょうてき</rt></ruby>な<ruby>森林<rt>しんりん</rt></ruby>（<ruby>美林<rt>びりん</rt></ruby>）', '<ruby>日本<rt>にほん</rt></ruby>の<ruby>砂漠<rt>さばく</rt></ruby>', '<ruby>日本<rt>にほん</rt></ruby>の<ruby>干潟<rt>ひがた</rt></ruby>'], answer: 1, exp: '<ruby>津軽ひば<rt>つがるひば</rt></ruby>（<ruby>青森県<rt>あおもりけん</rt></ruby>）・<ruby>秋田すぎ<rt>あきたすぎ</rt></ruby>（<ruby>秋田県<rt>あきたけん</rt></ruby>）・<ruby>木曽ひのき<rt>きそひのき</rt></ruby>・<ruby>天竜すぎ<rt>てんりゅうすぎ</rt></ruby>（<ruby>静岡県<rt>しずおかけん</rt></ruby>）・<ruby>尾鷲ひのき<rt>おわせひのき</rt></ruby>（<ruby>三重県<rt>みえけん</rt></ruby>）・<ruby>吉野すぎ<rt>よしのすぎ</rt></ruby>などが<ruby>有名<rt>ゆうめい</rt></ruby>です。' },
+            { id: 95, unit: 18, q: '<ruby>薄<rt>うす</rt></ruby>く<ruby>切<rt>き</rt></ruby>った<ruby>木材<rt>もくざい</rt></ruby>を<ruby>特別<rt>とくべつ</rt></ruby>な<ruby>方法<rt>ほうほう</rt></ruby>で<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせた<ruby>建築材<rt>けんちくざい</rt></ruby>で、<ruby>壁<rt>かべ</rt></ruby>や<ruby>床<rt>ゆか</rt></ruby>などに<ruby>使<rt>つか</rt></ruby>われ<ruby>木造<rt>もくぞう</rt></ruby>ビルなどにも<ruby>広<rt>ひろ</rt></ruby>まっているものは何ですか。', choices: ['<ruby>アスファルト<rt>あすふぁると</rt></ruby>', '<ruby>ガラス<rt>がらす</rt></ruby>', 'CLT', '<ruby>アルミ缶<rt>あるみかん</rt></ruby>'], answer: 2, exp: 'CLTはコンクリートよりも<ruby>軽<rt>かる</rt></ruby>く<ruby>扱<rt>あつか</rt></ruby>いやすいため、<ruby>日本<rt>にほん</rt></ruby>でも<ruby>建築<rt>けんちく</rt></ruby>への<ruby>活用<rt>かつよう</rt></ruby>が<ruby>進<rt>すす</rt></ruby>んでいます。' },
+            { id: 96, unit: 18, q: '<ruby>製材工場<rt>せいざいこうじょう</rt></ruby>で<ruby>出<rt>で</rt></ruby>た<ruby>木<rt>き</rt></ruby>のくずや、<ruby>森林<rt>しんりん</rt></ruby>にあった<ruby>枝<rt>えだ</rt></ruby>や<ruby>木<rt>き</rt></ruby>を<ruby>燃料<rt>ねんりょう</rt></ruby>にして<ruby>発電<rt>はつでん</rt></ruby>などに<ruby>利用<rt>りよう</rt></ruby>する<ruby>取<rt>と</rt></ruby>り<ruby>組<rt>く</rt></ruby>みとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>化石燃料<rt>かせきねんりょう</rt></ruby>の<ruby>採掘<rt>さいくつ</rt></ruby>', '<ruby>海<rt>うみ</rt></ruby>への<ruby>投棄<rt>とうき</rt></ruby>', '<ruby>耕地<rt>こうち</rt></ruby>の<ruby>埋め立て<rt>うめたて</rt></ruby>', '<ruby>木材<rt>もくざい</rt></ruby>をつかった<ruby>バイオマス燃料<rt>ばいおますねんりょう</rt></ruby>・<ruby>木材チップ<rt>もくざいちっぷ</rt></ruby>の<ruby>利用<rt>りよう</rt></ruby>'], answer: 3, exp: '<ruby>資源<rt>しげん</rt></ruby>をむだにせず、<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>発展<rt>はってん</rt></ruby>にもつながる<ruby>試<rt>こころ</rt></ruby>みです。' },
+            { id: 97, unit: 18, q: '<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>問題点<rt>もんだいてん</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>高<rt>たか</rt></ruby>くけわしい<ruby>山<rt>やま</rt></ruby>での<ruby>危険<rt>きけん</rt></ruby>な<ruby>作業<rt>さぎょう</rt></ruby>や<ruby>収入<rt>しゅうにゅう</rt></ruby>の<ruby>少<rt>すく</rt></ruby>なさなどから、<ruby>後<rt>あと</rt></ruby>つぎの<ruby>不足<rt>ぶそく</rt></ruby>や<ruby>高齢化<rt>こうれいか</rt></ruby>が<ruby>深刻<rt>しんこく</rt></ruby>なこと', '<ruby>山<rt>やま</rt></ruby>が<ruby>平<rt>たい</rt></ruby>らすぎること', '<ruby>木<rt>き</rt></ruby>が1<ruby>本<rt>ぼん</rt></ruby>もないこと', '<ruby>林業<rt>りんぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>が1<ruby>億人<rt>おくにん</rt></ruby>いること'], answer: 0, exp: '<ruby>林業<rt>りんぎょう</rt></ruby>で<ruby>働<rt>はたら</rt></ruby>く<ruby>人<rt>ひと</rt></ruby>は<ruby>昔<rt>むかし</rt></ruby>より<ruby>大<rt>おお</rt></ruby>きく<ruby>減<rt>へ</rt></ruby>り、65<ruby>歳以上<rt>さいいじょう</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>も<ruby>高<rt>たか</rt></ruby>くなっています。' },
+            { id: 98, unit: 18, q: '<ruby>新<rt>あたら</rt></ruby>しく<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に<ruby>就<rt>つ</rt></ruby>くことを<ruby>希望<rt>きぼう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>に、<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>学<rt>まな</rt></ruby>ぶ<ruby>場<rt>ば</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>し、<ruby>国<rt>くに</rt></ruby>がそのための<ruby>お金<rt>かね</rt></ruby>を<ruby>出<rt>だ</rt></ruby>す<ruby>制度<rt>せいど</rt></ruby>は何ですか。', choices: ['<ruby>時差出勤制度<rt>じさしゅっきんせいど</rt></ruby>', '<ruby>緑<rt>みどり</rt></ruby>の<ruby>雇用事業<rt>こようじぎょう</rt></ruby>', '<ruby>ふるさと納税制度<rt>ふるさとのうぜいせいど</rt></ruby>', '<ruby>検疫制度<rt>けんえきせいど</rt></ruby>'], answer: 1, exp: '<ruby>新<rt>あたら</rt></ruby>たな<ruby>担<rt>にな</rt></ruby>い<ruby>手<rt>て</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てるための<ruby>支援制度<rt>しえんせいど</rt></ruby>です。' },
+            { id: 99, unit: 18, q: '<ruby>富山県<rt>とやまけん</rt></ruby>の<ruby>砺波平野<rt>となみへいや</rt></ruby>などで、<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>季節風<rt>きせつふう</rt></ruby>や<ruby>夏<rt>なつ</rt></ruby>の<ruby>日差<rt>ひざ</rt></ruby>しをふせぐために<ruby>家<rt>いえ</rt></ruby>の<ruby>周囲<rt>しゅうい</rt></ruby>にすぎや<ruby>竹<rt>たけ</rt></ruby>などを<ruby>植<rt>う</rt></ruby>えた<ruby>屋敷林<rt>やしきりん</rt></ruby>を何といいますか。', choices: ['<ruby>魚付林<rt>うおつきりん</rt></ruby>', '<ruby>水源林<rt>すいげんりん</rt></ruby>', 'カイニョ', '<ruby>天然林<rt>てんねんりん</rt></ruby>'], answer: 2, exp: '<ruby>散居村<rt>さんきょそん</rt></ruby>の<ruby>家々<rt>いえいえ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>伝統的<rt>でんとうてき</rt></ruby>な<ruby>屋敷林<rt>やしきりん</rt></ruby>の<ruby>呼<rt>よ</rt></ruby>び<ruby>方<rt>かた</rt></ruby>です。' },
+            { id: 100, unit: 18, q: '<ruby>人々<rt>ひとびと</rt></ruby>が<ruby>土地<rt>とち</rt></ruby>などを<ruby>買<rt>か</rt></ruby>い<ruby>取<rt>と</rt></ruby>って、<ruby>美<rt>うつく</rt></ruby>しい<ruby>自然<rt>しぜん</rt></ruby>や<ruby>歴史的<rt>れきしてき</rt></ruby>な<ruby>建物<rt>たてもの</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ろうとする<ruby>運動<rt>うんどう</rt></ruby>（<ruby>埼玉県<rt>さいたまけん</rt></ruby>・<ruby>東京都<rt>とうきょうと</rt></ruby>の<ruby>狭山丘陵<rt>さやまきゅうりょう</rt></ruby>の「トトロの<ruby>森<rt>もり</rt></ruby>」など）を何といいますか。', choices: ['<ruby>木<rt>き</rt></ruby>づかい<ruby>運動<rt>うんどう</rt></ruby>', '<ruby>エコタウン<rt>えこたうん</rt></ruby>', '<ruby>地産地消<rt>ちさんちしょう</rt></ruby>', '<ruby>ナショナル・トラスト<rt>なしょなる・とらすと</rt></ruby>'], answer: 3, exp: '<ruby>寄付金<rt>きふきん</rt></ruby>などをもとに<ruby>開発<rt>かいはつ</rt></ruby>される<ruby>前<rt>まえ</rt></ruby>に<ruby>土地<rt>とち</rt></ruby>を<ruby>買<rt>か</rt></ruby>い<ruby>取<rt>と</rt></ruby>り、<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>自然<rt>しぜん</rt></ruby>や<ruby>文化<rt>ぶんか</rt></ruby>を<ruby>残<rt>のこ</rt></ruby>します。' },
+            { id: 101, unit: 18, q: '<ruby>畑<rt>はた</rt></ruby>などで<ruby>育<rt>そだ</rt></ruby>てた<ruby>苗木<rt>なえぎ</rt></ruby>を、<ruby>山<rt>やま</rt></ruby>などに<ruby>植<rt>う</rt></ruby>えることを何といいますか。', choices: ['<ruby>植林<rt>しょくりん</rt></ruby>', '<ruby>間伐<rt>かんばつ</rt></ruby>', '<ruby>枝打<rt>えだう</rt></ruby>ち', '<ruby>伐採<rt>ばっさい</rt></ruby>'], answer: 0, exp: '<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>関係者<rt>かんけいしゃ</rt></ruby>だけでなく、<ruby>企業<rt>きぎょう</rt></ruby>やボランティアが<ruby>社会貢献<rt>しゃかいこうけん</rt></ruby>として<ruby>行<rt>おこな</rt></ruby>う<ruby>場合<rt>ばあい</rt></ruby>もあります。' },
+            { id: 102, unit: 18, q: '<ruby>成長<rt>せいちょう</rt></ruby>した<ruby>木<rt>き</rt></ruby>を<ruby>切<rt>き</rt></ruby>りたおし、トラックなどで<ruby>運<rt>はこ</rt></ruby>び<ruby>出<rt>だ</rt></ruby>す<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>作業<rt>さぎょう</rt></ruby>は何ですか。', choices: ['<ruby>苗木<rt>なえぎ</rt></ruby>づくり', '<ruby>伐採<rt>ばっさい</rt></ruby>と<ruby>運搬<rt>うんぱん</rt></ruby>', '<ruby>下草刈<rt>したくさか</rt></ruby>り', '<ruby>枝打<rt>えだう</rt></ruby>ち'], answer: 1, exp: '<ruby>長年<rt>ながねん</rt></ruby><ruby>手入れ<rt>ていれ</rt></ruby>して<ruby>育<rt>そだ</rt></ruby>てた<ruby>木<rt>き</rt></ruby>を<ruby>伐採<rt>ばっさい</rt></ruby>して<ruby>搬出<rt>はんしゅつ</rt></ruby>します。' },
+            { id: 103, unit: 18, q: '<ruby>間伐<rt>かんばつ</rt></ruby>した<ruby>木<rt>き</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってつくった<ruby>製品<rt>せいひん</rt></ruby>につけられるマークの<ruby>標語<rt>ひょうご</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['「<ruby>水<rt>みず</rt></ruby>は<ruby>空<rt>そら</rt></ruby>から<ruby>降<rt>ふ</rt></ruby>ってくる」', '「<ruby>土<rt>つち</rt></ruby>は<ruby>砂<rt>すな</rt></ruby>からできる」', '「<ruby>間伐<rt>かんばつ</rt></ruby>は<ruby>みどり<rt>みどり</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てる」', '「<ruby>山<rt>やま</rt></ruby>は<ruby>海<rt>うみ</rt></ruby>より<ruby>低<rt>ひく</rt></ruby>い」'], answer: 2, exp: '<ruby>間伐材<rt>かんばつざい</rt></ruby>をつかうことが<ruby>森<rt>もり</rt></ruby>を<ruby>元気<rt>げんき</rt></ruby>に<ruby>育<rt>そだ</rt></ruby>てることにつながります。' },
+            { id: 104, unit: 18, q: '<ruby>木材<rt>もくざい</rt></ruby>を<ruby>細<rt>こま</rt></ruby>かくくだいたもので、<ruby>発電<rt>はつでん</rt></ruby>の<ruby>燃料<rt>ねんりょう</rt></ruby>だけでなく<ruby>紙<rt>かみ</rt></ruby>の<ruby>原料<rt>げんりょう</rt></ruby>となる<ruby>種類<rt>しゅるい</rt></ruby>もあるものは何ですか。', choices: ['<ruby>鉄筋<rt>てっきん</rt></ruby>', '<ruby>ガラス<rt>がらす</rt></ruby>', '<ruby>レンガ<rt>れんが</rt></ruby>', '<ruby>木材チップ<rt>もくざいちっぷ</rt></ruby>'], answer: 3, exp: '<ruby>製材<rt>せいざい</rt></ruby>の<ruby>端材<rt>はざい</rt></ruby>や<ruby>間伐材<rt>かんばつざい</rt></ruby>などを<ruby>有効活用<rt>ゆうこうかつよう</rt></ruby>できます。' },
+            { id: 105, unit: 18, q: '<ruby>国土<rt>こくど</rt></ruby>にしめる<ruby>森林<rt>しんりん</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>（2021<ruby>年<rt>ねん</rt></ruby>）で、<ruby>日本<rt>にほん</rt></ruby>（66％）は<ruby>世界<rt>せかい</rt></ruby>の<ruby>国々<rt>くにぐに</rt></ruby>とくらべてどのような<ruby>位置<rt>いち</rt></ruby>にありますか。', choices: ['<ruby>森林<rt>しんりん</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い<ruby>国<rt>くに</rt></ruby>のひとつである', '0％である', '<ruby>オーストラリア<rt>おーすとらりあ</rt></ruby>より<ruby>低<rt>ひく</rt></ruby>い', '<ruby>アメリカ<rt>あめりか</rt></ruby>の<ruby>半分<rt>はんぶん</rt></ruby>以下である'], answer: 0, exp: '<ruby>フィンランド<rt>ふぃんらんど</rt></ruby>（66％）や<ruby>日本<rt>にほん</rt></ruby>（66％）などは<ruby>森林率<rt>しんりんりつ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>い<ruby>国<rt>くに</rt></ruby>です。' },
+            { id: 106, unit: 18, q: '<ruby>日本の森林面積<rt>にほんのしんりんめんせき</rt></ruby>にしめる<ruby>種類別<rt>しゅるいべつ</rt></ruby>の<ruby>面積<rt>めんせき</rt></ruby>の<ruby>割合<rt>わりあい</rt></ruby>（2017<ruby>年<rt>ねん</rt></ruby>）で、<ruby>一番面積<rt>いちばんめんせき</rt></ruby>が<ruby>広<rt>ひろ</rt></ruby>いものはどれですか。', choices: ['<ruby>針葉樹<rt>しんようじゅ</rt></ruby>の<ruby>人工林<rt>じんこうりん</rt></ruby>', '<ruby>広葉樹<rt>こうようじゅ</rt></ruby>の<ruby>天然林<rt>てんねんりん</rt></ruby>', '<ruby>広葉樹<rt>こうようじゅ</rt></ruby>の<ruby>人工林<rt>じんこうりん</rt></ruby>', '<ruby>針葉樹<rt>しんようじゅ</rt></ruby>の<ruby>天然林<rt>てんねんりん</rt></ruby>'], answer: 1, exp: '<ruby>広葉樹<rt>こうようじゅ</rt></ruby>の<ruby>天然林<rt>てんねんりん</rt></ruby>（45％）と<ruby>針葉樹<rt>しんようじゅ</rt></ruby>の<ruby>人工林<rt>じんこうりん</rt></ruby>（39％）が<ruby>大<rt>おお</rt></ruby>きな<ruby>割合<rt>わりあい</rt></ruby>をしめています。' },
+            { id: 107, unit: 18, q: '<ruby>日本<rt>にほん</rt></ruby>の<ruby>代表的<rt>だいひょうてき</rt></ruby>な<ruby>森林<rt>しんりん</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>津軽ひば<rt>つがるひば</rt></ruby>・<ruby>秋田すぎ<rt>あきたすぎ</rt></ruby>・<ruby>木曽ひのき<rt>きそひのき</rt></ruby>・<ruby>天竜すぎ<rt>てんりゅうすぎ</rt></ruby>・<ruby>尾鷲ひのき<rt>おわせひのき</rt></ruby>・<ruby>吉野すぎ<rt>よしのすぎ</rt></ruby>', '<ruby>ヤシ<rt>やし</rt></ruby>・<ruby>マンゴー<rt>まんごー</rt></ruby>・<ruby>バナナ<rt>ばなな</rt></ruby>', '<ruby>サボテン<rt>さぼてん</rt></ruby>・<ruby>アロエ<rt>あろえ</rt></ruby>', '<ruby>コンブ<rt>こんぶ</rt></ruby>・<ruby>ワカメ<rt>わかめ</rt></ruby>'], answer: 0, exp: '<ruby>青森<rt>あおもり</rt></ruby>・<ruby>秋田<rt>あきた</rt></ruby>・<ruby>長野<rt>ながの</rt></ruby>・<ruby>静岡<rt>しずおか</rt></ruby>・<ruby>三重<rt>みえ</rt></ruby>・<ruby>奈良<rt>なら</rt></ruby>などの<ruby>森林<rt>しんりん</rt></ruby>が<ruby>有名<rt>ゆうめい</rt></ruby>です。' },
+            { id: 108, unit: 18, q: '<ruby>お金<rt>かね</rt></ruby>を<ruby>求<rt>もと</rt></ruby>めることなく、<ruby>自<rt>みずか</rt></ruby>らすすんで<ruby>人々<rt>ひとびと</rt></ruby>や<ruby>社会<rt>しゃかい</rt></ruby>のために<ruby>活動<rt>かつどう</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>や、<ruby>そのような活動<rt>そのようなかつどう</rt></ruby>（<ruby>植林<rt>しょくりん</rt></ruby>など）を何といいますか。', choices: ['<ruby>アルバイト<rt>あるばいと</rt></ruby>', '<ruby>パートタイマー<rt>ぱーとたいまー</rt></ruby>', '<ruby>インターン<rt>いんたーん</rt></ruby>', '<ruby>ボランティア<rt>ぼらんてぃあ</rt></ruby>'], answer: 3, exp: '<ruby>植林<rt>しょくりん</rt></ruby>や<ruby>森林整備<rt>しんりんせいび</rt></ruby>のボランティアに<ruby>参加<rt>さんか</rt></ruby>する<ruby>人々<rt>ひとびと</rt></ruby>も<ruby>活動<rt>かつどう</rt></ruby>しています。' },
+            { id: 109, unit: 18, q: '<ruby>木材<rt>もくざい</rt></ruby>の<ruby>国内生産量<rt>こくないせいさんりょう</rt></ruby>と<ruby>輸入量<rt>ゆにゅうりょう</rt></ruby>の<ruby>変化<rt>へんか</rt></ruby>（1970<ruby>年<rt>ねん</rt></ruby>〜2022<ruby>年<rt>ねん</rt></ruby>）で、2000<ruby>年代<rt>ねんだい</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってから<ruby>見<rt>み</rt></ruby>られる<ruby>変化<rt>へんか</rt></ruby>はどれですか。', choices: ['<ruby>国内生産量<rt>こくないせいさんりょう</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>え、<ruby>木材<rt>もくざい</rt></ruby>の<ruby>自給率<rt>じきゅうりつ</rt></ruby>も<ruby>上<rt>あ</rt></ruby>がってきている', '<ruby>国内生産量<rt>こくないせいさんりょう</rt></ruby>が0になった', '<ruby>輸入量<rt>ゆにゅうりょう</rt></ruby>が10<ruby>倍<rt>ばい</rt></ruby>になった', '<ruby>木<rt>き</rt></ruby>がすべて<ruby>消<rt>き</rt></ruby>えた'], answer: 0, exp: '<ruby>伐採<rt>ばっさい</rt></ruby>する<ruby>時期<rt>じき</rt></ruby>をむかえている<ruby>木<rt>き</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くなっていることも<ruby>背景<rt>はいけい</rt></ruby>にあります。' },
+            { id: 110, unit: 18, q: '<ruby>世界遺産<rt>せかいいさん</rt></ruby>について<ruby>正<rt>ただ</rt></ruby>しい<ruby>説明<rt>せつめい</rt></ruby>はどれですか。', choices: ['<ruby>国内<rt>こくない</rt></ruby>だけで<ruby>決<rt>き</rt></ruby>める<ruby>公園<rt>こうえん</rt></ruby>のこと', '<ruby>価値<rt>かち</rt></ruby>が<ruby>高<rt>たか</rt></ruby>く、<ruby>人類<rt>じんるい</rt></ruby>が<ruby>未来<rt>みらい</rt></ruby>へ<ruby>残<rt>のこ</rt></ruby>していくべきであると<ruby>国際的<rt>こくさいてき</rt></ruby>に<ruby>認<rt>みと</rt></ruby>められたもの（<ruby>世界自然遺産<rt>せかいしぜんいさん</rt></ruby>や<ruby>世界文化遺産<rt>せかいぶんかいさん</rt></ruby>など）', '1<ruby>年間<rt>ねんかん</rt></ruby>だけの<ruby>仮<rt>かり</rt></ruby>の<ruby>指定<rt>してい</rt></ruby>', '<ruby>人工物<rt>じんこうぶつ</rt></ruby>だけを<ruby>指<rt>さ</rt></ruby>す<ruby>言葉<rt>ことば</rt></ruby>'], answer: 1, exp: '<ruby>白神山地<rt>しらかみさんち</rt></ruby>や<ruby>知床<rt>しれとこ</rt></ruby>、<ruby>屋久島<rt>やくしま</rt></ruby>、<ruby>小笠原諸島<rt>おがさわらしょとう</rt></ruby>、<ruby>奄美大島・徳之島・沖縄島北部及び西表島<rt>あまみおおしま・とくのしま・おきなわじまほくぶおよびいりおもてじま</rt></ruby>などが<ruby>世界自然遺産<rt>せかいしぜんいさん</rt></ruby>です。' },
+            { id: 111, unit: 18, q: '<ruby>森林<rt>しんりん</rt></ruby>に<ruby>木<rt>き</rt></ruby>が<ruby>植<rt>う</rt></ruby>えられてきた<ruby>理由<rt>りゆう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>木<rt>き</rt></ruby>を<ruby>燃<rt>も</rt></ruby>やすためだけに<ruby>山<rt>やま</rt></ruby>を<ruby>なくす</ruby>ため', '<ruby>海<rt>うみ</rt></ruby>を<ruby>うめる</ruby>ため', '<ruby>木材<rt>もくざい</rt></ruby>をつくるほか、<ruby>水<rt>みず</rt></ruby>をたくわえたり<ruby>災害<rt>さいがい</rt></ruby>から<ruby>生活<rt>せいかつ</rt></ruby>や<ruby>住まい<rt>すまい</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ったりするため', '<ruby>虫<rt>むし</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすため'], answer: 2, exp: '<ruby>人々<rt>ひとびと</rt></ruby>は<ruby>暮<rt>く</rt></ruby>らしと<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>守<rt>まも</rt></ruby>りながら<ruby>森林<rt>しんりん</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>ててきました。' },
+            { id: 112, unit: 18, q: '<ruby>森林<rt>しんりん</rt></ruby>の<ruby>働<rt>はたら</rt></ruby>きで、<ruby>魚<rt>さかな</rt></ruby>のすみかをつくるだけでなく、<ruby>野生動物<rt>やせいどうぶつ</rt></ruby>にとってもどのような<ruby>場所<rt>ばしょ</rt></ruby>になっていますか。', choices: ['<ruby>入<rt>はい</rt></ruby>れない<ruby>場所<rt>ばしょ</rt></ruby>', '<ruby>水<rt>みず</rt></ruby>のない<ruby>場所<rt>ばしょ</rt></ruby>', '<ruby>氷<rt>こおり</rt></ruby>だけの<ruby>場所<rt>ばしょ</rt></ruby>', '<ruby>野生動物<rt>やせいどうぶつ</rt></ruby>のすみかになる<ruby>大切<rt>たいせつ</rt></ruby>な<ruby>場所<rt>ばしょ</rt></ruby>'], answer: 3, exp: '<ruby>森林<rt>しんりん</rt></ruby>は<ruby>多様<rt>たよう</rt></ruby>な<ruby>生き物<rt>いきもの</rt></ruby>の<ruby>命<rt>いのち</rt></ruby>を<ruby>育<rt>そだ</rt></ruby>てる<ruby>場<rt>ば</rt></ruby>でもあります。' },
+            { id: 113, unit: 18, q: '<ruby>神奈川県<rt>かながわけん</rt></ruby>の<ruby>鎌倉<rt>かまくら</rt></ruby>や<ruby>和歌山県<rt>わかやまけん</rt></ruby>の<ruby>天神崎<rt>てんじんざき</rt></ruby>は、どのような<ruby>運動<rt>うんどう</rt></ruby>が<ruby>行<rt>おこな</rt></ruby>われている<ruby>地域<rt>ちいき</rt></ruby>として<ruby>紹介<rt>しょうかい</rt></ruby>されていますか。', choices: ['ナショナル・トラスト', '<ruby>干拓事業<rt>かんたくじぎょう</rt></ruby>', '<ruby>区画整理<rt>くかくせいり</rt></ruby>', '<ruby>埋め立て事業<rt>うめたてじぎょう</rt></ruby>'], answer: 0, exp: '<ruby>自然<rt>しぜん</rt></ruby>や<ruby>歴史的<rt>れきしてき</rt></ruby>な<ruby>環境<rt>かんきょう</rt></ruby>を<ruby>守<rt>まも</rt></ruby>る<ruby>市民活動<rt>しみんかつどう</rt></ruby>が<ruby>各地<rt>かくち</rt></ruby>で<ruby>続<rt>つづ</rt></ruby>けられています。' },
+            { id: 114, unit: 18, q: '<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>で、<ruby>植林<rt>しょくりん</rt></ruby>をしてから<ruby>木材<rt>もくざい</rt></ruby>として<ruby>伐採<rt>ばっさい</rt></ruby>するまでには、どのくらいの<ruby>年月<rt>ねんげつ</rt></ruby>がかかりますか。', choices: ['1<ruby>週間<rt>しゅうかん</rt></ruby>', '<ruby>数十年<rt>すうじゅうねん</rt></ruby>（50<ruby>年<rt>ねん</rt></ruby>〜など<ruby>長<rt>なが</rt></ruby>い<ruby>年月<rt>ねんげつ</rt></ruby>）', '1<ruby>日<rt>にち</rt></ruby>', '1<ruby>か月<rt>げつ</rt></ruby>'], answer: 1, exp: '<ruby>木<rt>き</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>育<rt>そだ</rt></ruby>つまで<ruby>何十年<rt>なんじゅうねん</rt></ruby>もかかるため、<ruby>計画的<rt>けいかくてき</rt></ruby>な<ruby>手入れ<rt>ていれ</rt></ruby>と<ruby>利用<rt>りよう</rt></ruby>が<ruby>大切<rt>たいせつ</rt></ruby>です。' },
+            { id: 115, unit: 18, q: '<ruby>木<rt>き</rt></ruby>からつくられる<ruby>身近<rt>みぢか</rt></ruby>なものとして<ruby>正<rt>ただ</rt></ruby>しい<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>ガラスコップ<rt>がらすこっぷ</rt></ruby>・<ruby>鉄<rt>てつ</rt></ruby>のくぎ', '<ruby>アルミニウム<rt>あるみにうむ</rt></ruby>・<ruby>塩<rt>しお</rt></ruby>', '<ruby>家<rt>いえ</rt></ruby>・<ruby>机<rt>つくえ</rt></ruby>・<ruby>楽器<rt>がっき</rt></ruby>・<ruby>紙<rt>かみ</rt></ruby>など', '<ruby>砂<rt>すな</rt></ruby>・<ruby>石<rt>いし</rt></ruby>'], answer: 2, exp: '<ruby>住まい<rt>すまい</rt></ruby>や<ruby>家具<rt>かぐ</rt></ruby>、<ruby>楽器<rt>がっき</rt></ruby>、<ruby>紙製品<rt>かみせいひん</rt></ruby>など<ruby>多<rt>おお</rt></ruby>くのものが<ruby>木<rt>き</rt></ruby>からつくられます。' },
+            { id: 116, unit: 18, q: '<ruby>天竜すぎ<rt>てんりゅうすぎ</rt></ruby>と<ruby>尾鷲ひのき<rt>おわせひのき</rt></ruby>が<ruby>見<rt>み</rt></ruby>られる<ruby>都道府県<rt>とどうふけん</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>青森県<rt>あおもりけん</rt></ruby>と<ruby>秋田県<rt>あきたけん</rt></ruby>', '<ruby>長野県<rt>ながのけん</rt></ruby>と<ruby>奈良県<rt>ならけん</rt></ruby>', '<ruby>北海道<rt>ほっかいどう</rt></ruby>と<ruby>沖縄県<rt>おきなわけん</rt></ruby>', '<ruby>天竜すぎ<rt>てんりゅうすぎ</rt></ruby>は<ruby>静岡県<rt>しずおかけん</rt></ruby>、<ruby>尾鷲ひのき<rt>おわせひのき</rt></ruby>は<ruby>三重県<rt>みえけん</rt></ruby>'], answer: 3, exp: '<ruby>天竜川流域<rt>てんりゅうがわりゅういき</rt></ruby>の<ruby>天竜すぎ<rt>てんりゅうすぎ</rt></ruby>や<ruby>紀伊半島<rt>きいはんとう</rt></ruby>の<ruby>尾鷲ひのき<rt>おわせひのき</rt></ruby>が<ruby>有名<rt>ゆうめい</rt></ruby>です。' },
+            { id: 117, unit: 18, q: '<ruby>津軽ひば<rt>つがるひば</rt></ruby>と<ruby>秋田すぎ<rt>あきたすぎ</rt></ruby>が<ruby>見<rt>み</rt></ruby>られる<ruby>都道府県<rt>とどうふけん</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>津軽ひば<rt>つがるひば</rt></ruby>は<ruby>青森県<rt>あおもりけん</rt></ruby>、<ruby>秋田すぎ<rt>あきたすぎ</rt></ruby>は<ruby>秋田県<rt>あきたけん</rt></ruby>', '<ruby>静岡県<rt>しずおかけん</rt></ruby>と<ruby>三重県<rt>みえけん</rt></ruby>', '<ruby>長野県<rt>ながのけん</rt></ruby>と<ruby>奈良県<rt>ならけん</rt></ruby>', '<ruby>鳥取県<rt>とっとりけん</rt></ruby>と<ruby>島根県<rt>しまねけん</rt></ruby>'], answer: 0, exp: '<ruby>東北地方<rt>とうほくちほう</rt></ruby>を<ruby>代表<rt>だいひょう</rt></ruby>する<ruby>森林<rt>しんりん</rt></ruby>です。' },
+            { id: 118, unit: 18, q: '<ruby>間伐<rt>かんばつ</rt></ruby>を<ruby>行<rt>おこな</rt></ruby>う<ruby>大<rt>おお</rt></ruby>きな<ruby>理由<rt>りゆう</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>木<rt>き</rt></ruby>をすべて<ruby>枯<rt>か</rt></ruby>らすため', '<ruby>日当<rt>ひあ</rt></ruby>たりをよくして<ruby>残<rt>のこ</rt></ruby>った<ruby>木<rt>き</rt></ruby>や<ruby>下草<rt>したくさ</rt></ruby>を<ruby>健<rt>すこ</rt></ruby>やかに<ruby>育<rt>そだ</rt></ruby>て、<ruby>土砂災害<rt>どしゃさいがい</rt></ruby>などを<ruby>防<rt>ふせ</rt></ruby>ぐため', '<ruby>山<rt>やま</rt></ruby>に<ruby>水<rt>みず</rt></ruby>をためなくするため', '<ruby>虫<rt>むし</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすため'], answer: 1, exp: '<ruby>間伐<rt>かんばつ</rt></ruby>された<ruby>森林<rt>しんりん</rt></ruby>は<ruby>根<rt>ね</rt></ruby>がしっかり<ruby>張<rt>は</rt></ruby>り、<ruby>緑<rt>みどり</rt></ruby>のダムの<ruby>働<rt>はたら</rt></ruby>きも<ruby>高<rt>たか</rt></ruby>まります。' },
+            { id: 119, unit: 18, q: '<ruby>森林<rt>しんりん</rt></ruby>の<ruby>保全<rt>ほぜん</rt></ruby>や<ruby>利用<rt>りよう</rt></ruby>について、<ruby>私<rt>わたし</rt></ruby>たちの<ruby>生活<rt>せいかつ</rt></ruby>と<ruby>関連<rt>かんれん</rt></ruby>づけた<ruby>説明<rt>せつめい</rt></ruby>として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>森林<rt>しんりん</rt></ruby>は<ruby>都会<rt>とかい</rt></ruby>の<ruby>生活<rt>せいかつ</rt></ruby>とはまったく<ruby>関係<rt>かんけい</rt></ruby>がない', '<ruby>木<rt>き</rt></ruby>を<ruby>使<rt>つか</rt></ruby>うことはすべて<ruby>悪<rt>わる</rt></ruby>いことである', '<ruby>国産材<rt>こくさんざい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んで<ruby>使<rt>つか</rt></ruby>うことは、<ruby>手入れ<rt>ていれ</rt></ruby>と<ruby>再植林<rt>さいしょくりん</rt></ruby>を<ruby>進<rt>すす</rt></ruby>め、<ruby>森林<rt>しんりん</rt></ruby>の<ruby>めぐみ<rt>めぐみ</rt></ruby>を<ruby>守<rt>まも</rt></ruby>ることにつながる', '<ruby>天然林<rt>てんねんりん</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby>なくすべきである'], answer: 2, exp: '<ruby>守<rt>まも</rt></ruby>ることと<ruby>使<rt>つか</rt></ruby>うことの<ruby>循環<rt>じゅんかん</rt></ruby>が<ruby>森林<rt>しんりん</rt></ruby>を<ruby>豊<rt>ゆた</rt></ruby>かに<ruby>保<rt>たも</rt></ruby>ちます。' },
+            { id: 120, unit: 18, q: '<ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby>の<ruby>学習<rt>がくしゅう</rt></ruby>のまとめとして、<ruby>森林<rt>しんりん</rt></ruby>と<ruby>人々<rt>ひとびと</rt></ruby>の<ruby>関<rt>かか</rt></ruby>わりについて<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>森林<rt>しんりん</rt></ruby>は<ruby>自然<rt>しぜん</rt></ruby>に<ruby>任<rt>まか</rt></ruby>せるだけでよい', '<ruby>人工林<rt>じんこうりん</rt></ruby>は<ruby>育<rt>そだ</rt></ruby>てなくてよい', '<ruby>木材<rt>もくざい</rt></ruby>は<ruby>輸入<rt>ゆにゅう</rt></ruby>だけすればよい', '<ruby>森林<rt>しんりん</rt></ruby>は<ruby>水<rt>みず</rt></ruby>や<ruby>空気<rt>くうき</rt></ruby>・<ruby>災害防止<rt>さいがいぼうし</rt></ruby>・<ruby>木材<rt>もくざい</rt></ruby>など<ruby>多<rt>おお</rt></ruby>くの<ruby>めぐみ<rt>めぐみ</rt></ruby>をあたえ、<ruby>人々<rt>ひとびと</rt></ruby>は<ruby>守<rt>まも</rt></ruby>り<ruby>育<rt>そだ</rt></ruby>てながらともに<ruby>生<rt>い</rt></ruby>きてきた'], answer: 3, exp: '<ruby>森林<rt>しんりん</rt></ruby>と<ruby>林業<rt>りんぎょう</rt></ruby>の<ruby>役割<rt>やくわり</rt></ruby>を<ruby>理解<rt>りかい</rt></ruby>し、<ruby>将来<rt>しょうらい</rt></ruby>へ<ruby>引<rt>ひ</rt></ruby>き<ruby>継<rt>つ</rt></ruby>いでいくことが<ruby>大切<rt>たいせつ</rt></ruby>です。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {};
+
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 全範囲60問チャレンジ（第16回〜第18回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+        function startAll60Mode() {
+            let selected = [];
+            for (let unitNum = 16; unitNum <= 18; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        // 単元別40問モード
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        // 間違えた問題の復習モード
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                16: { total: 0, correct: 0 },
+                17: { total: 0, correct: 0 },
+                18: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            document.getElementById('question-text').innerHTML = item.q;
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [16, 17, 18].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u, idx) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                const isLastOdd = (activeUnits.length % 2 === 1) && (idx === activeUnits.length - 1);
+                itemDiv.className = 'unit-stat-item r-sm' + (isLastOdd ? ' full-span' : '');
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>
