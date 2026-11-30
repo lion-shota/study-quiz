@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小3 理科（下巻）第11回〜第15回 クイズ</title>
+    <style>
+        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
+            background-color: #fff7ed;
+            background-image: radial-gradient(#fed7aa 1.25px, transparent 1.25px);
+            background-size: 16px 16px;
+            color: #7c2d12;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ルビ（フリガナ）重なり防止設定 */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            font-size: 0.56em;
+            font-weight: 700;
+            line-height: 1.0;
+            color: inherit;
+        }
+        .r-head { line-height: 1.50; }
+        .r-body { line-height: 1.68; }
+        .r-btn  { line-height: 1.58; }
+        .r-sm   { line-height: 1.46; }
+
+        /* コンパクトヘッダー（理科＝オレンジ系統一 ＋ 下巻黄色バッジ） */
+        header {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            padding: 6px 10px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+            z-index: 10;
+        }
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .back-btn:active {
+            background-color: rgba(255, 255, 255, 0.35);
+            transform: scale(0.96);
+        }
+        .header-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            min-width: 0;
+        }
+        .vol-pill {
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 10.5px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .header-title {
+            font-size: 13px;
+            font-weight: 800;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-spacer {
+            width: 8px;
+        }
+
+        /* 画面コンテナ（1画面完結・スクロールなし） */
+        .screen {
+            flex: 1;
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        .screen.active {
+            display: flex;
+        }
+
+        /* ================= スタート画面 ================= */
+        .start-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .start-banner {
+            background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            text-align: center;
+            position: relative;
+        }
+        .banner-vol-tag {
+            display: inline-block;
+            background-color: #fef08a;
+            border: 1.5px solid #fde047;
+            color: #854d0e;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 9999px;
+            margin-bottom: 3px;
+        }
+        .start-banner-main {
+            font-size: 15px;
+            font-weight: 800;
+        }
+        .start-banner-sub {
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.94;
+            margin-top: 2px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #9a3412;
+            border-radius: 14px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 6px rgba(234, 88, 12, 0.22);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .btn-review {
+            width: 100%;
+            background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+            color: #ffffff;
+            border: none;
+            border-bottom: 3px solid #be123c;
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-review:disabled {
+            background: #e2e8f0;
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+            cursor: not-allowed;
+        }
+        .btn-review:not(:disabled):active {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+
+        .unit-section-title {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #9a3412;
+            text-align: center;
+            margin-top: 2px;
+        }
+        .unit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .unit-btn {
+            background-color: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-bottom-width: 2.5px;
+            border-bottom-color: #fdba74;
+            border-radius: 11px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            color: #7c2d12;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+        .unit-btn:active {
+            background-color: #ffedd5;
+            border-color: #ea580c;
+        }
+        .unit-btn.full-span {
+            grid-column: span 2;
+        }
+        .unit-count-tag {
+            background-color: #ea580c;
+            color: #ffffff;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .portal-back-link {
+            display: block;
+            text-align: center;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            color: #ea580c;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 800;
+            padding: 8px;
+            border-radius: 12px;
+        }
+        .portal-back-link:active {
+            background-color: #ffedd5;
+        }
+
+        /* ================= クイズ画面 ================= */
+        .quiz-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            background-color: #ffffff;
+            border: 1.5px solid #fed7aa;
+            border-radius: 12px;
+            padding: 5px 9px;
+            flex-shrink: 0;
+        }
+        .progress-text {
+            font-size: 12px;
+            font-weight: 800;
+            color: #9a3412;
+            white-space: nowrap;
+        }
+        .unit-pill {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            color: #7c2d12;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-mini {
+            font-size: 11px;
+            font-weight: 800;
+            color: #ea580c;
+            white-space: nowrap;
+        }
+        .quit-btn {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-family: inherit;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* 進捗バー */
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background-color: #ffedd5;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 5px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #ea580c;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        /* 問題文カード */
+        .question-box {
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 14px;
+            padding: 9px 11px;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.1);
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        .question-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #7c2d12;
+        }
+
+        /* 4択ボタンリスト */
+        .choices-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: center;
+            min-height: 0;
+        }
+        .choice-btn {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-bottom-width: 3px;
+            border-radius: 12px;
+            padding: 7px 10px;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.1s ease, border-color 0.1s ease;
+        }
+        .choice-btn:active:not(:disabled) {
+            background-color: #fff7ed;
+            border-color: #ea580c;
+        }
+        .choice-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #ffedd5;
+            border: 1.5px solid #fdba74;
+            color: #9a3412;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .choice-label {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* 回答後の正誤スタイル */
+        .choice-btn.correct {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+        }
+        .choice-btn.correct .choice-mark {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+        .choice-btn.wrong {
+            background-color: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+        .choice-btn.wrong .choice-mark {
+            background-color: #e11d48;
+            border-color: #e11d48;
+            color: #ffffff;
+        }
+        .choice-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        /* 解説＆次へエリア（回答後に表示） */
+        .feedback-panel {
+            display: none;
+            background-color: #ffffff;
+            border: 2px solid #ea580c;
+            border-radius: 13px;
+            padding: 7px 10px;
+            margin-top: 6px;
+            flex-shrink: 0;
+            box-shadow: 0 -2px 8px rgba(124, 45, 18, 0.1);
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+        .judge-badge {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+        .judge-ok { color: #16a34a; }
+        .judge-ng { color: #e11d48; }
+        .next-btn {
+            background-color: #ea580c;
+            color: #ffffff;
+            border: none;
+            border-bottom: 2px solid #9a3412;
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .next-btn:active {
+            transform: translateY(1px);
+        }
+        .explanation-text {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ================= 結果画面 ================= */
+        .result-card {
+            background-color: #ffffff;
+            border: 2px solid #fed7aa;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 3px 8px rgba(234, 88, 12, 0.1);
+        }
+        .result-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #9a3412;
+        }
+        .score-box {
+            background-color: #fff7ed;
+            border: 2px solid #fdba74;
+            border-radius: 14px;
+            padding: 10px;
+        }
+        .score-num {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ea580c;
+        }
+        .score-msg {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            margin-top: 3px;
+        }
+        .unit-breakdown {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            text-align: left;
+        }
+        .unit-stat-item {
+            background-color: #ffedd5;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #7c2d12;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .unit-stat-item.full-span {
+            grid-column: span 2;
+        }
+        .result-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        @media (min-height: 760px) {
+            .question-text { font-size: 15.5px; }
+            .choice-btn { padding: 10px 12px; font-size: 14.5px; }
+            .explanation-text { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- コンパクトヘッダー（理科＝オレンジ系 ＋ 下巻黄色バッジ） -->
+    <header>
+        <a href="s3.html" class="back-btn r-sm">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニューへ
+        </a>
+        <div class="header-center">
+            <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
+            <h1 class="header-title r-head">
+                <ruby>小<rt>しょう</rt></ruby>3 <ruby>理科<rt>りか</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby>
+            </h1>
+        </div>
+        <div class="header-spacer"></div>
+    </header>
+
+    <!-- 1. スタート画面 -->
+    <section id="screen-start" class="screen active">
+        <div class="start-card">
+            <div class="start-banner">
+                <div class="banner-vol-tag r-sm">
+                    🔬 <ruby>小<rt>しょう</rt></ruby>3 <ruby>理科<rt>りか</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby>
+                </div>
+                <div class="start-banner-main r-head">
+                    <ruby>磁石<rt>じしゃく</rt></ruby>・<ruby>電気<rt>でんき</rt></ruby>・<ruby>星<rt>ほし</rt></ruby>・<ruby>月<rt>つき</rt></ruby>・<ruby>太陽<rt>たいよう</rt></ruby>
+                </div>
+                <div class="start-banner-sub r-sm">
+                    <ruby>全<rt>ぜん</rt></ruby>200<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく100<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
+                </div>
+            </div>
+
+            <!-- 全範囲100問チャレンジ（各回20問ずつランダム抽出） -->
+            <button type="button" class="btn-primary r-btn" onclick="startAll100Mode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>100<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <!-- 間違えた問題の復習ボタン -->
+            <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
+                💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
+            </button>
+
+            <div class="unit-section-title r-sm">
+                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
+            </div>
+
+            <div class="unit-grid">
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(11)">
+                    <span><ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>磁石<rt>じしゃく</rt></ruby>につくもの</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(12)">
+                    <span><ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れるもの</span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(13)">
+                    <span><ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>星<rt>ほし</rt></ruby>・<ruby>季節<rt>きせつ</rt></ruby>の<ruby>星座<rt>せいざ</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn r-sm" onclick="startUnitMode(14)">
+                    <span><ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby>・<ruby>人類<rt>じんるい</rt></ruby>の<ruby>挑戦<rt>ちょうせん</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+                <button type="button" class="unit-btn full-span r-sm" onclick="startUnitMode(15)">
+                    <span><ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby> <ruby>太陽<rt>たいよう</rt></ruby>・<ruby>太陽系<rt>たいようけい</rt></ruby>の8<ruby>惑星<rt>わくせい</rt></ruby></span>
+                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <!-- 2. クイズ出題画面 -->
+    <section id="screen-quiz" class="screen">
+        <div>
+            <div class="quiz-top-bar">
+                <span id="quiz-progress-label" class="progress-text">1 / 100</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
+                    <ruby>中止<rt>ちゅうし</rt></ruby>
+                </button>
+            </div>
+            <div class="progress-track">
+                <div id="quiz-progress-bar" class="progress-fill"></div>
+            </div>
+            <div class="question-box">
+                <div id="question-text" class="question-text r-body"></div>
+            </div>
+        </div>
+
+        <div id="choices-list" class="choices-list"></div>
+
+        <div id="feedback-panel" class="feedback-panel">
+            <div class="feedback-header">
+                <span id="judge-badge" class="judge-badge r-sm"></span>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
+                    つぎへ ▶
+                </button>
+            </div>
+            <div id="explanation-text" class="explanation-text r-body"></div>
+        </div>
+    </section>
+
+    <!-- 3. 結果画面 -->
+    <section id="screen-result" class="screen">
+        <div class="result-card">
+            <div class="result-title r-head">
+                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
+            </div>
+            <div class="score-box">
+                <div id="result-score-text" class="score-num">0 / 100</div>
+                <div id="result-msg-text" class="score-msg r-body"></div>
+            </div>
+            <div id="unit-breakdown" class="unit-breakdown"></div>
+            <div class="result-actions">
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
+                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
+                </button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
+                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
+                </button>
+            </div>
+        </div>
+
+        <a href="s3.html" class="portal-back-link r-btn">
+            ← <ruby>小<rt>しょう</rt></ruby>3メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
+        </a>
+    </section>
+
+    <script>
+        // localStorage 保存キー（小3 理科 下巻 第11回〜第15回）
+        const STORAGE_KEY = 's3rika_2_11_15_wrong';
+
+        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_LABELS = {
+            11: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>磁石<rt>じしゃく</rt></ruby>につくもの',
+            12: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れるもの',
+            13: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>星<rt>ほし</rt></ruby>（<ruby>季節<rt>きせつ</rt></ruby>の<ruby>星座<rt>せいざ</rt></ruby>）',
+            14: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby>（みちかけ・<ruby>宇宙<rt>うちゅう</rt></ruby>）',
+            15: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby> <ruby>太陽<rt>たいよう</rt></ruby>と<ruby>惑星<rt>わくせい</rt></ruby>'
+        };
+
+        const UNIT_SHORT_NAMES = {
+            11: '<ruby>第<rt>だい</rt></ruby>11<ruby>回<rt>かい</rt></ruby> <ruby>磁石<rt>じしゃく</rt></ruby>',
+            12: '<ruby>第<rt>だい</rt></ruby>12<ruby>回<rt>かい</rt></ruby> <ruby>電気<rt>でんき</rt></ruby>',
+            13: '<ruby>第<rt>だい</rt></ruby>13<ruby>回<rt>かい</rt></ruby> <ruby>星<rt>ほし</rt></ruby>',
+            14: '<ruby>第<rt>だい</rt></ruby>14<ruby>回<rt>かい</rt></ruby> <ruby>月<rt>つき</rt></ruby>',
+            15: '<ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby> <ruby>太陽<rt>たいよう</rt></ruby>'
+        };
+
+        /**
+         * 全200問データベース（各回40問 × 5回 ＝ 200問）
+         * id: 1〜40 (第11回), 41〜80 (第12回), 81〜120 (第13回), 121〜160 (第14回), 161〜200 (第15回)
+         */
+        const QUESTION_POOL = [
+            // ================= 第11回：磁石につくものとつかないもの（id: 1〜40） =================
+            { id: 1, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>につくもののほとんどは、どのような<ruby>金属<rt>きんぞく</rt></ruby>をふくんでいますか。', choices: ['<ruby>鉄<rt>てつ</rt></ruby>やニッケル', 'アルミニウムや<ruby>銅<rt>どう</rt></ruby>', '<ruby>金<rt>きん</rt></ruby>や<ruby>銀<rt>ぎん</rt></ruby>', 'プラスチックやガラス'], answer: 0, exp: '<ruby>磁石<rt>じしゃく</rt></ruby>につくもののほとんどは、<ruby>鉄<rt>てつ</rt></ruby>やニッケルといった<ruby>金属<rt>きんぞく</rt></ruby>をふくんでいます。' },
+            { id: 2, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>のもとになる<ruby>物質<rt>ぶっしつ</rt></ruby>（<ruby>鉄<rt>てつ</rt></ruby>など）が、<ruby>磁石<rt>じしゃく</rt></ruby>になる<ruby>前<rt>まえ</rt></ruby>は<ruby>磁力<rt>じりょく</rt></ruby>をもっていないように<ruby>見<rt>み</rt></ruby>えるのはなぜですか。', choices: ['<ruby>中<rt>なか</rt></ruby>に<ruby>水<rt>みず</rt></ruby>が入っているから', '<ruby>中<rt>なか</rt></ruby>にある<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きがバラバラで、お<ruby>互<rt>たが</rt></ruby>いの<ruby>磁力<rt>じりょく</rt></ruby>を<ruby>打<rt>う</rt></ruby>ち<ruby>消<rt>け</rt></ruby>し<ruby>合<rt>あ</rt></ruby>っているから', '<ruby>重<rt>おも</rt></ruby>すぎるから', '<ruby>空気<rt>くうき</rt></ruby>がぬけているから'], answer: 1, exp: '<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きがバラバラだと、全体の<ruby>磁力<rt>じりょく</rt></ruby>が打ち消し合います。' },
+            { id: 3, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>のもとになる<ruby>物質<rt>ぶっしつ</rt></ruby>を<ruby>強<rt>つよ</rt></ruby>い<ruby>磁石<rt>じしゃく</rt></ruby>ではさむと、<ruby>磁石<rt>じしゃく</rt></ruby>になるのはなぜですか。', choices: ['<ruby>熱<rt>ねつ</rt></ruby>くなってとけるから', '<ruby>色<rt>いろ</rt></ruby>が赤と青に変わるから', '<ruby>中<rt>なか</rt></ruby>の<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じ<ruby>方向<rt>ほうこう</rt></ruby>をむいて1つの<ruby>大<rt>おお</rt></ruby>きな<ruby>磁石<rt>じしゃく</rt></ruby>になるから', '<ruby>重<rt>おも</rt></ruby>さが2<ruby>倍<rt>ばい</rt></ruby>になるから'], answer: 2, exp: '<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きがそろうことで、<ruby>強<rt>つよ</rt></ruby>い<ruby>磁力<rt>じりょく</rt></ruby>をもつようになります。' },
+            { id: 4, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>極<rt>きょく</rt></ruby>どうしを近づけたときの<ruby>働<rt>はたら</rt></ruby>きとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['N<ruby>極<rt>きょく</rt></ruby>とN<ruby>極<rt>きょく</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>い、N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>がしりぞけ<ruby>合<rt>あ</rt></ruby>う', 'どの<ruby>極<rt>きょく</rt></ruby>どうしもすべて<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>う', 'S<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>う', 'N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>は<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>い、N<ruby>極<rt>きょく</rt></ruby>とN<ruby>極<rt>きょく</rt></ruby>、S<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>はしりぞけ<ruby>合<rt>あ</rt></ruby>う（<ruby>反発<rt>はんぱつ</rt></ruby>し<ruby>合<rt>あ</rt></ruby>う）'], answer: 3, exp: 'ちがう<ruby>極<rt>きょく</rt></ruby>どうしは<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>い、<ruby>同<rt>おな</rt></ruby>じ<ruby>極<rt>きょく</rt></ruby>どうしは<ruby>反発<rt>はんぱつ</rt></ruby>し<ruby>合<rt>あ</rt></ruby>います。' },
+            { id: 5, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>になったものをもとの<ruby>鉄<rt>てつ</rt></ruby>にもどす<ruby>方法<rt>ほうほう</rt></ruby>のひとつとして、<ruby>教科書<rt>きょうかしょ</rt></ruby>で紹介されているものはどれですか。', choices: ['<ruby>温<rt>あたた</rt></ruby>めて<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きをバラバラにする（80℃〜800℃<ruby>程度<rt>ていど</rt></ruby>）', '<ruby>水<rt>みず</rt></ruby>に1<ruby>秒<rt>びょう</rt></ruby>つける', '<ruby>紙<rt>かみ</rt></ruby>でつつむ', '<ruby>暗<rt>くら</rt></ruby>い<ruby>箱<rt>はこ</rt></ruby>に入れる'], answer: 0, exp: '<ruby>温<rt>あたた</rt></ruby>めることで<ruby>小<rt>ちい</rt></ruby>さな<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>向<rt>む</rt></ruby>きがバラバラになり、<ruby>磁力<rt>じりょく</rt></ruby>がなくなります。' },
+            { id: 6, unit: 11, q: '1つの<ruby>磁石<rt>じしゃく</rt></ruby>にN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>が2つ<ruby>以上<rt>いじょう</rt></ruby>ある<ruby>特殊<rt>とくしゅ</rt></ruby>な<ruby>磁石<rt>じしゃく</rt></ruby>（マグネットシートなど）を何といいますか。', choices: ['<ruby>電磁石<rt>でんじしゃく</rt></ruby>', '<ruby>多極磁石<rt>たきょくじしゃく</rt></ruby>（N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>の<ruby>数<rt>かず</rt></ruby>は<ruby>同<rt>おな</rt></ruby>じ）', '<ruby>永久機関<rt>えいきゅうきかん</rt></ruby>', '<ruby>単極磁石<rt>たんきょくじしゃく</rt></ruby>'], answer: 1, exp: '<ruby>多極磁石<rt>たきょくじしゃく</rt></ruby>でも、N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>の<ruby>数<rt>かず</rt></ruby>はそれぞれ<ruby>同<rt>おな</rt></ruby>じになっています。' },
+            { id: 7, unit: 11, q: '<ruby>次<rt>つぎ</rt></ruby>のうち、<ruby>意外<rt>いがい</rt></ruby>にも<ruby>磁石<rt>じしゃく</rt></ruby>につくものの<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['現在の1円玉・5円玉・10円玉', '割りばし・ガラスコップ', '<ruby>現在<rt>げんざい</rt></ruby>の<ruby>紙幣<rt>しへい</rt></ruby>（1000<ruby>円札<rt>えんさつ</rt></ruby>など）・<ruby>茶色<rt>ちゃいろ</rt></ruby>のクレヨン・<ruby>昭和<rt>しょうわ</rt></ruby>30〜33<ruby>年<rt>ねん</rt></ruby>の<ruby>穴<rt>あな</rt></ruby>のない50<ruby>円硬貨<rt>えんこうか</rt></ruby>', '金・銀・ほとんどの石'], answer: 2, exp: '<ruby>紙幣<rt>しへい</rt></ruby>のインクや<ruby>茶色<rt>ちゃいろ</rt></ruby>のクレヨンには<ruby>鉄<rt>てつ</rt></ruby>がふくまれているため、<ruby>磁石<rt>じしゃく</rt></ruby>につきます。' },
+            { id: 8, unit: 11, q: '現在の<ruby>硬貨<rt>こうか</rt></ruby>（1<ruby>円<rt>えん</rt></ruby>・5<ruby>円<rt>えん</rt></ruby>・10<ruby>円<rt>えん</rt></ruby>・50<ruby>円<rt>えん</rt></ruby>・100<ruby>円<rt>えん</rt></ruby>・500<ruby>円<rt>えん</rt></ruby>）は、<ruby>磁石<rt>じしゃく</rt></ruby>につきますか。', choices: ['500円玉だけつく', '100円玉と50円玉だけつく', 'すべて強くつく', '<ruby>現在<rt>げんざい</rt></ruby>の<ruby>硬貨<rt>こうか</rt></ruby>はすべて<ruby>磁石<rt>じしゃく</rt></ruby>につかない'], answer: 3, exp: '<ruby>昭和<rt>しょうわ</rt></ruby>30〜33<ruby>年<rt>ねん</rt></ruby>の<ruby>旧<rt>きゅう</rt></ruby>50<ruby>円硬貨<rt>えんこうか</rt></ruby>（ニッケル製）はつきますが、<ruby>現在<rt>げんざい</rt></ruby>の<ruby>硬貨<rt>こうか</rt></ruby>はつきません。' },
+            { id: 9, unit: 11, q: 'スプーンやフォーク、ナイフといった「ステンレス<ruby>製品<rt>せいひん</rt></ruby>」が<ruby>磁石<rt>じしゃく</rt></ruby>につくかどうかとして<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['<ruby>鉄<rt>てつ</rt></ruby>をさびにくくするためまぜる<ruby>金属<rt>きんぞく</rt></ruby>の<ruby>種類<rt>しゅるい</rt></ruby>や<ruby>量<rt>りょう</rt></ruby>がちがうため、つくものとつかないものがある', 'すべて必ずつく', 'すべて絶対につかない', 'プラスチックでできている'], answer: 0, exp: 'ステンレスは<ruby>鉄<rt>てつ</rt></ruby>にクロムやニッケルなどをまぜた<ruby>合金<rt>ごうきん</rt></ruby>で、<ruby>種類<rt>しゅるい</rt></ruby>によって<ruby>磁石<rt>じしゃく</rt></ruby>につくもの・つかないものがあります。' },
+            { id: 10, unit: 11, q: '<ruby>家電製品<rt>かでんせいひん</rt></ruby>やキャッシュカード・クレジットカードに<ruby>磁石<rt>じしゃく</rt></ruby>を近づけてはいけないのはなぜですか。', choices: ['<ruby>磁石<rt>じしゃく</rt></ruby>がとけるから', '<ruby>磁力<rt>じりょく</rt></ruby>によって<ruby>データ<rt>でーた</rt></ruby>が消えたり<ruby>壊<rt>こわ</rt></ruby>れたりすることがあるから', 'カードがもえるから', 'カードが重くなるから'], answer: 1, exp: '<ruby>身の回り<rt>みのまわり</rt></ruby>のものを試すときは、<ruby>精密機器<rt>せいみつきき</rt></ruby>や<ruby>磁気カード<rt>じきかーど</rt></ruby>に近づけないよう注意します。' },
+            { id: 11, unit: 11, q: '<ruby>方位磁針<rt>ほういじしん</rt></ruby>の針がいつも<ruby>北<rt>きた</rt></ruby>と<ruby>南<rt>みなみ</rt></ruby>をさすのはなぜですか。', choices: ['<ruby>北極<rt>ほっきょく</rt></ruby>に大きな氷があるから', '<ruby>太陽<rt>たいよう</rt></ruby>が引っ張っているから', '<ruby>地球<rt>ちきゅう</rt></ruby>が1つの<ruby>大<rt>おお</rt></ruby>きな<ruby>磁石<rt>じしゃく</rt></ruby>になっていて、<ruby>北極側<rt>ほっきょくがわ</rt></ruby>にS<ruby>極<rt>きょく</rt></ruby>、<ruby>南極側<rt>なんきょくがわ</rt></ruby>にN<ruby>極<rt>きょく</rt></ruby>があるように働くから', '風がいつも北からふくから'], answer: 2, exp: '<ruby>地球<rt>ちきゅう</rt></ruby>の<ruby>北極<rt>ほっきょく</rt></ruby>付近にS<ruby>極<rt>きょく</rt></ruby>があるため、<ruby>方位磁針<rt>ほういじしん</rt></ruby>のN<ruby>極<rt>きょく</rt></ruby>が<ruby>北<rt>きた</rt></ruby>をさします。' },
+            { id: 12, unit: 11, q: '<ruby>方位磁針<rt>ほういじしん</rt></ruby>のさす<ruby>方向<rt>ほうこう</rt></ruby>がおかしくなってしまったとき、もとに<ruby>戻<rt>もど</rt></ruby>す<ruby>方法<rt>ほうほう</rt></ruby>はどれですか。', choices: ['水で洗う', '冷凍庫に入れる', 'ハンマーでたたく', '<ruby>強い磁石<rt>つよいじしゃく</rt></ruby>のN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>で<ruby>針<rt>はり</rt></ruby>を挟んで<ruby>一方向<rt>いちほうこう</rt></ruby>にこすり、<ruby>極<rt>きょく</rt></ruby>の向きをそろえる'], answer: 3, exp: 'N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>が<ruby>逆転<rt>ぎゃくてん</rt></ruby>した<ruby>針<rt>はり</rt></ruby>も、<ruby>強い磁石<rt>つよいじしゃく</rt></ruby>で正しい向きにそろえ直すことができます。' },
+            { id: 13, unit: 11, q: '<ruby>超電導<rt>ちょうでんどう</rt></ruby>リニアがレールから<ruby>浮<rt>う</rt></ruby>き上がって<ruby>進<rt>すす</rt></ruby>むとき、車体の磁石と壁の磁石はどのように働いていますか。', choices: ['低いところでは<ruby>反発<rt>はんぱつ</rt></ruby>する力、高いところでは<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>う力の両方の作用で車体が浮き上がる', 'タイヤで地面を走っている', 'プロペラで飛んでいる', '磁石は使っていない'], answer: 0, exp: '<ruby>壁<rt>かべ</rt></ruby>の<ruby>電磁石<rt>でんじしゃく</rt></ruby>のN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>を<ruby>電気<rt>でんき</rt></ruby>の向きで入れかえることで、浮上と推進をおこないます。' },
+            { id: 14, unit: 11, q: '<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れている間だけ<ruby>磁力<rt>じりょく</rt></ruby>が<ruby>発生<rt>はっせい</rt></ruby>する<ruby>磁石<rt>じしゃく</rt></ruby>を何といいますか。', choices: ['<ruby>永久磁石<rt>えいきゅうじしゃく</rt></ruby>', '<ruby>電磁石<rt>でんじしゃく</rt></ruby>', '<ruby>多極磁石<rt>たきょくじしゃく</rt></ruby>', '<ruby>天然磁石<rt>てんねんじしゃく</rt></ruby>'], answer: 1, exp: '<ruby>電気<rt>でんき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れる<ruby>方向<rt>ほうこう</rt></ruby>が<ruby>反対<rt>はんたい</rt></ruby>になると、N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>も<ruby>反対<rt>はんたい</rt></ruby>になります。' },
+            { id: 15, unit: 11, q: '<ruby>棒磁石<rt>ぼうじしゃく</rt></ruby>にクリップを近づけたとき、ほとんどくっつかないのはどの<ruby>部分<rt>ぶぶん</rt></ruby>ですか。', choices: ['N<ruby>極<rt>きょく</rt></ruby>のはし', 'S<ruby>極<rt>きょく</rt></ruby>のはし', '<ruby>棒磁石<rt>ぼうじしゃく</rt></ruby>の<ruby>まん中<rt>まんなか</rt></ruby>の<ruby>部分<rt>ぶぶん</rt></ruby>', 'どこも同じようにつく'], answer: 2, exp: '<ruby>棒磁石<rt>ぼうじしゃく</rt></ruby>の両はし（N<ruby>極<rt>きょく</rt></ruby>・S<ruby>極<rt>きょく</rt></ruby>）は<ruby>磁力<rt>じりょく</rt></ruby>が強く、まん中はほとんど<ruby>磁力<rt>じりょく</rt></ruby>がありません。' },
+            { id: 16, unit: 11, q: '見た目がまったく同じ2本の黒い棒があり、1つは<ruby>磁石<rt>じしゃく</rt></ruby>、もう1つは<ruby>鉄<rt>てつ</rt></ruby>です。1回の操作で見分ける正しい方法はどれですか。', choices: ['2本を平行にならべる', '水に入れる', 'においをかぐ', '<ruby>片方<rt>かたほう</rt></ruby>の棒の<ruby>端<rt>はし</rt></ruby>を、もう<ruby>片方<rt>かたほう</rt></ruby>の棒の<ruby>まん中<rt>まんなか</rt></ruby>にT字型に近づける（くっつけば端を近づけた方が磁石）'], answer: 3, exp: '<ruby>磁石<rt>じしゃく</rt></ruby>の<ruby>まん中<rt>まんなか</rt></ruby>には磁力がないため、鉄の端を磁石のまん中に近づけてもくっつきません。' },
+            { id: 17, unit: 11, q: '<ruby>マグネットシート<rt>まぐねっとしーと</rt></ruby>を2枚用意し、<ruby>磁力<rt>じりょく</rt></ruby>の強い黒い面どうしをこすり合わせるとどうなりますか。', choices: ['ガタガタと<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>いと<ruby>反発<rt>はんぱつ</rt></ruby>をくり<ruby>返<rt>かえ</rt></ruby>す（N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>がしま<ruby>模様<rt>もよう</rt></ruby>に交互に並んでいるため）', 'まったく何も起きない', 'シートが溶ける', '光りだす'], answer: 0, exp: '<ruby>マグネットシート<rt>まぐねっとしーと</rt></ruby>は<ruby>多極磁石<rt>たきょくじしゃく</rt></ruby>で、N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>がしま<ruby>模様<rt>もよう</rt></ruby>にならんでいます。' },
+            { id: 18, unit: 11, q: '<ruby>タンポポ<rt>たんぽぽ</rt></ruby>・<ruby>ハルジオン<rt>はるじおん</rt></ruby>・<ruby>ナズナ<rt>なずな</rt></ruby>・<ruby>オオマツヨイグサ<rt>おおまつよいぐさ</rt></ruby>が、<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>地面<rt>じめん</rt></ruby>にぴったり<ruby>葉<rt>は</rt></ruby>をひろげて冬をこす姿を何といいますか。', choices: ['<ruby>冬芽<rt>ふゆめ</rt></ruby>', '<ruby>ロゼット<rt>ろぜっと</rt></ruby>', '<ruby>球根<rt>きゅうこん</rt></ruby>', '<ruby>さなぎ<rt>さなぎ</rt></ruby>'], answer: 1, exp: '<ruby>ロゼット<rt>ろぜっと</rt></ruby>の形で冷たい風をよけ、太陽の光をたっぷり浴びて冬をこします。' },
+            { id: 19, unit: 11, q: '<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>花<rt>はな</rt></ruby>を<ruby>咲<rt>さ</rt></ruby>かせる<ruby>植物<rt>しょくぶつ</rt></ruby>の<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせとして、<ruby>教科書<rt>きょうかしょ</rt></ruby>で紹介されているものはどれですか。', choices: ['<ruby>ヒマワリ<rt>ひまわり</rt></ruby>と<ruby>アサガオ<rt>あさがお</rt></ruby>', '<ruby>サクラ<rt>さくら</rt></ruby>と<ruby>チューリップ<rt>ちゅーりっぷ</rt></ruby>', '<ruby>サザンカ<rt>さざんか</rt></ruby>と<ruby>ヤツデ<rt>やつで</rt></ruby>', '<ruby>コスモス<rt>こすもす</rt></ruby>と<ruby>ヒガンバナ<rt>ひがんばな</rt></ruby>'], answer: 2, exp: '<ruby>サザンカ<rt>さざんか</rt></ruby>や<ruby>ヤツデ<rt>やつで</rt></ruby>は寒い冬に花を咲かせます。' },
+            { id: 20, unit: 11, q: '<ruby>金属<rt>きんぞく</rt></ruby>のなかで、<ruby>磁石<rt>じしゃく</rt></ruby>につかないものの<ruby>組<rt>く</rt></ruby>み<ruby>合<rt>あ</rt></ruby>わせはどれですか。', choices: ['<ruby>鉄<rt>てつ</rt></ruby>とニッケル', '<ruby>鉄<rt>てつ</rt></ruby>とコバルト', 'スチール缶と画びょう', '<ruby>金<rt>きん</rt></ruby>・<ruby>銀<rt>ぎん</rt></ruby>・<ruby>銅<rt>どう</rt></ruby>・アルミニウム'], answer: 3, exp: '<ruby>金属<rt>きんぞく</rt></ruby>でも、<ruby>鉄<rt>てつ</rt></ruby>・ニッケル・コバルトなどをのぞくほとんどのものは<ruby>磁石<rt>じしゃく</rt></ruby>につきません。' },
+            { id: 21, unit: 11, q: 'ステープラのしん（ホッチキスの針）や画びょう、クリップは<ruby>磁石<rt>じしゃく</rt></ruby>につきますか。', choices: ['はい、<ruby>鉄<rt>てつ</rt></ruby>をふくんでいるのでつく', 'いいえ、まったくつかない', 'クリップだけつかない', '画びょうだけつかない'], answer: 0, exp: 'どれも<ruby>鉄<rt>てつ</rt></ruby>でできているため、<ruby>磁石<rt>じしゃく</rt></ruby>にくっつきます。' },
+            { id: 22, unit: 11, q: '砂場などで<ruby>棒磁石<rt>ぼうじしゃく</rt></ruby>を動かすとくっついてくる黒い粒は何ですか。', choices: ['黒ごま', '<ruby>砂鉄<rt>さてつ</rt></ruby>', 'プラスチックの粉', '木のくず'], answer: 1, exp: '<ruby>砂鉄<rt>さてつ</rt></ruby>は鉄をふくむ鉱物のつぶなので、<ruby>磁石<rt>じしゃく</rt></ruby>によくつきます。' },
+            { id: 23, unit: 11, q: '棒磁石を糸でつるして自由に回転できるようにすると、N<ruby>極<rt>きょく</rt></ruby>はいつもどちらをさしますか。', choices: ['<ruby>東<rt>ひがし</rt></ruby>', '<ruby>西<rt>にし</rt></ruby>', '<ruby>北<rt>きた</rt></ruby>', '<ruby>南<rt>みなみ</rt></ruby>'], answer: 2, exp: 'N<ruby>極<rt>きょく</rt></ruby>は<ruby>北<rt>きた</rt></ruby>（North）、S<ruby>極<rt>きょく</rt></ruby>は<ruby>南<rt>みなみ</rt></ruby>（South）をさします。' },
+            { id: 24, unit: 11, q: '皿に棒磁石をのせて水に浮かべると、どのような働きをしますか。', choices: ['水にしずむ', 'くるくる回りつづける', '水が沸騰する', '<ruby>方位磁針<rt>ほういじしん</rt></ruby>と同じように<ruby>方角<rt>ほうがく</rt></ruby>を調べることができる'], answer: 3, exp: '水に浮かべることで摩擦が少なくなり、地球の磁力にしたがって南北を向きます。' },
+            { id: 25, unit: 11, q: '<ruby>磁石<rt>じしゃく</rt></ruby>と鉄のくぎの間に下じきや紙を1枚はさむと、くぎはどうなりますか。', choices: ['はさんだままくっつく', 'まったくくっつかなくなる', 'くぎが折れる', '下じきが燃える'], answer: 0, exp: '磁力は紙やプラスチック、ガラス、水などを通りぬけます。' },
+            { id: 26, unit: 11, q: '棒磁石を真ん中で2つに折ると、折れた1本ずつはどうなりますか。', choices: ['N極だけとS極だけに分かれる', 'それぞれがN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>の両方をもつ小さな磁石になる', '磁力がまったくなくなる', '爆発する'], answer: 1, exp: '小さな磁石がたくさん集まってできているため、折っても必ず両極ができます。' },
+            { id: 27, unit: 11, q: '鉄のくぎを棒磁石のN<ruby>極<rt>きょく</rt></ruby>にぴったりくっつけると、くぎのとがった先端は何<ruby>極<rt>きょく</rt></ruby>になりますか。', choices: ['S<ruby>極<rt>きょく</rt></ruby>', '極はなくなる', 'N<ruby>極<rt>きょく</rt></ruby>（磁石についた側がS<ruby>極<rt>きょく</rt></ruby>、反対の先がN<ruby>極<rt>きょく</rt></ruby>になる）', '東極'], answer: 2, exp: 'くぎの中の小さな磁石が同じ向きにならぶため、くぎ自体が磁石になります。' },
+            { id: 28, unit: 11, q: '「<ruby>鉄<rt>てつ</rt></ruby>くぎやスチール缶」と「金や銀や銅の製品」を磁石に近づけたときの結果はどれですか。', choices: ['どちらも磁石につく', 'どちらも磁石につかない', '金や銀だけつく', '<ruby>鉄<rt>てつ</rt></ruby>くぎやスチール缶は磁石につき、金・銀・銅の製品は磁石につかない'], answer: 3, exp: '缶ジュースの空き缶も、スチール缶はつき、アルミ缶はつきません。' },
+            { id: 29, unit: 11, q: 'U字型磁石（馬てい形磁石）で、磁力が最も強いのはどこですか。', choices: ['Uの字の<ruby>2つの先端<rt>ふたつのせんたん</rt></ruby>（N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>）', '曲がっている底の真ん中', '横の面', 'どこも磁力はない'], answer: 0, exp: '両極が近くに向かい合っているため、物を強く引きつけることができます。' },
+            { id: 30, unit: 11, q: '2本の棒磁石のN<ruby>極<rt>きょく</rt></ruby>どうしを近づけるとどうなりますか。', choices: ['強くくっつく', '<ruby>反発<rt>はんぱつ</rt></ruby>してしりぞけ<ruby>合<rt>あ</rt></ruby>う', '何も起きない', '溶ける'], answer: 1, exp: '同じ極どうしはしりぞけ合います。' },
+            { id: 31, unit: 11, q: '2本の棒磁石のN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>を近づけるとどうなりますか。', choices: ['しりぞけ合う', '何も起きない', '強く<ruby>引<rt>ひ</rt></ruby>き<ruby>合<rt>あ</rt></ruby>ってくっつく', '割れる'], answer: 2, exp: '異なる極どうしは引き合います。' },
+            { id: 32, unit: 11, q: '割りばし・紙・葉・ほとんどの石は、磁石につきますか。', choices: ['すべてつく', '割りばしだけつく', '石だけ全部つく', 'すべてつかない'], answer: 3, exp: '木や紙、植物、ほとんどの石は鉄やニッケルを多くふくまないためつきません。' },
+            { id: 33, unit: 11, q: '1000<ruby>円札<rt>えんさつ</rt></ruby>などの日本の紙幣が磁石に引き寄せられるのはなぜですか。', choices: ['偽造防止などのため、印刷のインクに<ruby>鉄<rt>てつ</rt></ruby>などの磁性体がふくまれているから', '紙が鉄でできているから', '静電気のせい', 'のりをつけているから'], answer: 0, exp: '紙幣に強い磁石を近づけるとわずかに動くことが観察できます。' },
+            { id: 34, unit: 11, q: '<ruby>茶色<rt>ちゃいろ</rt></ruby>のクレヨンが磁石につくのはなぜですか。', choices: ['ろうそくが鉄だから', '色の原料に<ruby>酸化鉄<rt>さんかてつ</rt></ruby>（鉄の仲間）が使われているから', '紙のケースが鉄だから', '水が入っているから'], answer: 1, exp: '茶色や黒などの顔料に酸化鉄が使われていることがあります。' },
+            { id: 35, unit: 11, q: 'マグネットシートのN<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>のならび方を調べるために使うと便利な道具はどれですか。', choices: ['温度計', '虫めがね', '小さな<ruby>方位磁針<rt>ほういじしん</rt></ruby>（または磁界観察シート・砂鉄）', '上皿てんびん'], answer: 2, exp: '小さな方位磁針をシートの上で動かすと、針の向きが交互に反転する様子がわかります。' },
+            { id: 36, unit: 11, q: 'タンポポやハルジオンが冬にロゼットの姿になるいちばんの目的は何ですか。', choices: ['高くのびるため', '花をたくさん咲かせるため', '虫に食べてもらうため', '<ruby>地面<rt>じめん</rt></ruby>のぬくもりを受け、冷たい風をよけて<ruby>日光<rt>にっこう</rt></ruby>を効率よく浴びるため'], answer: 3, exp: '冬を乗りきる植物の大切な工夫です。' },
+            { id: 37, unit: 11, q: '電磁石の<ruby>極<rt>きょく</rt></ruby>（N<ruby>極<rt>きょく</rt></ruby>とS<ruby>極<rt>きょく</rt></ruby>）を入れかえるにはどうすればよいですか。', choices: ['<ruby>電気<rt>でんき</rt></ruby>の<ruby>流<rt>なが</rt></ruby>れる<ruby>方向<rt>ほうこう</rt></ruby>（電池の＋と−の向き）を<ruby>反対<rt>はんたい</rt></ruby>にする', '水につける', '冷やす', '色をぬりかえる'], answer: 0, exp: '超電導リニアもこの性質を利用してスピードを出して走ります。' },
+            { id: 38, unit: 11, q: '身の回りで磁石の「反発する力」や「引き合う力」が使われているものの例はどれですか。', choices: ['鉛筆のしん', '冷蔵庫のドアパッキン・筆箱のふた・黒板のマグネット・リニアモーターカー', '木のはし', 'ガラスコップ'], answer: 1, exp: '生活のさまざまな場面で磁石が役立っています。' },
+            { id: 39, unit: 11, q: '磁石を大切に保管するとき、避けるべきことはどれですか。', choices: ['木箱に入れる', '鉄片をつける', '火で熱したり、強くたたいたり落としたりすること', '紙の上におく'], answer: 2, exp: '強い衝撃や高温を与えると、中の小さな磁石の向きが乱れて磁力が弱くなります。' },
+            { id: 40, unit: 11, q: '第11回のまとめとして、「磁石につくもの」について最も正しい文はどれですか。', choices: ['金属はすべて磁石につく', '光るものはすべて磁石につく', '重たいものはすべて磁石につく', '金属のなかでも<ruby>鉄<rt>てつ</rt></ruby>やニッケルをふくむものがつき、アルミや銅・金・銀などはつかない'], answer: 3, exp: '見た目ではなく、ふくまれている物質によって決まります。' },
+
+            // ================= 第12回：電気が流れるものと流れないもの（id: 41〜80） =================
+            { id: 41, unit: 12, q: '乾電池の＋極と−極に導線でつなぐと電気が流れて豆電球が光ります。このとき導線の端のビニールをはがして中の金属線をつなぐのはなぜですか。', choices: ['赤や黒のビニールは<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れず、中の<ruby>金属線<rt>きんぞくせん</rt></ruby>（銅線）は<ruby>電気<rt>でんき</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れるから', 'ビニールは燃えやすいから', '金属線が重いから', '見た目をきれいにするため'], answer: 0, exp: '必ずビニールをはがして中の金属線どうしをつなぎます。' },
+            { id: 42, unit: 12, q: '電気がよく流れるもの（金属）に共通する性質として<ruby>正<rt>ただ</rt></ruby>しいものはどれですか。', choices: ['すべて磁石につく', 'みがくとピカピカに光り、たたくとうすく広がったり、引っ張ると伸びたりする性質をもつ', 'すべて水にとける', 'すべて透明である'], answer: 1, exp: 'これらをまとめて「<ruby>金属<rt>きんぞく</rt></ruby>」といいます。' },
+            { id: 43, unit: 12, q: '次のうち、<ruby>電気<rt>でんき</rt></ruby>がよく<ruby>流<rt>なが</rt></ruby>れるものの組み合わせはどれですか。', choices: ['和紙・割りばし・陶器', 'プラスチック製品・ガラス・ダイヤモンド', '<ruby>硬貨<rt>こうか</rt></ruby>・<ruby>金の小判<rt>きんのこばん</rt></ruby>・<ruby>銀の食器<rt>ぎんのしょっき</rt></ruby>・<ruby>鉄くぎ<rt>てつくぎ</rt></ruby>・<ruby>鉛のおもり<rt>なまりのおもり</rt></ruby>', '消しゴム・輪ゴム・木'], answer: 2, exp: '金属は磁石につかないもの（金・銀・銅・アルミ・鉛など）も電気をよく通します。' },
+            { id: 44, unit: 12, q: '金属ではないのに、<ruby>電気<rt>でんき</rt></ruby>を<ruby>流<rt>なが</rt></ruby>すことができる身近なものはどれですか。', choices: ['ガラスコップ', '割りばし', 'プラスチック定規', 'シャープペンシルの芯や<ruby>鉛筆<rt>えんぴつ</rt></ruby>の芯（<ruby>炭<rt>すみ</rt></ruby>・炭素でできているため）'], answer: 3, exp: '炭や鉛筆の芯は電気を通す性質があります。' },
+            { id: 45, unit: 12, q: 'すべてのものは「<ruby>原子<rt>げんし</rt></ruby>」とよばれる小さな粒でできています。原子は何でできていますか。', choices: ['プラスの電気を持つ「<ruby>原子核<rt>げんしかく</rt></ruby>（陽子と中性子）」と、マイナスの電気を持つ「<ruby>電子<rt>でんし</rt></ruby>」', '水と空気', '磁石と鉄', '光と音'], answer: 0, exp: '金属に電池をつなぐと、このマイナスの電気を持つ<ruby>電子<rt>でんし</rt></ruby>が動いて電気が流れます。' },
+            { id: 46, unit: 12, q: '電気が流れるとき、電子の動きをさまたげるものが多いところ（フィラメントなど）を通るとどうなりますか。', choices: ['冷たく凍る', '<ruby>熱<rt>あつ</rt></ruby>くなったり<ruby>光<rt>ひか</rt></ruby>ったりする', '水がわき出る', '消えてなくなる'], answer: 1, exp: 'これが電球が光ったり電熱線が熱くなったりするしくみです。' },
+            { id: 47, unit: 12, q: '1878年に電灯の研究を始めた<ruby>エジソン<rt>えじそん</rt></ruby>が、1879年に45時間輝く電灯を作ったときフィラメントに使った材料は何ですか。', choices: ['タングステン', '<ruby>炭<rt>すみ</rt></ruby>（その後、<ruby>京都の竹<rt>きょうとのたけ</rt></ruby>で作った炭で約2450時間も輝きつづけた）', 'ガラス', 'プラスチック'], answer: 2, exp: 'エジソンは数千種類の材料を試し、京都の八幡の竹にたどりつきました。' },
+            { id: 48, unit: 12, q: '現代の電球の「<ruby>フィラメント<rt>ふぃらめんと</rt></ruby>（光る部分）」には、どのような金属が使われていますか。', choices: ['アルミニウム', '鉛', '鉄', '<ruby>タングステン<rt>たんぐすてん</rt></ruby>（長い金属の線を小さくまとめるためコイル状に巻いている）'], answer: 3, exp: 'タングステンは非常に高い温度でもとけにくい金属です。' },
+            { id: 49, unit: 12, q: '電球の<ruby>ガラス球<rt>がらすきゅう</rt></ruby>の内部から空気をぬき、かわりに<ruby>窒素<rt>ちっそ</rt></ruby>や<ruby>アルゴン<rt>あるごん</rt></ruby>などの気体を入れているのはなぜですか。', choices: ['内部に<ruby>酸素<rt>さんそ</rt></ruby>が入っていると、高温になったフィラメントが<ruby>燃<rt>も</rt></ruby>えてしまうのを防ぐため', 'ガラスを重くするため', '空気のほうが安いから', '青く光らせるため'], answer: 0, exp: '酸素と結びつく反応（酸化）がほとんどない窒素やアルゴンを入れて長持ちさせています。' },
+            { id: 50, unit: 12, q: '空気中にふくまれる気体のうち、多い順番（1番目・2番目・3番目・4番目）として正しいものはどれですか。', choices: ['1番：<ruby>酸素<rt>さんそ</rt></ruby>、2番：<ruby>窒素<rt>ちっそ</rt></ruby>、3番：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>、4番：<ruby>アルゴン<rt>あるごん</rt></ruby>', '1番：<ruby>窒素<rt>ちっそ</rt></ruby>、2番：<ruby>酸素<rt>さんそ</rt></ruby>、3番：<ruby>アルゴン<rt>あるごん</rt></ruby>、4番：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>', '1番：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>、2番：<ruby>酸素<rt>さんそ</rt></ruby>、3番：<ruby>窒素<rt>ちっそ</rt></ruby>、4番：<ruby>アルゴン<rt>あるごん</rt></ruby>', '1番：<ruby>アルゴン<rt>あるごん</rt></ruby>、2番：<ruby>窒素<rt>ちっそ</rt></ruby>、3番：<ruby>酸素<rt>さんそ</rt></ruby>、4番：<ruby>二酸化炭素<rt>にさんかたんそ</rt></ruby>'], answer: 1, exp: '水蒸気は場所によって大きく変わるため順位には入っていません。3番目がアルゴン、4番目が二酸化炭素です。' },
+            { id: 51, unit: 12, q: 'スマートフォンやタブレットの画面（ガラス）に指で触れた場所を読み取れるのはなぜですか。', choices: ['画面が磁石でできているから', 'ガラスがやわらかいから', 'ガラスの下に<ruby>電気<rt>でんき</rt></ruby>を流すことができる透明な2枚のフィルム（X<ruby>電極<rt>でんきょく</rt></ruby>・Y<ruby>電極<rt>でんきょく</rt></ruby>）があり、指で触れるとわずかな電気が流れるから', 'カメラで指を見ているから'], answer: 2, exp: '電気の流れが変わった場所の組み合わせで、画面のどこに触れたかを読み取っています。' },
+            { id: 52, unit: 12, q: '豆電球の「<ruby>口金<rt>くちがね</rt></ruby>」と「<ruby>導入線<rt>どうにゅうせん</rt></ruby>」の働きとして正しいものはどれですか。', choices: ['どちらもガラスを冷やす働き', 'どちらも光を反射する働き', 'どちらも空気を入れる働き', '<ruby>口金<rt>くちがね</rt></ruby>はソケットに取り付けるネジになっており、どちらも<ruby>電気<rt>でんき</rt></ruby>を流す働きがある'], answer: 3, exp: 'アンカーはフィラメントを支える働きをしています。' },
+            { id: 53, unit: 12, q: '豆電球に明かりをつけるとき、2本の導線を豆電球のどこにつなぐと光りますか。', choices: ['1本を<ruby>口金<rt>くちがね</rt></ruby>（横の金属部分）、もう1本を底の<ruby>へそ<rt>へそ</rt></ruby>（突起）につなぐ', '2本とも口金につなぐ', '2本ともガラスにつなぐ', '2本とも底のへそにつなぐ'], answer: 0, exp: '口金と底のへその両方につなぐことで、中のフィラメントを通る回路ができます。' },
+            { id: 54, unit: 12, q: '食塩水と砂糖水にそれぞれLEDとボタン電池のテスターをつけたとき、LEDが光る（電気が流れる）のはどちらですか。', choices: ['砂糖水だけ光る', '<ruby>食塩水<rt>しょくえんすい</rt></ruby>は電気が流れてLEDが光る（精製水に砂糖をとかした砂糖水は流れない）', 'どちらも光らない', 'どちらも同じように強く光る'], answer: 1, exp: '食塩（塩化ナトリウム）は水に溶けると電気を通す性質があります。' },
+            { id: 55, unit: 12, q: '冬によく見える星座として、<ruby>教科書<rt>きょうかしょ</rt></ruby>の「季節の移り変わり22」で紹介されている星座はどれですか。', choices: ['はくちょう座・こと座・わし座・さそり座', 'しし座・おとめ座・うしかい座', '<ruby>オリオン座<rt>おりおんざ</rt></ruby>・<ruby>おおいぬ座<rt>おおいぬざ</rt></ruby>・<ruby>こいぬ座<rt>こいぬざ</rt></ruby>・<ruby>おうし座<rt>おうしざ</rt></ruby>・<ruby>ふたご座<rt>ふたござ</rt></ruby>・<ruby>ぎょしゃ座<rt>ぎょしゃざ</rt></ruby>', 'ペガスス座・アンドロメダ座'], answer: 2, exp: 'とくに<ruby>ふたご座<rt>ふたござ</rt></ruby>や<ruby>ぎょしゃ座<rt>ぎょしゃざ</rt></ruby>は冬の夜空の高い位置に見えます。' },
+            { id: 56, unit: 12, q: '乾電池を2個つないで豆電球に明かりをつけるとき、明かりがつかない（光らない）つなぎ方はどれですか。', choices: ['＋と−を順につないだ直列つなぎ', '＋どうし・−どうしをつないだ並列つなぎ', 'ソケットを使った回路', '電池の<ruby>＋極どうし<rt>ぷらすきょくどうし</rt></ruby>（または−極どうし）を向かい合わせてつないだとき'], answer: 3, exp: '同じ極どうしをつなぐと電気を流す力が打ち消し合ってしまい、電流が流れません。' },
+            { id: 57, unit: 12, q: 'ステンレスのナイフ・フォーク・スプーンは、電気を通しますか。', choices: ['はい、<ruby>金属<rt>きんぞく</rt></ruby>なので電気を通す（磁石につかないものでも電気は流れる）', 'いいえ、まったく通さない', '磁石につくものだけ電気を通す', '水につけると通さなくなる'], answer: 0, exp: '「磁石につくか」と「電気を通すか」は別々の性質で、金属はすべて電気を通します。' },
+            { id: 58, unit: 12, q: 'ダイヤモンドはピカピカに光りますが、電気は流れますか。', choices: ['金属なのでとてもよく流れる', '電気は流れにくい（金属ではないため）', '水に入れると流れる', '磁石にもくっつく'], answer: 1, exp: 'ダイヤモンドは炭素の結晶で、電気をほとんど通しません。' },
+            { id: 59, unit: 12, q: '陶器（お茶わんなど）やガラスは電気を通しますか。', choices: ['とてもよく通す', '少しだけ通す', '電気は流れにくい（ほとんど流れない）', '温めると金属になる'], answer: 2, exp: '電柱の電線を支える「がいし」にも電気を通さない陶器が使われています。' },
+            { id: 60, unit: 12, q: '豆電球が光るための正しい条件はどれですか。', choices: ['乾電池の＋極だけに導線をつなぐ', '乾電池の−極だけに導線をつなぐ', '導線のビニールの上からつなぐ', '乾電池の＋極・導線・豆電球の口金とへそ・−極が切れ目なく1つの輪（<ruby>回路<rt>かいろ</rt></ruby>）につながっていること'], answer: 3, exp: '電気の通り道が1つの輪につながることで電流が流れます。' },
+            { id: 61, unit: 12, q: '和紙や割りばしに電気は流れますか。', choices: ['いいえ、木や紙は電気が流れにくい', 'はい、金属と同じくらい流れる', '和紙だけ流れる', '割りばしだけ流れる'], answer: 0, exp: '乾いた木や紙は絶縁体で電気を通しません。' },
+            { id: 62, unit: 12, q: 'プラスチック製品（定規や下じきなど）に電気は流れますか。', choices: ['とてもよく流れる', '電気は流れにくい（ほとんど流れない）', '赤いプラスチックだけ流れる', '磁石につく'], answer: 1, exp: 'プラスチックも電気を通さないため、コンセントのカバーなどに使われます。' },
+            { id: 63, unit: 12, q: '金の小判（こばん）や銀の食器は、磁石にはつきませんが電気は流れますか。', choices: ['磁石につかないので電気も流れない', '銀だけ流れない', 'はい、<ruby>金属<rt>きんぞく</rt></ruby>なので電気はとてもよく流れる', '金だけ流れない'], answer: 2, exp: '銀や銅、金はすべての物質のなかでも特に電気をよく通します。' },
+            { id: 64, unit: 12, q: '鉛（なまり）のおもりやアルミホイルは電気を通しますか。', choices: ['どちらも通さない', 'アルミホイルだけ通す', '鉛だけ通す', 'はい、どちらも<ruby>金属<rt>きんぞく</rt></ruby>なので電気を通す'], answer: 3, exp: '金属はすべて電気を通す性質をもっています。' },
+            { id: 65, unit: 12, q: '空き缶（スチール缶やアルミ缶）のペンキがぬってある部分に導線をつないでも豆電球がつかないとき、どうすればつきますか。', choices: ['紙やすりで表面の塗装をけずり、中の<ruby>金属<rt>きんぞく</rt></ruby>を出す', '水につける', '冷蔵庫で冷やす', '缶をたたく'], answer: 0, exp: '表面のペンキやコーティングは電気を通さないため、けずって金属面を出します。' },
+            { id: 66, unit: 12, q: '導線を乾電池の＋極と−極に直接つないでしまう（豆電球やモーターを通さない）と、どうなりますか。', choices: ['電池が長持ちする', '<ruby>ショート回路<rt>しょーとかいろ</rt></ruby>になり、大きな電気が流れて導線が非常に熱くなり危険', '豆電球が光る', '何も起きない'], answer: 1, exp: 'やけどや火災・電池の液もれの原因になるため絶対にやってはいけません。' },
+            { id: 67, unit: 12, q: '豆電球が切れてしまったとき、豆電球の中では何が起きていますか。', choices: ['ガラスがとけている', '口金がはずれている', '中の細い線（<ruby>フィラメント<rt>ふぃらめんと</rt></ruby>）が切れて電気の通り道が途切れている', '水が入っている'], answer: 2, exp: '回路のどこか1か所でも途切れると、電気は流れなくなります。' },
+            { id: 68, unit: 12, q: 'ろうそくが空気中で燃えるとき、空気中のどの気体を使って燃えていますか。', choices: ['窒素', 'アルゴン', '二酸化炭素', '<ruby>酸素<rt>さんそ</rt></ruby>'], answer: 3, exp: '空気中に約21％ふくまれる<ruby>酸素<rt>さんそ</rt></ruby>がものを燃やす働きをもっています。' },
+            { id: 69, unit: 12, q: 'LED（発光ダイオード）と豆電球をくらべたとき、LEDの特徴として正しいものはどれですか。', choices: ['<ruby>電気の流れる向き<rt>でんきのながれるむき</rt></ruby>（＋と−）が決まっていて、少ない電気で明るく光り長持ちする', 'どちら向きにつないでも必ず光る', 'とても熱くなる', 'フィラメントが入っている'], answer: 0, exp: 'LEDは長い方の足（アノード）を＋側、短い方の足（カソード）を−側につなぎます。' },
+            { id: 70, unit: 12, q: '冬の大三角を形づくる3つの1等星のうち、冬によく見える星座「オリオン座」「おおいぬ座」「こいぬ座」にある星はどれですか。', choices: ['ベガ・アルタイル・デネブ', 'ベテルギウス・シリウス・プロキオン', 'アンタレス・スピカ・リゲル', 'カペラ・ポルックス・アルデバラン'], answer: 1, exp: '冬の夜空は1等星が多く、とてもにぎやかです。' },
+            { id: 71, unit: 12, q: '金属をたたくとうすく広がる性質（展性）を活かしてつくられるものの例はどれですか。', choices: ['ガラスコップ', '輪ゴム', 'アルミホイルや<ruby>金箔<rt>きんぱく</rt></ruby>', '割りばし'], answer: 2, exp: '金は1万分の1ミリメートルほどのうすさ（金箔）までのばすことができます。' },
+            { id: 72, unit: 12, q: '金属を引っ張ると細長く伸びる性質（延性）を活かしてつくられるものの例はどれですか。', choices: ['消しゴム', '陶器のお皿', '紙コップ', '<ruby>銅線<rt>どうせん</rt></ruby>（電線）や針金'], answer: 3, exp: '電気を通しやすく細く伸ばしやすい銅が導線につかわれています。' },
+            { id: 73, unit: 12, q: '原子の中で、プラスの電気をもつ原子核のまわりを回っていて、電池をつなぐと動き出すマイナスの粒は何ですか。', choices: ['<ruby>電子<rt>でんし</rt></ruby>', '中性子', '水蒸気', '光子'], answer: 0, exp: '金属の中では自由電子が動きやすいため、電気がよく流れます。' },
+            { id: 74, unit: 12, q: 'エジソンが電球のフィラメントの材料として最終的に見つけた「京都の竹」は、どの地域のものでしたか。', choices: ['嵐山', '京都府<ruby>八幡<rt>やわた</rt></ruby>（石清水八幡宮の近くの竹）', '天橋立', '宇治'], answer: 1, exp: '京都の竹を蒸し焼きにして炭にしたフィラメントで実用化に成功しました。' },
+            { id: 75, unit: 12, q: '水道水や食塩水に電気を通す実験をするとき、家庭のコンセントを絶対に使ってはいけないのはなぜですか。', choices: ['コンセントの電気は弱いから', '100Vの強い電流が流れて<ruby>感電<rt>かんでん</rt></ruby>したり、火災になったりして命に関わるから', '水が凍るから', '電球が青くなるから'], answer: 2, exp: '理科の実験では必ず乾電池やボタン電池などの安全な電源を使います。' },
+            { id: 76, unit: 12, q: '冬の星座「オリオン座」の真ん中に3つ並んでいる星を何といいますか。', choices: ['夏の大三角', '北斗七星', '<ruby>三つ星<rt>みつぼし</rt></ruby>', '南十字星'], answer: 3, exp: '三つ星を目印にすると、オリオン座を簡単に見つけることができます。' },
+            { id: 77, unit: 12, q: '冬の星座「おうし座」にある、プレアデス星団の和名は何ですか。', choices: ['<ruby>すばる<rt>すばる</rt></ruby>', '天の川', '流れ星', 'ほうき星'], answer: 0, exp: '青白い星が集まって見える美しい星の集まりです。' },
+            { id: 78, unit: 12, q: 'はさみの金属の刃に2本の導線をつなぐと豆電球は光りますが、プラスチックの持ち手につなぐとどうなりますか。', choices: ['さらに明るく光る', 'プラスチックは電気を通さないため、豆電球は光らない', 'はさみが動く', '音が出る'], answer: 1, exp: '同じ道具でも、部分によって使われている材料がちがいます。' },
+            { id: 79, unit: 12, q: '乾電池の＋極（出っ張り）と−極（平ら）のどちらが、電球のソケットのどちらにつながっていても豆電球は光りますか。', choices: ['＋極が口金側でないと絶対に光らない', '−極が口金側でないと絶対に光らない', '豆電球には＋−の向きがないため、電池の向きを逆にしても光る', 'どちら向きでも光らない'], answer: 2, exp: '豆電球は電池の向きを逆にしても同じ明るさで光ります（LEDやモーターは向きが変わります）。' },
+            { id: 80, unit: 12, q: '第12回のまとめとして、「電気が流れるもの」の共通点として最も正しいものはどれですか。', choices: ['すべて磁石にくっつく', 'すべて水に浮く', 'すべて透明である', '<ruby>金属<rt>きんぞく</rt></ruby>（および炭や食塩水など一部のもの）は電気をよく通し、紙・木・プラスチック・ガラスは通さない'], answer: 3, exp: '身の回りの物質の性質を分類して理解することが大切です。' },
+            // ================= 第13回：星（id: 81〜120） =================
+            { id: 81, unit: 13, q: '地球から太陽までの距離（約1億5000万km）を基準とした長さの単位「1<ruby>天文単位<rt>てんもんたんい</rt></ruby>」は、地球の赤道1周（4万km）の何周分にあたりますか。', choices: ['<ruby>3750周分<rt>さんぜんななひゃくごじっしゅうぶん</rt></ruby>', '100周分', '10周分', '10000周分'], answer: 0, exp: '1億5000万km ÷ 4万km ＝ 3750周分になります。' },
+            { id: 82, unit: 13, q: '<ruby>光<rt>ひかり</rt></ruby>が1年間かかって進む距離を表す単位を「1<ruby>光年<rt>こうねん</rt></ruby>」といいます。光は1秒間に約何km進み、1光年は約何kmですか。', choices: ['1秒間に約30km・1光年は約3000km', '1秒間に約<ruby>30万km<rt>さんじゅうまんきろめーとる</rt></ruby>・1光年は約<ruby>9兆4600億km<rt>きゅうちょうよんせんろっぴゃくおくきろめーとる</rt></ruby>', '1秒間に約340m・1光年は約1億5000万km', '1秒間に約100万km・1光年は約100億km'], answer: 1, exp: '光年（こうねん）は時間ではなく「<ruby>距離<rt>きょり</rt></ruby>」を表す単位です。' },
+            { id: 83, unit: 13, q: '地球の大きさを1mmに置きかえると、太陽は直径約10cmのリンゴ1個分で約12mはなれています。このとき1光年はどのくらいの距離になりますか。', choices: ['約1m', '約10m', '<ruby>東京スカイツリー<rt>とうきょうすかいつりー</rt></ruby>の高さ（634m）と同じくらい', '地球1周分'], answer: 2, exp: '宇宙空間がどれほど広大であるかがよくわかるたとえです。' },
+            { id: 84, unit: 13, q: '地球や太陽、夜空に輝く星々が属している銀河を何といい、その横幅はおよそ何光年ですか。', choices: ['アンドロメダ銀河・約100光年', 'オリオン銀河・約1000光年', '大マゼラン銀河・約1万光年', '<ruby>天の川銀河<rt>あまのがわぎんが</rt></ruby>（銀河系）・横幅はおよそ<ruby>10万光年<rt>じゅうまんこうねん</rt></ruby>'], answer: 3, exp: '天の川銀河には光り輝く星（恒星）だけでもおよそ2000億個あると考えられています。' },
+            { id: 85, unit: 13, q: '宇宙にはおよそ何個くらいの銀河があり、天の川銀河の近くにある銀河として何が有名ですか。', choices: ['およそ<ruby>2兆個<rt>にちょうこ</rt></ruby>の銀河があり、<ruby>アンドロメダ銀河<rt>あんどろめだぎんが</rt></ruby>が有名', 'およそ10個の銀河', 'およそ1000個の銀河', '銀河は天の川銀河1つだけ'], answer: 0, exp: '夜空に見える「天の川」は、私たちがいる天の川銀河を内側から見た一部です。' },
+            { id: 86, unit: 13, q: '星の「<ruby>色<rt>いろ</rt></ruby>」は何によって決まりますか。', choices: ['星までの距離', '星の<ruby>表面温度<rt>ひょうめんおんど</rt></ruby>（高いほど青白く、低いほど赤く見える）', '星の年齢だけ', '地球の天気'], answer: 1, exp: '表面温度が高い順に「青白 → 白 → 黄 → だいだい → 赤」と見えます。' },
+            { id: 87, unit: 13, q: '星の「<ruby>明るさ<rt>あかるさ</rt></ruby>」は何によって決まりますか。', choices: ['星の体重だけ', '星の色だけ', '星の<ruby>半径<rt>はんけい</rt></ruby>（大きさ）と<ruby>表面温度<rt>ひょうめんおんど</rt></ruby>、そして<ruby>地球からの距離<rt>ちきゅうからのきょり</rt></ruby>', '月の満ち欠け'], answer: 2, exp: '半径が大きく表面温度が高い星ほど、また地球に近い星ほど明るく見えます。' },
+            { id: 88, unit: 13, q: '地球から見える明るさで星を分けたとき、最も明るい星を何といい、全天に何個ありますか。', choices: ['0等星・10個', '6等星・100個', '2等星・50個', '<ruby>1等星<rt>いっとうせい</rt></ruby>・全天に<ruby>21個<rt>にじゅういっこ</rt></ruby>'], answer: 3, exp: '肉眼で見える最も暗い星は6等星です（1等星は6等星の約100倍明るい）。' },
+            { id: 89, unit: 13, q: '人間の体からも出ていて、人間の目では見ることができないが、暗闇の中で特別な装置を通して見るとあたたかい姿が浮かび上がる光は何ですか。', choices: ['<ruby>赤外線<rt>せきがいせん</rt></ruby>', '紫外線', 'エックス線', 'レーザー光線'], answer: 0, exp: '温度をもつ物体は赤外線を出しています。' },
+            { id: 90, unit: 13, q: '<ruby>オリオン座<rt>おりおんざ</rt></ruby>にある2個の1等星の名前として正しい組み合わせはどれですか。', choices: ['シリウスとプロキオン', '<ruby>ベテルギウス<rt>べてるぎうす</rt></ruby>（左上の赤っぽい1等星）と<ruby>リゲル<rt>りげる</rt></ruby>（右下の青白い1等星）', 'ベガとアルタイル', 'デネブとアンタレス'], answer: 1, exp: '日本ではベテルギウスを「平家星」、リゲルを「源氏星」ともよびました。' },
+            { id: 91, unit: 13, q: '太陽を除き、全天で最も明るい1等星は何座の何という星ですか。', choices: ['こいぬ座のプロキオン', 'こと座のベガ', '<ruby>おおいぬ座<rt>おおいぬざ</rt></ruby>の<ruby>シリウス<rt>しりうす</rt></ruby>', 'さそり座のアンタレス'], answer: 2, exp: '白く輝くシリウスは全天で一番明るい恒星です。' },
+            { id: 92, unit: 13, q: '「<ruby>冬の大三角<rt>ふゆのだいさんかく</rt></ruby>」をつくる3つの1等星の正しい組み合わせはどれですか。', choices: ['デネブ・ベガ・アルタイル', 'リゲル・シリウス・カペラ', 'アンタレス・スピカ・アークトゥルス', '<ruby>ベテルギウス<rt>べてるぎうす</rt></ruby>（オリオン座）・<ruby>シリウス<rt>しりうす</rt></ruby>（おおいぬ座）・<ruby>プロキオン<rt>ぷろきおん</rt></ruby>（こいぬ座）'], answer: 3, exp: '冬の夜空で正三角形に近い形をつくる有名な3つの1等星です。' },
+            { id: 93, unit: 13, q: '「<ruby>夏の大三角<rt>なつのだいさんかく</rt></ruby>」をつくる3つの1等星と星座の正しい組み合わせはどれですか。', choices: ['<ruby>デネブ<rt>でねぶ</rt></ruby>（はくちょう座）・<ruby>ベガ<rt>べが</rt></ruby>（こと座）・<ruby>アルタイル<rt>あるたいる</rt></ruby>（わし座）', 'ベテルギウス・シリウス・プロキオン', 'リゲル・アンタレス・デネブ', 'ポラリス・シリウス・ベガ'], answer: 0, exp: '七夕伝説では、ベガを「<ruby>織姫<rt>おりひめ</rt></ruby>」、アルタイルを「<ruby>彦星<rt>ひこぼし</rt></ruby>」といいます。' },
+            { id: 94, unit: 13, q: '夏の夜空でもっとも明るい1等星で、こと座にある星は何ですか。', choices: ['デネブ', '<ruby>ベガ<rt>べが</rt></ruby>', 'アルタイル', 'アンタレス'], answer: 1, exp: '青白く輝くベガは夏の夜空で最も明るい1等星です。' },
+            { id: 95, unit: 13, q: 'アラビア語で「落ちる鷲」を意味するベガと、「飛ぶ鷲」を意味するアルタイルを合わせて何と呼びましたか。', choices: ['冬の大三角', '南十字星', '「<ruby>2羽の鷲<rt>にわのわし</rt></ruby>」', '北斗七星'], answer: 2, exp: 'こと座とわし座を合わせて「2羽の鷲」とよんでいました。' },
+            { id: 96, unit: 13, q: 'S字に星が並んで見える夏の星座で、心臓の部分に赤い1等星「<ruby>アンタレス<rt>あんたれす</rt></ruby>」が位置する星座は何ですか。', choices: ['オリオン座', 'はくちょう座', 'わし座', '<ruby>さそり座<rt>さそりざ</rt></ruby>'], answer: 3, exp: '南の低い空にS字型に見える夏の代表的な星座です。' },
+            { id: 97, unit: 13, q: '十字に星が並んでいるように見える夏の星座で、1等星のデネブがある星座は何ですか。', choices: ['<ruby>はくちょう座<rt>はくちょうざ</rt></ruby>', 'こと座', 'こいぬ座', 'おおいぬ座'], answer: 0, exp: '天の川の上を翼を広げて飛ぶ白鳥の姿に見立てられた星座です。' },
+            { id: 98, unit: 13, q: '1等星のベテルギウスは表面温度が低い赤い星で、地球からもとても遠くにあります。それにもかかわらず明るく見えるのはなぜですか。', choices: ['すぐ近くにあるから', '太陽よりもはるかに<ruby>半径<rt>はんけい</rt></ruby>（大きさ）が巨大（超巨星）だから', '表面温度が100万度あるから', '月が照らしているから'], answer: 1, exp: '赤色超巨星とよばれる非常に大きな星なので、遠くにあっても1等星として明るく見えます。' },
+            { id: 99, unit: 13, q: '夏の天の川ははばが広く途中で2つに分かれているのに、冬の天の川ははばがせまいのはなぜですか。', choices: ['冬は星が消えるから', '夏は雲が多いから', '太陽系が天の川銀河の中心から離れた位置にあり、<ruby>夏<rt>なつ</rt></ruby>は銀河の<ruby>中心方向<rt>ちゅうしんほうこう</rt></ruby>、<ruby>冬<rt>ふゆ</rt></ruby>は銀河の<ruby>外側方向<rt>そとがわほうこう</rt></ruby>を見ているから', '冬は空気がこおるから'], answer: 2, exp: '銀河の中心方向には星がたくさん集まっているため、夏の天の川は濃く幅広に見えます。' },
+            { id: 100, unit: 13, q: '北の空にあり、1晩中ほとんど動かずにいつも真北の方角を教えてくれる星は何ですか。', choices: ['シリウス', 'ベガ', 'アンタレス', '<ruby>北極星<rt>ほっきょくせい</rt></ruby>（ポラリス）'], answer: 3, exp: '地球の自転軸の延長線上にあるため、まわりの星が北極星を中心に反時計回りに回って見えます。' },
+            { id: 101, unit: 13, q: '星が1日に1回、東から南を通って西へ動いて見える（<ruby>日周運動<rt>にっしゅううんどう</rt></ruby>）のはなぜですか。', choices: ['<ruby>地球<rt>ちきゅう</rt></ruby>が1日に1回、西から東へ<ruby>自転<rt>じてん</rt></ruby>しているから', '星が地球のまわりを高速で飛んでいるから', '太陽が星を押しているから', '風がふいているから'], answer: 0, exp: '地球が西から東へ自転しているため、空の星や太陽は東から西へ動いて見えます。' },
+            { id: 102, unit: 13, q: '季節によって見える星座が移り変わっていく（<ruby>年周運動<rt>ねんしゅううんどう</rt></ruby>）のはなぜですか。', choices: ['星が毎年入れかわるから', '<ruby>地球<rt>ちきゅう</rt></ruby>が1年かけて太陽のまわりを<ruby>公転<rt>こうてん</rt></ruby>しており、夜になる方角が変わるから', '月が隠しているから', '雲が動くから'], answer: 1, exp: '同じ時刻に観察すると、星の位置は1か月で約30度ずつ西へ動いて見えます。' },
+            { id: 103, unit: 13, q: '同じ星座の星は、地球から見るとすぐ近くにあるように見えますが、実際の宇宙空間ではどうなっていますか。', choices: ['すべて同じ平面にくっついている', 'すべて同じ距離にある', '<ruby>地球からの距離<rt>ちきゅうからのきょり</rt></ruby>は星によってバラバラで、遠く離れた別々の場所にある', '糸でつながっている'], answer: 2, exp: '地球から見た方向が近いため、並んでいるように見えています。' },
+            { id: 104, unit: 13, q: '太陽のように自分自身で光と熱を出している天体を何といいますか。', choices: ['惑星', '衛星', '彗星', '<ruby>恒星<rt>こうせい</rt></ruby>'], answer: 3, exp: '夜空に輝く星座の星々も、太陽と同じ<ruby>恒星<rt>こうせい</rt></ruby>です。' },
+            { id: 105, unit: 13, q: '冬に「<ruby>冬眠<rt>とうみん</rt></ruby>をする動物」の組み合わせ（第13回コラム）として正しいものはどれですか。', choices: ['<ruby>カエル・カタツムリ・ヤマネ・シマリス<rt>かえる・かたつむり・やまね・しまりす</rt></ruby>', 'ユキウサギ・ニホンザル', 'スズメ・カラス', 'マグロ・サケ'], answer: 0, exp: 'カエルやヤマネ、シマリスなどは冬眠して寒い冬を乗り切ります。' },
+            { id: 106, unit: 13, q: '冬に「<ruby>冬眠<rt>とうみん</rt></ruby>をしない動物」の組み合わせ（第13回コラム）として正しいものはどれですか。', choices: ['カエル・カタツムリ', '<ruby>ユキウサギ・ニホンザル<rt>ゆきうさぎ・にほんざる</rt></ruby>', 'ヤマネ・シマリス', 'ヘビ・カメ'], answer: 1, exp: 'ユキウサギは冬に毛が白くなり、雪の中で目立たなくなります。' },
+            { id: 107, unit: 13, q: '星の等級が「1等」ちがうと、明るさは何倍ちがいますか。', choices: ['10倍', '100倍', '約<ruby>2.5倍<rt>にてんごばい</rt></ruby>（5等ちがうと100倍）', '2倍'], answer: 2, exp: '2.5 × 2.5 × 2.5 × 2.5 × 2.5 ≒ 100 となるように決められています。' },
+            { id: 108, unit: 13, q: '冬の大三角をつくる3つの星の色として正しい組み合わせはどれですか。', choices: ['3つとも真っ赤', '3つとも真っ青', '3つとも黄色', 'ベテルギウスは<ruby>赤<rt>あか</rt></ruby>、シリウスは<ruby>白<rt>しろ</rt></ruby>、プロキオンは<ruby>黄白<rt>きしろ</rt></ruby>'], answer: 3, exp: '色のちがいから表面温度のちがいがわかります。' },
+            { id: 109, unit: 13, q: '北の空で北極星を見つける目印になる、ひしゃくの形をした7つの星の並び（おおぐま座の一部）を何といいますか。', choices: ['<ruby>北斗七星<rt>ほくとしちせい</rt></ruby>', 'カシオペヤ座だけ', 'オリオン座', 'さそり座'], answer: 0, exp: 'ひしゃくの先の2つの星の間隔を5倍のばしたところに北極星があります（秋・冬はW字の<ruby>カシオペヤ座<rt>かしおぺやざ</rt></ruby>も目印になります）。' },
+            { id: 110, unit: 13, q: '夏の星座「わし座」にある1等星の名前は何ですか。', choices: ['ベガ', '<ruby>アルタイル<rt>あるたいる</rt></ruby>', 'デネブ', 'アンタレス'], answer: 1, exp: 'アルタイルは天の川をはさんでベガ（織姫）と向かい合う彦星です。' },
+            { id: 111, unit: 13, q: '夏の星座「こと座」にある1等星の名前は何ですか。', choices: ['アルタイル', 'デネブ', '<ruby>ベガ<rt>べが</rt></ruby>', 'リゲル'], answer: 2, exp: '七夕の織姫星として知られています。' },
+            { id: 112, unit: 13, q: '冬の大三角をつくる「こいぬ座」の1等星の名前は何ですか。', choices: ['シリウス', 'ベテルギウス', 'リゲル', '<ruby>プロキオン<rt>ぷろきおん</rt></ruby>'], answer: 3, exp: '「犬の前に（現れる星）」という意味の名前をもっています。' },
+            { id: 113, unit: 13, q: 'オリオン座の右下に輝く、表面温度が非常に高い青白い1等星の名前は何ですか。', choices: ['<ruby>リゲル<rt>りげる</rt></ruby>', 'ベテルギウス', 'アンタレス', 'アルデバラン'], answer: 0, exp: '青白いリゲルと赤いベテルギウスの色の対比がとても美しい星座です。' },
+            { id: 114, unit: 13, q: '暗闇の中で人間の体から出ている赤外線をうつし出す装置を何といいますか。', choices: ['望遠鏡', '<ruby>赤外線暗視装置<rt>せきがいいせんあんしそうち</rt></ruby>（サーモグラフィなど）', '顕微鏡', '虫めがね'], answer: 1, exp: '温度の高いところほど多くの赤外線を出しています。' },
+            { id: 115, unit: 13, q: '「1天文単位」とは、どこからどこまでの平均距離をもとにした単位ですか。', choices: ['地球から月まで', '太陽から海王星まで', '<ruby>地球から太陽まで<rt>ちきゅうからたいようまで</rt></ruby>（およそ1億5000万km）', '東京から大阪まで'], answer: 2, exp: '太陽系の中の距離を表すときによく使われる単位です。' },
+            { id: 116, unit: 13, q: '「1光年」とはどのような距離ですか。', choices: ['地球が1周する距離', '新幹線が1年走る距離', '音が1年進む距離', '<ruby>光<rt>ひかり</rt></ruby>が1年間かかって進む距離（およそ9兆4600億km）'], answer: 3, exp: '恒星や銀河どうしの非常に遠い距離を表すときに使います。' },
+            { id: 117, unit: 13, q: '天の川銀河のすぐ近くにある大きな渦巻き銀河で、肉眼でもぼんやり見ることができる銀河は何ですか。', choices: ['<ruby>アンドロメダ銀河<rt>あんどろめだぎんが</rt></ruby>', '太陽系', '北極星', '北斗七星'], answer: 0, exp: '地球から約250万光年離れた場所にあるお隣の銀河です。' },
+            { id: 118, unit: 13, q: '星の色のちがいからわかることとして正しいものはどれですか。', choices: ['青白い星より赤い星の方が表面温度が高い', '<ruby>青白い星<rt>あおじろいほし</rt></ruby>のほうが<ruby>赤い星<rt>あかいほし</rt></ruby>よりも<ruby>表面温度が高い<rt>ひょうめんおんどがたかい</rt></ruby>', '星の色は地球の空気のよごれで決まる', '星の色は1時間ごとに変わる'], answer: 1, exp: 'ガスバーナーの炎も、温度が高いと青く、低いと赤くなるのと同じ原理です。' },
+            { id: 119, unit: 13, q: '夜空で星を観察するとき、目が暗闇に慣れるまでどのくらいかかり、懐中電灯はどう使うとよいですか。', choices: ['1秒で慣れる・強い白い光を空に向ける', '1時間かかる・ライトは使わない', '約10〜15分かかり、星座早見盤を見るときは<ruby>赤いセロハン<rt>あかいせろはん</rt></ruby>を貼った弱いライトを使う', '太陽を見てから観察する'], answer: 2, exp: '強い白い光を見ると瞳孔が閉じてしまい、暗い星が見えなくなるため赤い光を使います。' },
+            { id: 120, unit: 13, q: '第13回のまとめとして、宇宙の広がりについて正しいものはどれですか。', choices: ['宇宙には星が100個しかない', '太陽は天の川銀河のど真ん中にある', '光年は時間の単位である', '太陽は<ruby>天の川銀河<rt>あまのがわぎんが</rt></ruby>にある約2000億個の恒星の1つであり、宇宙にはさらに約2兆個もの銀河がある'], answer: 3, exp: '果てしなく広がる宇宙のスケールを学ぶ単元です。' },
+
+            // ================= 第14回：月（id: 121〜160） =================
+            { id: 121, unit: 14, q: '月の地球からの距離と、月の直径（大きさ）として正しいものはどれですか。', choices: ['地球からおよそ<ruby>38万km<rt>さんじゅうはちまんきろめーとる</rt></ruby>・直径は地球の<ruby>約4分の1<rt>やくよんぶんのいち</rt></ruby>', '地球からおよそ1億5000万km・直径は地球の109倍', '地球からおよそ1万km・直径は地球と同じ', '地球からおよそ100万km・直径は地球の半分'], answer: 0, exp: '月は地球のまわりを回っている衛星で、地球に最も近い天体です。' },
+            { id: 122, unit: 14, q: '日本では明治5年（1872年）12月2日まで使われていた、月の満ち欠けを基準としたカレンダー（暦）を何といいますか。', choices: ['太陽暦', '<ruby>旧暦<rt>きゅうれき</rt></ruby>（太陰太陽暦）', '西暦', 'ローマ暦'], answer: 1, exp: '新月の日をその月の1日としていました。' },
+            { id: 123, unit: 14, q: '新月から次の新月まではおよそ29.5日なので、旧暦では「小の月（29日）」と「大の月（30日）」を年に6回ずつくり返しました。このとき1年は何日になりますか。', choices: ['365日', '366日', '<ruby>354日<rt>さんびゃくごじゅうよっか</rt></ruby>（現在の暦より約11日短い）', '300日'], answer: 2, exp: '3年たつと約33日ずれるため、3年に1回「<ruby>閏月<rt>うるうづき</rt></ruby>」を追加して1年を13か月にしていました。' },
+            { id: 124, unit: 14, q: '旧暦で、新月を1日としたとき、右半分（西側）が明るく見える「<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>」、全体が丸い「<ruby>満月<rt>まんげつ</rt></ruby>」、左半分（東側）が明るく見える「<ruby>下弦の月<rt>かげんのつき</rt></ruby>」はそれぞれ何日前後ですか。', choices: ['上弦：15日、満月：23日、下弦：8日', '上弦：3日、満月：8日、下弦：15日', '上弦：23日、満月：15日、下弦：8日', '上弦：<ruby>8日前後<rt>ようかぜんご</rt></ruby>、満月：<ruby>15日前後<rt>じゅうごにちぜんご</rt></ruby>、下弦：<ruby>23日前後<rt>にじゅうさんにちぜんご</rt></ruby>'], answer: 3, exp: '月の形を見れば日付がわかる仕組みになっていました。' },
+            { id: 125, unit: 14, q: '月が真南に見られる時刻（<ruby>南中時刻<rt>なんちゅうじこく</rt></ruby>）は、毎日およそ何分ずつおそくなりますか。', choices: ['およそ<ruby>50分ずつ<rt>ごじゅっぷんずつ</rt></ruby>おそくなる', 'およそ10分ずつ早くなる', '毎日まったく同じ時刻', 'およそ3時間ずつおそくなる'], answer: 0, exp: 'これにもとない、月の出や月の入りの時刻も毎日およそ50分ずつおそくなります。' },
+            { id: 126, unit: 14, q: '「菜の花や 月は東に 日は西に」（与謝蕪村の俳句）のように、満月が東の空にのぼるとき、太陽はどちらの空にありますか。', choices: ['東の空', '<ruby>西の空<rt>にしのそら</rt></ruby>（満月と太陽は地球をはさんで反対に位置しているため）', '南の空', '北の空'], answer: 1, exp: '満月は夕方18時ごろに東の空からのぼり、真夜中24時ごろ南中し、朝6時ごろ西へしずみます。' },
+            { id: 127, unit: 14, q: '1961年4月、旧ソ連のボストーク1号で初めて宇宙飛行に成功し、「地球は青かった」という言葉を残した宇宙飛行士はだれですか。', choices: ['ニール・アームストロング', 'エジソン', '<ruby>ユーリイ・ガガーリン<rt>ゆーりい・ががーりん</rt></ruby>', 'ガリレオ・ガリレイ'], answer: 2, exp: '人類として初めて宇宙から地球を見た飛行士です。' },
+            { id: 128, unit: 14, q: '1969年7月、アメリカの<ruby>アポロ11号<rt>あぽろじゅういちごう</rt></ruby>で人類初の月面着陸に成功した2人の宇宙飛行士はだれですか。', choices: ['ガガーリンとケネディ', 'コペルニクスとケプラー', 'ティコとプラトン', '<ruby>ニール・アームストロング<rt>にーる・あーむすとろんぐ</rt></ruby>と<ruby>エドウィン・オルドリン<rt>えどうぃん・おるどりん</rt></ruby>'], answer: 3, exp: 'アームストロングは「これは一人の人間にとっては小さな一歩だが、人類にとっては偉大な飛躍である」と語りました。' },
+            { id: 129, unit: 14, q: 'アポロ計画のうち、電力の供給が低下する大きな事故に見舞われミッションを中止したものの、無事地球に帰還し映画にもなったのは何号ですか。', choices: ['<ruby>アポロ13号<rt>あぽろじゅうさんごう</rt></ruby>（1970年）', 'アポロ8号（1968年）', 'アポロ11号（1969年）', 'アポロ17号（1972年）'], answer: 0, exp: 'アポロ8号は月の周回に成功、アポロ17号は計画最後の打ち上げとなりました。' },
+            { id: 130, unit: 14, q: '「<ruby>上弦の月<rt>じょうげんのつき</rt></ruby>」が真南に見える時刻（南中時刻）はいつごろですか。', choices: ['12時ごろ', '<ruby>18時ごろ<rt>じゅうはちじごろ</rt></ruby>（夕方）', '24時ごろ', '6時ごろ'], answer: 1, exp: '昼12時ごろ東から出て、18時ごろ南中し、真夜中24時ごろ西へしずみます。' },
+            { id: 131, unit: 14, q: '「<ruby>下弦の月<rt>かげんのつき</rt></ruby>」が真南に見える時刻（南中時刻）はいつごろですか。', choices: ['12時ごろ', '18時ごろ', '<ruby>6時ごろ<rt>ろくじごろ</rt></ruby>（朝方）', '21時ごろ'], answer: 2, exp: '真夜中24時ごろ東から出て、朝6時ごろ南中し、昼12時ごろ西へしずみます。' },
+            { id: 132, unit: 14, q: '旧暦の17日〜20日ごろの月に、昔の人が月の出を待ちわびてつけた名前の組み合わせとして正しいものはどれですか。', choices: ['三日月・上弦・満月', '新月・半月・三日月', '十六夜・十五夜・十三夜', '17日：<ruby>立待月<rt>たちまちづき</rt></ruby>、18日：<ruby>居待月<rt>いまちづき</rt></ruby>、19日：<ruby>寝待月<rt>ねまちづき</rt></ruby>、20日：<ruby>更待月<rt>ふけまちづき</rt></ruby>'], answer: 3, exp: '立って待つ→座って待つ→寝て待つ→夜が更けるまで待つ、という風流な名前がついています。' },
+            { id: 133, unit: 14, q: '三日月をよく見ると、はっきり光る部分のほかにうっすらと光る部分があります。これはなぜですか。', choices: ['<ruby>地球<rt>ちきゅう</rt></ruby>で反射した太陽の光（<ruby>地球照<rt>ちきゅうしょう</rt></ruby>）が月をうっすらと照らしているから', '月自身が少しだけ燃えているから', '星がぶつかっているから', '雲が光っているから'], answer: 0, exp: '月は自分で光を出す星ではなく、太陽の光を反射して輝いています。' },
+            { id: 134, unit: 14, q: '月面にある丸いくぼみ「<ruby>クレーター<rt>くれーたー</rt></ruby>」には、どのような名前が多くつけられていますか。', choices: ['日本の都道府県名', '<ruby>人類に大きな功績を残した科学者や哲学者<rt>じんるいにおおきなこうせきをのこしたかがくしゃやてつがくしゃ</rt></ruby>の名前（コペルニクス・ケプラー・ティコ・プラトンなど）', '動物の名前', '食べ物の名前'], answer: 1, exp: '隕石（いんせき）の衝突などによってできたクレーターが多数あります。' },
+            { id: 135, unit: 14, q: '冬に「<ruby>幼虫<rt>ようちゅう</rt></ruby>」の姿で冬をこす昆虫の組み合わせ（季節の移り変わり24）はどれですか。', choices: ['カマキリ・オビカレハ', 'モンシロチョウ・アゲハチョウ', '<ruby>カブトムシ・セミ・イラガ・ミノガ<rt>かぶとむし・せみ・いらが・みのが</rt></ruby>', 'テントウムシ・スズムシ'], answer: 2, exp: 'カマキリやオビカレハは「<ruby>卵<rt>たまご</rt></ruby>」の姿で冬をこします。' },
+            { id: 136, unit: 14, q: '「<ruby>卵<rt>たまご</rt></ruby>」の姿で冬をこす昆虫の組み合わせとして正しいものはどれですか。', choices: ['カブトムシ・セミ', 'ミノガ・イラガ', 'モンシロチョウ・アゲハ', '<ruby>カマキリ・オビカレハ<rt>かまきり・おびかれは</rt></ruby>'], answer: 3, exp: '昆虫の種類によって、卵・幼虫・さなぎ・成虫のどの姿で冬ごしするかが決まっています。' },
+            { id: 137, unit: 14, q: '夕方、西の空に細く光る「三日月」が見えるとき、光っているのはどちら側ですか。', choices: ['<ruby>右側<rt>みぎがわ</rt></ruby>（西側・太陽がある側）', '左側（東側）', '上側だけ', '下側だけ'], answer: 0, exp: '太陽に照らされている側が光るため、夕方の西の空では右側が光ります。' },
+            { id: 138, unit: 14, q: '月面に空気や水はありますか。', choices: ['地球と同じくらい空気と海がある', '<ruby>空気<rt>くうき</rt></ruby>も<ruby>水<rt>みず</rt></ruby>（液体の海）もほとんどないため、天気の変化がなく足跡も消えない', '毎日雨が降る', '強い風がふいている'], answer: 1, exp: '空気がほとんどないため、月面では昼と夜の温度差が非常に大きくなります。' },
+            { id: 139, unit: 14, q: '地球からいつも月の「同じ面（うさぎの模様の面）」しか見えないのはなぜですか。', choices: ['月がまったく回転していないから', '地球が回転していないから', '月が地球のまわりを1周する時間（公転周期）と、月自身が1回転する時間（自転周期）が同じだから', '反対側が透明だから'], answer: 2, exp: 'そのため月の裏側は宇宙船が行くまで見ることができませんでした。' },
+            { id: 140, unit: 14, q: '1961年5月に「1960年代中に人間を月に到達させる」と声明を発表したアメリカ合衆国大統領はだれですか。', choices: ['リンカーン', 'ワシントン', 'ルーズベルト', '<ruby>ジョン・F・ケネディ<rt>じょん・えふ・けねでぃ</rt></ruby>'], answer: 3, exp: 'この計画（アポロ計画）によって人類は初めて月面に降り立ちました。' },
+            { id: 141, unit: 14, q: '「新月（朔）」のとき、太陽・月・地球はどのような位置関係にならんでいますか。', choices: ['太陽 ― <ruby>月<rt>つき</rt></ruby> ― 地球の順（月が地球と太陽の間にある）', '太陽 ― 地球 ― 月の順', '直角に並んでいる', '月は太陽の後ろにある'], answer: 0, exp: '太陽に照らされた面が地球と反対側を向くため、地球からは見えません。' },
+            { id: 142, unit: 14, q: '「満月（望）」のとき、太陽・地球・月はどのような位置関係にならんでいますか。', choices: ['太陽 ― 月 ― 地球の順', '太陽 ― <ruby>地球<rt>ちきゅう</rt></ruby> ― 月の順（地球をはさんで太陽と反対側に月がある）', '直角に並んでいる', '地球と月がくっついている'], answer: 1, exp: '太陽に照らされた面のすべてが地球の方を向くため、丸く光って見えます。' },
+            { id: 143, unit: 14, q: '月面に生えていると日本で昔からたとえられてきた植物は何ですか。', choices: ['サクラ', 'マツ', '<ruby>桂<rt>かつら</rt></ruby>（月の桂・うさぎのもちつき）', 'ヒマワリ'], answer: 2, exp: '百人一首などでも「月」にまつわる和歌が12首もえらばれています。' },
+            { id: 144, unit: 14, q: '現在の暦（太陽暦）では、1年は365日ですが、4年に1回「うるう年」を設けて1年を何日にしていますか。', choices: ['354日', '360日', '365日', '<ruby>366日<rt>さんびゃくろくじゅうろくにち</rt></ruby>（2月を29日までにする）'], answer: 3, exp: '地球が太陽のまわりを1周するのに約365.24日かかるため、4年に1度調整しています。' },
+            { id: 145, unit: 14, q: '百人一首にある「天の原 ふりさけ見れば 春日なる 三笠の山に 出でし月かも」をよんだ人物はだれですか。', choices: ['<ruby>阿倍仲麻呂<rt>あべのなかまろ</rt></ruby>', '紫式部', '清少納言', '松尾芭蕉'], answer: 0, exp: '唐（中国）から故郷の奈良を思って月を見上げた有名な和歌です。' },
+            { id: 146, unit: 14, q: 'アポロ8号が初めて成功したミッション（1968年）は何ですか。', choices: ['人類初の月面着陸', '<ruby>月の周回<rt>つきのしゅうかい</rt></ruby>（月のまわりを回って数百枚の月面写真を撮影した）', '火星着陸', '太陽着陸'], answer: 1, exp: 'このとき月の地平線から昇る「地球の出」の有名な写真が撮影されました。' },
+            { id: 147, unit: 14, q: 'アポロ計画で最後に打ち上げられた宇宙船（1972年）は何号ですか。', choices: ['アポロ8号', 'アポロ11号', '<ruby>アポロ17号<rt>あぽろじゅうななごう</rt></ruby>（ユージン・サーナン船長らが地球を発見することになったと語った）', 'アポロ13号'], answer: 2, exp: '月を調査しに行った宇宙飛行士たちは、改めて地球の素晴らしさを実感しました。' },
+            { id: 148, unit: 14, q: '月面での重さ（重力）は、地球の約何分の1ですか。', choices: ['地球と同じ', '地球の2分の1', '地球の100分の1', '<ruby>地球の約6分の1<rt>ちきゅうのやくろくぶんのいち</rt></ruby>（体重60kgの人なら月では約10kgの重さに感じる）'], answer: 3, exp: 'そのため宇宙飛行士は月面でぴょんぴょんと大きく跳ねるように歩くことができました。' },
+            { id: 149, unit: 14, q: '「上弦の月」と「下弦の月」の「弦（げん）」とは、もともと何の道具の弦にたとえた言葉ですか。', choices: ['<ruby>弓<rt>ゆみ</rt></ruby>（ゆみはり月：沈むときや昇るときに弓の弦が上や下を向くことから）', 'ギター', 'バイオリン', '釣りざお'], answer: 0, exp: '半月のまっすぐな線（弦）が西へ沈むときに上を向くのが上弦、下を向くのが下弦です。' },
+            { id: 150, unit: 14, q: '朝方（午前6時ごろ）に西の空に白っぽく見える半月はどれですか。', choices: ['上弦の月', '<ruby>下弦の月<rt>かげんのつき</rt></ruby>（朝6時に南中し、昼12時に西へ沈むため朝は南〜西の空に見える）', '三日月', '新月'], answer: 1, exp: '下弦の月は真夜中から昼すぎまで空に出ています。' },
+            { id: 151, unit: 14, q: '月面にある暗い平らな部分は「<ruby>海<rt>うみ</rt></ruby>」（静かの海など）とよばれていますが、実際に水はありますか。', choices: ['塩水の海がある', '真水の湖がある', '水はなく、かつて流れ出た<ruby>溶岩が固まった黒い玄武岩の平原<rt>ようがんがかたまったくろいげんぶがんのへいげん</rt></ruby>である', '氷の海がある'], answer: 2, exp: '望遠鏡が発明されたばかりの頃、暗い部分が海に見えたため名づけられました。' },
+            { id: 152, unit: 14, q: '旧暦の8月15日の夜の月を何といい、ススキや月見だんごをそなえてお月見をしますか。', choices: ['三日月', '新月', '下弦の月', '<ruby>十五夜<rt>じゅうごや</rt></ruby>（<ruby>中秋の名月<rt>ちゅうしゅうのめいげつ</rt></ruby>）'], answer: 3, exp: '秋の澄んだ空に美しい満月（またはほぼ満月）が見られます。' },
+            { id: 153, unit: 14, q: '満月が地球の影に入って赤黒く欠けて見える現象を何といいますか。', choices: ['<ruby>月食<rt>げっしょく</rt></ruby>（<ruby>皆既月食<rt>かいきげっしょく</rt></ruby>）', '日食', '流星群', 'オーロラ'], answer: 0, exp: '太陽―地球―月が一直線に並んだときにおこります。' },
+            { id: 154, unit: 14, q: '日本の月探査機「<ruby>かぐや<rt>かぐや</rt></ruby>」や「<ruby>SLIM<rt>すりむ</rt></ruby>（スリム）」などが調べている天体はどれですか。', choices: ['火星', '<ruby>月<rt>つき</rt></ruby>', '土星', '木星'], answer: 1, exp: '日本の宇宙航空研究開発機構（JAXA）も月の探査に大きな成果をあげています。' },
+            { id: 155, unit: 14, q: '地球から月までの距離（約38万km）は、地球の直径（約1万3000km）のおよそ何個分ですか。', choices: ['3個分', '10個分', '<ruby>約30個分<rt>やくさんじゅっこぶん</rt></ruby>', '300個分'], answer: 2, exp: '38万km ÷ 1.3万km ≒ 30個分になります。' },
+            { id: 156, unit: 14, q: '旧暦で「大の月（30日）」が年に6回、「小の月（29日）」が年に6回あるとき、1年の合計日数を求める式はどれですか。', choices: ['30 × 12 ＝ 360日', '29 × 12 ＝ 348日', '31 × 12 ＝ 372日', '29 × 6 ＋ 30 × 6 ＝ 174 ＋ 180 ＝ 354日'], answer: 3, exp: '現在の365日より11日短いため、3年に1回「閏月」を入れて調整していました。' },
+            { id: 157, unit: 14, q: '冬の昆虫の冬ごしで、「成虫」の姿で冬をこす昆虫はどれですか。', choices: ['<ruby>ナナホシテントウ<rt>ななほしてんとう</rt></ruby>（テントウムシ）・キタテハ', 'カブトムシ', 'カマキリ', 'セミ'], answer: 0, exp: 'テントウムシは落ち葉の下や木の割れ目などに集まって成虫で冬をこします。' },
+            { id: 158, unit: 14, q: '冬の昆虫の冬ごしで、「さなぎ」の姿で冬をこす昆虫はどれですか。', choices: ['カマキリ', '<ruby>モンシロチョウ・アゲハチョウ<rt>もんしろちょう・あげはちょう</rt></ruby>', 'セミ', 'スズムシ'], answer: 1, exp: '枝や壁にくっついたさなぎの姿で春を待ちます。' },
+            { id: 159, unit: 14, q: '同じ時刻（たとえば夜8時）に毎日月を観察すると、月の位置は毎日どちらへ動いて見えますか。', choices: ['西から東へ大きく動く（1日に約12度ずつ<ruby>東<rt>ひがし</rt></ruby>へずれるため、南中時刻が50分ずつおそくなる）', '東から西へ動く', 'まったく動かない', '北へ動く'], answer: 0, exp: '月が地球のまわりを西から東へ公転しているため、同じ時刻に見ると毎日少しずつ東へ移動します。' },
+            { id: 160, unit: 14, q: '第14回のまとめとして、月について最も正しい文はどれですか。', choices: ['月は自分で燃えて光っている恒星である', '月には空気や海がたくさんある', '月は地球のまわりを回る衛星で、太陽の光を反射して輝き、位置関係によって満ち欠けして見える', '月は太陽より大きい'], answer: 2, exp: '地球に最も近い天体である月の性質と人類の挑戦を学びました。' },
+
+            // ================= 第15回：太陽（id: 161〜200） =================
+            { id: 161, unit: 15, q: '太陽の直径はおよそ140万kmで、地球の直径（約1万3000km）のおよそ何倍あり、体積は地球のおよそ何倍ありますか。', choices: ['直径はおよそ<ruby>109倍<rt>ひゃくきゅうばい</rt></ruby>・体積はおよそ<ruby>130万倍<rt>ひゃくさんじゅうまんばい</rt></ruby>', '直径はおよそ10倍・体積はおよそ100倍', '直径はおよそ2倍・体積はおよそ8倍', '直径はおよそ1000倍・体積はおよそ10倍'], answer: 0, exp: '太陽の重さは地球の約33万倍あり、太陽系全体の重さの99.8％をしめています。' },
+            { id: 162, unit: 15, q: '太陽は主にどのような気体でできていますか。', choices: ['窒素と酸素', '<ruby>水素<rt>すいそ</rt></ruby>と<ruby>ヘリウム<rt>へりうむ</rt></ruby>', '二酸化炭素と水蒸気', 'アルゴンとメタン'], answer: 1, exp: '太陽は岩石ではなく、非常に高温の水素とヘリウムという気体でできています。' },
+            { id: 163, unit: 15, q: '太陽の中心部分（約1600万度）で起きている、水素4個がヘリウム1個に変わって莫大なエネルギーを生み出す反応を何といいますか。', choices: ['光合成', '燃焼反応', '<ruby>核融合反応<rt>かくゆうごうはんのう</rt></ruby>', '中和反応'], answer: 2, exp: '1gの水素からは石炭20t分のエネルギーがつくられ、1秒間に430万tの水素がエネルギーに変化しています。' },
+            { id: 164, unit: 15, q: 'ふだん私たちが見ている太陽の表面の薄い層（約6000度）を何といい、まわりより温度が低いため暗く見える部分を何といいますか。', choices: ['コロナとダイヤモンドリング', '彩層とプロミネンス', '銀河とクレーター', '<ruby>光球<rt>こうきゅう</rt></ruby>（約6000度）と<ruby>黒点<rt>こくてん</rt></ruby>（約4000度）'], answer: 3, exp: '<ruby>黒点<rt>こくてん</rt></ruby>は強い磁場により熱がさまたげられて約4000度と低いため暗く見えます。' },
+            { id: 165, unit: 15, q: '太陽の<ruby>黒点<rt>こくてん</rt></ruby>の数はおよそ何年ごとに多い時期と少ない時期をくり返していますか。', choices: ['およそ<ruby>11年<rt>じゅういちねん</rt></ruby>ごと', 'およそ1年ごと', 'およそ100年ごと', 'およそ50年ごと'], answer: 0, exp: '黒点の活動がさかんなほど、太陽の活動が活発になります。' },
+            { id: 166, unit: 15, q: '太陽が月によってかくされる現象を「<ruby>日食<rt>にっしょく</rt></ruby>」といいます。日食は太陽のどちら側から欠け始めますか。', choices: ['東側（左側）から', '<ruby>西側<rt>にしがわ</rt></ruby>（右側）から', '上から', '下から'], answer: 1, exp: '皆既日食のときには、ふだんは見ることができない<ruby>ダイヤモンドリング<rt>だいやもんどりんぐ</rt></ruby>・<ruby>彩層<rt>さいそう</rt></ruby>・<ruby>コロナ<rt>ころな</rt></ruby>などを観察できます。' },
+            { id: 167, unit: 15, q: '宇宙が誕生したのはおよそ何年前で、太陽や地球などの原始惑星が誕生したのはおよそ何年前と考えられていますか。', choices: ['宇宙はおよそ100万年前・地球はおよそ1万年前', '宇宙はおよそ46億年前・地球はおよそ138億年前', '宇宙はおよそ<ruby>138億年前<rt>ひゃくさんじゅうはちおくねんまえ</rt></ruby>・地球はおよそ<ruby>46億年前<rt>よんじゅうろくおくねんまえ</rt></ruby>', 'どちらもおよそ10億年前'], answer: 2, exp: 'ガスやチリ（星間雲）が集まって原始太陽ができ、微惑星が衝突・合体をくり返して原始惑星が誕生しました。' },
+            { id: 168, unit: 15, q: '太陽系の8つの惑星を、<ruby>太陽に近い順番<rt>たいようにちかいじゅんばん</rt></ruby>に並べたものとして正しいものはどれですか。', choices: ['地球→火星→金星→水星→木星→土星→海王星→天王星', '水星→火星→地球→金星→土星→木星→天王星→海王星', '木星→土星→天王星→海王星→地球→金星→火星→水星', '<ruby>水星→金星→地球→火星→木星→土星→天王星→海王星<rt>すいせい→きんせい→ちきゅう→かせい→もくせい→どせい→てんのうせい→かいおうせい</rt></ruby>'], answer: 3, exp: '「水・金・地・火・木・土・天・海」の順番で太陽のまわりを公転しています。' },
+            { id: 169, unit: 15, q: '太陽系の8つの惑星のうち、「最も小さい惑星」と「最も大きな惑星」の正しい組み合わせはどれですか。', choices: ['最も小さいのが<ruby>水星<rt>すいせい</rt></ruby>、最も大きいのが<ruby>木星<rt>もくせい</rt></ruby>', '最も小さいのが火星、最も大きいのが土星', '最も小さいのが地球、最も大きいのが海王星', '最も小さいのが金星、最も大きいのが天王星'], answer: 0, exp: '2番目に大きいのは土星、3番目は天王星、4番目は海王星です。' },
+            { id: 170, unit: 15, q: '大きさも重さも地球とほぼ同じくらいで、二酸化炭素の大気におおわれ、表面温度がおよそ460度に達する惑星は何ですか。', choices: ['水星', '<ruby>金星<rt>きんせい</rt></ruby>', '火星', '木星'], answer: 1, exp: '温室効果によって太陽に一番近い水星よりも表面温度が高くなっています。' },
+            { id: 171, unit: 15, q: '表面はさびた鉄（<ruby>酸化鉄<rt>さんかてつ</rt></ruby>）によって赤い色をしており、ほとんど大気がない惑星は何ですか。', choices: ['水星', '金星', '<ruby>火星<rt>かせい</rt></ruby>', '土星'], answer: 2, exp: '赤い星として知られ、探査機による調査がすすめられています。' },
+            { id: 172, unit: 15, q: '主に気体でできた最も大きな惑星で、70個以上の衛星（イオ・エウロパ・カリスト・ガニメデなど）が見つかっており、しま模様や大赤斑がある惑星は何ですか。', choices: ['土星', '天王星', '海王星', '<ruby>木星<rt>もくせい</rt></ruby>'], answer: 3, exp: '太陽系最大の惑星で、巨大なガスのうず（大赤斑）があります。' },
+            { id: 173, unit: 15, q: '2番目に大きな惑星で、氷や岩石でできた美しいリング（環）をもつ惑星は何ですか。', choices: ['<ruby>土星<rt>どせい</rt></ruby>', '木星', '金星', '水星'], answer: 0, exp: '主に気体でできており、氷や岩石のつぶが集まった大きなリングをもっています。' },
+            { id: 174, unit: 15, q: '主に氷と岩石でできた3番目に大きな惑星「<ruby>天王星<rt>てんのうせい</rt></ruby>」と、4番目に大きな惑星「<ruby>海王星<rt>かいおうせい</rt></ruby>」の色はどのような色ですか。', choices: ['真っ赤な色', '青っぽい色（大気中のメタンが赤い光を吸収するため）', '真っ黒', '黄色'], answer: 1, exp: '天王星や海王星は青く美しい惑星です。' },
+            { id: 175, unit: 15, q: '地球で生物が繁栄できた2つの大きな要因として、<ruby>教科書<rt>きょうかしょ</rt></ruby>で考えられているものはどれですか。', choices: ['氷しかないことと太陽がないこと', '二酸化炭素しかないことと火山がないこと', '<ruby>大気やオゾン層・地磁気<rt>たいきやおぞんそう・ちじき</rt></ruby>によって有害なものから守られていることと、<ruby>水<rt>みず</rt></ruby>が<ruby>液体<rt>えきたい</rt></ruby>の状態で存在していること', '衛星が100個あること'], answer: 2, exp: '太陽からちょうどよい距離にあるため、水が液体として存在できます。' },
+            { id: 176, unit: 15, q: '季節の移り変わり25「冬の植物②」で紹介されている、冬になっても緑の葉をつけている<ruby>常緑樹<rt>じょうりょくじゅ</rt></ruby>はどれですか。', choices: ['サクラとモクレン', 'トチノキとアジサイ', 'イチョウとカエデ', '<ruby>ツバキ<rt>つばき</rt></ruby>と<ruby>ヒイラギ<rt>ひいらぎ</rt></ruby>'], answer: 3, exp: 'サクラ・モクレン・トチノキ・アジサイは葉を落として「<ruby>冬芽<rt>ふゆめ</rt></ruby>」で冬をこします。' },
+            { id: 177, unit: 15, q: '太陽の中心部分から水素がなくなり、すべてヘリウムに変わってしまうと、太陽はどのような星に変化していきますか。', choices: ['<ruby>赤色巨星<rt>せきしょくきょせい</rt></ruby>にふくらんだあと、やがて小さく白い星（<ruby>白色矮星<rt>はくしょくわいせい</rt></ruby>）になる', 'ブラックホールになる', '地球になる', '月に変わる'], answer: 0, exp: '太陽の質量（重さ）の約8〜30倍以上の重い星は、超新星爆発のあと中性子星やブラックホールになります。' },
+            { id: 178, unit: 15, q: '太陽系の最も内側を回る小さな惑星で、表面には月のように多くのクレーターがあり、ほとんど大気がない惑星は何ですか。', choices: ['金星', '<ruby>水星<rt>すいせい</rt></ruby>', '木星', '海王星'], answer: 1, exp: '大気がほとんどないため、昼と夜の温度差が非常に激しい惑星です。' },
+            { id: 179, unit: 15, q: '冬に葉をすべて落とし、枝の先に「<ruby>冬芽<rt>ふゆめ</rt></ruby>」をつけて冬をこす<ruby>落葉樹<rt>らくようじゅ</rt></ruby>の組み合わせ（季節の移り変わり25）はどれですか。', choices: ['ツバキ・ヒイラギ', 'マツ・スギ', '<ruby>サクラ・モクレン・トチノキ・アジサイ<rt>さくら・もくれん・とちのき・あじさい</rt></ruby>', 'クスノキ・シイ'], answer: 2, exp: 'かたい皮や綿毛につつまれた冬芽の中で、春に咲く花や葉の準備をしています。' },
+            { id: 180, unit: 15, q: '地球の生命をささえる「<ruby>母なる太陽<rt>ははなるたいよう</rt></ruby>」の働きとして最も適切なものはどれですか。', choices: ['夜空を暗くすることだけ', '海をすべて凍らせること', '風を止めること', '光と熱のエネルギーで風を起こし、雲をつくり雨を降らせ、植物の光合成と酸素づくりを通じてすべての生き物を育んでいる'], answer: 3, exp: '太陽のエネルギーはさまざまな形に姿を変えて地球の命を支えています。' },
+            { id: 181, unit: 15, q: '太陽の黒点の中央の非常に暗い部分を「暗部」、そのまわりのやや暗い部分を「半暗部」といいますが、黒点が暗く見える理由は何ですか。', choices: ['まわりの光球（約6000度）より温度が低い（約4000度）ため、相対的に暗く見えるから', 'そこだけ穴があいて宇宙が見えているから', '黒い石が浮いているから', '月が隠しているから'], answer: 0, exp: '黒点そのものも約4000度あり、単独で取り出せば非常にまぶしく輝いています。' },
+            { id: 182, unit: 15, q: '皆既日食のとき、太陽が月に完全に隠れる直前・直後に、月の谷間から太陽の光がもれて指輪のように輝く現象を何といいますか。', choices: ['オーロラ', '<ruby>ダイヤモンドリング<rt>だいやもんどりんぐ</rt></ruby>', 'しんきろう', '彩雲'], answer: 1, exp: 'その直後に太陽のまわりの真珠色の大気「<ruby>コロナ<rt>ころな</rt></ruby>」や赤い「<ruby>彩層<rt>さいそう</rt></ruby>」が見えます。' },
+            { id: 183, unit: 15, q: '太陽系の8つの惑星のうち、「地球型惑星（岩石でできた小さく密度の高い惑星）」の4つの組み合わせはどれですか。', choices: ['木星・土星・天王星・海王星', '水星・木星・土星・海王星', '<ruby>水星・金星・地球・火星<rt>すいせい・きんせい・ちきゅう・かせい</rt></ruby>', '金星・地球・木星・土星'], answer: 2, exp: '外側の4つ（木星・土星・天王星・海王星）は巨大惑星（ガス惑星・氷惑星）です。' },
+            { id: 184, unit: 15, q: '太陽の質量（重さ）の30倍以上の非常に重い星が、一生の終わりに超新星爆発を起こしたあとにできる、光さえも脱出できない天体を何といいますか。', choices: ['白色矮星', '原始星', '惑星', '<ruby>ブラックホール<rt>ぶらっくほーる</rt></ruby>'], answer: 3, exp: '恒星の重さによって、その最期の姿が大きく異なります。' },
+            { id: 185, unit: 15, q: '地球から太陽までの距離（約1億5000万km）を、秒速30万kmの光が進むと何分かかりますか。', choices: ['<ruby>約8分20秒<rt>やくはっぷんにじゅうびょう</rt></ruby>（500秒）', '0秒（瞬間）', '1時間', '1日'], answer: 0, exp: '私たちが今見ている太陽は、約8分20秒前の姿です。' },
+            { id: 186, unit: 15, q: '太陽と地球の距離が今よりずっと近すぎたり、遠すぎたりすると、地球の「水」はどうなってしまいますか。', choices: ['何も変わらない', '近すぎるとすべて蒸発して水蒸気になり、遠すぎるとすべて凍って氷になってしまう', '水が油に変わる', '水が空へ飛んでいく'], answer: 1, exp: '液体の水が安定して存在できる範囲（ハビタブルゾーン）に地球があることが生命誕生の鍵でした。' },
+            { id: 187, unit: 15, q: '木星の4大衛星（ガリレオ衛星）として<ruby>教科書<rt>きょうかしょ</rt></ruby>に名前が載っている4つはどれですか。', choices: ['フォボス・ダイモス・タイタン・トリトン', '月・水星・金星・火星', '<ruby>イオ・エウロパ・カリスト・ガニメデ<rt>いお・えうろぱ・かりすと・がにめで</rt></ruby>', 'ベガ・アルタイル・デネブ・シリウス'], answer: 2, exp: 'イタリアの科学者ガリレオ・ガリレイが望遠鏡で発見した4つの大きな衛星です。' },
+            { id: 188, unit: 15, q: '太陽が東から昇って西へ沈むとき、太陽表面の「黒点」を何日も続けて観察すると、黒点が東から西へ動いて見えます。これから何がわかりますか。', choices: ['黒点が風で飛んでいること', '太陽が四角いこと', '太陽が冷えていること', '<ruby>太陽自身が自転していること<rt>たいようじしんがじてんしていること</rt></ruby>（約25〜30日で1回転）'], answer: 3, exp: '黒点の移動から、太陽が球体で自転していることがわかります。' },
+            { id: 189, unit: 15, q: '火星と木星の軌道の間にたくさん集まっている、小さな岩石の天体の集まりを何といいますか。', choices: ['<ruby>小惑星帯<rt>しょうわくせいたい</rt></ruby>（アステロイドベルト）', '天の川', 'オゾン層', '積乱雲'], answer: 0, exp: '日本の探査機「はやぶさ」「はやぶさ2」がサンプルを持ち帰ったリュウグウやイトカワも小惑星です。' },
+            { id: 190, unit: 15, q: '太陽が地球に降り注ぐエネルギーによっておこる「水の循環」として正しい流れはどれですか。', choices: ['川 → 雲 → 海 → 雨', '太陽の熱で海の水が<ruby>蒸発<rt>じょうはつ</rt></ruby> → 上空で冷えて<ruby>雲<rt>くも</rt></ruby>になる → <ruby>雨や雪<rt>あめやゆき</rt></ruby>として降る → 川を通って海へもどる', '雪 → 太陽 → 氷 → 雲', '海の水はまったく動かない'], answer: 1, exp: '太陽の熱が地球上の水を循環させ、陸上の生き物に真水を届けています。' },
+            { id: 191, unit: 15, q: '地球のまわりにある「オゾン層」は、太陽から届く有害な何という光を吸収して生き物を守っていますか。', choices: ['赤外線', '電波', '<ruby>紫外線<rt>しがいせん</rt></ruby>', '音波'], answer: 2, exp: 'オゾン層と大気、そして地磁気が地球の生き物を守るバリアになっています。' },
+            { id: 192, unit: 15, q: '太陽系の惑星の中で、自転軸がほぼ横倒し（約98度かたむいている）になっている惑星は何ですか。', choices: ['水星', '金星', '地球', '<ruby>天王星<rt>てんのうせい</rt></ruby>'], answer: 3, exp: '横倒しのまま太陽のまわりを公転している特徴的な惑星です。' },
+            { id: 193, unit: 15, q: '太陽の直径（約140万km）と、月の直径（約3500km）をくらべると、太陽は月の約何倍の大きさですか。', choices: ['<ruby>約400倍<rt>やくよんひゃくばい</rt></ruby>（距離も約400倍離れているため、地球からはほぼ同じ大きさに見え皆既日食がおこる）', '約2倍', '同じ大きさ', '約10倍'], answer: 0, exp: '大きさが400倍で距離も400倍という奇跡的な一致によって、美しい皆既日食が見られます。' },
+            { id: 194, unit: 15, q: '植物が太陽の光を受けて、水と二酸化炭素から栄養分（デンプン）と酸素をつくり出す働きを何といいますか。', choices: ['呼吸', '<ruby>光合成<rt>こうごうせい</rt></ruby>', '蒸散', '発芽'], answer: 1, exp: '動物が呼吸する酸素も、食べる栄養も、もとは太陽の光からつくられています。' },
+            { id: 195, unit: 15, q: '太陽を観察するとき、絶対にやってはいけない危険な行動はどれですか。', choices: ['遮光板を使うこと', 'ピンホールで影に映して見ること', '肉眼や<ruby>双眼鏡・望遠鏡・虫めがねで太陽を直接見ること<rt>そうがんきょう・ぼうえんきょう・むしめがねでたいようをちょくせつみること</rt></ruby>', '日時計で時刻を調べること'], answer: 2, exp: '太陽の強い光と熱で目の奥が焼け、失明する危険があるため絶対に直接見てはいけません。' },
+            { id: 196, unit: 15, q: '太陽系の4番目に大きな惑星で、太陽から最も遠い位置を回っている惑星は何ですか。', choices: ['水星', '木星', '土星', '<ruby>海王星<rt>かいおうせい</rt></ruby>'], answer: 3, exp: '太陽から約45億km離れた場所を約165年かけて1周しています。' },
+            { id: 197, unit: 15, q: '常緑樹の「ヒイラギ」の葉にはどのような特徴がありますか。', choices: ['葉のふちに<ruby>鋭いトゲ<rt>するどいとげ</rt></ruby>があり、冬でも緑色の葉をつけている', '冬になると葉が全部落ちる', '葉が真っ白', '水中にはえる'], answer: 0, exp: '節分の魔除けなどにも使われる常緑樹です。' },
+            { id: 198, unit: 15, q: '太陽の中心部で水素がヘリウムに変わる「核融合反応」が起きているとき、反応の前後で全体の重さはどうなりますか。', choices: ['重くなる', '<ruby>合計の重さがわずかに軽くなり<rt>ごうけいのおもさがわずかにかるくなり</rt></ruby>、その減った分の質量が莫大なエネルギーに変わる', 'まったく変わらない', '2倍になる'], answer: 1, exp: 'アインシュタインの法則（E=mc²）によって莫大な光と熱が生み出されています。' },
+            { id: 199, unit: 15, q: '星が誕生するもとになる、宇宙空間に集まった水素やヘリウムのガスやチリの雲を何といいますか。', choices: ['積乱雲', 'ひつじ雲', '<ruby>星間雲<rt>せいかんうん</rt></ruby>', 'うろこ雲'], answer: 2, exp: '星間雲が重力で集まって原始星となり、やがて自ら輝く恒星が誕生します。' },
+            { id: 200, unit: 15, q: '小3理科（下巻）第15回のまとめとして、地球と太陽の関係について最も大切なことはどれですか。', choices: ['太陽がなくても地球の生き物はそのまま生きられる', '地球は太陽より大きい', '太陽は地球のまわりを回っている', '生命あふれる奇跡の星「地球」は、<ruby>太陽の光と熱のエネルギー<rt>たいようのひかりとねつのえねるぎー</rt></ruby>なしには語ることができない'], answer: 3, exp: '太陽・月・星、そして地球の自然のつながりを大切に学んでいきましょう。' }
+        ];
+
+        // アプリ状態管理
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let answered = false;
+        let unitStats = {};
+
+        function getWrongIds() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return [];
+                const arr = JSON.parse(raw);
+                return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveWrongIds(ids) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+            } catch (e) {
+                // ストレージ制限時は無視
+            }
+        }
+
+        function recordResult(questionId, isCorrect) {
+            let wrongIds = getWrongIds();
+            if (isCorrect) {
+                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
+            } else {
+                if (!wrongIds.includes(questionId)) {
+                    wrongIds.push(questionId);
+                }
+            }
+            saveWrongIds(wrongIds);
+        }
+
+        function shuffleArray(array) {
+            const copy = array.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function updateReviewButtons() {
+            const count = getWrongIds().length;
+            const startBtn = document.getElementById('btn-review-start');
+            const resultBtn = document.getElementById('btn-result-review');
+
+            if (startBtn) {
+                startBtn.disabled = (count === 0);
+                startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
+            }
+            if (resultBtn) {
+                resultBtn.style.display = (count > 0) ? 'flex' : 'none';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+            }
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(function (el) {
+                el.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // 全範囲100問チャレンジ（第11回〜第15回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
+        function startAll100Mode() {
+            let selected = [];
+            for (let unitNum = 11; unitNum <= 15; unitNum++) {
+                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+                const picked20 = shuffleArray(unitPool).slice(0, 20);
+                selected = selected.concat(picked20);
+            }
+            beginQuiz(shuffleArray(selected));
+        }
+
+        // 単元別40問モード
+        function startUnitMode(unitNum) {
+            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
+            beginQuiz(shuffleArray(unitPool));
+        }
+
+        // 間違えた問題の復習モード
+        function startReviewMode() {
+            const wrongIds = getWrongIds();
+            if (wrongIds.length === 0) return;
+            const reviewPool = QUESTION_POOL.filter(function (q) {
+                return wrongIds.includes(q.id);
+            });
+            beginQuiz(shuffleArray(reviewPool));
+        }
+
+        function beginQuiz(questions) {
+            currentQuestions = questions;
+            currentIndex = 0;
+            score = 0;
+            unitStats = {
+                11: { total: 0, correct: 0 },
+                12: { total: 0, correct: 0 },
+                13: { total: 0, correct: 0 },
+                14: { total: 0, correct: 0 },
+                15: { total: 0, correct: 0 }
+            };
+            showScreen('screen-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = currentQuestions[currentIndex];
+            const total = currentQuestions.length;
+
+            document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
+            document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
+            document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
+
+            document.getElementById('question-text').innerHTML = item.q;
+
+            const feedbackPanel = document.getElementById('feedback-panel');
+            feedbackPanel.classList.remove('show');
+
+            const choiceObjs = item.choices.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffledChoices = shuffleArray(choiceObjs);
+            const marks = ['ア', 'イ', 'ウ', 'エ'];
+
+            const choicesContainer = document.getElementById('choices-list');
+            choicesContainer.innerHTML = '';
+
+            shuffledChoices.forEach(function (choice, i) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn r-btn';
+                btn.dataset.correct = choice.isCorrect ? '1' : '0';
+                btn.dataset.mark = marks[i];
+                btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
+                btn.addEventListener('click', function () {
+                    handleAnswer(btn, choice.isCorrect);
+                });
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedBtn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            const item = currentQuestions[currentIndex];
+            recordResult(item.id, isCorrect);
+
+            if (unitStats[item.unit]) {
+                unitStats[item.unit].total++;
+                if (isCorrect) {
+                    unitStats[item.unit].correct++;
+                }
+            }
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
+            }
+
+            let correctMark = '';
+            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
+            allBtns.forEach(function (btn) {
+                btn.disabled = true;
+                if (btn.dataset.correct === '1') {
+                    btn.classList.add('correct');
+                    correctMark = btn.dataset.mark;
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.classList.add('wrong');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            const judgeEl = document.getElementById('judge-badge');
+            if (isCorrect) {
+                judgeEl.className = 'judge-badge judge-ok r-sm';
+                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
+            } else {
+                judgeEl.className = 'judge-badge judge-ng r-sm';
+                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
+            }
+
+            document.getElementById('explanation-text').innerHTML = item.exp;
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentIndex + 1 >= currentQuestions.length) {
+                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
+            } else {
+                nextBtn.innerHTML = 'つぎへ ▶';
+            }
+
+            document.getElementById('feedback-panel').classList.add('show');
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < currentQuestions.length) {
+                renderQuestion();
+            } else {
+                showResultScreen();
+            }
+        }
+
+        function showResultScreen() {
+            const total = currentQuestions.length;
+            const rate = Math.round((score / total) * 100);
+
+            document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
+
+            let msg = '';
+            if (rate === 100) {
+                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
+            } else if (rate >= 80) {
+                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
+            } else if (rate >= 60) {
+                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
+            } else {
+                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
+            }
+            document.getElementById('result-msg-text').innerHTML = msg;
+
+            const breakdownEl = document.getElementById('unit-breakdown');
+            breakdownEl.innerHTML = '';
+            const activeUnits = [11, 12, 13, 14, 15].filter(function (u) {
+                return unitStats[u] && unitStats[u].total > 0;
+            });
+
+            activeUnits.forEach(function (u, idx) {
+                const stat = unitStats[u];
+                const itemDiv = document.createElement('div');
+                const isLastOdd = (activeUnits.length % 2 === 1) && (idx === activeUnits.length - 1);
+                itemDiv.className = 'unit-stat-item r-sm' + (isLastOdd ? ' full-span' : '');
+                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
+                breakdownEl.appendChild(itemDiv);
+            });
+
+            updateReviewButtons();
+            showScreen('screen-result');
+        }
+
+        function returnToStart() {
+            updateReviewButtons();
+            showScreen('screen-start');
+        }
+
+        window.addEventListener('DOMContentLoaded', updateReviewButtons);
+        window.addEventListener('pageshow', updateReviewButtons);
+    </script>
+</body>
+</html>
