@@ -5,47 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>小4 社会（下巻）第6回〜第9回 クイズ</title>
     <style>
-        /* リセット＆基本設定（外部リソース不使用・オフライン完全動作） */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; overflow: hidden; }
         body {
             font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Meiryo", sans-serif;
-            background-color: #f0fdf4;
-            background-image: radial-gradient(#bbf7d0 1.25px, transparent 1.25px);
+            background-color: #eff6ff;
+            background-image: radial-gradient(#bfdbfe 1.25px, transparent 1.25px);
             background-size: 16px 16px;
-            color: #14532d;
+            color: #1e3a8a;
             display: flex;
             flex-direction: column;
             height: 100dvh;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-
-        /* ルビ（フリガナ）重なり防止設定 */
-        ruby {
-            ruby-align: center;
-        }
-        rt {
-            font-size: 0.56em;
-            font-weight: 700;
-            line-height: 1.0;
-            color: inherit;
-        }
+        ruby { ruby-align: center; }
+        rt { font-size: 0.56em; font-weight: 700; line-height: 1.0; color: inherit; }
         .r-head { line-height: 1.50; }
         .r-body { line-height: 1.68; }
         .r-btn  { line-height: 1.58; }
         .r-sm   { line-height: 1.46; }
 
-        /* コンパクトヘッダー（社会＝緑系統一 ＋ 下巻黄色バッジ） */
         header {
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
             color: #ffffff;
             padding: 6px 10px;
             display: grid;
@@ -53,7 +35,7 @@
             align-items: center;
             gap: 6px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
             z-index: 10;
         }
         .back-btn {
@@ -70,40 +52,21 @@
             align-items: center;
             gap: 3px;
         }
-        .back-btn:active {
-            background-color: rgba(255, 255, 255, 0.35);
-            transform: scale(0.96);
-        }
-        .header-center {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            min-width: 0;
-        }
+        .back-btn:active { background-color: rgba(255, 255, 255, 0.35); transform: scale(0.96); }
+        .header-center { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; }
         .vol-pill {
             background-color: #fef08a;
-            border: 1.5px solid #facc15;
+            border: 1.5px solid #fde047;
             color: #854d0e;
             font-size: 10.5px;
             font-weight: 900;
             padding: 1px 7px;
             border-radius: 9999px;
             flex-shrink: 0;
-            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
         }
-        .header-title {
-            font-size: 13px;
-            font-weight: 800;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .header-spacer {
-            width: 8px;
-        }
+        .header-title { font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-spacer { width: 8px; }
 
-        /* 画面コンテナ（1画面完結・スクロールなし） */
         .screen {
             flex: 1;
             max-width: 560px;
@@ -115,23 +78,20 @@
             justify-content: space-between;
             min-height: 0;
         }
-        .screen.active {
-            display: flex;
-        }
+        .screen.active { display: flex; }
 
-        /* ================= スタート画面 ================= */
         .start-card {
             background-color: #ffffff;
-            border: 2px solid #bbf7d0;
+            border: 2px solid #bfdbfe;
             border-radius: 16px;
             padding: 10px 12px;
-            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
+            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.1);
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
         .start-banner {
-            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #1e3a8a 100%);
             color: #ffffff;
             border-radius: 12px;
             padding: 8px 10px;
@@ -140,7 +100,7 @@
         .banner-vol-tag {
             display: inline-block;
             background-color: #fef08a;
-            border: 1.5px solid #facc15;
+            border: 1.5px solid #fde047;
             color: #854d0e;
             font-size: 11px;
             font-weight: 900;
@@ -148,23 +108,15 @@
             border-radius: 9999px;
             margin-bottom: 3px;
         }
-        .start-banner-main {
-            font-size: 15px;
-            font-weight: 800;
-        }
-        .start-banner-sub {
-            font-size: 11px;
-            font-weight: 700;
-            opacity: 0.94;
-            margin-top: 2px;
-        }
+        .start-banner-main { font-size: 15px; font-weight: 800; }
+        .start-banner-sub { font-size: 11px; font-weight: 700; opacity: 0.94; margin-top: 2px; }
 
         .btn-primary {
             width: 100%;
-            background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
             color: #ffffff;
             border: none;
-            border-bottom: 3px solid #15803d;
+            border-bottom: 3px solid #1e3a8a;
             border-radius: 14px;
             padding: 10px 12px;
             font-family: inherit;
@@ -175,12 +127,8 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            box-shadow: 0 3px 6px rgba(22, 163, 74, 0.22);
         }
-        .btn-primary:active {
-            transform: translateY(2px);
-            border-bottom-width: 1px;
-        }
+        .btn-primary:active { transform: translateY(2px); border-bottom-width: 1px; }
 
         .btn-review {
             width: 100%;
@@ -199,40 +147,22 @@
             justify-content: center;
             gap: 6px;
         }
-        .btn-review:disabled {
-            background: #e2e8f0;
-            color: #94a3b8;
-            border-bottom: 2px solid #cbd5e1;
-            cursor: not-allowed;
-        }
-        .btn-review:not(:disabled):active {
-            transform: translateY(2px);
-            border-bottom-width: 1px;
-        }
+        .btn-review:disabled { background: #e2e8f0; color: #94a3b8; border-bottom: 2px solid #cbd5e1; cursor: not-allowed; }
+        .btn-review:not(:disabled):active { transform: translateY(2px); border-bottom-width: 1px; }
 
-        .unit-section-title {
-            font-size: 11.5px;
-            font-weight: 800;
-            color: #15803d;
-            text-align: center;
-            margin-top: 2px;
-        }
-        .unit-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-        }
+        .unit-section-title { font-size: 11.5px; font-weight: 800; color: #1e3a8a; text-align: center; margin-top: 2px; }
+        .unit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
         .unit-btn {
-            background-color: #f0fdf4;
-            border: 1.5px solid #bbf7d0;
+            background-color: #eff6ff;
+            border: 1.5px solid #bfdbfe;
             border-bottom-width: 2.5px;
-            border-bottom-color: #86efac;
+            border-bottom-color: #93c5fd;
             border-radius: 11px;
-            padding: 6px 8px;
+            padding: 7px 8px;
             font-family: inherit;
             font-size: 11px;
             font-weight: 800;
-            color: #14532d;
+            color: #1e3a8a;
             cursor: pointer;
             text-align: left;
             display: flex;
@@ -240,57 +170,40 @@
             justify-content: space-between;
             gap: 4px;
         }
-        .unit-btn:active {
-            background-color: #dcfce7;
-            border-color: #16a34a;
-        }
-        .unit-count-tag {
-            background-color: #16a34a;
-            color: #ffffff;
-            font-size: 10px;
-            padding: 1px 6px;
-            border-radius: 9999px;
-            flex-shrink: 0;
-        }
+        .unit-btn:active { background-color: #dbeafe; border-color: #2563eb; }
+        .unit-btn-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+        .pool-tag { font-size: 9px; color: #1e3a8a; opacity: 0.8; }
+        .unit-count-tag { background-color: #2563eb; color: #ffffff; font-size: 10px; padding: 1px 6px; border-radius: 9999px; flex-shrink: 0; }
 
         .portal-back-link {
             display: block;
             text-align: center;
             background-color: #ffffff;
-            border: 1.5px solid #bbf7d0;
-            color: #16a34a;
+            border: 1.5px solid #bfdbfe;
+            color: #2563eb;
             text-decoration: none;
             font-size: 12.5px;
             font-weight: 800;
             padding: 8px;
             border-radius: 12px;
         }
-        .portal-back-link:active {
-            background-color: #dcfce7;
-        }
 
-        /* ================= クイズ画面 ================= */
         .quiz-top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
             background-color: #ffffff;
-            border: 1.5px solid #bbf7d0;
+            border: 1.5px solid #bfdbfe;
             border-radius: 12px;
             padding: 5px 9px;
             flex-shrink: 0;
         }
-        .progress-text {
-            font-size: 12px;
-            font-weight: 800;
-            color: #15803d;
-            white-space: nowrap;
-        }
+        .progress-text { font-size: 12px; font-weight: 800; color: #1e3a8a; white-space: nowrap; }
         .unit-pill {
-            background-color: #dcfce7;
-            border: 1px solid #bbf7d0;
-            color: #14532d;
+            background-color: #dbeafe;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
             font-size: 10.5px;
             font-weight: 800;
             padding: 2px 7px;
@@ -299,12 +212,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .score-mini {
-            font-size: 11px;
-            font-weight: 800;
-            color: #16a34a;
-            white-space: nowrap;
-        }
+        .score-mini { font-size: 11px; font-weight: 800; color: #2563eb; white-space: nowrap; }
         .quit-btn {
             background-color: #f1f5f9;
             border: 1px solid #cbd5e1;
@@ -317,78 +225,46 @@
             cursor: pointer;
             flex-shrink: 0;
         }
+        .progress-track { width: 100%; height: 6px; background-color: #dbeafe; border-radius: 9999px; overflow: hidden; flex-shrink: 0; margin: 5px 0; }
+        .progress-fill { height: 100%; background-color: #2563eb; width: 0%; transition: width 0.2s ease; }
 
-        /* 進捗バー */
-        .progress-track {
-            width: 100%;
-            height: 6px;
-            background-color: #dcfce7;
-            border-radius: 9999px;
-            overflow: hidden;
-            flex-shrink: 0;
-            margin: 5px 0;
-        }
-        .progress-fill {
-            height: 100%;
-            background-color: #16a34a;
-            width: 0%;
-            transition: width 0.2s ease;
-        }
-
-        /* 問題文カード */
         .question-box {
             background-color: #ffffff;
-            border: 2px solid #16a34a;
+            border: 2px solid #2563eb;
             border-radius: 14px;
             padding: 9px 11px;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.1);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
             flex-shrink: 0;
             margin-bottom: 6px;
         }
-        .question-text {
-            font-size: 14px;
-            font-weight: 800;
-            color: #14532d;
-        }
+        .question-text { font-size: 14px; font-weight: 800; color: #1e3a8a; }
 
-        /* 4択ボタンリスト */
-        .choices-list {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            flex: 1;
-            justify-content: center;
-            min-height: 0;
-        }
+        .choices-list { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: center; min-height: 0; }
         .choice-btn {
             width: 100%;
             background-color: #ffffff;
-            border: 2px solid #bbf7d0;
+            border: 2px solid #bfdbfe;
             border-bottom-width: 3px;
             border-radius: 12px;
             padding: 7px 10px;
             font-family: inherit;
             font-size: 13.5px;
             font-weight: 800;
-            color: #14532d;
+            color: #1e3a8a;
             text-align: left;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
-            transition: background-color 0.1s ease, border-color 0.1s ease;
         }
-        .choice-btn:active:not(:disabled) {
-            background-color: #f0fdf4;
-            border-color: #16a34a;
-        }
+        .choice-btn:active:not(:disabled) { background-color: #eff6ff; border-color: #2563eb; }
         .choice-mark {
             width: 24px;
             height: 24px;
             border-radius: 9999px;
-            background-color: #dcfce7;
-            border: 1.5px solid #86efac;
-            color: #15803d;
+            background-color: #dbeafe;
+            border: 1.5px solid #93c5fd;
+            color: #1e3a8a;
             font-size: 12px;
             font-weight: 800;
             display: flex;
@@ -396,68 +272,32 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        .choice-label {
-            flex: 1;
-            min-width: 0;
-        }
+        .choice-label { flex: 1; min-width: 0; }
+        .choice-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .choice-btn.correct .choice-mark { background-color: #16a34a; border-color: #16a34a; color: #ffffff; }
+        .choice-btn.wrong { background-color: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .choice-btn.wrong .choice-mark { background-color: #e11d48; border-color: #e11d48; color: #ffffff; }
+        .choice-btn.dimmed { opacity: 0.55; }
 
-        /* 回答後の正誤スタイル */
-        .choice-btn.correct {
-            background-color: #dcfce7;
-            border-color: #16a34a;
-            color: #14532d;
-        }
-        .choice-btn.correct .choice-mark {
-            background-color: #16a34a;
-            border-color: #16a34a;
-            color: #ffffff;
-        }
-        .choice-btn.wrong {
-            background-color: #ffe4e6;
-            border-color: #e11d48;
-            color: #881337;
-        }
-        .choice-btn.wrong .choice-mark {
-            background-color: #e11d48;
-            border-color: #e11d48;
-            color: #ffffff;
-        }
-        .choice-btn.dimmed {
-            opacity: 0.55;
-        }
-
-        /* 解説＆次へエリア（回答後に表示） */
         .feedback-panel {
             display: none;
             background-color: #ffffff;
-            border: 2px solid #16a34a;
+            border: 2px solid #2563eb;
             border-radius: 13px;
             padding: 7px 10px;
             margin-top: 6px;
             flex-shrink: 0;
-            box-shadow: 0 -2px 8px rgba(20, 83, 45, 0.1);
         }
-        .feedback-panel.show {
-            display: block;
-        }
-        .feedback-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-bottom: 3px;
-        }
-        .judge-badge {
-            font-size: 13.5px;
-            font-weight: 800;
-        }
+        .feedback-panel.show { display: block; }
+        .feedback-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+        .judge-badge { font-size: 13.5px; font-weight: 800; }
         .judge-ok { color: #16a34a; }
         .judge-ng { color: #e11d48; }
         .next-btn {
-            background-color: #16a34a;
+            background-color: #2563eb;
             color: #ffffff;
             border: none;
-            border-bottom: 2px solid #15803d;
+            border-bottom: 2px solid #1e3a8a;
             border-radius: 10px;
             padding: 5px 12px;
             font-family: inherit;
@@ -466,74 +306,36 @@
             cursor: pointer;
             flex-shrink: 0;
         }
-        .next-btn:active {
-            transform: translateY(1px);
-        }
-        .explanation-text {
-            font-size: 11.5px;
-            font-weight: 600;
-            color: #1e293b;
-        }
+        .explanation-text { font-size: 11.5px; font-weight: 600; color: #1e293b; }
 
-        /* ================= 結果画面 ================= */
         .result-card {
             background-color: #ffffff;
-            border: 2px solid #bbf7d0;
+            border: 2px solid #bfdbfe;
             border-radius: 16px;
             padding: 12px;
             text-align: center;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            box-shadow: 0 3px 8px rgba(22, 163, 74, 0.1);
         }
-        .result-title {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: #15803d;
-        }
-        .score-box {
-            background-color: #f0fdf4;
-            border: 2px solid #86efac;
-            border-radius: 14px;
-            padding: 10px;
-        }
-        .score-num {
-            font-size: 24px;
-            font-weight: 800;
-            color: #16a34a;
-        }
-        .score-msg {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: #14532d;
-            margin-top: 3px;
-        }
-        .unit-breakdown {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            text-align: left;
-        }
+        .result-title { font-size: 15.5px; font-weight: 800; color: #1e3a8a; }
+        .score-box { background-color: #eff6ff; border: 2px solid #93c5fd; border-radius: 14px; padding: 10px; }
+        .score-num { font-size: 24px; font-weight: 800; color: #2563eb; }
+        .score-msg { font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-top: 3px; }
+        .unit-breakdown { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; text-align: left; }
         .unit-stat-item {
-            background-color: #dcfce7;
-            border: 1px solid #bbf7d0;
+            background-color: #dbeafe;
+            border: 1px solid #bfdbfe;
             border-radius: 8px;
             padding: 4px 7px;
             font-size: 10.5px;
             font-weight: 800;
-            color: #14532d;
+            color: #1e3a8a;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .result-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        /* 少し背の高い画面（タブレット・PC）でのゆとり調整 */
+        .result-actions { display: flex; flex-direction: column; gap: 7px; }
         @media (min-height: 760px) {
             .question-text { font-size: 15.5px; }
             .choice-btn { padding: 10px 12px; font-size: 14.5px; }
@@ -542,247 +344,520 @@
     </style>
 </head>
 <body>
-
-    <!-- コンパクトヘッダー（社会＝緑系 ＋ 下巻黄色バッジ） -->
     <header>
-        <a href="s4.html" class="back-btn r-sm">
-            ← <ruby>小<rt>しょう</rt></ruby>4メニューへ
-        </a>
+        <a href="s4.html" class="back-btn r-sm">← <ruby>小<rt>しょう</rt></ruby>4メニューへ</a>
         <div class="header-center">
             <span class="vol-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby></span>
-            <h1 class="header-title r-head">
-                <ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>6〜9<ruby>回<rt>かい</rt></ruby>
-            </h1>
+            <h1 class="header-title r-head"><ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>（<ruby>下巻<rt>げかん</rt></ruby>）<ruby>第<rt>だい</rt></ruby>6〜9<ruby>回<rt>かい</rt></ruby></h1>
         </div>
         <div class="header-spacer"></div>
     </header>
 
-    <!-- 1. スタート画面 -->
     <section id="screen-start" class="screen active">
         <div class="start-card">
             <div class="start-banner">
-                <div class="banner-vol-tag r-sm">
-                    🌏 <ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby>
-                </div>
-                <div class="start-banner-main r-head">
-                    <ruby>中国・四国<rt>ちゅうごく・しこく</rt></ruby>・<ruby>九州・沖縄<rt>きゅうしゅう・おきなわ</rt></ruby>・<ruby>日本<rt>にほん</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>・<ruby>山<rt>やま</rt></ruby>と<ruby>川<rt>かわ</rt></ruby>の<ruby>地形<rt>ちけい</rt></ruby>
-                </div>
-                <div class="start-banner-sub r-sm">
-                    <ruby>全<rt>ぜん</rt></ruby>160<ruby>問<rt>もん</rt></ruby>プールから まい<ruby>回<rt>かい</rt></ruby>バランスよく80<ruby>問<rt>もん</rt></ruby><ruby>出題<rt>しゅつだい</rt></ruby>！
-                </div>
+                <div class="banner-vol-tag r-sm">🗺️ <ruby>小<rt>しょう</rt></ruby>4 <ruby>社会<rt>しゃかい</rt></ruby>【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby></div>
+                <div class="start-banner-main r-head">ふるさとじまん (5)(6)・日本の気候・山と川</div>
+                <div class="start-banner-sub r-sm"><ruby>全範囲<rt>ぜんはんい</rt></ruby>：各回10問ずつ計40問 ／ <ruby>単元別<rt>たんげんべつ</rt></ruby>：ランダム40問</div>
             </div>
-
-            <!-- 全範囲80問チャレンジ（各回20問ずつランダム抽出） -->
-            <button type="button" class="btn-primary r-btn" onclick="startAll80Mode()">
-                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>80<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>20<ruby>問<rt>もん</rt></ruby>）
+            <button type="button" class="btn-primary r-btn" onclick="startAllMode()">
+                🚀 <ruby>全範囲<rt>ぜんはんい</rt></ruby>40<ruby>問<rt>もん</rt></ruby>チャレンジ（<ruby>各回<rt>かくかい</rt></ruby>10<ruby>問<rt>もん</rt></ruby>ずつ）
             </button>
-
-            <!-- 間違えた問題の復習ボタン -->
             <button type="button" id="btn-review-start" class="btn-review r-btn" onclick="startReviewMode()">
                 💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（0<ruby>問<rt>もん</rt></ruby>）
             </button>
-
-            <div class="unit-section-title r-sm">
-                ▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（<ruby>各<rt>かく</rt></ruby>40<ruby>問<rt>もん</rt></ruby>）▼
-            </div>
-
+            <div class="unit-section-title r-sm">▼【<ruby>下巻<rt>げかん</rt></ruby>】<ruby>単元別<rt>たんげんべつ</rt></ruby>チャレンジ（ランダム40<ruby>問<rt>もん</rt></ruby>）▼</div>
             <div class="unit-grid">
                 <button type="button" class="unit-btn r-sm" onclick="startUnitMode(6)">
-                    <span><ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>中国・四国<rt>ちゅうごく・しこく</rt></ruby></span>
-                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                    <span><ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> 中国・四国</span>
+                    <span class="unit-btn-right"><span class="pool-tag" id="pool-6"></span><span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span></span>
                 </button>
                 <button type="button" class="unit-btn r-sm" onclick="startUnitMode(7)">
-                    <span><ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>九州・沖縄<rt>きゅうしゅう・おきなわ</rt></ruby></span>
-                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                    <span><ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> 九州・沖縄</span>
+                    <span class="unit-btn-right"><span class="pool-tag" id="pool-7"></span><span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span></span>
                 </button>
                 <button type="button" class="unit-btn r-sm" onclick="startUnitMode(8)">
-                    <span><ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>日本<rt>にほん</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby></span>
-                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                    <span><ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> 日本の気候</span>
+                    <span class="unit-btn-right"><span class="pool-tag" id="pool-8"></span><span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span></span>
                 </button>
                 <button type="button" class="unit-btn r-sm" onclick="startUnitMode(9)">
-                    <span><ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>山<rt>やま</rt></ruby>と<ruby>川<rt>かわ</rt></ruby>の<ruby>地形<rt>ちけい</rt></ruby></span>
-                    <span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span>
+                    <span><ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> 山と川</span>
+                    <span class="unit-btn-right"><span class="pool-tag" id="pool-9"></span><span class="unit-count-tag">40<ruby>問<rt>もん</rt></ruby></span></span>
                 </button>
             </div>
         </div>
-
-        <a href="s4.html" class="portal-back-link r-btn">
-            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
-        </a>
+        <a href="s4.html" class="portal-back-link r-btn">← <ruby>小<rt>しょう</rt></ruby>4メニューへもどる</a>
     </section>
 
-    <!-- 2. クイズ出題画面 -->
     <section id="screen-quiz" class="screen">
         <div>
             <div class="quiz-top-bar">
-                <span id="quiz-progress-label" class="progress-text">1 / 80</span>
-                <span id="quiz-unit-label" class="unit-pill r-sm"><ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby></span>
+                <span id="quiz-progress-label" class="progress-text">1 / 40</span>
+                <span id="quiz-unit-label" class="unit-pill r-sm"></span>
                 <span id="quiz-score-label" class="score-mini r-sm">せいかい: 0</span>
-                <button type="button" class="quit-btn r-sm" onclick="returnToStart()">
-                    <ruby>中止<rt>ちゅうし</rt></ruby>
-                </button>
+                <button type="button" class="quit-btn r-sm" onclick="returnToStart()"><ruby>中止<rt>ちゅうし</rt></ruby></button>
             </div>
-            <div class="progress-track">
-                <div id="quiz-progress-bar" class="progress-fill"></div>
-            </div>
-            <div class="question-box">
-                <div id="question-text" class="question-text r-body"></div>
-            </div>
+            <div class="progress-track"><div id="quiz-progress-bar" class="progress-fill"></div></div>
+            <div class="question-box"><div id="question-text" class="question-text r-body"></div></div>
         </div>
-
         <div id="choices-list" class="choices-list"></div>
-
         <div id="feedback-panel" class="feedback-panel">
             <div class="feedback-header">
                 <span id="judge-badge" class="judge-badge r-sm"></span>
-                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">
-                    つぎへ ▶
-                </button>
+                <button type="button" id="next-btn" class="next-btn r-sm" onclick="nextQuestion()">つぎへ ▶</button>
             </div>
             <div id="explanation-text" class="explanation-text r-body"></div>
         </div>
     </section>
 
-    <!-- 3. 結果画面 -->
     <section id="screen-result" class="screen">
         <div class="result-card">
-            <div class="result-title r-head">
-                🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！
-            </div>
+            <div class="result-title r-head">🎉【<ruby>下巻<rt>げかん</rt></ruby>】クイズ<ruby>終了<rt>しゅうりょう</rt></ruby>！おつかれさま！</div>
             <div class="score-box">
-                <div id="result-score-text" class="score-num">0 / 80</div>
+                <div id="result-score-text" class="score-num">0 / 40</div>
                 <div id="result-msg-text" class="score-msg r-body"></div>
             </div>
             <div id="unit-breakdown" class="unit-breakdown"></div>
             <div class="result-actions">
-                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">
-                    💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する
-                </button>
-                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">
-                    🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる
-                </button>
+                <button type="button" id="btn-result-review" class="btn-review r-btn" onclick="startReviewMode()">💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>する</button>
+                <button type="button" class="btn-primary r-btn" onclick="returnToStart()">🔄 <ruby>下巻<rt>げかん</rt></ruby>トップへもどる</button>
             </div>
         </div>
-
-        <a href="s4.html" class="portal-back-link r-btn">
-            ← <ruby>小<rt>しょう</rt></ruby>4メニュー（<ruby>上巻<rt>じょうかん</rt></ruby>・<ruby>下巻<rt>げかん</rt></ruby>いちらん）へもどる
-        </a>
+        <a href="s4.html" class="portal-back-link r-btn">← <ruby>小<rt>しょう</rt></ruby>4メニューへもどる</a>
     </section>
 
     <script>
-        // localStorage 保存キー（小4 社会 下巻 第6回〜第9回）
         const STORAGE_KEY = 's4shakai_2_6_9_wrong';
-
-        // 単元ラベル定義（ルビ付き・下巻明記）
+        const UNIT_KEYS = [6, 7, 8, 9];
         const UNIT_LABELS = {
-            6: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>中国・四国<rt>ちゅうごく・しこく</rt></ruby>',
-            7: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>九州・沖縄<rt>きゅうしゅう・おきなわ</rt></ruby>',
-            8: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>日本<rt>にほん</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>',
-            9: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>山<rt>やま</rt></ruby>と<ruby>川<rt>かわ</rt></ruby>の<ruby>地形<rt>ちけい</rt></ruby>'
+            6: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> ふるさとじまん(5) 中国・四国',
+            7: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> ふるさとじまん(6) 九州・沖縄',
+            8: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> 日本の気候と各地のくらし',
+            9: '<ruby>下巻<rt>げかん</rt></ruby> <ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> 山と川がうみだす地形'
         };
-
         const UNIT_SHORT_NAMES = {
-            6: '<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> <ruby>中国・四国<rt>ちゅうごく・しこく</rt></ruby>',
-            7: '<ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> <ruby>九州・沖縄<rt>きゅうしゅう・おきなわ</rt></ruby>',
-            8: '<ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> <ruby>日本<rt>にほん</rt></ruby>の<ruby>気候<rt>きこう</rt></ruby>',
-            9: '<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> <ruby>山<rt>やま</rt></ruby>と<ruby>川<rt>かわ</rt></ruby>の<ruby>地形<rt>ちけい</rt></ruby>'
+            6: '<ruby>第<rt>だい</rt></ruby>6<ruby>回<rt>かい</rt></ruby> 中国・四国',
+            7: '<ruby>第<rt>だい</rt></ruby>7<ruby>回<rt>かい</rt></ruby> 九州・沖縄',
+            8: '<ruby>第<rt>だい</rt></ruby>8<ruby>回<rt>かい</rt></ruby> 日本の気候',
+            9: '<ruby>第<rt>だい</rt></ruby>9<ruby>回<rt>かい</rt></ruby> 山と川'
         };
 
         /**
-         * 全160問データベース（各回40問 × 4回 ＝ 160問）
-         * id: 1〜40 (第6回:中国・四国), 41〜80 (第7回:九州・沖縄), 81〜120 (第8回:日本の気候), 121〜160 (第9回:山と川がうみだす地形)
+         * 全400問データベース（各回100問 × 4回 ＝ 400問）
+         * ここでは第6回（id: 1〜100）の全100問を収録しています。
+         * 第7回〜第9回（id: 101〜400）は順次この配列の末尾に追加してください。
          */
         const QUESTION_POOL = [
-            // ================= 第6回：ふるさとじまん(5) 〜中国・四国地方〜（id: 1〜40） =================
-            { id: 1, unit: 6, q: '<ruby>中国地方<rt>ちゅうごくちほう</rt></ruby>・<ruby>四国地方<rt>しこくちほう</rt></ruby>で、<ruby>県<rt>けん</rt></ruby>の<ruby>名<rt>な</rt></ruby>と<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の<ruby>名<rt>な</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なるものについて、それらの<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の<ruby>名<rt>な</rt></ruby>をすべて答えたものはどれですか（要点チェック問1）。', choices: ['<ruby>松江市<rt>まつえし</rt></ruby>（<ruby>島根県<rt>しまねけん</rt></ruby>）・<ruby>高松市<rt>たかまつし</rt></ruby>（<ruby>香川県<rt>かがわけん</rt></ruby>）・<ruby>松山市<rt>まつやまし</rt></ruby>（<ruby>愛媛県<rt>えひめけん</rt></ruby>）', '鳥取市・岡山市・広島市・山口市・徳島市・高知市', '松江市・出雲市・高松市・今治市', '下関市・倉敷市・福山市・呉市'], answer: 0, exp: '島根県＝松江市、香川県＝高松市、愛媛県＝松山市です（他の6県は県名と県庁所在地名が同じです）。' },
-            { id: 2, unit: 6, q: '<ruby>世界文化遺産<rt>せかいぶんかいさん</rt></ruby>に<ruby>登録<rt>とうろく</rt></ruby>されている<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>（<ruby>安芸の宮島<rt>あきのみやじま</rt></ruby>）がある<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問2・テキスト47ページ）。', choices: ['<ruby>山口県<rt>やまぐちけん</rt></ruby>', '<ruby>広島県<rt>ひろしまけん</rt></ruby>', '<ruby>岡山県<rt>おかやまけん</rt></ruby>', '<ruby>島根県<rt>しまねけん</rt></ruby>'], answer: 1, exp: '<ruby>広島県<rt>ひろしまけん</rt></ruby>には厳島神社と原爆ドームの2つの世界文化遺産があり、中国地方でただ1つの百万都市「広島市」があります。' },
-            { id: 3, unit: 6, q: '<ruby>瀬戸大橋<rt>せとおおはし</rt></ruby>によって、<ruby>四国<rt>しこく</rt></ruby>と<ruby>結<rt>むす</rt></ruby>ばれている<ruby>本州側<rt>ほんしゅうがわ</rt></ruby>の<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問3・テキスト45・47ページ）。', choices: ['<ruby>広島県<rt>ひろしまけん</rt></ruby>', '<ruby>山口県<rt>やまぐちけん</rt></ruby>', '<ruby>岡山県<rt>おかやまけん</rt></ruby>（<ruby>倉敷市児島<rt>くらしきしこじま</rt></ruby>〜<ruby>香川県坂出市<rt>かがわけんさかいでし</rt></ruby>）', '<ruby>兵庫県<rt>ひょうごけん</rt></ruby>'], answer: 2, exp: '瀬戸大橋は自動車・鉄道の両方で岡山県と香川県を行き来することができます。' },
-            { id: 4, unit: 6, q: '<ruby>本州<rt>ほんしゅう</rt></ruby>の<ruby>西<rt>にし</rt></ruby>のはしに<ruby>位置<rt>いち</rt></ruby>し、<ruby>橋<rt>はし</rt></ruby>（<ruby>関門橋<rt>かんもんきょう</rt></ruby>）と<ruby>海底<rt>かいてい</rt></ruby>トンネルによって<ruby>九州<rt>きゅうしゅう</rt></ruby>と<ruby>結<rt>むす</rt></ruby>ばれている<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問4・テキスト47ページ）。', choices: ['<ruby>広島県<rt>ひろしまけん</rt></ruby>', '<ruby>島根県<rt>しまねけん</rt></ruby>', '<ruby>鳥取県<rt>とっとりけん</rt></ruby>', '<ruby>山口県<rt>やまぐちけん</rt></ruby>（<ruby>下関市<rt>しものせきし</rt></ruby>）'], answer: 3, exp: '山口県の下関市からは、1つの橋（関門橋）と3つの海底トンネル（山陽新幹線・在来線・国道関門トンネル）が福岡県へのびています。' },
-            { id: 5, unit: 6, q: '<ruby>数多<rt>かずおお</rt></ruby>くの<ruby>神話<rt>しんわ</rt></ruby>にかかわる<ruby>出雲大社<rt>いずもたいしゃ</rt></ruby>がある<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問5・テキスト48ページ）。', choices: ['<ruby>島根県<rt>しまねけん</rt></ruby>', '<ruby>鳥取県<rt>とっとりけん</rt></ruby>', '<ruby>岡山県<rt>おかやまけん</rt></ruby>', '<ruby>山口県<rt>やまぐちけん</rt></ruby>'], answer: 0, exp: '島根県には出雲大社や世界文化遺産の<ruby>石見銀山<rt>いわみぎんざん</rt></ruby>、しじみ漁がさかんな<ruby>宍道湖<rt>しんじこ</rt></ruby>があります。' },
-            { id: 6, unit: 6, q: '<ruby>中国地方<rt>ちゅうごくちほう</rt></ruby>の<ruby>日本海側<rt>にほんかいがわ</rt></ruby>にある、<ruby>日本最大級<rt>にほんさいだいきゅう</rt></ruby>の<ruby>砂丘<rt>さきゅう</rt></ruby>（<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>）がある<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問6・テキスト48ページ）。', choices: ['<ruby>島根県<rt>しまねけん</rt></ruby>', '<ruby>鳥取県<rt>とっとりけん</rt></ruby>', '<ruby>山口県<rt>やまぐちけん</rt></ruby>', '<ruby>広島県<rt>ひろしまけん</rt></ruby>'], answer: 1, exp: '鳥取県は人口が日本一少ない県で、砂丘の周辺ではらっきょう・長いも、また二十世紀なしなどが栽培されています。' },
-            { id: 7, unit: 6, q: 'ビニールハウスを<ruby>利用<rt>りよう</rt></ruby>した<ruby>野菜<rt>やさい</rt></ruby>の<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>がさかんで、なすやピーマンの<ruby>生産量<rt>せいさんりょう</rt></ruby>が<ruby>日本有数<rt>にほんゆうすう</rt></ruby>である<ruby>四国地方<rt>しこくちほう</rt></ruby>の<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問7・テキスト48ページ）。', choices: ['<ruby>徳島県<rt>とくしまけん</rt></ruby>', '<ruby>香川県<rt>かがわけん</rt></ruby>', '<ruby>高知県<rt>こうちけん</rt></ruby>', '<ruby>愛媛県<rt>えひめけん</rt></ruby>'], answer: 2, exp: '高知県は森林の面積の割合が日本一で、四国で最も長い<ruby>四万十川<rt>しまんとがわ</rt></ruby>は「最後の清流」といわれています。' },
-            { id: 8, unit: 6, q: 'オリーブの<ruby>栽培<rt>さいばい</rt></ruby>やしょうゆの<ruby>生産<rt>せいさん</rt></ruby>で<ruby>知<rt>し</rt></ruby>られる<ruby>小豆島<rt>しょうどしま</rt></ruby>がある<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問8・テキスト49ページ）。', choices: ['<ruby>愛媛県<rt>えひめけん</rt></ruby>', '<ruby>徳島県<rt>とくしまけん</rt></ruby>', '<ruby>岡山県<rt>おかやまけん</rt></ruby>', '<ruby>香川県<rt>かがわけん</rt></ruby>'], answer: 3, exp: '香川県は面積が日本一小さい県で、雨が少ないため多くのため池や<ruby>香川用水<rt>かがわようすい</rt></ruby>がつくられました。' },
-            { id: 9, unit: 6, q: '<ruby>大鳴門橋<rt>おおなるときょう</rt></ruby>によって、<ruby>兵庫県<rt>ひょうごけん</rt></ruby>の<ruby>淡路島<rt>あわじしま</rt></ruby>と<ruby>結<rt>むす</rt></ruby>ばれている<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問9・テキスト49ページ）。', choices: ['<ruby>徳島県<rt>とくしまけん</rt></ruby>', '<ruby>香川県<rt>かがわけん</rt></ruby>', '<ruby>愛媛県<rt>えひめけん</rt></ruby>', '<ruby>高知県<rt>こうちけん</rt></ruby>'], answer: 0, exp: '大鳴門橋の下では巨大なうず潮が見られ、夏には阿波おどり、また「四国三郎」とよばれる<ruby>吉野川<rt>よしのがわ</rt></ruby>が流れています。' },
-            { id: 10, unit: 6, q: 'みかん・いよかんの<ruby>生産<rt>せいさん</rt></ruby>で<ruby>知<rt>し</rt></ruby>られるとともに、<ruby>西部<rt>せいぶ</rt></ruby>では<ruby>真珠<rt>しんじゅ</rt></ruby>の<ruby>養殖<rt>ようしょく</rt></ruby>がさかんな<ruby>県<rt>けん</rt></ruby>はどこですか（要点チェック問10・テキスト49ページ）。', choices: ['<ruby>高知県<rt>こうちけん</rt></ruby>', '<ruby>愛媛県<rt>えひめけん</rt></ruby>', '<ruby>徳島県<rt>とくしまけん</rt></ruby>', '<ruby>香川県<rt>かがわけん</rt></ruby>'], answer: 1, exp: '愛媛県は古い国の名である伊予をつけた「いよかん」の栽培や、道後温泉、瀬戸内しまなみ海道でも有名です。' },
-            { id: 11, unit: 6, q: '<ruby>本州四国連絡橋<rt>ほんしゅうしこくれんらくきょう</rt></ruby>の3つのルートのうち、<ruby>歩道<rt>ほどう</rt></ruby>も<ruby>設<rt>もう</rt></ruby>けられているため<ruby>自転車<rt>じてんしゃ</rt></ruby>で<ruby>渡<rt>わた</rt></ruby>ることができるルートはどれですか（テキスト45ページ）。', choices: ['<ruby>神戸<rt>こうべ</rt></ruby>―<ruby>鳴門<rt>なると</rt></ruby>ルート', '<ruby>児島<rt>こじま</rt></ruby>―<ruby>坂出<rt>さかいで</rt></ruby>ルート（瀬戸大橋）', '<ruby>尾道<rt>おのみち</rt></ruby>―<ruby>今治<rt>いまばり</rt></ruby>ルート（<ruby>瀬戸内しまなみ海道<rt>せとうちしまなみかいどう</rt></ruby>）', '3つすべて自転車で渡れる'], answer: 2, exp: 'サイクリングの聖地としても世界中の観光客に人気です。' },
-            { id: 12, unit: 6, q: '<ruby>中国山地<rt>ちゅうごくさんち</rt></ruby>と<ruby>四国山地<rt>しこくさんち</rt></ruby>の特徴の比較として、正しいものはどれですか（テキスト46ページ）。', choices: ['中国山地は2000m級のけわしい山地で、四国山地はなだらかな山地である', 'どちらも標高3000mをこえる', 'どちらも火山はない', '<ruby>中国山地<rt>ちゅうごくさんち</rt></ruby>は1000m前後のなだらかな山地で、<ruby>四国山地<rt>しこくさんち</rt></ruby>は高くけわしい山地で2000m近い山もある'], answer: 3, exp: 'この2つの山地によって、中国・四国地方は南北に大きく3つの地域（山陰・瀬戸内・南四国）に分けられます。' },
-            { id: 13, unit: 6, q: '<ruby>山口県<rt>やまぐちけん</rt></ruby>の<ruby>秋吉台<rt>あきよしだい</rt></ruby>のように、<ruby>石灰岩<rt>せっかいがん</rt></ruby>でできた<ruby>土地<rt>とち</rt></ruby>が<ruby>雨<rt>あめ</rt></ruby>によって少しずつとかされてできた地形を何といいますか（テキスト47ページ）。', choices: ['<ruby>カルスト地形<rt>かるすとちけい</rt></ruby>', '<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>', '<ruby>扇状地<rt>せんじょうち</rt></ruby>', '<ruby>三角州<rt>さんかくす</rt></ruby>'], answer: 0, exp: '羊の群れのような白い岩が見られ、地下には長い鍾乳洞（秋芳洞）が続いています。' },
-            { id: 14, unit: 6, q: '<ruby>岡山県<rt>おかやまけん</rt></ruby>の<ruby>児島湾<rt>こじまわん</rt></ruby>では、昔からどのような方法で農地を広げてきましたか（テキスト47ページ）。', choices: ['山をけずった', '<ruby>干拓<rt>かんたく</rt></ruby>（海を堤防で仕切って水を抜き、干上がらせて田や畑をつくる）', 'サンゴ礁をうめたてた', '森を切り開いた'], answer: 1, exp: '近くの倉敷市の水島地区では、海を埋め立てて多くの工場が建設されました。' },
-            { id: 15, unit: 6, q: '<ruby>島根県<rt>しまねけん</rt></ruby>の<ruby>松江市<rt>まつえし</rt></ruby>が「<ruby>水の都<rt>みずのみやこ</rt></ruby>」とよばれる理由は何ですか（テキスト48ページ）。', choices: ['日本一雨が降るから', '温泉が日本一多いから', '<ruby>宍道湖<rt>しんじこ</rt></ruby>と<ruby>中海<rt>なかうみ</rt></ruby>（どちらも海水と淡水がまじり合った<ruby>汽水湖<rt>きすいこ</rt></ruby>）にはさまれるように<ruby>位置<rt>いち</rt></ruby>しているから', '滝が100個あるから'], answer: 2, exp: '宍道湖ではヤマトシジミの漁獲量が日本一です。' },
-            { id: 16, unit: 6, q: '1945<ruby>年<rt>ねん</rt></ruby>8<ruby>月<rt>がつ</rt></ruby>6<ruby>日<rt>にち</rt></ruby>に<ruby>広島市<rt>ひろしまし</rt></ruby>に原子爆弾が投下された際、爆心地のほぼ真下にあり、大きな被害を受けながらも焼け残った世界文化遺産の建物は何ですか（テキスト47・50ページ）。', choices: ['<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>', '<ruby>姫路城<rt>ひめじじょう</rt></ruby>', '<ruby>首里城<rt>しゅりじょう</rt></ruby>', '<ruby>原爆ドーム<rt>げんばくどーむ</rt></ruby>'], answer: 3, exp: '戦争のおそろしさを伝え、平和への願いを発信する世界文化遺産です。' },
-            { id: 17, unit: 6, q: '<ruby>高知県<rt>こうちけん</rt></ruby>の昔の国の名でもあり、こうぞ・みつまたを原料に豊かな川の水を使ってつくられる伝統工芸品は何ですか（テキスト48ページ）。', choices: ['<ruby>土佐和紙<rt>とさわし</rt></ruby>', '<ruby>越前和紙<rt>えちぜんわし</rt></ruby>', '<ruby>美濃和紙<rt>みのわし</rt></ruby>', '<ruby>細川紙<rt>ほそかわし</rt></ruby>'], answer: 0, exp: '「土佐」は高知県の昔の国の名前です。' },
-            { id: 18, unit: 6, q: '<ruby>広島県<rt>ひろしまけん</rt></ruby>の<ruby>広島市<rt>ひろしまし</rt></ruby>は、どの川の三角州の上に発達した都市ですか（テキスト47ページ）。', choices: ['<ruby>吉野川<rt>よしのがわ</rt></ruby>', '<ruby>太田川<rt>おおたがわ</rt></ruby>', '<ruby>四万十川<rt>しまんとがわ</rt></ruby>', '<ruby>江の川<rt>ごうのかわ</rt></ruby>'], answer: 1, exp: '広島県はレモンと養殖されたかきの生産量が日本一です。' },
-            { id: 19, unit: 6, q: '<ruby>山口県<rt>やまぐちけん</rt></ruby>で伝統的につくられている焼き物は何ですか（テキスト47ページ）。', choices: ['<ruby>備前焼<rt>びぜんやき</rt></ruby>', '<ruby>有田焼<rt>ありたやき</rt></ruby>', '<ruby>萩焼<rt>はぎやき</rt></ruby>', '<ruby>九谷焼<rt>くたにやき</rt></ruby>'], answer: 2, exp: '山口県を代表する伝統的工芸品です。' },
-            { id: 20, unit: 6, q: '<ruby>鳥取県<rt>とっとりけん</rt></ruby>の<ruby>西部<rt>せいぶ</rt></ruby>にある、水揚げ量の多い漁港は何ですか（テキスト48・51ページ）。', choices: ['<ruby>焼津港<rt>やいづこう</rt></ruby>', '<ruby>銚子港<rt>ちょうしこう</rt></ruby>', '<ruby>三崎港<rt>みさきこう</rt></ruby>', '<ruby>境港<rt>さかいみなと</rt></ruby>（<ruby>境港市<rt>さかいみなとし</rt></ruby>）'], answer: 3, exp: 'カニやイワシなどの水揚げが全国トップクラスの漁港です。' },
-
-            // ================= 第7回：ふるさとじまん(6) 〜九州・沖縄地方〜（id: 41〜80） =================
-            { id: 41, unit: 7, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>にあって、<ruby>縄文<rt>じょうもん</rt></ruby>すぎで<ruby>知<rt>し</rt></ruby>られている<ruby>世界自然遺産<rt>せかいしぜんいさん</rt></ruby>の<ruby>島<rt>しま</rt></ruby>と、その島が属している県の組み合わせはどれですか（要点チェック問1・テキスト53ページ）。', choices: ['<ruby>屋久島<rt>やくしま</rt></ruby>・<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '<ruby>種子島<rt>たねがしま</rt></ruby>・<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '<ruby>奄美大島<rt>あまみおおしま</rt></ruby>・<ruby>沖縄県<rt>おきなわけん</rt></ruby>', '<ruby>対馬<rt>つしま</rt></ruby>・<ruby>長崎県<rt>ながさきけん</rt></ruby>'], answer: 0, exp: '「ひと月に35日雨が降る」と表現されるほど雨が多く、標高1936mの宮之浦岳は九州地方で最も高い山です。' },
-            { id: 42, unit: 7, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>（<ruby>沖縄県<rt>おきなわけん</rt></ruby>をふくむ）で、<ruby>県<rt>けん</rt></ruby>の<ruby>名<rt>な</rt></ruby>と<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>の<ruby>名<rt>な</rt></ruby>が<ruby>異<rt>こと</rt></ruby>なる<ruby>県<rt>けん</rt></ruby>の<ruby>県庁所在地<rt>けんちょうしょざいち</rt></ruby>はどこですか（要点チェック問2）。', choices: ['<ruby>福岡市<rt>ふくおかし</rt></ruby>', '<ruby>那覇市<rt>なはし</rt></ruby>（<ruby>沖縄県<rt>おきなわけん</rt></ruby>）', '<ruby>鹿児島市<rt>かごしまし</rt></ruby>', '<ruby>熊本市<rt>くまもとし</rt></ruby>'], answer: 1, exp: '九州7県（福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島）はすべて県名と県庁所在地名が同じで、沖縄県だけが那覇市です。' },
-            { id: 43, unit: 7, q: '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>にある<ruby>百万都市<rt>ひゃくまんとし</rt></ruby>はどこですか（要点チェック問3・テキスト55ページ）。', choices: ['<ruby>北九州市<rt>きたきゅうしゅうし</rt></ruby>', '<ruby>熊本市<rt>くまもとし</rt></ruby>', '<ruby>福岡市<rt>ふくおかし</rt></ruby>', '<ruby>鹿児島市<rt>かごしまし</rt></ruby>'], answer: 2, exp: '福岡市は九州地方の中心都市で、山陽新幹線と九州新幹線が発着する博多駅があります。' },
-            { id: 44, unit: 7, q: '<ruby>山陽新幹線<rt>さんようしんかんせん</rt></ruby>と<ruby>九州新幹線<rt>きゅうしゅうしんかんせん</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>となっている<ruby>駅<rt>えき</rt></ruby>は何ですか（要点チェック問4・テキスト55ページ）。', choices: ['<ruby>福岡駅<rt>ふくおかえき</rt></ruby>', '<ruby>小倉駅<rt>こくらえき</rt></ruby>', '<ruby>熊本駅<rt>くまもとえき</rt></ruby>', '<ruby>博多駅<rt>はかたえき</rt></ruby>'], answer: 3, exp: '東京駅から新大阪駅までが東海道新幹線、新大阪駅から博多駅までが山陽新幹線、博多駅から鹿児島中央駅までが九州新幹線です。' },
-            { id: 45, unit: 7, q: '<ruby>有明海<rt>ありあけかい</rt></ruby>でさかんに<ruby>養殖<rt>ようしょく</rt></ruby>されている<ruby>水産物<rt>すいさんぶつ</rt></ruby>は何ですか（要点チェック問5・テキスト55ページ）。', choices: ['のり', '真珠', 'かき', 'ほたて'], answer: 0, exp: '佐賀県や福岡県などが面する有明海では、のりの養殖や、有明海を干拓してつくられた水田が広がっています。' },
-            { id: 46, unit: 7, q: '<ruby>長崎県<rt>ながさきけん</rt></ruby>などに見られる、<ruby>大昔<rt>おおむかし</rt></ruby>、<ruby>海面<rt>かいめん</rt></ruby>が<ruby>上昇<rt>じょうしょう</rt></ruby>してできた<ruby>出入<rt>でい</rt></ruby>りの<ruby>複雑<rt>ふくざつ</rt></ruby>な<ruby>海岸<rt>かいがん</rt></ruby>を何といいますか（要点チェック問6・テキスト55ページ）。', choices: ['<ruby>砂丘海岸<rt>さきゅうかいがん</rt></ruby>', '<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>', '<ruby>サンゴ礁海岸<rt>さんごしょうかいがん</rt></ruby>', '<ruby>三角州<rt>さんかくす</rt></ruby>'], answer: 1, exp: '長崎県は島が多いため面積のわりに海岸線がとても長く、よい漁港にめぐまれるとともに造船業が発達しました。' },
-            { id: 47, unit: 7, q: '<ruby>熊本県<rt>くまもとけん</rt></ruby>では、たたみ<ruby>表<rt>おもて</rt></ruby>の<ruby>原料<rt>げんりょう</rt></ruby>となる<ruby>作物<rt>さくもつ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く<ruby>栽培<rt>さいばい</rt></ruby>されています。この<ruby>作物<rt>さくもつ</rt></ruby>は何ですか（要点チェック問7・テキスト56ページ）。', choices: ['さとうきび', 'てんさい', 'いぐさ', 'こんにゃくいも'], answer: 2, exp: '国産のいぐさのほとんどが熊本県（八代平野など）でつくられており、トマトとすいかの生産量も日本一です。' },
-            { id: 48, unit: 7, q: '<ruby>昔<rt>むかし</rt></ruby>、<ruby>噴火<rt>ふんか</rt></ruby>によって<ruby>半島<rt>はんとう</rt></ruby>とつながった、<ruby>鹿児島県<rt>かごしまけん</rt></ruby>にある<ruby>火山<rt>かざん</rt></ruby>は何ですか（要点チェック問8・テキスト54ページ）。', choices: ['<ruby>阿蘇山<rt>あそさん</rt></ruby>', '<ruby>雲仙岳<rt>うんぜんだけ</rt></ruby>', '<ruby>浅間山<rt>あさまやま</rt></ruby>', '<ruby>桜島<rt>さくらじま</rt></ruby>（1914<ruby>年<rt>ねん</rt></ruby>の<ruby>噴火<rt>ふんか</rt></ruby>で<ruby>大隅半島<rt>おおすみはんとう</rt></ruby>と陸続きになった）'], answer: 3, exp: '今も噴煙をあげつづける活火山として知られています。' },
-            { id: 49, unit: 7, q: '現在、<ruby>沖縄県<rt>おきなわけん</rt></ruby>には、ある<ruby>国<rt>くに</rt></ruby>の<ruby>軍事基地<rt>ぐんじきち</rt></ruby>が多くおかれています。この<ruby>国<rt>くに</rt></ruby>はどこですか（要点チェック問9・テキスト57ページ）。', choices: ['アメリカ（アメリカ合衆国）', 'イギリス', '中国', 'ロシア'], answer: 0, exp: '太平洋戦争の後アメリカによって治められていましたが、1972年に日本に返還されました。' },
-            { id: 50, unit: 7, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>と<ruby>宮崎県<rt>みやざきけん</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がる、<ruby>火山<rt>かざん</rt></ruby>の<ruby>噴出物<rt>ふんしゅつぶつ</rt></ruby>が<ruby>積<rt>つ</rt></ruby>もってできた<ruby>台地<rt>だいち</rt></ruby>を何といいますか（要点チェック問10・テキスト57ページ）。', choices: ['<ruby>牧之原台地<rt>まきのはらだいち</rt></ruby>', '<ruby>シラス台地<rt>しらすだいち</rt></ruby>', '<ruby>武蔵野台地<rt>むさしのだいち</rt></ruby>', '<ruby>下総台地<rt>しもうさだいち</rt></ruby>'], answer: 1, exp: '水を通しやすくくずれやすいため、用水路などがつくられ、さつまいも・茶の栽培や畜産がさかんです。' },
-            { id: 51, unit: 7, q: '2022<ruby>年<rt>ねん</rt></ruby>の「さつまいもの<ruby>県別生産割合<rt>けんべつせいさんわりあい</rt></ruby>」で、2<ruby>位<rt>い</rt></ruby>の<ruby>茨城県<rt>いばらきけん</rt></ruby>（27%）、3<ruby>位<rt>い</rt></ruby>の<ruby>千葉県<rt>ちばけん</rt></ruby>（13%）を抑えて<ruby>全国<rt>ぜんこく</rt></ruby>1<ruby>位<rt>い</rt></ruby>（30%）の県はどこですか（要点チェック問11）。', choices: ['<ruby>宮崎県<rt>みやざきけん</rt></ruby>', '<ruby>熊本県<rt>くまもとけん</rt></ruby>', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '<ruby>沖縄県<rt>おきなわけん</rt></ruby>'], answer: 2, exp: '鹿児島県はさつまいも・ぶたの飼育数・茶の生産でも全国トップクラスです。' },
-            { id: 52, unit: 7, q: '<ruby>本州<rt>ほんしゅう</rt></ruby>と<ruby>九州<rt>きゅうしゅう</rt></ruby>をへだてている、最もせまいところでは幅が約600mしかない海峡は何ですか（テキスト58ページ）。', choices: ['<ruby>明石海峡<rt>あかしかいきょう</rt></ruby>', '<ruby>鳴門海峡<rt>なるとかいきょう</rt></ruby>', '<ruby>津軽海峡<rt>つがるかいきょう</rt></ruby>', '<ruby>関門海峡<rt>かんもんかいきょう</rt></ruby>'], answer: 3, exp: '関門トンネルの歩道は歩行者が無料で通行することもできます。' },
-            { id: 53, unit: 7, q: '<ruby>佐賀県<rt>さがけん</rt></ruby>と<ruby>福岡県<rt>ふくおかけん</rt></ruby>に広がる<ruby>筑紫平野<rt>つくしへいや</rt></ruby>に見られる、あみの目のような水路を何といいますか（テキスト55ページ）。', choices: ['クリーク（大型の農業機械を使いやすくするため埋め立てられたものも多い）', '輪中', '棚田', '堀割'], answer: 0, exp: '筑紫次郎とよばれる筑後川が流れる九州最大の平野です。' },
-            { id: 54, unit: 7, q: '<ruby>大分県<rt>おおいたけん</rt></ruby>で温泉のほかに、火山のエネルギーを利用して早くから行われている発電方法は何ですか（テキスト56ページ）。', choices: ['風力発電', '<ruby>地熱発電<rt>ちねつはつでん</rt></ruby>', '潮力発電', '原子力発電'], answer: 1, exp: '大分県は源泉の数と湧き出す湯の量がともに日本一で、別府温泉などの観光地が多くあります。' },
-            { id: 55, unit: 7, q: '<ruby>宮崎県<rt>みやざきけん</rt></ruby>で、肉をとるために育てられるにわとりを何といいますか（テキスト56ページ）。', choices: ['乳用牛', '採卵鶏', '<ruby>肉用若鶏<rt>にくようわかどり</rt></ruby>（ブロイラー）', '軍鶏'], answer: 2, exp: '宮崎県と鹿児島県は、ぶたや肉用若鶏の飼育数が日本でも有数です。' },
-            { id: 56, unit: 7, q: '<ruby>噴火<rt>ふんか</rt></ruby>などによって火山の火口部分が大きく落ちこんでできた大きな<ruby>くぼ地<rt>くぼち</rt></ruby>（阿蘇山などが有名）を何といいますか（テキスト56ページ）。', choices: ['クレーター', 'リアス', '扇状地', '<ruby>カルデラ<rt>かるでら</rt></ruby>'], answer: 3, exp: '水がたまって湖になったものを「カルデラ湖」といいます。' },
-            { id: 57, unit: 7, q: '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>で最も大きな島で、九州と沖縄の間に位置し、マングローブ林など貴重な自然が残っている島はどこですか（テキスト57ページ）。', choices: ['<ruby>奄美大島<rt>あまみおおしま</rt></ruby>', '<ruby>種子島<rt>たねがしま</rt></ruby>', '<ruby>佐渡島<rt>さどがしま</rt></ruby>', '<ruby>淡路島<rt>あわじしま</rt></ruby>'], answer: 0, exp: '世界自然遺産にも登録されている豊かな自然の島です。' },
-            { id: 58, unit: 7, q: '<ruby>九州・沖縄地方<rt>きゅうしゅう・おきなわちほう</rt></ruby>で、<ruby>日本三大急流<rt>にほんさんだいきゅうりゅう</rt></ruby>の1つとして熊本県南部を流れる川は何ですか（テキスト56・59ページ）。', choices: ['<ruby>筑後川<rt>ちくごがわ</rt></ruby>', '<ruby>球磨川<rt>くまがわ</rt></ruby>', '<ruby>大淀川<rt>おおよどがわ</rt></ruby>', '<ruby>川内川<rt>せんだいがわ</rt></ruby>'], answer: 1, exp: '最上川・富士川・球磨川が日本三大急流です。' },
-            { id: 59, unit: 7, q: '<ruby>沖縄県<rt>おきなわけん</rt></ruby>で生産がさかんな、航空機や船で出荷されるものとしてテキスト57ページに書かれているものはどれですか。', choices: ['りんご・さくらんぼ・米', 'じゃがいも・たまねぎ・てんさい', 'さとうきび・<ruby>野菜<rt>やさい</rt></ruby>や<ruby>花<rt>はな</rt></ruby>・マンゴー', 'こんにゃくいも・キャベツ'], answer: 2, exp: '琉球王国の遺跡（首里城など）や美しい海をめざして多くの観光客も訪れます。' },
-            { id: 60, unit: 7, q: '<ruby>長崎市<rt>ながさきし</rt></ruby>に原子爆弾が落とされ、毎年平和祈念式典が行われる日はいつですか（テキスト55ページ）。', choices: ['8月6日', '8月15日', '3月11日', '8<ruby>月<rt>がつ</rt></ruby>9<ruby>日<rt>にち</rt></ruby>'], answer: 3, exp: '1945年8月9日に広島市に続いて原子爆弾が投下されました。' },
-
-            // ================= 第8回：日本の気候と各地のくらし（id: 81〜120） =================
-            { id: 81, unit: 8, q: '<ruby>同<rt>おな</rt></ruby>じような<ruby>気候<rt>きこう</rt></ruby>の<ruby>特色<rt>とくしょく</rt></ruby>をもつことによって<ruby>分<rt>わ</rt></ruby>けられた<ruby>地域<rt>ちいき</rt></ruby>を何といい、日本の多くは何という<ruby>気候帯<rt>きこうたい</rt></ruby>にふくまれますか（要点チェック問1・テキスト62ページ）。', choices: ['<ruby>気候帯<rt>きこうたい</rt></ruby>（<ruby>気候区<rt>きこうく</rt></ruby>）・<ruby>温帯<rt>おんたい</rt></ruby>', '<ruby>寒帯<rt>かんたい</rt></ruby>・<ruby>熱帯<rt>ねったい</rt></ruby>', '<ruby>乾燥帯<rt>かんそうたい</rt></ruby>・<ruby>冷帯<rt>れいたい</rt></ruby>', '<ruby>亜寒帯<rt>あかんたい</rt></ruby>・<ruby>熱帯<rt>ねったい</rt></ruby>'], answer: 0, exp: '温帯はわりあいに温暖な気候で、春夏秋冬の四季がはっきりしています（南西諸島の一部は亜熱帯・熱帯、北海道の一部は冷帯）。' },
-            { id: 82, unit: 8, q: '<ruby>季節<rt>きせつ</rt></ruby>によって<ruby>風向<rt>かざむ</rt></ruby>きがちがう<ruby>風<rt>かぜ</rt></ruby>を何といい、<ruby>夏<rt>なつ</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>にはそれぞれおよそどの方角からふいてきますか（要点チェック問2・テキスト62ページ）。', choices: ['<ruby>貿易風<rt>ぼうえきふう</rt></ruby>・夏は北西、冬は南東', '<ruby>季節風<rt>きせつふう</rt></ruby>・<ruby>夏<rt>なつ</rt></ruby>は<ruby>南東<rt>なんとう</rt></ruby>から、<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>北西<rt>ほくせい</rt></ruby>からふく', '偏西風・夏は西、冬は東', '海陸風・夏は北、冬は南'], answer: 1, exp: '冬の冷たくしめった北西の季節風が日本海側に多くの雪や雨を降らせ、夏の南東の季節風が太平洋側をむし暑くします。' },
-            { id: 83, unit: 8, q: '<ruby>九州<rt>きゅうしゅう</rt></ruby>から<ruby>本州<rt>ほんしゅう</rt></ruby>にかけての<ruby>地域<rt>ちいき</rt></ruby>で、6<ruby>月<rt>がつ</rt></ruby>ごろから1か月以上にわたって雨の多い日が続く時期を何といいますか（要点チェック問3・テキスト62ページ）。', choices: ['<ruby>秋雨<rt>あきさめ</rt></ruby>', '<ruby>台風<rt>たいふう</rt></ruby>', '<ruby>梅雨<rt>つゆ</rt></ruby>（ばいう）', '<ruby>干害<rt>かんがい</rt></ruby>'], answer: 2, exp: '北海道はほとんど梅雨の影響を受けません。' },
-            { id: 84, unit: 8, q: '<ruby>熱帯<rt>ねったい</rt></ruby>で<ruby>発生<rt>はっせい</rt></ruby>し、8〜9<ruby>月<rt>がつ</rt></ruby>を中心に<ruby>強<rt>つよ</rt></ruby>い<ruby>風<rt>かぜ</rt></ruby>や<ruby>雨<rt>あめ</rt></ruby>をともなって日本に近づくものと、これが通過するときに<ruby>海面<rt>かいめん</rt></ruby>が異常に高くなる現象をそれぞれ何といいますか（要点チェック問4）。', choices: ['やませ・冷害', '季節風・津波', '梅雨前線・洪水', '<ruby>台風<rt>たいふう</rt></ruby>・<ruby>高潮<rt>たかしお</rt></ruby>'], answer: 3, exp: '台風は水害をもたらすこともありますが、日本の生活用水・農業用水・工業用水を支える大切な雨も運びます。' },
-            { id: 85, unit: 8, q: '「① <ruby>冬<rt>ふゆ</rt></ruby>に<ruby>雪<rt>ゆき</rt></ruby>や<ruby>雨<rt>あめ</rt></ruby>が多く降る」「② 梅雨や台風の影響をあまり受けず、冬の気温がとくに低くなる」「③ 夏はむし暑く、冬は乾燥した晴れの日が多くなる」の3つの気候の正しい組み合わせはどれですか（要点チェック問5）。', choices: ['① <ruby>日本海側<rt>にほんかいがわ</rt></ruby>の気候、② <ruby>北海道<rt>ほっかいどう</rt></ruby>の気候、③ <ruby>太平洋側<rt>たいへいようがわ</rt></ruby>の気候', '① 太平洋側、② 中央高地、③ 瀬戸内', '① 瀬戸内、② 南西諸島、③ 日本海側', '① 北海道、② 日本海側、③ 中央高地'], answer: 0, exp: '日本の6つの気候区（太平洋側・日本海側・瀬戸内・北海道・南西諸島・中央高地）の特色をおさえましょう。' },
-            { id: 86, unit: 8, q: '<ruby>夏<rt>なつ</rt></ruby>と<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>気温<rt>きおん</rt></ruby>の<ruby>差<rt>さ</rt></ruby>（<ruby>年較差<rt>ねんかくさ</rt></ruby>）、<ruby>昼<rt>ひる</rt></ruby>と<ruby>夜<rt>よる</rt></ruby>の<ruby>気温<rt>きおん</rt></ruby>の<ruby>差<rt>さ</rt></ruby>（<ruby>日較差<rt>にちかくさ</rt></ruby>）が大きく、まわりを山にかこまれているため<ruby>降水量<rt>こうすいりょう</rt></ruby>が少ない気候はどこですか（テキスト63ページ）。', choices: ['<ruby>南西諸島<rt>なんせいしょとう</rt></ruby>の気候（那覇市など）', '<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>（<ruby>内陸性<rt>ないりくせい</rt></ruby>）の気候（長野県<ruby>松本市<rt>まつもとし</rt></ruby>など）', '<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>の気候（高知市など）', '<ruby>日本海側<rt>にほんかいがわ</rt></ruby>の気候（金沢市など）'], answer: 1, exp: '松本市（年間降水量約1045mm）や高松市（約1150mm）は雨が少なく、高知市（約2666mm）や金沢市（約2401mm）は雨や雪が多いです。' },
-            { id: 87, unit: 8, q: '<ruby>夏<rt>なつ</rt></ruby>（6〜8月）に<ruby>東北地方<rt>とうほくちほう</rt></ruby>の<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>に<ruby>北東<rt>ほくとう</rt></ruby>からふく<ruby>冷<rt>つめ</rt></ruby>たくしめった風（やませ）や<ruby>濃霧<rt>のうむ</rt></ruby>などが原因となって、夏に気温が上がらず作物が被害を受ける自然災害を何といいますか（要点チェック問7・テキスト64ページ）。', choices: ['<ruby>雪害<rt>せつがい</rt></ruby>', '<ruby>干害<rt>かんがい</rt></ruby>', '<ruby>冷害<rt>れいがい</rt></ruby>', '<ruby>霜害<rt>そうがい</rt></ruby>'], answer: 2, exp: '寒流の親潮（千島海流）とともに冷害の原因となります。' },
-            { id: 88, unit: 8, q: '<ruby>雨<rt>あめ</rt></ruby>の少ない<ruby>瀬戸内地方<rt>せとうちちほう</rt></ruby>などで多く発生する、<ruby>水不足<rt>みずぶそく</rt></ruby>によって作物が枯れてしまう自然災害を何といいますか（要点チェック問7・テキスト65ページ）。', choices: ['<ruby>冷害<rt>れいがい</rt></ruby>', '<ruby>風水害<rt>ふうすいがい</rt></ruby>', '<ruby>霜害<rt>そうがい</rt></ruby>', '<ruby>干害<rt>かんがい</rt></ruby>（<ruby>日照<rt>ひで</rt></ruby>りの<ruby>害<rt>がい</rt></ruby>）'], answer: 3, exp: '高知県の早明浦ダム（香川用水の水源）も水不足になると影響を受けます。' },
-            { id: 89, unit: 8, q: '<ruby>北陸地方<rt>ほくりくちほう</rt></ruby>などで、大雪による交通機関や電気の停止などの被害（<ruby>雪害<rt>せつがい</rt></ruby>）にそなえて、道路につくられている設備は何ですか（テキスト64ページ）。', choices: ['<ruby>消雪<rt>しょうせつ</rt></ruby>パイプ（地下水をくみ上げて道路の雪をとかす）', '防霜ファン', '緑のカーテン', 'ため池'], answer: 0, exp: 'また、春になって山はだの雪がとけて見える「雪形」（庄内平野の種まきじいさんなど）は農作業のめやすにされてきました。' },
-            { id: 90, unit: 8, q: '朝の冷えこみがきびしいときに<ruby>霜<rt>しも</rt></ruby>がおりて作物が被害を受ける「<ruby>霜害<rt>そうがい</rt></ruby>」を防ぐ方法として、テキスト65ページにあるものはどれですか。', choices: ['道路に消雪パイプをつくる', '作物をビニールでおおったり、ファン（扇風機）で空気を循環させたりする', '山に植林をする', '屋上緑化をする'], answer: 1, exp: '上のあたたかい空気をかき混ぜて地面付近が冷えすぎるのを防ぎます。' },
-            { id: 91, unit: 8, q: '1<ruby>日<rt>にち</rt></ruby>の<ruby>最高気温<rt>さいこうきおん</rt></ruby>が35℃以上の日を何といい、また最低気温が25℃より下がらない夜を何といいますか（テキスト65・66ページ）。', choices: ['夏日・冬日', '真夏日・真冬日', '<ruby>猛暑日<rt>もうしょび</rt></ruby>・<ruby>熱帯夜<rt>ねったいや</rt></ruby>', '小春日和・梅雨明け'], answer: 2, exp: '猛暑日や熱帯夜が増えており、水分や塩分をとって体を冷やす熱中症対策が大切です。' },
-            { id: 92, unit: 8, q: '<ruby>大都市<rt>だいとし</rt></ruby>の夏で、まわりより気温が上がりやすく下がりにくくなっている現象を何といい、その対策として東京都が定めているものは何ですか（テキスト66ページ）。', choices: ['フェーン現象・防風林', 'シュリーレン現象・ため池', '流氷現象・消雪パイプ', '<ruby>ヒートアイランド現象<rt>ひーとあいらんどげんしょう</rt></ruby>・新しいビルを建てるとき屋上の一部を緑でおおう（<ruby>屋上緑化<rt>おくじょうりょっか</rt></ruby>・<ruby>緑のカーテン<rt>みどりのかーてん</rt></ruby>）'], answer: 3, exp: 'エアコン・自動車の排熱、アスファルト舗装、植物の減少が原因で起こります。' },
-            { id: 93, unit: 8, q: '日本列島のまわりを流れる2つの暖流と、1つの寒流の正しい組み合わせはどれですか（テキスト62・63ページ）。', choices: ['暖流：<ruby>黒潮<rt>くろしお</rt></ruby>（日本海流）・<ruby>対馬海流<rt>つしまかいりゅう</rt></ruby>、寒流：<ruby>親潮<rt>おやしお</rt></ruby>（千島海流）', '暖流：親潮、寒流：黒潮・対馬海流', 'すべて暖流', 'すべて寒流'], answer: 0, exp: '海流の影響も日本の気候や漁業に大きな役割を果たしています。' },
-            { id: 94, unit: 8, q: '雨温図（気候グラフ）を見て「1年中気温が高く（年平均気温約23℃）、年間降水量も多い（約2160mm）」グラフはどの都市のものですか（テキスト63ページ）。', choices: ['札幌市（北海道の気候）', '<ruby>那覇市<rt>なはし</rt></ruby>（<ruby>南西諸島<rt>なんせいしょとう</rt></ruby>の気候）', '松本市（中央高地の気候）', '高松市（瀬戸内の気候）'], answer: 1, exp: '冬でも平均気温が17℃前後あり、台風の通り道になりやすい気候です。' },
-            { id: 95, unit: 8, q: '雨温図（気候グラフ）を見て「冬の12〜2月に降水量の棒グラフがとくに高く、夏は晴れた日が多い」グラフはどの都市のものですか（テキスト63ページ）。', choices: ['高知市（太平洋側の気候）', '松本市（中央高地の気候）', '<ruby>金沢市<rt>かなざわし</rt></ruby>（<ruby>日本海側<rt>にほんかいがわ</rt></ruby>の気候）', '那覇市（南西諸島の気候）'], answer: 2, exp: '冬の北西の季節風が日本海の湿った空気を運んで大雪を降らせます。' },
-            { id: 96, unit: 8, q: '雨温図（気候グラフ）を見て「夏（6〜9月）に降水量の棒グラフが高く、冬は降水量が少なく晴れの日が続く」グラフはどの都市のものですか（テキスト63ページ）。', choices: ['金沢市（日本海側の気候）', '札幌市（北海道の気候）', '高松市（瀬戸内の気候）', '<ruby>高知市<rt>こうちし</rt></ruby>（<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>の気候）'], answer: 3, exp: '夏の南東の季節風や梅雨・台風の影響で夏に雨が多くなります。' },
-            { id: 97, unit: 8, q: '雨温図（気候グラフ）を見て「冬（12〜2月）の気温の折れ線グラフが0℃より下（氷点下）になり、梅雨がないため6月の降水量が少ない」グラフはどの都市のものですか（テキスト63ページ）。', choices: ['<ruby>札幌市<rt>さっぽろし</rt></ruby>（<ruby>北海道<rt>ほっかいどう</rt></ruby>の気候）', '高松市（瀬戸内の気候）', '高知市（太平洋側の気候）', '那覇市（南西諸島の気候）'], answer: 0, exp: '冬が長く寒さがきびしい地域です。' },
-            { id: 98, unit: 8, q: '「2月の立春から数えての日数で、9月1日ごろをさし、台風がよく来て稲やくだものに被害が生じやすい日」を何といいますか（テキスト65ページ）。', choices: ['冬至', '<ruby>二百十日<rt>にひゃくとおか</rt></ruby>', '秋分の日', '節分'], answer: 1, exp: '稲の花が咲く時期と重なるため昔から警戒されてきました。' },
-            { id: 99, unit: 8, q: '風水害を防ぐために、上流や川沿いで行われている対策としてテキスト65ページにあるものはどれですか。', choices: ['道路をアスファルトにする', '消雪パイプをつくる', '山に<ruby>植林<rt>しょくりん</rt></ruby>をする・ダムにためる水量を調節する・堤防をつくる', '防霜ファンを回す'], answer: 2, exp: '森林には雨水をたくわえて洪水や土砂くずれを防ぐ「緑のダム」のはたらきがあります。' },
-            { id: 100, unit: 8, q: '第8回「日本の気候と各地のくらし」のまとめとして、正しいものはどれですか。', choices: ['日本海側は夏に雨が多く冬は乾燥する', '北海道は梅雨の雨が最も多い', '瀬戸内は日本で最も降水量が多い', '日本は<ruby>季節風<rt>きせつふう</rt></ruby>や<ruby>海流<rt>かいりゅう</rt></ruby>・<ruby>山地<rt>さんち</rt></ruby>の<ruby>影響<rt>えいきょう</rt></ruby>で6つの<ruby>気候区<rt>きこうく</rt></ruby>に分かれ、地域ごとに自然災害への工夫がある'], answer: 3, exp: '気候グラフの読み取り方と自然災害の対策をしっかり覚えましょう。' },
-
-            // ================= 第9回：山と川がうみだす地形（id: 121〜160） =================
-            { id: 121, unit: 9, q: '「① 川が山地から平地に流れ出るところに土砂が積もってつくられる地形」「② 河口近くに土砂が積もってつくられる地形」のそれぞれの名前は何ですか（要点チェック問1・テキスト70ページ）。', choices: ['① <ruby>扇状地<rt>せんじょうち</rt></ruby>、② <ruby>三角州<rt>さんかくす</rt></ruby>', '① 三角州、② 扇状地', '① カルデラ、② リアス海岸', '① V字谷、② 三日月湖'], answer: 0, exp: '扇状地はおうぎを広げたような形で水はけがよく果樹園に、三角州は水田や都市として利用されます。' },
-            { id: 122, unit: 9, q: '「① 越後平野を北東に流れ日本海に注ぐ日本一長い川」「② 関東平野を南東へ流れ銚子市から太平洋に注ぐ流域面積日本一の川」「③ 琵琶湖から流れ出て大阪湾に注ぐ川」の正しい組み合わせはどれですか（要点チェック問2・テキスト70ページ）。', choices: ['① 利根川、② 信濃川、③ 木曽川', '① <ruby>信濃川<rt>しなのがわ</rt></ruby>、② <ruby>利根川<rt>とねがわ</rt></ruby>、③ <ruby>淀川<rt>よどがわ</rt></ruby>', '① 最上川、② 荒川、③ 紀の川', '① 石狩川、② 北上川、③ 吉野川'], answer: 1, exp: '河口での名前で答える問題では、千曲川ではなく「信濃川」、瀬田川・宇治川ではなく「淀川」と答えます。' },
-            { id: 123, unit: 9, q: '<ruby>山地<rt>さんち</rt></ruby>が<ruby>日本<rt>にほん</rt></ruby>の<ruby>国土全体<rt>こくどぜんたい</rt></ruby>にしめている<ruby>割合<rt>わりあい</rt></ruby>は、およそ何分のいくつですか（要点チェック問3・テキスト71ページ）。', choices: ['約2分の1', '約3分の1', '<ruby>約4分の3<rt>やくよんぶんのさん</rt></ruby>（約75%）', '約10分の1'], answer: 2, exp: '日本の国土の約4分の3は山地であり、山地の多くは森林でおおわれています。' },
-            { id: 124, unit: 9, q: '<ruby>中部地方<rt>ちゅうぶちほう</rt></ruby>の<ruby>中央部<rt>ちゅうおうぶ</rt></ruby>にあり、3000mをこえる山々が連なる<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>は、何という別名でよばれますか（要点チェック問4・テキスト71ページ）。', choices: ['<ruby>水の都<rt>みずのみやこ</rt></ruby>', '<ruby>火の国<rt>ひのくに</rt></ruby>', '<ruby>世界の工場<rt>せかいのこうじょう</rt></ruby>', '<ruby>日本の屋根<rt>にほんのやね</rt></ruby>'], answer: 3, exp: 'ほかの地方では見られない3000m級の山々が連なっています。' },
-            { id: 125, unit: 9, q: '「① 東北地方の中央を背骨のように南北につらぬく山脈」「② 日本アルプスのうち最も北に位置する山脈」の正しい組み合わせはどれですか（要点チェック問5・テキスト71ページ）。', choices: ['① <ruby>奥羽山脈<rt>おううさんみゃく</rt></ruby>、② <ruby>飛騨山脈<rt>ひださんみゃく</rt></ruby>（北アルプス）', '① 飛騨山脈、② 奥羽山脈', '① 日高山脈、② 赤石山脈', '① 中国山地、② 木曽山脈'], answer: 0, exp: '日本アルプスは北から順に「飛騨山脈（北アルプス）・木曽山脈（中央アルプス）・赤石山脈（南アルプス）」です。' },
-            { id: 126, unit: 9, q: '<ruby>火山<rt>かざん</rt></ruby>のエネルギー（地中の蒸気）を利用した、空気をよごさない発電方法を何といいますか（要点チェック問6・テキスト72ページ）。', choices: ['火力発電', '<ruby>地熱発電<rt>ちねつはつでん</rt></ruby>（大分県などが有名）', '風力発電', '潮力発電'], answer: 1, exp: '自然を利用したクリーンエネルギーとして注目されています。' },
-            { id: 127, unit: 9, q: '「① 群馬県と長野県の県境にあり、かつて大きな噴火をして昼間でも夜のように暗いところがあった火山」「② 熊本県の北部にあり、広大なカルデラが見られる火山」の組み合わせはどれですか（要点チェック問7・テキスト72ページ）。', choices: ['① 富士山、② 桜島', '① 有珠山、② 雲仙岳', '① <ruby>浅間山<rt>あさまやま</rt></ruby>、② <ruby>阿蘇山<rt>あそさん</rt></ruby>', '① 御嶽山、② 霧島山'], answer: 2, exp: '日本には世界の活火山の10分の1近くにあたる110以上の活火山があります（環太平洋造山帯の一部）。' },
-            { id: 128, unit: 9, q: '<ruby>地震<rt>じしん</rt></ruby>のゆれによって、<ruby>地下水<rt>ちかすい</rt></ruby>が<ruby>土砂<rt>どしゃ</rt></ruby>とまざり、<ruby>地盤<rt>じばん</rt></ruby>が<ruby>泥<rt>どろ</rt></ruby>になってしまうため、<ruby>建物<rt>たてもの</rt></ruby>がかたむいたりマンホールが浮き上がったりする被害が出る現象を何といいますか（要点チェック問8・テキスト73ページ）。', choices: ['<ruby>フェーン現象<rt>ふぇーんげんしょう</rt></ruby>', '<ruby>ヒートアイランド現象<rt>ひーとあいらんどげんしょう</rt></ruby>', '<ruby>シュリーレン現象<rt>しゅりーれんげんしょう</rt></ruby>', '<ruby>液状化現象<rt>えきじょうかげんしょう</rt></ruby>'], answer: 3, exp: '埋め立て地や川の近くの砂地の地盤で起きやすい災害です。' },
-            { id: 129, unit: 9, q: '<ruby>大陸<rt>たいりく</rt></ruby>の川（アマゾン川など）とくらべたときの、「<ruby>日本<rt>にほん</rt></ruby>の川」の3つの特色として正しいものはどれですか（テキスト69・70ページ）。', choices: ['① <ruby>短くて流れが急<rt>みじかくてながれがきゅう</rt></ruby>、② <ruby>流域面積が小さい<rt>りゅういきめんせきがちいさい</rt></ruby>、③ <ruby>季節によって水量が変化する<rt>きせつによってすいりょうがへんかする</rt></ruby>', '長くて流れがゆるやかで、季節による水量変化がない', '水量が少なく、発電にはまったく使えない', 'すべて海ではなく湖に注ぐ'], answer: 0, exp: '昔、日本の川を見た外国人が「これは川ではなく、滝だ」と言ったほど流れが急です。' },
-            { id: 130, unit: 9, q: '<ruby>中部地方<rt>ちゅうぶちほう</rt></ruby>や<ruby>東北地方<rt>とうほくちほう</rt></ruby>・<ruby>北海道地方<rt>ほっかいどうちほう</rt></ruby>の日本海側の川では、いつごろ水量が大きく増えますか（テキスト70ページ）。', choices: ['真冬の1月', '<ruby>春先<rt>はるさき</rt></ruby>（<ruby>雪<rt>ゆき</rt></ruby>どけ水によって水量が増える）', '真夏の8月だけ', '1年中まったく変わらない'], answer: 1, exp: '太平洋側の川では、梅雨や台風の時期に水量が増えます。' },
-            { id: 131, unit: 9, q: '昔、洪水をくり返す「暴れ川」という意味でつけられた川の別名として、利根川・筑後川・吉野川の正しい組み合わせはどれですか（テキスト70ページ）。', choices: ['利根川：筑紫次郎、筑後川：四国三郎、吉野川：坂東太郎', 'すべて坂東太郎', '<ruby>利根川<rt>とねがわ</rt></ruby>：<ruby>坂東太郎<rt>ばんどうたろう</rt></ruby>、<ruby>筑後川<rt>ちくごがわ</rt></ruby>：<ruby>筑紫次郎<rt>ちくしじろう</rt></ruby>、<ruby>吉野川<rt>よしのがわ</rt></ruby>：<ruby>四国三郎<rt>しこくさぶろう</rt></ruby>', '太郎・次郎・三郎は存在しない'], answer: 2, exp: '日本三大暴れ川の別名として有名です。' },
-            { id: 132, unit: 9, q: '1995<ruby>年<rt>ねん</rt></ruby>1<ruby>月<rt>がつ</rt></ruby>17<ruby>日<rt>にち</rt></ruby>に淡路島近くの海底を震源として発生し、大都市・神戸市を襲った直下型地震は何ですか（テキスト74ページ）。', choices: ['東日本大震災', '関東大震災', '新潟県中越地震', '<ruby>阪神・淡路大震災<rt>はんしん・あわじだいしんさい</rt></ruby>'], answer: 3, exp: '被災地の人々を助けるために多くのボランティアが集まったため、1995年は「ボランティア元年」とよばれます。' },
-            { id: 133, unit: 9, q: '<ruby>海底<rt>かいてい</rt></ruby>で<ruby>地震<rt>じしん</rt></ruby>が起きたときに発生する「<ruby>津波<rt>つなみ</rt></ruby>」の性質として、正しいものはどれですか（テキスト73ページ）。', choices: ['<ruby>リアス海岸<rt>りあすかいがん</rt></ruby>では湾の奥に進むにつれてさらに<ruby>高<rt>たか</rt></ruby>くなり、海岸の近くでは数分で到達することがあるためすぐに高台へ避難する必要がある', 'リアス海岸では津波は低くなる', '津波の速さは歩く速さよりおそい', '平野では津波は安全である'], answer: 0, exp: '海岸の近くで大きな地震が起きたら、どのような地域であってもすぐに避難を始めることが命を守ります。' },
-            { id: 134, unit: 9, q: '火山からふき出した大量の火山灰が雨水とまざって川のように流れる現象と、高温の火山灰やガスなどがまとまって山の斜面をすべり落ちる現象をそれぞれ何といいますか（テキスト72ページ）。', choices: ['津波・高潮', '<ruby>泥流<rt>でいりゅう</rt></ruby>（土石流）・<ruby>火砕流<rt>かさいりゅう</rt></ruby>', '液状化・地盤沈下', '冷害・霜害'], answer: 1, exp: '1990年代前半の長崎県・雲仙普賢岳では火砕流によって大きな被害が出ました。' },
-            { id: 135, unit: 9, q: '<ruby>火山<rt>かざん</rt></ruby>の噴火によって火山灰が積もる範囲と深さをあらかじめ予測し、避難に役立てるために作られた地図を何といいますか（テキスト72ページ）。', choices: ['天気図', '地形図', '<ruby>ハザードマップ<rt>はざーどまっぷ</rt></ruby>', '路線図'], answer: 2, exp: '洪水や津波、土砂災害などのハザードマップも各自治体で作られています。' },
-            { id: 136, unit: 9, q: '電気・ガス・水道など、生活をするうえで欠かせない設備（交通機関やインターネットなどの通信網もふくむ）をカタカナで何といいますか（テキスト73ページ）。', choices: ['ベッドタウン', 'ボランティア', 'カルデラ', 'ライフライン'], answer: 3, exp: '大地震が起きるとライフラインが止まることがあるため、日ごろからの備えが大切です。' },
-            { id: 137, unit: 9, q: '大地震が起きたとき、交通機関が止まり自宅に帰れなくなる人々を何といいますか（テキスト74ページ）。', choices: ['<ruby>帰宅困難者<rt>きたくこんなんしゃ</rt></ruby>（帰宅難民）', '観光客', '移住者', '開拓者'], answer: 0, exp: '会社や学校などで食料や飲料水、非常用のトイレなどを準備しておく必要があります。' },
-            { id: 138, unit: 9, q: '1923<ruby>年<rt>ねん</rt></ruby>に起きた<ruby>関東大震災<rt>かんとうだいしんさい</rt></ruby>では、炎の竜巻である何によって多くの人が亡くなりましたか（テキスト73ページ）。', choices: ['津波', '<ruby>火災旋風<rt>かさいせんぷう</rt></ruby>', '火砕流', '雪崩'], answer: 1, exp: '木造の住宅が集まっている地域では火災が広がりやすく、大きな被害が出ます。' },
-            { id: 139, unit: 9, q: '太平洋を取り囲むように連なっている大山脈で、日本列島もその一部であり、火山や地震が多く見られる帯状の地域を何といいますか（テキスト71ページ）。', choices: ['アルプス・ヒマラヤ造山帯', '中央構造線', '<ruby>環太平洋造山帯<rt>かんたいへいようぞうざんたい</rt></ruby>', 'フォッサマグナ'], answer: 2, exp: 'そのため日本には110以上の活火山があり、温泉や美しい風景などの恵みも与えてくれます。' },
-            { id: 140, unit: 9, q: '第9回「山と川がうみだす地形」のまとめとして、正しいものはどれですか。', choices: ['日本の川は大陸の川より長くて流れがゆるやかである', '日本の国土の約4分の3は平地である', '火山は被害ばかりで恵みはまったくない', '日本の川は<ruby>短くて流れが急<rt>みじかくてながれがきゅう</rt></ruby>であり、<ruby>扇状地<rt>せんじょうち</rt></ruby>や<ruby>三角州<rt>さんかくす</rt></ruby>をつくり、山や火山は恵みと自然災害の両方をもたらす'], answer: 3, exp: 'これで小4社会（下巻）第6回〜第9回の全単元がそろいました！' }
+            // ================= 第6回：ふるさとじまん (5) 中国・四国地方（id: 1〜100） =================
+            { id: 1, unit: 6, q: '本州と四国を結ぶ3つのルートのうち、児島—坂出ルートをまとめた橋の名前は何ですか。', choices: ['<ruby>瀬戸大橋<rt>せとおおはし</rt></ruby>', '瀬戸内しまなみ海道', '大鳴門橋', '明石海峡大橋'], answer: 0, exp: '自動車と鉄道の両方で岡山県と香川県を結びます。' },
+            { id: 2, unit: 6, q: '本州と四国を結ぶルートのうち、尾道—今治ルートで自転車でも渡れる橋のまとまりは？', choices: ['瀬戸大橋', '<ruby>瀬戸内しまなみ海道<rt>せとうちしまなみかいどう</rt></ruby>', '関門橋', 'アクアライン'], answer: 1, exp: '広島県尾道市と愛媛県今治市を結びます。' },
+            { id: 3, unit: 6, q: '中国山地を境にして、日本海側を何地方、瀬戸内海側を何地方といいますか。', choices: ['北陸・東海', '山陽・山陰', '<ruby>山陰・山陽<rt>さんいん・さんよう</rt></ruby>', '畿内・南海'], answer: 2, exp: '中国山地は1000m前後のなだらかな山なみが続きます。' },
+            { id: 4, unit: 6, q: '中国地方でただ1つの百万都市で、太田川河口の三角州の上に発達した都市は？', choices: ['岡山市', '松江市', '山口市', '<ruby>広島市<rt>ひろしまし</rt></ruby>'], answer: 3, exp: 'レモンと養殖かきの生産量が日本一です。' },
+            { id: 5, unit: 6, q: '1945年8月6日に原子爆弾が投下され、世界文化遺産となっている建物は？', choices: ['<ruby>原爆ドーム<rt>げんばくどーむ</rt></ruby>', '姫路城', '出雲大社', '石見銀山'], answer: 0, exp: '厳島神社とあわせて広島県には2つの世界文化遺産があります。' },
+            { id: 6, unit: 6, q: '日本三景の1つ「安芸の宮島」にある世界文化遺産は何ですか。', choices: ['原爆ドーム', '<ruby>厳島神社<rt>いつくしまじんじゃ</rt></ruby>', '日光東照宮', '伊勢神宮'], answer: 1, exp: '広島県にあります。' },
+            { id: 7, unit: 6, q: 'マスカットなどのくだもの栽培や、児島湾の干拓、水島地区の工業がさかんな県は？', choices: ['広島県', '山口県', '<ruby>岡山県<rt>おかやまけん</rt></ruby>', '島根県'], answer: 2, exp: '岡山市には日本三名園の後楽園があります。' },
+            { id: 8, unit: 6, q: '日本三名園のうち、岡山県岡山市にある庭園は何ですか。', choices: ['偕楽園', '兼六園', '栗林公園', '<ruby>後楽園<rt>こうらくえん</rt></ruby>'], answer: 3, exp: '水戸・金沢・岡山の3つが日本三名園です。' },
+            { id: 9, unit: 6, q: '山口県にあり、カルスト地形の代表例として知られる台地はどこですか。', choices: ['<ruby>秋吉台<rt>あきよしだい</rt></ruby>', '牧ノ原', 'シラス台地', '野辺山原'], answer: 0, exp: '伝統的工芸品の萩焼も有名です。' },
+            { id: 10, unit: 6, q: '山口県で、九州に最も近く、橋や海底トンネルが福岡県へのびている都市は？', choices: ['山口市', '<ruby>下関市<rt>しものせきし</rt></ruby>', '宇部市', '岩国市'], answer: 1, exp: '関門海峡をへだてて北九州市と向かい合います。' },
+            { id: 11, unit: 6, q: '宍道湖と中海にはさまれ「水の都」とよばれる、島根県の県庁所在地は？', choices: ['出雲市', '浜田市', '<ruby>松江市<rt>まつえし</rt></ruby>', '益田市'], answer: 2, exp: '宍道湖はしじみ漁で知られます。' },
+            { id: 12, unit: 6, q: '島根県にあり、昔多くの銀を産出した世界文化遺産の遺跡は？', choices: ['原爆ドーム', '白川郷', '富岡製糸場', '<ruby>石見銀山<rt>いわみぎんざん</rt></ruby>'], answer: 3, exp: '出雲大社も島根県にあります。' },
+            { id: 13, unit: 6, q: '日本最大級の砂丘があり、人口が日本一少ない県はどこですか。', choices: ['<ruby>鳥取県<rt>とっとりけん</rt></ruby>', '島根県', '香川県', '徳島県'], answer: 0, exp: '境港という漁港や日本なしも知られています。' },
+            { id: 14, unit: 6, q: '森林の面積の割合が日本一で、高知平野の野菜の促成栽培がさかんな県は？', choices: ['愛媛県', '<ruby>高知県<rt>こうちけん</rt></ruby>', '徳島県', '香川県'], answer: 1, exp: 'なすやピーマンの生産量が日本有数です。' },
+            { id: 15, unit: 6, q: '四国で最も長く、大きなダムがなく「最後の清流」といわれる川は？', choices: ['吉野川', '紀の川', '<ruby>四万十川<rt>しまんとがわ</rt></ruby>', '仁淀川'], answer: 2, exp: '高知県を流れます。' },
+            { id: 16, unit: 6, q: '面積が日本一小さく、ため池や香川用水、さぬきうどんで知られる県は？', choices: ['徳島県', '愛媛県', '高知県', '<ruby>香川県<rt>かがわけん</rt></ruby>'], answer: 3, exp: '小豆島でしょうゆやオリーブの栽培も行われています。' },
+            { id: 17, unit: 6, q: '兵庫県の淡路島と結ぶ大鳴門橋の下でうず潮が見られ、夏の盆踊りが有名な県は？', choices: ['<ruby>徳島県<rt>とくしまけん</rt></ruby>', '香川県', '愛媛県', '高知県'], answer: 0, exp: '阿波おどりや吉野川（四国三郎）で知られます。' },
+            { id: 18, unit: 6, q: '山の斜面の段々畑でみかん・いよかんが栽培され、道後温泉がある県は？', choices: ['香川県', '<ruby>愛媛県<rt>えひめけん</rt></ruby>', '徳島県', '高知県'], answer: 1, exp: '県西部のリアス海岸では真珠の養殖も行われます。' },
+            { id: 19, unit: 6, q: '中国・四国地方で、県名と県庁所在地名が異なる県はいくつありますか。', choices: ['1県', '2県', '3県', '<ruby>0県（9県すべて同じ）<rt>ぜろけん</rt></ruby>'], answer: 3, exp: '中国・四国地方の9県はすべて県名と県庁所在地名が同じです。' },
+            { id: 20, unit: 6, q: '高知県の昔の国名は何ですか。', choices: ['讃岐', '阿波', '伊予', '<ruby>土佐<rt>とさ</rt></ruby>'], answer: 3, exp: '土佐和紙などにもその名が残ります。' },
+            { id: 21, unit: 6, q: '愛媛県の昔の国名は何ですか。', choices: ['<ruby>伊予<rt>いよ</rt></ruby>', '土佐', '讃岐', '阿波'], answer: 0, exp: 'いよかんなどの名前に残っています。' },
+            { id: 22, unit: 6, q: '「四国三郎」ともよばれる、徳島平野を流れる川は？', choices: ['四万十川', '<ruby>吉野川<rt>よしのがわ</rt></ruby>', '太田川', '江の川'], answer: 1, exp: '香川用水の水源にもなっています。' },
+            { id: 23, unit: 6, q: '日本でオリーブのおもな産地の1つとして知られる香川県の島は？', choices: ['淡路島', '佐渡島', '<ruby>小豆島<rt>しょうどしま</rt></ruby>', '屋久島'], answer: 2, exp: 'しょうゆの生産でも有名です。' },
+            { id: 24, unit: 6, q: '中国山地からくだけて川から海へ流れ、海岸に打ち上げられた砂が季節風で運ばれてできた砂丘は？', choices: ['吹上浜', '弓ヶ浜', '中田島砂丘', '<ruby>鳥取砂丘<rt>とっとりさきゅう</rt></ruby>'], answer: 3, exp: '北西の季節風によって運ばれました。' },
+            { id: 25, unit: 6, q: '山口県の伝統的工芸品で、有名な焼き物は？', choices: ['<ruby>萩焼<rt>はぎやき</rt></ruby>', '輪島塗', '信楽焼', '南部鉄器'], answer: 0, exp: '秋吉台とともに知られます。' },
+            { id: 26, unit: 6, q: '中国・四国地方で、県名と県庁所在地名が異なる県はありますか。', choices: ['ある（3県）', '<ruby>ない（9県すべて同じ）<rt>ない</rt></ruby>', 'ある（1県）', 'ある（2県）'], answer: 1, exp: '鳥取・島根・岡山・広島・山口・徳島・香川・愛媛・高知はすべて同じです。' },
+            { id: 27, unit: 6, q: '「瀬戸大橋」の四国側の玄関口となっている香川県の市は？', choices: ['高松市', '丸亀市', '<ruby>坂出市<rt>さかいでし</rt></ruby>', '観音寺市'], answer: 2, exp: '岡山県の児島方面と結ばれます。' },
+            { id: 28, unit: 6, q: '「瀬戸内しまなみ海道」の四国側の都市はどこですか。', choices: ['松山市', '宇和島市', '西条市', '<ruby>今治市<rt>いまばりし</rt></ruby>'], answer: 3, exp: '広島県の尾道市と結ばれます。' },
+            { id: 29, unit: 6, q: '「四国山地」の高さの目安として正しいものはどれですか。', choices: ['<ruby>2000m近い山もある<rt>にせんめーとるちかい</rt></ruby>', '500m以下', '100mほど', '5000m以上'], answer: 0, exp: '中国山地より高くけわしい山地です。' },
+            { id: 30, unit: 6, q: '第6回「ふるさとじまん (5)」のまとめとして正しいものは？', choices: ['<ruby>中国・四国は橋やトンネルで本州と結ばれ、海と山地の特色が豊か<rt>ちゅうごく・しこく</rt></ruby>', '四国に県庁所在地が県名と異なる県がある', '鳥取県は人口が日本一多い', '香川県は面積が日本一広い'], answer: 0, exp: '中国地方5県と四国地方4県の特色をおさえましょう。' },
+            { id: 31, unit: 6, q: '本州と四国を結ぶ3つのルートのうち、淡路島をはさむ2つの橋からなるルートは？', choices: ['<ruby>神戸—鳴門ルート<rt>こうべ・なるとるーと</rt></ruby>', '児島—坂出ルート', '尾道—今治ルート', '下関—門司ルート'], answer: 0, exp: '大鳴門橋と明石海峡大橋を含むルートです。' },
+            { id: 32, unit: 6, q: '本州四国連絡橋のうち、自動車専用道路だけでなく歩道もあり自転車で渡れるのは？', choices: ['瀬戸大橋', '<ruby>瀬戸内しまなみ海道<rt>せとうちしまなみかいどう</rt></ruby>', '大鳴門橋', '関門橋'], answer: 1, exp: '尾道市から今治市までを結んでいます。' },
+            { id: 33, unit: 6, q: '中国山地は1000m前後のなだらかな山なみですが、どこからとれる資源が記されていますか？', choices: ['石油', '金', '<ruby>石灰石<rt>せっかいせき</rt></ruby>', 'ダイヤモンド'], answer: 2, exp: '大昔は近畿地方から九州地方に連なる1つの山地だったと考えられています。' },
+            { id: 34, unit: 6, q: '中国山地を境に、瀬戸内海側を何地方といいますか。', choices: ['山陰地方', '北陸地方', '南海地方', '<ruby>山陽地方<rt>さんようちほう</rt></ruby>'], answer: 3, exp: '日本海側は山陰地方です。' },
+            { id: 35, unit: 6, q: '広島県で生産量が日本一のくだものと養殖水産物の組み合わせは？', choices: ['<ruby>レモンとかき<rt>れもん・かき</rt></ruby>', 'みかんと真珠', 'ぶどうともも', 'りんごとほたて貝'], answer: 0, exp: '瀬戸内海の温暖な気候や入り江がいかされています。' },
+            { id: 36, unit: 6, q: '広島市の中心部にある、原爆の被害を伝える世界文化遺産は？', choices: ['厳島神社', '<ruby>原爆ドーム<rt>げんばくどーむ</rt></ruby>', '姫路城', '石見銀山'], answer: 1, exp: '平和記念公園の近くにあります。' },
+            { id: 37, unit: 6, q: '1945年8月に広島市へ原爆が投下された日付は？', choices: ['8月9日', '8月15日', '<ruby>8月6日<rt>はちがつむいか</rt></ruby>', '3月11日'], answer: 2, exp: '3日後の8月9日には長崎市に投下されました。' },
+            { id: 38, unit: 6, q: '1945年末までに広島・長崎の2発の原爆で亡くなった人はおよそ何万人ですか？', choices: ['約1万人', '約5万人', '約10万人', '<ruby>約21万人<rt>やく21まんにん</rt></ruby>'], answer: 3, exp: '平和記念式典などで平和への願いが発信されています。' },
+            { id: 39, unit: 6, q: '岡山県で、昔から海が干し上げられて田や畑がつくられた場所は？', choices: ['<ruby>児島湾<rt>こじまわん</rt></ruby>', '宍道湖', '中海', '若狭湾'], answer: 0, exp: 'この近くから瀬戸大橋が四国へのびています。' },
+            { id: 40, unit: 6, q: '岡山県倉敷市で、海を埋め立てて多くの工場が建設された地区は？', choices: ['児島地区', '<ruby>水島地区<rt>みずしまちく</rt></ruby>', '玉野地区', '津山地区'], answer: 1, exp: '瀬戸内工業地域の一角を担います。' },
+            { id: 41, unit: 6, q: '岡山県で特に知られる、ぶどうの種類はどれですか？', choices: ['巨峰', 'デラウェア', '<ruby>マスカット<rt>ますかっと</rt></ruby>', 'シャイン'], answer: 2, exp: 'ももやぶどうなどの果樹栽培がさかんです。' },
+            { id: 42, unit: 6, q: '山口県の秋吉台で見られる、石灰岩が雨でとかされてできた地形を何といいますか？', choices: ['リアス海岸', '扇状地', '砂丘', '<ruby>カルスト地形<rt>かるすとちけい</rt></ruby>'], answer: 3, exp: '地下には長い鍾乳洞が続いています。' },
+            { id: 43, unit: 6, q: '山口県下関市から福岡県へ延びている交通のつながりは？', choices: ['<ruby>1つの橋と3つの海底トンネル<rt>はし・とんねる</rt></ruby>', 'フェリーだけ', '吊り橋2本だけ', '高架鉄道だけ'], answer: 0, exp: '本州の西のはしから九州へ渡れます。' },
+            { id: 44, unit: 6, q: '島根県の宍道湖や中海は、どのような水どうしがまじり合った湖ですか？', choices: ['熱湯と氷水', '<ruby>海水と淡水（真水）<rt>かいすい・たんすい</rt></ruby>', '雨水と温泉', '地下水と油'], answer: 1, exp: 'しじみ漁で有名です。' },
+            { id: 45, unit: 6, q: '島根県で、数々の神話にかかわる有名な神社は？', choices: ['厳島神社', '伊勢神宮', '<ruby>出雲大社<rt>いずもおおやしろ</rt></ruby>', '日光東照宮'], answer: 2, exp: '松江市や石見銀山とともに知られます。' },
+            { id: 46, unit: 6, q: '鳥取県で、水揚げ量の多い漁港の名前は？', choices: ['銚子港', '焼津港', '気仙沼港', '<ruby>境港<rt>さかいこう</rt></ruby>'], answer: 3, exp: '日本海の漁業拠点の1つです。' },
+            { id: 47, unit: 6, q: '鳥取砂丘の周辺でつくられている農産物の例として記されているものは？', choices: ['<ruby>らっきょう・長いも<rt>らっきょう・ながいも</rt></ruby>', 'みかん・茶', 'りんご・おうとう', 'メロン・きく'], answer: 0, exp: '日本なしの栽培もさかんです。' },
+            { id: 48, unit: 6, q: '高知県で、ビニールハウスを利用して野菜を早く育てる栽培方法を何といいますか？', choices: ['露地栽培', '<ruby>促成栽培<rt>そくせいさいばい</rt></ruby>', '輪作', '天日干し'], answer: 1, exp: 'なすやピーマンなどが日本有数の生産量です。' },
+            { id: 49, unit: 6, q: '高知県で特に生産量が多い野菜の組み合わせは？', choices: ['キャベツ・白菜', 'ねぎ・ほうれんそう', '<ruby>なす・ピーマン<rt>なす・ぴーまん</rt></ruby>', 'だいこん・にんじん'], answer: 2, exp: '高知平野などで栽培されています。' },
+            { id: 50, unit: 6, q: '香川県で、雨が少ないため古くから行われてきた栽培は？', choices: ['茶', 'りんご', 'さとうきび', '<ruby>小麦<rt>こむぎ</rt></ruby>'], answer: 3, exp: '小豆島のしょうゆ生産とあわせてうどんが根付きました。' },
+            { id: 51, unit: 6, q: '香川県の讃岐平野で、日照りにそなえてつくられてきたものは？', choices: ['<ruby>ため池<rt>ためいけ</rt></ruby>', '防風林', '砂丘', 'カルデラ'], answer: 0, exp: '香川用水の完成で水不足の心配が減りました。' },
+            { id: 52, unit: 6, q: '香川用水の水源となっている川はどれですか？', choices: ['四万十川', '<ruby>吉野川<rt>よしのがわ</rt></ruby>', '太田川', '江の川'], answer: 1, exp: 'となりの徳島県を流れる川です。' },
+            { id: 53, unit: 6, q: '徳島県で夏に行われる有名な盆踊りは？', choices: ['ねぶた', '竿燈', '<ruby>阿波おどり<rt>あわおどり</rt></ruby>', 'さんさ踊り'], answer: 2, exp: '多くの観光客が訪れます。' },
+            { id: 54, unit: 6, q: '愛媛県松山市にあり、小説「坊っちゃん」の舞台にもなった温泉は？', choices: ['別府温泉', '箱根温泉', '草津温泉', '<ruby>道後温泉<rt>どうごおんせん</rt></ruby>'], answer: 3, exp: 'みかん・いよかんの栽培もさかんです。' },
+            { id: 55, unit: 6, q: '愛媛県西部のリアス海岸で行われている養殖は何ですか？', choices: ['<ruby>真珠の養殖<rt>しんじゅのようしょく</rt></ruby>', 'こんぶの養殖', 'のりだけの養殖', 'うなぎの養殖'], answer: 0, exp: '志摩半島とあわせて覚えておきましょう。' },
+            { id: 56, unit: 6, q: '「オリーブ」の食用油をとるほか、メモに書かれている用途は？', choices: ['燃料', '<ruby>石けんなどの原料<rt>せっけん</rt></ruby>', 'セメント', 'ガラス'], answer: 1, exp: '小豆島がおもな産地の1つです。' },
+            { id: 57, unit: 6, q: '高知県の伝統的な和紙で、こうぞ・みつまたなどからつくられるのは？', choices: ['越前和紙', '美濃和紙', '<ruby>土佐和紙<rt>とさわし</rt></ruby>', '因州和紙'], answer: 2, exp: '豊かな川の水も利用されます。' },
+            { id: 58, unit: 6, q: '中国・四国地方で、広島県の県庁所在地はどこですか？', choices: ['福山市', '呉市', '尾道市', '<ruby>広島市<rt>ひろしまし</rt></ruby>'], answer: 3, exp: '中国地方唯一の百万都市です。' },
+            { id: 59, unit: 6, q: '中国・四国地方で、岡山県の県庁所在地はどこですか？', choices: ['<ruby>岡山市<rt>おかやまし</rt></ruby>', '倉敷市', '津山市', '笠岡市'], answer: 0, exp: '後楽園があります。' },
+            { id: 60, unit: 6, q: '中国・四国地方で、山口県の県庁所在地はどこですか？', choices: ['下関市', '<ruby>山口市<rt>やまぐちし</rt></ruby>', '宇部市', '防府市'], answer: 1, exp: '本州西端の県です。' },
+            { id: 61, unit: 6, q: '中国・四国地方で、島根県の県庁所在地はどこですか？', choices: ['出雲市', '浜田市', '<ruby>松江市<rt>まつえし</rt></ruby>', '益田市'], answer: 2, exp: '水の都とよばれます。' },
+            { id: 62, unit: 6, q: '中国・四国地方で、鳥取県の県庁所在地はどこですか？', choices: ['米子市', '倉吉市', '境港市', '<ruby>鳥取市<rt>とっとりし</rt></ruby>'], answer: 3, exp: '鳥取砂丘が有名です。' },
+            { id: 63, unit: 6, q: '中国・四国地方で、香川県の県庁所在地はどこですか？', choices: ['<ruby>高松市<rt>たかまつし</rt></ruby>', '坂出市', '丸亀市', '観音寺市'], answer: 0, exp: '四国で最も面積が小さい県です。' },
+            { id: 64, unit: 6, q: '中国・四国地方で、徳島県の県庁所在地はどこですか？', choices: ['鳴門市', '<ruby>徳島市<rt>とくしまし</rt></ruby>', '阿南市', '小松島市'], answer: 1, exp: '吉野川の下流にあります。' },
+            { id: 65, unit: 6, q: '中国・四国地方で、愛媛県の県庁所在地はどこですか？', choices: ['今治市', '宇和島市', '<ruby>松山市<rt>まつやまし</rt></ruby>', '新居浜市'], answer: 2, exp: '道後温泉があります。' },
+            { id: 66, unit: 6, q: '中国・四国地方で、高知県の県庁所在地はどこですか？', choices: ['室戸市', '四万十市', '南国市', '<ruby>高知市<rt>こうちし</rt></ruby>'], answer: 3, exp: '森林面積の割合が日本一です。' },
+            { id: 67, unit: 6, q: '「太田川」の河口にある三角州の上に発達した都市は？', choices: ['<ruby>広島市<rt>ひろしまし</rt></ruby>', '岡山市', '松江市', '高松市'], answer: 0, exp: '中国地方の中心都市です。' },
+            { id: 68, unit: 6, q: '「秋吉台」の白い岩は、何の群れのようにたとえられていますか？', choices: ['馬の群れ', '<ruby>羊の群れ<rt>ひつじのむれ</rt></ruby>', '牛の群れ', '鹿の群れ'], answer: 1, exp: 'カルスト地形の代表例です。' },
+            { id: 69, unit: 6, q: '「石見銀山」がある県はどこですか？', choices: ['鳥取県', '山口県', '<ruby>島根県<rt>しまねけん</rt></ruby>', '広島県'], answer: 2, exp: '世界文化遺産に登録されています。' },
+            { id: 70, unit: 6, q: '「四万十川」が「最後の清流」とよばれる理由の1つは？', choices: ['海とつながっていないから', '塩分が多いから', '川幅が10kmあるから', '<ruby>大きなダムがなく豊かな自然が残っているから<rt>せいりゅう</rt></ruby>'], answer: 3, exp: '四国で最も長い川です。' },
+            { id: 71, unit: 6, q: '「うず潮」が見られるのはどの橋の下ですか？', choices: ['<ruby>大鳴門橋<rt>おおなるときょう</rt></ruby>', '瀬戸大橋', '来島海峡大橋', '関門橋'], answer: 0, exp: '徳島県と淡路島を結びます。' },
+            { id: 72, unit: 6, q: '「段々畑」でみかんの生産がさかんな県はどこですか？', choices: ['香川県', '<ruby>愛媛県<rt>えひめけん</rt></ruby>', '鳥取県', '島根県'], answer: 1, exp: '山の斜面がいかされています。' },
+            { id: 73, unit: 6, q: '「本州四国連絡橋」が完成したことで役立っていることに含まれないのは？', choices: ['<ruby>毎日自動で電気をつくること<rt>はつでん</rt></ruby>', '交通手段が増えること', '人や物の行き来', '災害時の支援'], answer: 2, exp: '3つのルートが交通網を支えています。' },
+            { id: 74, unit: 6, q: '「中国山地」と「四国山地」にはさまれた海はどこですか？', choices: ['日本海', 'オホーツク海', '東シナ海', '<ruby>瀬戸内海<rt>せとないかい</rt></ruby>'], answer: 3, exp: '多くの島々が浮かんでいます。' },
+            { id: 75, unit: 6, q: '「広島県」のレモン生産量は全国で何位ですか？', choices: ['<ruby>1位<rt>いちい</rt></ruby>', '2位', '3位', '5位'], answer: 0, exp: '養殖かきも日本一です。' },
+            { id: 76, unit: 6, q: '「岡山県」の日本三名園はどれですか？', choices: ['偕楽園', '<ruby>後楽園<rt>こうらくえん</rt></ruby>', '兼六園', '六義園'], answer: 1, exp: '岡山市にあります。' },
+            { id: 77, unit: 6, q: '「山口県」の伝統的工芸品はどれですか？', choices: ['信楽焼', '清水焼', '<ruby>萩焼<rt>はぎやき</rt></ruby>', '九谷焼'], answer: 2, exp: 'お茶の器などでも知られます。' },
+            { id: 78, unit: 6, q: '「島根県」でしじみがとれる湖は？', choices: ['猪苗代湖', '霞ヶ浦', '諏訪湖', '<ruby>宍道湖<rt>しんじこ</rt></ruby>'], answer: 3, exp: '中海と隣り合っています。' },
+            { id: 79, unit: 6, q: '「鳥取県」で人口の規模は全国でどうですか？', choices: ['<ruby>日本一少ない<rt>にほんいちすくない</rt></ruby>', '日本一多い', '2番目に少ない', '10番目'], answer: 0, exp: '砂丘や境港で知られます。' },
+            { id: 80, unit: 6, q: '「香川県」で面積の規模は全国でどうですか？', choices: ['日本一広い', '<ruby>日本一小さい<rt>にほんいちちいさい</rt></ruby>', '2番目に小さい', '四国で一番広い'], answer: 1, exp: '讃岐平野が広がります。' },
+            { id: 81, unit: 6, q: '「徳島県」を流れる「吉野川」の別名は？', choices: ['坂東太郎', '筑紫次郎', '<ruby>四国三郎<rt>しこくさぶろう</rt></ruby>', '越後太郎'], answer: 2, exp: '徳島平野を流れます。' },
+            { id: 82, unit: 6, q: '「愛媛県」の特産かんきつで、県名の由来が残るものは？', choices: ['ゆず', 'すだち', 'かぼす', '<ruby>いよかん<rt>いよかん</rt></ruby>'], answer: 3, exp: 'みかん栽培もさかんです。' },
+            { id: 83, unit: 6, q: '「高知県」の森林面積の割合は全国で何位ですか？', choices: ['<ruby>1位<rt>いちい</rt></ruby>', '2位', '3位', '10位'], answer: 0, exp: 'あたたかく雨が多い気候です。' },
+            { id: 84, unit: 6, q: '「厳島神社」がある島はどれですか？', choices: ['小豆島', '<ruby>宮島（安芸の宮島）<rt>みやじま</rt></ruby>', '淡路島', '佐渡島'], answer: 1, exp: '広島県にあります。' },
+            { id: 85, unit: 6, q: '「原爆ドーム」が世界文化遺産に登録されている理由は？', choices: ['最も古い木造寺だから', '最も高い城だから', '<ruby>戦争のおそろしさを伝えるため<rt>へいわ</rt></ruby>', '最大のダムだから'], answer: 2, exp: '平和への祈りの象徴です。' },
+            { id: 86, unit: 6, q: '「山陰地方」に含まれる県の組み合わせは？', choices: ['岡山県・広島県', '山口県・香川県', '徳島県・愛媛県', '<ruby>鳥取県・島根県<rt>とっとりけん・しまねけん</rt></ruby>'], answer: 3, exp: '中国山地の北側にあたります。' },
+            { id: 87, unit: 6, q: '「山陽地方」に含まれる県の組み合わせは？', choices: ['<ruby>岡山県・広島県・山口県<rt>おかやまけん・ひろしまけん・やまぐちけん</rt></ruby>', '鳥取県・島根県', '高知県・徳島県', '香川県・愛媛県'], answer: 0, exp: '瀬戸内海側に面しています。' },
+            { id: 88, unit: 6, q: '「香川用水」が完成したことで減った心配は？', choices: ['雪崩', '<ruby>水不足<rt>みずぶそく</rt></ruby>', '流氷', '噴火'], answer: 1, exp: 'ため池とあわせて農業を支えます。' },
+            { id: 89, unit: 6, q: '「小豆島」で古くからさかんだった調味料の生産は？', choices: ['みそ', '酢', '<ruby>しょうゆ<rt>しょうゆ</rt></ruby>', '砂糖'], answer: 2, exp: 'オリーブ栽培も知られます。' },
+            { id: 90, unit: 6, q: '「鳥取砂丘」の砂を海岸から運んだ風は？', choices: ['南東の季節風', '貿易風', 'やませ', '<ruby>北西の季節風<rt>ほくせいのきせつふう</rt></ruby>'], answer: 3, exp: '川から海へ出た砂が打ち上げられてできました。' },
+            { id: 91, unit: 6, q: '「出雲大社」がある県はどこですか？', choices: ['<ruby>島根県<rt>しまねけん</rt></ruby>', '鳥取県', '岡山県', '広島県'], answer: 0, exp: '神話にゆかりのある神社です。' },
+            { id: 92, unit: 6, q: '「尾道市」はどの県にありますか？', choices: ['岡山県', '<ruby>広島県<rt>ひろしまけん</rt></ruby>', '山口県', '愛媛県'], answer: 1, exp: '瀬戸内しまなみ海道の本州側です。' },
+            { id: 93, unit: 6, q: '「今治市」はどの県にありますか？', choices: ['香川県', '徳島県', '<ruby>愛媛県<rt>えひめけん</rt></ruby>', '高知県'], answer: 2, exp: '瀬戸内しまなみ海道の四国側です。' },
+            { id: 94, unit: 6, q: '「坂出市」はどの県にありますか？', choices: ['岡山県', '徳島県', '高知県', '<ruby>香川県<rt>かがわけん</rt></ruby>'], answer: 3, exp: '瀬戸大橋が通ります。' },
+            { id: 95, unit: 6, q: '「児島」はどの県にありますか？', choices: ['<ruby>岡山県<rt>おかやまけん</rt></ruby>', '香川県', '広島県', '兵庫県'], answer: 0, exp: '瀬戸大橋の本州側です。' },
+            { id: 96, unit: 6, q: '「松江市」の別名として正しいものは？', choices: ['杜の都', '<ruby>水の都<rt>みずのみやこ</rt></ruby>', '花の都', '鉄の都'], answer: 1, exp: '宍道湖と中海に挟まれています。' },
+            { id: 97, unit: 6, q: '「四国地方」の県数はいくつですか？', choices: ['2県', '3県', '<ruby>4県<rt>よんけん</rt></ruby>', '5県'], answer: 2, exp: '徳島・香川・愛媛・高知の4県です。' },
+            { id: 98, unit: 6, q: '「中国地方」の県数はいくつですか？', choices: ['3県', '4県', '6県', '<ruby>5県<rt>ごけん</rt></ruby>'], answer: 3, exp: '鳥取・島根・岡山・広島・山口の5県です。' },
+            { id: 99, unit: 6, q: '「道後温泉」がある市はどこですか？', choices: ['<ruby>松山市<rt>まつやまし</rt></ruby>', '高松市', '徳島市', '高知市'], answer: 0, exp: '愛媛県の県庁所在地です。' },
+            { id: 100, unit: 6, q: '第6回「ふるさとじまん (5) 中国・四国地方」の総仕上げとして正しいものは？', choices: ['中国地方は10県ある', '<ruby>橋やトンネルで結ばれ、海と山地の恵み・歴史遺産が豊かな地方<rt>ちゅうごく・しこくちほう</rt></ruby>', '四万十川は北海道を流れる', '原爆ドームは長崎県にある'], answer: 1, exp: 'これで第6回100問がすべて揃いました！' },
+            
+            // ================= 第7回：ふるさとじまん (6) 九州・沖縄地方（id: 101〜200） =================
+            { id: 101, unit: 7, q: '九州の南にあり、樹齢数千年の縄文すぎや豊かな自然から世界自然遺産に登録されている島はどこですか。', choices: ['<ruby>屋久島<rt>やくしま</rt></ruby>', '種子島', '奄美大島', '与那国島'], answer: 0, exp: '「洋上のアルプス」とよばれ、九州最高峰の宮之浦岳（1936m）があります。' },
+            { id: 102, unit: 7, q: '屋久島で、九州地方で最も高い山（標高1936m）は何ですか。', choices: ['阿蘇山', '<ruby>宮之浦岳<rt>みやのうらだけ</rt></ruby>', '桜島', '雲仙岳'], answer: 1, exp: '暖流の黒潮と高い山々の影響で雨が多く、豊かな森が育ちます。' },
+            { id: 103, unit: 7, q: '九州地方で最も人口が多く、山陽新幹線と九州新幹線の両方が発着する博多駅がある県は？', choices: ['佐賀県', '長崎県', '熊本県', '<ruby>福岡県<rt>ふくおかけん</rt></ruby>'], answer: 3, exp: '福岡市は百万都市で、北九州市は製鉄の町として知られます。' },
+            { id: 104, unit: 7, q: '福岡県で知られ、いちごの代表的な品種はどれですか。', choices: ['<ruby>あまおう<rt>あまおう</rt></ruby>', 'とちおとめ', '紅ほっぺ', 'さがほのか'], answer: 0, exp: '九州地方の農業・特産品の1つです。' },
+            { id: 105, unit: 7, q: '有明海でのりの養殖や有田町の有田焼が有名で、筑紫平野が広がる県はどこですか。', choices: ['長崎県', '<ruby>佐賀県<rt>さがけん</rt></ruby>', '熊本県', '大分県'], answer: 1, exp: '筑紫平野には「筑紫次郎」とよばれる筑後川が流れます。' },
+            { id: 106, unit: 7, q: '筑紫平野に見られた、あみの目のような水路を何といいますか。', choices: ['輪中', '用水路', '<ruby>クリーク<rt>くりーく</rt></ruby>', '運河'], answer: 2, exp: '大型農業機械を使いやすくするため、埋め立てられたものも多くあります。' },
+            { id: 107, unit: 7, q: 'リアス海岸や島が多く海岸線が長く、造船業が発達し、1945年8月9日に原爆が落とされた県は？', choices: ['佐賀県', '福岡県', '熊本県', '<ruby>長崎県<rt>ながさきけん</rt></ruby>'], answer: 3, exp: '毎年8月9日には平和祈念像の前で平和祈念式典が行われます。' },
+            { id: 108, unit: 7, q: '阿蘇山の広大なカルデラや三大急流の球磨川があり、いぐさ・トマト・すいかの生産で知られる県は？', choices: ['<ruby>熊本県<rt>くまもとけん</rt></ruby>', '大分県', '宮崎県', '鹿児島県'], answer: 0, exp: 'たたみ表の原料となるいぐさは、国産のほとんどが熊本県でつくられます。' },
+            { id: 109, unit: 7, q: '温泉の源泉数と湧き出す湯の量がともに日本一で、別府温泉や地熱発電がさかんな県は？', choices: ['熊本県', '<ruby>大分県<rt>おおいたけん</rt></ruby>', '宮崎県', '鹿児島県'], answer: 1, exp: '火山による地熱を温泉や発電にいかしています。' },
+            { id: 110, unit: 7, q: 'ビニールハウスを使った野菜の促成栽培（ピーマンなど）や畜産がさかんな県は？', choices: ['大分県', '熊本県', '<ruby>宮崎県<rt>みやざきけん</rt></ruby>', '鹿児島県'], answer: 2, exp: 'ぶたや肉用のにわとりの飼育数も日本有数です。' },
+            { id: 111, unit: 7, q: 'さつまいもの生産量とぶたの飼育数が日本一で、種子島にロケット発射基地がある県は？', choices: ['宮崎県', '熊本県', '長崎県', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>'], answer: 3, exp: '茶の生産や、世界自然遺産の屋久島でも知られます。' },
+            { id: 112, unit: 7, q: '1914年の噴火で大隅半島と陸続きになった、鹿児島県の活火山は何ですか。', choices: ['<ruby>桜島<rt>さくらじま</rt></ruby>', '阿蘇山', '雲仙岳', '宮之浦岳'], answer: 0, exp: '九州地方には活発な活動をつづける火山が多くあります。' },
+            { id: 113, unit: 7, q: '1990年代前半に溶岩ドームを形成し、火砕流で大きな被害が出た長崎県の火山は？', choices: ['桜島', '<ruby>雲仙岳<rt>うんぜんだけ</rt></ruby>', '阿蘇山', '霧島山'], answer: 1, exp: '火砕流は高温の火山灰やガスがまとまって斜面をすべり落ちる現象です。' },
+            { id: 114, unit: 7, q: '鹿児島県と宮崎県に広がる、火山の噴出物が積もってできた台地を何といいますか。', choices: ['牧ノ原', '秋吉台', '<ruby>シラス台地<rt>しらすだいち</rt></ruby>', '野辺山原'], answer: 2, exp: '用水路などの整備により、さつまいも・茶・畜産が行われています。' },
+            { id: 115, unit: 7, q: 'さとうきび・マンゴー・野菜・花などの生産や琉球王国の遺跡で知られ、1972年に日本へ返還された県は？', choices: ['鹿児島県', '宮崎県', '長崎県', '<ruby>沖縄県<rt>おきなわけん</rt></ruby>'], answer: 3, exp: '県庁所在地は那覇市で、今も多くのアメリカ軍基地がおかれています。' },
+            { id: 116, unit: 7, q: '本州と九州をへだてている海で、下関市と北九州市門司区の間にある海峡は？', choices: ['<ruby>関門海峡<rt>かんもんかいきょう</rt></ruby>', '津軽海峡', '関門水道', '大鳴門海峡'], answer: 0, exp: '最もせまいところでは幅が約600mしかありません。' },
+            { id: 117, unit: 7, q: '関門海峡にかかる唯一の橋で、自動車だけが通行できる高速道路は？', choices: ['瀬戸大橋', '<ruby>関門橋<rt>かんもんきょう</rt></ruby>', '明石海峡大橋', 'しまなみ海道'], answer: 1, exp: '本州の中国自動車道と九州の九州自動車道を結びます。' },
+            { id: 118, unit: 7, q: '関門トンネルを歩行者・自転車・自動車で通るとき、無料で通行できるのはどれですか。', choices: ['自動車', '自転車', '<ruby>歩行者<rt>ほこうしゃ</rt></ruby>', 'すべて有料'], answer: 2, exp: '自動車や自転車は有料ですが、歩行者は無料で通れます。' },
+            { id: 119, unit: 7, q: '九州・沖縄地方で、県名と県庁所在地名が異なる県はいくつありますか。', choices: ['3県', '2県', '1県', '<ruby>0県（8県すべて同じ）<rt>ぜろけん</rt></ruby>'], answer: 3, exp: '福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島・沖縄はすべて同じです。' },
+            { id: 120, unit: 7, q: '鹿児島県で最も大きな島で、九州と沖縄の間にありマングローブ林などが残る島は？', choices: ['<ruby>奄美大島<rt>あまみおおしま</rt></ruby>', '種子島', '屋久島', '対馬'], answer: 0, exp: '貴重な自然が残されています。' },
+            { id: 121, unit: 7, q: '「筑紫次郎」の別名をもつ川はどれですか。', choices: ['利根川', '<ruby>筑後川<rt>ちくごがわ</rt></ruby>', '吉野川', '球磨川'], answer: 1, exp: '福岡県と佐賀県に広がる筑紫平野を流れます。' },
+            { id: 122, unit: 7, q: '日本の三大急流の1つで、熊本県の南部を流れる川は何ですか。', choices: ['最上川', '富士川', '<ruby>球磨川<rt>くまがわ</rt></ruby>', '筑後川'], answer: 2, exp: '九州山地の近くにもつながっています。' },
+            { id: 123, unit: 7, q: '「東海道・山陽新幹線」で、東京駅から新大阪駅までを何新幹線といいますか。', choices: ['山陽新幹線', '九州新幹線', '上越新幹線', '<ruby>東海道新幹線<rt>とうかいどうしんかんせん</rt></ruby>'], answer: 3, exp: '新大阪駅から博多駅までが山陽新幹線で、約5時間で結びます。' },
+            { id: 124, unit: 7, q: '九州地方の「百万都市」はどこですか。', choices: ['<ruby>福岡市<rt>ふくおかし</rt></ruby>', '熊本市', '長崎市', '鹿児島市'], answer: 0, exp: '九州最大の人口をもちます。' },
+            { id: 125, unit: 7, q: '鹿児島県の西部の昔の国名は何ですか。', choices: ['肥前', '<ruby>薩摩<rt>さつま</rt></ruby>', '豊後', '日向'], answer: 1, exp: 'さつまいもや茶、畜産で知られます。' },
+            { id: 126, unit: 7, q: '「カルデラ」とはどのような地形ですか。', choices: ['川が削った谷', '砂が積もった丘', '<ruby>噴火などで火口部分が大きく落ちこんでできたくぼ地<rt>かるでら</rt></ruby>', 'サンゴの島'], answer: 2, exp: '水がたまって湖になったものをカルデラ湖といいます。' },
+            { id: 127, unit: 7, q: '「シラス」とはもともとどのような意味ですか。', choices: ['黒い岩', '赤い土', '青い海', '<ruby>白い砂<rt>しろいすな</rt></ruby>'], answer: 3, exp: '水を通しやすくくずれやすい性質があります。' },
+            { id: 128, unit: 7, q: '「肉用若鶏」とはどのようなにわとりのことですか。', choices: ['<ruby>肉をとるために育てられるにわとり<rt>にくようわかどり</rt></ruby>', '卵だけを産むにわとり', '観賞用のにわとり', '鳴き声を競うにわとり'], answer: 0, exp: '宮崎県や鹿児島県などで飼育がさかんです。' },
+            { id: 129, unit: 7, q: '「種子島」にある施設としてテキストに書かれているものは？', choices: ['製鉄所', '<ruby>宇宙ロケットの発射基地<rt>うちゅうろけっと</rt></ruby>', '造船所', '原子力発電所'], answer: 1, exp: '鹿児島県に属します。' },
+            { id: 130, unit: 7, q: '九州・沖縄地方で、福岡県の県庁所在地はどこですか。', choices: ['北九州市', '久留米市', '<ruby>福岡市<rt>ふくおかし</rt></ruby>', '太宰府市'], answer: 2, exp: '県名と同じです。' },
+            { id: 131, unit: 7, q: '九州・沖縄地方で、佐賀県の県庁所在地はどこですか。', choices: ['唐津市', '鳥栖市', '伊万里市', '<ruby>佐賀市<rt>さがし</rt></ruby>'], answer: 3, exp: '県名と同じです。' },
+            { id: 132, unit: 7, q: '九州・沖縄地方で、長崎県の県庁所在地はどこですか。', choices: ['<ruby>長崎市<rt>ながさきし</rt></ruby>', '佐世保市', '諫早市', '島原市'], answer: 0, exp: '県名と同じです。' },
+            { id: 133, unit: 7, q: '九州・沖縄地方で、熊本県の県庁所在地はどこですか。', choices: ['八代市', '<ruby>熊本市<rt>くまもとし</rt></ruby>', '天草市', '阿蘇市'], answer: 1, exp: '県名と同じです。' },
+            { id: 134, unit: 7, q: '九州・沖縄地方で、大分県の県庁所在地はどこですか。', choices: ['別府市', '中津市', '<ruby>大分市<rt>おおいたし</rt></ruby>', '日田市'], answer: 2, exp: '県名と同じです。' },
+            { id: 135, unit: 7, q: '九州・沖縄地方で、宮崎県の県庁所在地はどこですか。', choices: ['都城市', '延岡市', '日南市', '<ruby>宮崎市<rt>みやざきし</rt></ruby>'], answer: 3, exp: '県名と同じです。' },
+            { id: 136, unit: 7, q: '九州・沖縄地方で、鹿児島県の県庁所在地はどこですか。', choices: ['<ruby>鹿児島市<rt>かごしまし</rt></ruby>', '鹿屋市', '霧島市', '指宿市'], answer: 0, exp: '県名と同じです。' },
+            { id: 137, unit: 7, q: '九州・沖縄地方で、沖縄県の県庁所在地はどこですか。', choices: ['宜野湾市', '<ruby>那覇市<rt>なはし</rt></ruby>', '浦添市', '石垣市'], answer: 1, exp: '県名と同じです。' },
+            { id: 138, unit: 7, q: '「有田焼」が作られている佐賀県の町はどこですか。', choices: ['嬉野町', '基山町', '<ruby>有田町<rt>ありたちょう</rt></ruby>', '玄海町'], answer: 2, exp: '伝統的な焼き物の産地です。' },
+            { id: 139, unit: 7, q: '「屋久すぎ」の原生林の中で、樹齢数千年といわれる代表的な木は？', choices: ['銀閣すぎ', '富士すぎ', '日光すぎ', '<ruby>縄文すぎ<rt>じょうもんすぎ</rt></ruby>'], answer: 3, exp: '屋久島を代表する自然の象徴です。' },
+            { id: 140, unit: 7, q: '「沖縄県」の野菜や花は、主にどのような方法で出荷されていますか。', choices: ['<ruby>航空機や船<rt>こうくうき・ふね</rt></ruby>', '鉄道だけ', '徒歩', '馬車'], answer: 0, exp: '島しょ地域ならではの輸送手段が使われます。' },
+            { id: 141, unit: 7, q: '「沖縄県」がアメリカから日本に返還されたのは何年ですか。', choices: ['1945年', '<ruby>1972年<rt>1972ねん</rt></ruby>', '1995年', '2011年'], answer: 1, exp: '太平洋戦争の後、アメリカによって治められていました。' },
+            { id: 142, unit: 7, q: '「九州地方」の南の海底にあるとされる大きな地形は？', choices: ['海溝', '砂丘', '<ruby>カルデラ<rt>かるでら</rt></ruby>', '扇状地'], answer: 2, exp: '火山活動に関するコラムで紹介されています。' },
+            { id: 143, unit: 7, q: '「別府温泉」がある県はどこですか。', choices: ['熊本県', '宮崎県', '福岡県', '<ruby>大分県<rt>おおいたけん</rt></ruby>'], answer: 3, exp: '温泉と地熱発電がさかんです。' },
+            { id: 144, unit: 7, q: '「トマト」と「すいか」の生産量が日本一の九州の県は？', choices: ['<ruby>熊本県<rt>くまもとけん</rt></ruby>', '佐賀県', '長崎県', '大分県'], answer: 0, exp: 'いぐさ栽培も有名です。' },
+            { id: 145, unit: 7, q: '「北九州市」が昔から知られる工業の町は？', choices: ['時計', '<ruby>製鉄<rt>せいてつ</rt></ruby>', '陶磁器', '和紙'], answer: 1, exp: '福岡県北部にあります。' },
+            { id: 146, unit: 7, q: '「長崎市」で8月9日に平和記念式典が行われる場所の目印は？', choices: ['原爆ドーム', '出雲大社', '<ruby>平和祈念像<rt>へいわきねんぞう</rt></ruby>', '鶴ヶ城'], answer: 2, exp: '広島市は8月6日、長崎市は8月9日です。' },
+            { id: 147, unit: 7, q: '「黒潮」の別名はどれですか。', choices: ['千島海流', 'リマン海流', '親潮', '<ruby>日本海流<rt>にほんかいりゅう</rt></ruby>'], answer: 3, exp: '暖流として屋久島や宮崎県沖などを流れます。' },
+            { id: 148, unit: 7, q: '「琉球王国の遺跡」が登録されている遺産の種類は？', choices: ['<ruby>世界文化遺産<rt>せかいぶんかいさん</rt></ruby>', '世界自然遺産', '国立公園', 'ジオパーク'], answer: 0, exp: '沖縄県の歴史を伝えます。' },
+            { id: 149, unit: 7, q: '「ぶたの飼育数」が日本一の県はどこですか。', choices: ['宮崎県', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '熊本県', '福岡県'], answer: 1, exp: 'さつまいも生産も日本一です。' },
+            { id: 150, unit: 7, q: '第7回「ふるさとじまん (6)」のまとめとして正しいものは？', choices: ['九州地方に活火山はない', '沖縄県は北海道の北にある', '<ruby>火山・温泉・農業・海辺の産業と歴史が多彩な地域<rt>きゅうしゅう・おきなわ</rt></ruby>', '関門海峡は四国と九州の間にある'], answer: 2, exp: '九州7県と沖縄県の特色をしっかり整理しましょう。' },
+            { id: 151, unit: 7, q: '「九州地方」で、有明海に面している県の例として正しいものは？', choices: ['<ruby>佐賀県・熊本県・福岡県<rt>さがけん・くまもとけん・ふくおかけん</rt></ruby>', '宮崎県・大分県', '沖縄県・鹿児島県', '山口県・島根県'], answer: 0, exp: 'のり養殖や干拓地が見られます。' },
+            { id: 152, unit: 7, q: '「関門橋」が結んでいる高速道路の組み合わせは？', choices: ['名神高速と東名高速', '<ruby>中国自動車道と九州自動車道<rt>ちゅうごくじどうしゃどう・きゅうしゅうじどうしゃどう</rt></ruby>', '東北道と関越道', '北陸道と中央道'], answer: 1, exp: '本州と九州を結びます。' },
+            { id: 153, unit: 7, q: '「屋久島」で、冬に雪が降ることもある理由は？', choices: ['赤道に近いから', '海が凍るから', '<ruby>標高1936mの宮之浦岳など高い山があるから<rt>みやのうらだけ</rt></ruby>', '砂漠があるから'], answer: 2, exp: '九州から北海道までの気候が見られるといわれます。' },
+            { id: 154, unit: 7, q: '「火山」とは、どのようにしてできた山ですか。', choices: ['川が砂を積もらせた山', '風で砂が吹きたまった山', '氷河が削った山', '<ruby>地中深くからわき上がった溶岩が地表からふき出してできた山<rt>かざん</rt></ruby>'], answer: 3, exp: '九州には活発な火山が多くあります。' },
+            { id: 155, unit: 7, q: '「熊本県」の南部に流れる三大急流は？', choices: ['<ruby>球磨川<rt>くまがわ</rt></ruby>', '富士川', '最上川', '筑後川'], answer: 0, exp: '阿蘇山のカルデラも有名です。' },
+            { id: 156, unit: 7, q: '「大分県」で早くから行われている、地球の熱を利用した発電は？', choices: ['太陽光発電', '<ruby>地熱発電<rt>ちねつはつでん</rt></ruby>', '波力発電', '風力発電'], answer: 1, exp: '空気をよごさないエネルギーとして注目されています。' },
+            { id: 157, unit: 7, q: '「宮崎県」で、ビニールハウス栽培がさかんな野菜の例は？', choices: ['りんご', '米', '<ruby>ピーマン<rt>ぴーまん</rt></ruby>', 'こんぶ'], answer: 2, exp: '促成栽培が行われています。' },
+            { id: 158, unit: 7, q: '「鹿児島県」のさつまいも生産割合グラフ（2022年）で、Aにあてはまる県は？', choices: ['茨城県', '千葉県', '宮崎県', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>'], answer: 3, exp: '全国トップクラスの生産割合を誇ります。' },
+            { id: 159, unit: 7, q: '「沖縄県」の伝統的な守り神や屋根の飾りの写真として紹介されているものは？', choices: ['<ruby>シーサー<rt>しーさー</rt></ruby>', 'こけし', 'たぬき', 'まねきねこ'], answer: 0, exp: '沖縄の文化を象徴する存在です。' },
+            { id: 160, unit: 7, q: '「関門海峡」の潮の流れについて、テキストにある説明は？', choices: ['まったく流れない', '<ruby>速いため船にとっては通りづらい<rt>かんもんかいきょう</rt></ruby>', '逆流しない', '凍っている'], answer: 1, exp: '幅が約600mとせまい場所もあります。' },
+            { id: 161, unit: 7, q: '「福岡県」と「鹿児島県」を結んでいる新幹線は？', choices: ['秋田新幹線', '山形新幹線', '<ruby>九州新幹線<rt>きゅうしゅうしんかんせん</rt></ruby>', '北陸新幹線'], answer: 2, exp: '博多駅〜鹿児島中央駅方面などを結びます。' },
+            { id: 162, unit: 7, q: '「長崎県」で、リアス海岸や島が多いことから発達した産業は？', choices: ['製鉄業', '林業', '養蚕業', '<ruby>造船業と漁業<rt>ぞうせんぎょう・ぎょぎょう</rt></ruby>'], answer: 3, exp: '海岸線が非常に長い県です。' },
+            { id: 163, unit: 7, q: '「佐賀県」の有明海を干し上げてつくられた土地は、主に何に使われていますか。', choices: ['<ruby>水田<rt>すいでん</rt></ruby>', 'スキー場', '空港滑走路', '炭鉱'], answer: 0, exp: '筑紫平野の一部として米づくりが行われます。' },
+            { id: 164, unit: 7, q: '「阿蘇山」のカルデラの中にあるものとしてテキストに書かれているのは？', choices: ['海底トンネル', '<ruby>鉄道や市・町・村<rt>かるでら</rt></ruby>', '大運河', '砂漠'], answer: 1, exp: '広大なカルデラの中に人のくらしがあります。' },
+            { id: 165, unit: 7, q: '「シラス台地」が昔、農業に不向きだった理由は何ですか。', choices: ['寒すぎるから', '塩分が多いから', '<ruby>水を通しやすく、くずれやすいから<rt>しらすだいち</rt></ruby>', '岩がないから'], answer: 2, exp: '用水路などの整備で農業や畜産がさかんになりました。' },
+            { id: 166, unit: 7, q: '「沖縄県」の昔からの代表的な作物はどれですか。', choices: ['りんご', '茶', 'ぶどう', '<ruby>さとうきび<rt>さとうきび</rt></ruby>'], answer: 3, exp: 'マンゴーや野菜・花などもつくられます。' },
+            { id: 167, unit: 7, q: '「関門トンネル」の鉄道用海底トンネルに含まれる新幹線は？', choices: ['<ruby>山陽新幹線<rt>さんようしんかんせん</rt></ruby>', '東海道新幹線', '北海道新幹線', '上越新幹線'], answer: 0, exp: '九州への交通を支えています。' },
+            { id: 168, unit: 7, q: '「奄美大島」はどの県に属していますか。', choices: ['沖縄県', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '宮崎県', '熊本県'], answer: 1, exp: '九州と沖縄の間にあります。' },
+            { id: 169, unit: 7, q: '「屋久島」で、雨雲ができやすい理由の1つは？', choices: ['砂漠の風が吹くから', '雪が降らないから', '<ruby>黒潮の上をふくしめった風が山にそって上がるから<rt>やくだま</rt></ruby>', '川がないから'], answer: 2, exp: '豊かな水と森林を育みます。' },
+            { id: 170, unit: 7, q: '「九州地方」の県数として正しいものはどれですか。', choices: ['5県', '6県', '8県', '<ruby>7県<rt>ななけん</rt></ruby>'], answer: 3, exp: '福岡・佐賀・長崎・熊本・大分・宮崎・鹿児島の7県です。' },
+            { id: 171, unit: 7, q: '「有明海」の養殖で代表的な水産物は？', choices: ['<ruby>のり<rt>のり</rt></ruby>', 'こんぶ', 'ほたて貝', 'わかめだけ'], answer: 0, exp: '佐賀県などでさかんです。' },
+            { id: 172, unit: 7, q: '「熊本県」で、たたみ表の原料となる作物は？', choices: ['麻', '<ruby>いぐさ<rt>いぐさ</rt></ruby>', '綿', '竹'], answer: 1, exp: '国産のほとんどを生産しています。' },
+            { id: 173, unit: 7, q: '「大分県」の温泉について、日本一なのはどれですか。', choices: ['水深', '面積', '<ruby>源泉の数と湧き出す湯の量<rt>べっぷおんせん</rt></ruby>', '観光客数だけ'], answer: 2, exp: '別府温泉などが有名です。' },
+            { id: 174, unit: 7, q: '「鹿児島県」の「茶」の生産について、テキストにあるのは？', choices: ['作っていない', '輸入だけ', '日本一のみ', '<ruby>生産でも知られている<rt>ちゃ</rt></ruby>'], answer: 3, exp: 'さつまいもや畜産とあわせて知られます。' },
+            { id: 175, unit: 7, q: '「長崎県」の「原子爆弾」が投下された日は？', choices: ['<ruby>1945年8月9日<rt>はちがつここのか</rt></ruby>', '1945年8月6日', '1945年8月15日', '1995年1月17日'], answer: 0, exp: '広島市の3日後です。' },
+            { id: 176, unit: 7, q: '「福岡市」の人口規模を表す言葉は？', choices: ['村', '<ruby>百万都市<rt>ひゃくまんとし</rt></ruby>', '町', '島'], answer: 1, exp: '九州最大の都市です。' },
+            { id: 177, unit: 7, q: '「宮崎県」と並んで畜産がさかんな九州の県は？', choices: ['佐賀県', '長崎県', '<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '大分県'], answer: 2, exp: 'ぶたや肉用若鶏などが育てられます。' },
+            { id: 178, unit: 7, q: '「沖縄島」で太平洋戦争中に起きたことは？', choices: ['火山噴火', '大洪水', '干ばつ', '<ruby>地上戦が行われ多くの人が亡くなった<rt>おきなわせん</rt></ruby>'], answer: 3, exp: '平和を学ぶ大切な歴史です。' },
+            { id: 179, unit: 7, q: '「関門海峡」の最もせまいところの幅はおよそ何mですか。', choices: ['<ruby>約600m<rt>やく600めーとる</rt></ruby>', '約10km', '約50km', '約50m'], answer: 0, exp: '下関市と北九州市門司区の間です。' },
+            { id: 180, unit: 7, q: '「桜島」が1914年の噴火でつながった半島は？', choices: ['薩摩半島', '<ruby>大隅半島<rt>おおすみはんとう</rt></ruby>', '国東半島', '島原半島'], answer: 1, exp: '鹿児島県の活火山です。' },
+            { id: 181, unit: 7, q: '「雲仙岳」がある県はどこですか。', choices: ['熊本県', '佐賀県', '<ruby>長崎県<rt>ながさきけん</rt></ruby>', '大分県'], answer: 2, exp: '1990年代前半に溶岩ドームを形成しました。' },
+            { id: 182, unit: 7, q: '「筑後川」が流れる平野はどこですか。', choices: ['濃尾平野', '越後平野', '石狩平野', '<ruby>筑紫平野<rt>ちくしへいや</rt></ruby>'], answer: 3, exp: '福岡県と佐賀県に広がります。' },
+            { id: 183, unit: 7, q: '「種子島」はどの県にありますか。', choices: ['<ruby>鹿児島県<rt>かごしまけん</rt></ruby>', '宮崎県', '沖縄県', '熊本県'], answer: 0, exp: 'ロケット発射基地があります。' },
+            { id: 184, unit: 7, q: '「別府温泉」がある市はどこですか。', choices: ['大分市', '<ruby>別府市<rt>べっぷし</rt></ruby>', '由布市', '佐伯市'], answer: 1, exp: '大分県の代表的な温泉地です。' },
+            { id: 185, unit: 7, q: '「あまおう」はどの県のいちごですか。', choices: ['佐賀県', '熊本県', '<ruby>福岡県<rt>ふくおかけん</rt></ruby>', '長崎県'], answer: 2, exp: '九州の代表的な農産物です。' },
+            { id: 186, unit: 7, q: '「有田町」はどの県にありますか。', choices: ['福岡県', '長崎県', '熊本県', '<ruby>佐賀県<rt>さがけん</rt></ruby>'], answer: 3, exp: '有田焼で知られます。' },
+            { id: 187, unit: 7, q: '「沖縄県」に今もおかれている軍事基地はどこの国のものですか。', choices: ['<ruby>アメリカ<rt>あめりか</rt></ruby>', 'イギリス', 'フランス', 'ドイツ'], answer: 0, exp: '1972年の返還後も多くの基地があります。' },
+            { id: 188, unit: 7, q: '「博多駅」に発着する2つの新幹線は？', choices: ['東海道・東北', '<ruby>山陽・九州<rt>さんよう・きゅうしゅう</rt></ruby>', '上越・北陸', '北海道・山形'], answer: 1, exp: '九州の交通の要所です。' },
+            { id: 189, unit: 7, q: '「シラス台地」が広がっている2つの県は？', choices: ['福岡県と佐賀県', '長崎県と熊本県', '<ruby>鹿児島県と宮崎県<rt>かごしまけん・みやざきけん</rt></ruby>', '大分県と福岡県'], answer: 2, exp: '火山の噴出物からできました。' },
+            { id: 190, unit: 7, q: '「世界自然遺産」に登録されている九州の島は？', choices: ['対馬', '五島列島', '天草諸島', '<ruby>屋久島<rt>やくしま</rt></ruby>'], answer: 3, exp: '縄文すぎなどが知られます。' },
+            { id: 191, unit: 7, q: '「宮崎県」で生産が知られる野菜は？', choices: ['<ruby>ピーマン<rt>ぴーまん</rt></ruby>', 'りんご', 'こんぶ', 'ぶどう'], answer: 0, exp: '促成栽培がさかんです。' },
+            { id: 192, unit: 7, q: '「鹿児島県」の「さつまいも」は全国で何位ですか。', choices: ['2位', '<ruby>1位<rt>いちい</rt></ruby>', '3位', '5位'], answer: 1, exp: '畑作の代表的な作物です。' },
+            { id: 193, unit: 7, q: '「熊本県」の「すいか」と「トマト」の生産量は？', choices: ['最下位', '九州だけ', '<ruby>日本一<rt>にほんいち</rt></ruby>', '輸入のみ'], answer: 2, exp: '農業がさかんな県です。' },
+            { id: 194, unit: 7, q: '「大分県」で火山が役立てられていることとして誤っているものは？', choices: ['温泉', '地熱発電', '美しい風景', '<ruby>流氷観光<rt>りゅうひょう</rt></ruby>'], answer: 3, exp: '火山のめぐみとして整理しましょう。' },
+            { id: 195, unit: 7, q: '「関門海峡」をくぐる鉄道用の海底トンネルにある新幹線は？', choices: ['<ruby>山陽新幹線<rt>さんようしんかんせん</rt></ruby>', '九州新幹線', '東海道新幹線', '秋田新幹線'], answer: 0, exp: '本州と九州を結びます。' },
+            { id: 196, unit: 7, q: '「カルデラ湖」とはどのような湖ですか。', choices: ['川がせきとめた湖', '<ruby>火山の火口部分がくぼんだところに水がたまった湖<rt>かるでらこ</rt></ruby>', '海が砂で閉じた湖', '氷河が掘った湖'], answer: 1, exp: '火山活動によってつくられます。' },
+            { id: 197, unit: 7, q: '「福岡県」で、製鉄の町として古くから知られる市は？', choices: ['久留米市', '大牟田市', '<ruby>北九州市<rt>きたきゅうしゅうし</rt></ruby>', '飯塚市'], answer: 2, exp: '関門海峡の南側にあります。' },
+            { id: 198, unit: 7, q: '「沖縄県」の県庁所在地はどこですか。', choices: ['名護市', 'うるま市', '糸満市', '<ruby>那覇市<rt>なはし</rt></ruby>'], answer: 3, exp: '県名と同じです。' },
+            { id: 199, unit: 7, q: '「佐賀県」の伝統的工芸品はどれですか。', choices: ['<ruby>有田焼<rt>ありたやき</rt></ruby>', '萩焼', '信楽焼', '清水焼'], answer: 0, exp: '有田町などでつくられます。' },
+            { id: 200, unit: 7, q: '第7回「ふるさとじまん (6) 九州・沖縄地方」の総仕上げとして正しいものは？', choices: ['九州地方に百万都市はない', '沖縄県は1995年に日本へ返還された', 'シラス台地は氷河でできた', '<ruby>火山・温泉・農業・海辺の産業と平和への祈りが息づく地域<rt>きゅうしゅう・おきなわ</rt></ruby>'], answer: 3, exp: 'これで第7回100問がすべて揃いました！' },
+            
+            // ================= 第8回：日本の気候と各地のくらし（id: 201〜300／全100問） =================
+            { id: 201, unit: 8, q: '同じような気候の特色をもつことによって分けられた地域を何といいますか。', choices: ['<ruby>気候帯（気候区）<rt>きこうたい・きこうく</rt></ruby>', '行政区', '生活圏', '経済圏'], answer: 0, exp: '日本のほとんどは温帯に位置しています。' },
+            { id: 202, unit: 8, q: '日本の多くがふくまれ、わりあいに温和で春夏秋冬の四季がはっきりしている気候帯は？', choices: ['熱帯', '<ruby>温帯<rt>おんたい</rt></ruby>', '寒帯', '乾燥帯'], answer: 1, exp: '一年中気温が高く雨が多い地域は熱帯といいます。' },
+            { id: 203, unit: 8, q: '一年中気温が高く、雨が多く降る気候帯を何といいますか。', choices: ['温帯', '寒帯', '<ruby>熱帯<rt>ねったい</rt></ruby>', '亜寒帯'], answer: 2, exp: '日本はほとんどが温帯に位置しています。' },
+            { id: 204, unit: 8, q: '季節によって風向きがちがう風のことを何といいますか。', choices: ['偏西風', '貿易風', '海陸風', '<ruby>季節風<rt>きせつふう</rt></ruby>'], answer: 3, exp: '夏は南東、冬は北西の季節風がふきます。' },
+            { id: 205, unit: 8, q: '夏におもに太平洋側でふく季節風の方位はどれですか。', choices: ['<ruby>南東<rt>なんとう</rt></ruby>', '北西', '北東', '南西'], answer: 0, exp: '水蒸気をふくんでしめった風が太平洋からふき、むし暑くなります。' },
+            { id: 206, unit: 8, q: '冬に大陸から日本海をわたってふく季節風の方位はどれですか。', choices: ['南東', '<ruby>北西<rt>ほくせい</rt></ruby>', '南西', '北東'], answer: 1, exp: '冷たくしめった風が日本海側に多くの雪や雨を降らせます。' },
+            { id: 207, unit: 8, q: '冬の北西の季節風が山地をこえて太平洋側にふきおろすとき、どのような風になりますか。', choices: ['あたたかくしめった風', 'あたたかくかわいた風', '<ruby>冷たくかわいた風<rt>つめたくかわいたかぜ</rt></ruby>', '生あたたかい雨風'], answer: 2, exp: 'このため太平洋側の冬は晴れた日が多くなります。' },
+            { id: 208, unit: 8, q: '日本のまわりを流れ、気候に影響をあたえる暖流の組み合わせはどれですか。', choices: ['親潮・千島海流', 'リマン海流・親潮', '千島海流・対馬海流', '<ruby>日本海流（黒潮）・対馬海流<rt>にほんかいりゅう・つしまかいりゅう</rt></ruby>'], answer: 3, exp: '寒流の代表は親潮（千島海流）です。' },
+            { id: 209, unit: 8, q: '寒流である「親潮」の別名はどれですか。', choices: ['<ruby>千島海流<rt>ちしまかいりゅう</rt></ruby>', '日本海流', '対馬海流', '黒潮'], answer: 0, exp: 'やませとともに東北・北海道の冷害の原因になります。' },
+            { id: 210, unit: 8, q: '暖流である「黒潮」の別名はどれですか。', choices: ['千島海流', '<ruby>日本海流<rt>にほんかいりゅう</rt></ruby>', '対馬海流', '親潮'], answer: 1, exp: '日本の太平洋側を北上する暖流です。' },
+            { id: 211, unit: 8, q: '九州・四国・本州で、6月から7月にかけて雨の多い日が続く時期を何といいますか。', choices: ['秋雨', '乾季', '<ruby>梅雨<rt>つゆ・ばいう</rt></ruby>', '夏至'], answer: 2, exp: '北海道はほかの地域ほど梅雨の影響を受けません。' },
+            { id: 212, unit: 8, q: '熱帯で発生し、8〜9月を中心に強い風や雨をともなって日本に近づくものは？', choices: ['竜巻', '寒波', '流氷', '<ruby>台風<rt>たいふう</rt></ruby>'], answer: 3, exp: '日本に近づいてきた台風のうち数個が上陸します。' },
+            { id: 213, unit: 8, q: '1つの台風には、どのくらいの量の雨（水）がふくまれているといわれますか。', choices: ['<ruby>1年間に日本で生活のために使われる水の量をこえる量<rt>せいかつようすい</rt></ruby>', '1日分の水道水', '学校のプール1杯分', '琵琶湖10杯分'], answer: 0, exp: '被害だけでなく、生活・農業・工業用水としてくらしを支えています。' },
+            { id: 214, unit: 8, q: '台風などが通過するときに、海岸近くの海面が異常に高くなる現象を何といいますか。', choices: ['うず潮', '<ruby>高潮<rt>たかしお</rt></ruby>', '津波', '干潮'], answer: 1, exp: '沿岸の低地では高潮への注意が必要です。' },
+            { id: 215, unit: 8, q: '2月の立春から数えて210日目ごろ（9月1日ごろ）で、台風がよく来る時期を何といいますか。', choices: ['冬至', '夏至', '<ruby>二百十日<rt>にひゃくとおか</rt></ruby>', '節分'], answer: 2, exp: 'テキストのひとくちメモでは「三百十日」と表記されていますが、台風で稲やくだものに被害が生じやすい時期です。' },
+            { id: 216, unit: 8, q: '日本の6つの気候区分のうち、「夏はむし暑く、冬はかわいた晴れの日が多い」のはどれですか。', choices: ['日本海側の気候', '瀬戸内の気候', '中央高地の気候', '<ruby>太平洋側の気候<rt>たいへいようがわのきこう</rt></ruby>'], answer: 3, exp: '高知市などの気候グラフが代表例です。' },
+            { id: 217, unit: 8, q: '「夏はわりあいに晴れた日が多く、冬に雪や雨が多く降る」気候区分はどれですか。', choices: ['<ruby>日本海側の気候<rt>にほんかいがわのきこう</rt></ruby>', '太平洋側の気候', '瀬戸内の気候', '北海道の気候'], answer: 0, exp: '金沢市などの気候グラフが代表例です。' },
+            { id: 218, unit: 8, q: '「四国山地と中国山地にはさまれ、一年中雨が少なく温和」な気候区分はどれですか。', choices: ['中央高地の気候', '<ruby>瀬戸内の気候<rt>せとうちのきこう</rt></ruby>', '南西諸島の気候', '日本海側の気候'], answer: 1, exp: '高松市などの気候グラフが代表例です。' },
+            { id: 219, unit: 8, q: '「冬が長く寒さがきびしく、梅雨の影響をあまり受けない」気候区分はどれですか。', choices: ['日本海側の気候', '中央高地の気候', '<ruby>北海道の気候<rt>ほっかいどうのきこう</rt></ruby>', '瀬戸内の気候'], answer: 2, exp: '札幌市などの気候グラフが代表例です。' },
+            { id: 220, unit: 8, q: '「一年を通じて気温が高く、台風の影響を受けやすく降水量が多い」気候区分はどれですか。', choices: ['太平洋側の気候', '瀬戸内の気候', '北海道の気候', '<ruby>南西諸島の気候<rt>なんせいしょとうのきこう</rt></ruby>'], answer: 3, exp: '那覇市などの気候グラフが代表例です。' },
+            { id: 221, unit: 8, q: '「夏と冬の気温差、昼と夜の気温差が大きく、降水量が少ない」気候区分はどれですか。', choices: ['<ruby>中央高地（内陸性）の気候<rt>ちゅうおうこうちのきこう</rt></ruby>', '太平洋側の気候', '日本海側の気候', '瀬戸内の気候'], answer: 0, exp: '松本市などの気候グラフが代表例です。' },
+            { id: 222, unit: 8, q: '中央高地の気候で、「夏と冬の気温の差」のことを何といいますか。', choices: ['日較差', '<ruby>年較差<rt>ねんかくさ</rt></ruby>', '気圧差', '温度帯'], answer: 1, exp: 'まわりを山にかこまれているため年較差・日較差ともに大きいです。' },
+            { id: 223, unit: 8, q: '中央高地の気候で、「昼と夜の気温の差」のことを何といいますか。', choices: ['年較差', '湿度差', '<ruby>日較差<rt>にっかくさ</rt></ruby>', '風速差'], answer: 2, exp: '内陸性の気候の大きな特徴です。' },
+            { id: 224, unit: 8, q: '高松市の気候グラフ（瀬戸内の気候）の年平均気温と年間降水量はおよそどれくらいですか。', choices: ['約23℃・約2160mm', '約15℃・約2400mm', '約9℃・約1140mm', '<ruby>約16.7℃・約1150mm<rt>16.7ど・1150みり</rt></ruby>'], answer: 3, exp: '一年中雨が少ないのが特徴です。' },
+            { id: 225, unit: 8, q: '金沢市の気候グラフ（日本海側の気候）の年平均気温と年間降水量はおよそどれくらいですか。', choices: ['<ruby>約15.0℃・約2401mm<rt>15.0ど・2401みり</rt></ruby>', '約16.7℃・約1150mm', '約23.3℃・約2161mm', '約12.0℃・約1045mm'], answer: 0, exp: '冬（11〜1月）に降水量が多くなります。' },
+            { id: 226, unit: 8, q: '那覇市の気候グラフ（南西諸島の気候）の年平均気温と年間降水量はおよそどれくらいですか。', choices: ['約15.0℃・約2401mm', '<ruby>約23.3℃・約2161mm<rt>23.3ど・2161みり</rt></ruby>', '約16.7℃・約1150mm', '約10.0℃・約1045mm'], answer: 1, exp: '一年を通じて気温が高いのが特徴です。' },
+            { id: 227, unit: 8, q: '札幌市の気候グラフ（北海道の気候）の年間降水量はおよそどれくらいですか。', choices: ['約2400mm', '約2160mm', '<ruby>約1140mm<rt>1140みり</rt></ruby>', '約3500mm'], answer: 2, exp: '梅雨の影響が少なく、一年を通じて降水量が少なめです。' },
+            { id: 228, unit: 8, q: '松本市の気候グラフ（中央高地の気候）の年間降水量はおよそどれくらいですか。', choices: ['約2400mm', '約2160mm', '約1800mm', '<ruby>約1045mm<rt>1045みり</rt></ruby>'], answer: 3, exp: 'まわりを山にかこまれているため降水量が少ないです。' },
+            { id: 229, unit: 8, q: '夏に気温が低かったり日照時間が短かったりして、作物が大きな被害を受ける災害は？', choices: ['<ruby>冷害<rt>れいがい</rt></ruby>', '雪害', '干害', '霜害'], answer: 0, exp: '東北地方の太平洋側や北海道南東部で多く起こります。' },
+            { id: 230, unit: 8, q: '東北地方の太平洋側で6〜8月に北東からふく、冷たくしめった風を何といいますか。', choices: ['からっ風', '<ruby>やませ<rt>やませ</rt></ruby>', '季節風', '六甲おろし'], answer: 1, exp: '寒流の親潮とともに冷害の原因になります。' },
+            { id: 231, unit: 8, q: '「やませ」がふく時期はおもにいつですか。', choices: ['12月〜2月', '3月〜5月', '<ruby>6月〜8月<rt>ろくがつ・はちがつ</rt></ruby>', '10月〜11月'], answer: 2, exp: '夏に気温が上がらず稲などの生育に影響します。' },
+            { id: 232, unit: 8, q: '北海道の南東部で発生し、冷害の原因となるものは何ですか。', choices: ['砂嵐', '黄砂', '竜巻', '<ruby>濃霧<rt>のうむ</rt></ruby>'], answer: 3, exp: '日照時間が短くなることで作物が被害を受けます。' },
+            { id: 233, unit: 8, q: '大雪のため、交通機関や電気が止まるなどの被害が出る自然災害を何といいますか。', choices: ['<ruby>雪害<rt>せつがい</rt></ruby>', '冷害', '霜害', '干害'], answer: 0, exp: '北海道から中部地方にかけての日本海側で多いです。' },
+            { id: 234, unit: 8, q: '北陸地方などで雪害にそなえて道路につくられている設備は何ですか。', choices: ['防風林', '<ruby>消雪パイプ<rt>しょうせつぱいぷ</rt></ruby>', 'ため池', '屋上緑化'], answer: 1, exp: '地下水などを流して雪をとかします。' },
+            { id: 235, unit: 8, q: '水不足によって作物が枯れてしまう自然災害を何といいますか。', choices: ['冷害', '風水害', '<ruby>干害（日照りの害）<rt>かんがい</rt></ruby>', '霜害'], answer: 2, exp: '雨の少ない瀬戸内地方などで多く発生しました。' },
+            { id: 236, unit: 8, q: '干害にそなえて、雨の少ない地域で昔つくられてきたものは何ですか。', choices: ['消雪パイプ', '防風林', '砂丘', '<ruby>ため池<rt>ためいけ</rt></ruby>'], answer: 3, exp: '現在はダムや用水路もつくられ被害が減りました。' },
+            { id: 237, unit: 8, q: '高知県にあり、水不足になると香川用水へ水を流せなくなるダムは何ですか。', choices: ['<ruby>早明浦ダム<rt>さめうらだむ</rt></ruby>', '黒部ダム', '宮ヶ瀬ダム', '八ッ場ダム'], answer: 0, exp: '四国の水資源を支える重要なダムです。' },
+            { id: 238, unit: 8, q: '梅雨や台風などが原因となって起こる洪水や土砂くずれなどの災害を何といいますか。', choices: ['冷害', '<ruby>風水害<rt>ふうすいがい</rt></ruby>', '干害', '雪害'], answer: 1, exp: '山への植林・ダムの水量調節・堤防などで対策します。' },
+            { id: 239, unit: 8, q: '風水害を防ぐための対策として、テキストに書かれていないものはどれですか。', choices: ['山に植林をする', 'ダムにためる水量を調節する', '<ruby>すべての川を埋め立てる<rt>うめたてる</rt></ruby>', '堤防をつくる'], answer: 2, exp: '治水対策を組み合わせて被害を減らします。' },
+            { id: 240, unit: 8, q: '朝の冷えこみがきびしいときに霜がおり、作物が被害を受ける災害を何といいますか。', choices: ['干害', '冷害', '雪害', '<ruby>霜害（霜の害）<rt>そうがい</rt></ruby>'], answer: 3, exp: 'はくさいやお茶の葉などで注意が必要です。' },
+            { id: 241, unit: 8, q: '霜害を防ぐための方法として正しい組み合わせはどれですか。', choices: ['<ruby>作物をビニールでおおう・ファンで空気を循環させる<rt>そうがいたいさく</rt></ruby>', '道路に消雪パイプをつくる', '山に植林する', 'ため池をつくる'], answer: 0, exp: '冷たい空気がたまらないように工夫します。' },
+            { id: 242, unit: 8, q: '春に山はだの雪がとけていろいろな形に見える模様を何といいますか。', choices: ['流氷', '<ruby>雪形<rt>ゆきがた</rt></ruby>', '樹氷', '氷河'], answer: 1, exp: '農作業の時期を知るめやすになってきました。' },
+            { id: 243, unit: 8, q: '山形県の庄内平野で、田植えのめやすとされてきた鳥海山の雪形は何といいますか。', choices: ['雪うさぎ', '白馬', '<ruby>種まきじいさん<rt>たねまきじいさん</rt></ruby>', '雪だるま'], answer: 2, exp: '毎年春に鳥海山に現れる雪形です。' },
+            { id: 244, unit: 8, q: '「種まきじいさん」の雪形が現れる山は何ですか。', choices: ['富士山', '白山', '磐梯山', '<ruby>鳥海山<rt>ちょうかいさん</rt></ruby>'], answer: 3, exp: '山形県と秋田県の県境にある山です。' },
+            { id: 245, unit: 8, q: '1日の最高気温が35℃以上の日を何といいますか。', choices: ['<ruby>猛暑日<rt>もうしょび</rt></ruby>', '真夏日', '夏日', '熱帯夜'], answer: 0, exp: '日本ではここ数十年で猛暑日の日数が増えています。' },
+            { id: 246, unit: 8, q: '最低気温が25℃より下がらない夜のことを何といいますか。', choices: ['真冬日', '<ruby>熱帯夜<rt>ねったいや</rt></ruby>', '猛暑日', '冬日'], answer: 1, exp: '東京では30日前後になる年もめずらしくありません。' },
+            { id: 247, unit: 8, q: '暑い中で体を動かすと体温を調節しにくくなり、めまいなどを起こす症状を何といいますか。', choices: ['凍傷', '花粉症', '<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>', '高山病'], answer: 2, exp: '夜間や室内でも高温・多湿のときは注意が必要です。' },
+            { id: 248, unit: 8, q: '熱中症を予防・対処するために必要なことは何ですか。', choices: ['厚着をする', '窓を閉めきる', '水分をひかえる', '<ruby>水分や塩分をとって体を冷やす<rt>ねっちゅうしょうたいさく</rt></ruby>'], answer: 3, exp: 'こまめな休憩と水分補給が大切です。' },
+            { id: 249, unit: 8, q: 'とくに大都市の気温が周辺より上がりやすく下がりにくくなる現象を何といいますか。', choices: ['<ruby>ヒートアイランド現象<rt>ひーとあいらんどげんしょう</rt></ruby>', '液状化現象', '高潮現象', '冷害'], answer: 0, exp: 'ヒートは熱、アイランドは島を意味します。' },
+            { id: 250, unit: 8, q: '東京の気温は、平均するとここ100年間でおよそ何度高くなりましたか。', choices: ['約0.3℃', '<ruby>約3℃<rt>やくさんど</rt></ruby>', '約10℃', '約15℃'], answer: 1, exp: 'ヒートアイランド現象の影響などが考えられます。' },
+            { id: 251, unit: 8, q: 'ヒートアイランド現象の原因として、エアコン・自動車・工場から出されるものは？', choices: ['氷', '水蒸気', '<ruby>熱<rt>ねつ</rt></ruby>', '雪'], answer: 2, exp: '人が多く集まる都市ならではの排熱です。' },
+            { id: 252, unit: 8, q: 'ビルが増え道路が舗装されると、水蒸気を出して気温を下げる何の面積が減りますか。', choices: ['コンクリート', 'アスファルト', 'ガラス', '<ruby>土や植物<rt>つちやしょくぶつ</rt></ruby>'], answer: 3, exp: '自然の冷却作用が弱まってしまいます。' },
+            { id: 253, unit: 8, q: 'コンクリートや舗装道路は、夜になるとどうなって気温を下げにくくしますか。', choices: ['<ruby>昼間に太陽の熱であたためられた熱をはき出す<rt>ほうねつ</rt></ruby>', '冷たい風を出す', '雨を降らせる', '雪を積もらせる'], answer: 0, exp: 'これが熱帯夜の増加につながります。' },
+            { id: 254, unit: 8, q: '東京都で新しいビルを建てるとき、ヒートアイランド現象をやわらげるために定められていることは？', choices: ['窓をなくすこと', '<ruby>屋上の一部を草木のような緑でおおうこと<rt>おくじょうりょくか</rt></ruby>', '壁を黒く塗ること', '地下だけを使うこと'], answer: 1, exp: '屋上緑化にはさまざまな効果があります。' },
+            { id: 255, unit: 8, q: '建物の窓や壁を植物でおおい、建物などの温度が上がるのをおさえる工夫を何といいますか。', choices: ['防風林', '屋敷森', '<ruby>緑のカーテン<rt>みどりのかーてん</rt></ruby>', '消雪パイプ'], answer: 2, exp: 'ゴーヤやアサガオなどがよく使われます。' },
+            { id: 256, unit: 8, q: '屋上が緑化されると期待できる効果として、テキストに書かれている3つは？', choices: ['発電・採掘・伐採', '消雪・防風・防波', '防音・防犯・耐震', '<ruby>都市全体の気温を下げる・建物の温度上昇をおさえる・降った雨を一時たくわえる<rt>おくじょうりょくか</rt></ruby>'], answer: 3, exp: '気温対策だけでなく雨水の流出をおさえる効果もあります。' },
+            { id: 257, unit: 8, q: '日本の6つの気候区分のうち、「冬に北西の季節風が海の上を通り雪が多くなる」地域はどこですか。', choices: ['<ruby>日本海側の気候<rt>にほんかいがわ</rt></ruby>', '太平洋側の気候', '瀬戸内の気候', '南西諸島の気候'], answer: 0, exp: 'とくに雲が山地にそって上昇する山ぞいで降水量が多いです。' },
+            { id: 258, unit: 8, q: '夏の季節風が太平洋からふいてくるとき、多くの何を含んでいますか。', choices: ['砂', '<ruby>水蒸気<rt>すいじょうき</rt></ruby>', '流氷', '火山灰'], answer: 1, exp: 'そのため太平洋側では夏にむし暑くなります。' },
+            { id: 259, unit: 8, q: '「太平洋側の気候」にあてはまる都市の例はどれですか。', choices: ['金沢市', '札幌市', '<ruby>高知市<rt>こうちし</rt></ruby>', '高松市'], answer: 2, exp: '夏に雨が多く、冬は晴れやすいです。' },
+            { id: 260, unit: 8, q: '「日本海側の気候」にあてはまる都市の例はどれですか。', choices: ['高松市', '那覇市', '松本市', '<ruby>金沢市<rt>かなざわし</rt></ruby>'], answer: 3, exp: '冬に降水量が多くなります。' },
+            { id: 261, unit: 8, q: '「瀬戸内の気候」にあてはまる都市の例はどれですか。', choices: ['<ruby>高松市<rt>たかまつし</rt></ruby>', '金沢市', '札幌市', '高知市'], answer: 0, exp: '一年中雨が少なく温和です。' },
+            { id: 262, unit: 8, q: '「北海道の気候」にあてはまる都市の例はどれですか。', choices: ['那覇市', '<ruby>札幌市<rt>さっぽろし</rt></ruby>', '松本市', '高知市'], answer: 1, exp: '冬が長く寒さがきびしいです。' },
+            { id: 263, unit: 8, q: '「南西諸島の気候」にあてはまる都市の例はどれですか。', choices: ['高松市', '金沢市', '<ruby>那覇市<rt>なはし</rt></ruby>', '札幌市'], answer: 2, exp: '一年中気温が高く雨が多いです。' },
+            { id: 264, unit: 8, q: '「中央高地の気候」にあてはまる都市の例はどれですか。', choices: ['那覇市', '高知市', '金沢市', '<ruby>松本市<rt>まつもとし</rt></ruby>'], answer: 3, exp: '気温の差が大きく降水量が少ないです。' },
+            { id: 265, unit: 8, q: '台風のおもな進路について、7月〜8月ごろの台風はどのあたりを通ることが多いですか。', choices: ['<ruby>日本付近を通り北上する進路<rt>たいふうのしんろ</rt></ruby>', '北海道だけを通る', '南半球へ向かう', 'まったく動かない'], answer: 0, exp: '9〜10月にも日本へ近づき上陸することがあります。' },
+            { id: 266, unit: 8, q: '台風がもたらす「めぐみ」として使われる水の種類はどれですか。', choices: ['海水だけ', '<ruby>生活用水・農業用水・工業用水<rt>みずしげん</rt></ruby>', '温泉水だけ', '地下水だけ'], answer: 1, exp: '水不足を解消する役割もあります。' },
+            { id: 267, unit: 8, q: '台風がもたらす「被害」としてテキストに書かれていないものはどれですか。', choices: ['洪水や土砂くずれ', '建物がこわれること', '<ruby>流氷が押しよせること<rt>りゅうひょう</rt></ruby>', '農作物がだめになること'], answer: 2, exp: '短時間に大量の雨が降るため注意が必要です。' },
+            { id: 268, unit: 8, q: '日本が世界の中でも「降水量がわりあいに多い国」の1つである理由に関係するのは？', choices: ['砂漠が多いから', '赤道直下にあるから', 'まわりが大陸だから', '<ruby>季節風・海流・梅雨・台風などの影響があるから<rt>にっぽんのきこう</rt></ruby>'], answer: 3, exp: 'これらが組み合わさって雨や雪が多く降ります。' },
+            { id: 269, unit: 8, q: '「やませ」がふきやすいのは、東北地方のどちら側ですか。', choices: ['<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>', '日本海側', '瀬戸内海側', '中央高地'], answer: 0, exp: '北東からふく冷たくしめった風です。' },
+            { id: 270, unit: 8, q: '「やませ」は、どの方位からふく風ですか。', choices: ['南西', '<ruby>北東<rt>ほくとう</rt></ruby>', '南東', '真南'], answer: 1, exp: '親潮（千島海流）の上を通って冷やされます。' },
+            { id: 271, unit: 8, q: '「雪害」の多い地域は、どの地方からどの地方にかけての日本海側ですか。', choices: ['九州から沖縄', '関東から東海', '<ruby>北海道から中部地方<rt>にほんかいがわ</rt></ruby>', '四国から近畿'], answer: 2, exp: '冬に季節風で雪が多く降ります。' },
+            { id: 272, unit: 8, q: '「干害」が多かった瀬戸内地方で、水不足を解決するために役立ったのは？', choices: ['防風林', '消雪パイプ', '雪形', '<ruby>ため池・ダム・用水路<rt>かんがいたいさく</rt></ruby>'], answer: 3, exp: '以前とくらべて被害は減りました。' },
+            { id: 273, unit: 8, q: '「ヒートアイランド現象」で、「アイランド」は日本語で何を意味しますか。', choices: ['<ruby>島<rt>しま</rt></ruby>', '熱', '風', '雲'], answer: 0, exp: '都市の気温が周囲より高くなり「熱の島」のようになります。' },
+            { id: 274, unit: 8, q: '「ヒートアイランド現象」で、「ヒート」は日本語で何を意味しますか。', choices: ['島', '<ruby>熱<rt>ねつ</rt></ruby>', '雨', '水'], answer: 1, exp: '大都市の夏の暑さに関わる現象です。' },
+            { id: 275, unit: 8, q: '「熱中症」は、しめり気が高い室内でも起こりますか。', choices: ['いいえ、屋外だけ', '冬だけ起こる', '<ruby>はい、高温や多湿なら夜間や室内でも起こることがある<rt>ねっちゅうしょう</rt></ruby>', '海の上だけ'], answer: 2, exp: 'エアコンの使用や水分補給が大切です。' },
+            { id: 276, unit: 8, q: '「梅雨」の読み方として正しいものはどれですか。', choices: ['なつあめ', 'ふゆあめ', 'あきさめ', '<ruby>ばいう（つゆ）<rt>ばいう・つゆ</rt></ruby>'], answer: 3, exp: '6月から7月にかけて雨が多くなります。' },
+            { id: 277, unit: 8, q: '「対馬海流」が流れているのは、日本のどちら側の海ですか。', choices: ['<ruby>日本海側<rt>にほんかいがわ</rt></ruby>', '太平洋側', 'オホーツク海側だけ', '南極海'], answer: 0, exp: '日本海側を北上する暖流です。' },
+            { id: 278, unit: 8, q: '日本の気候グラフを読むとき、折れ線グラフは何を表しますか。', choices: ['降水量', '<ruby>気温<rt>きおん</rt></ruby>', '風速', '人口'], answer: 1, exp: '棒グラフが降水量を表します。' },
+            { id: 279, unit: 8, q: '日本の気候グラフを読むとき、棒グラフは何を表しますか。', choices: ['気温', '日照時間', '<ruby>降水量<rt>こうすいりょう</rt></ruby>', '湿度'], answer: 2, exp: '月ごとの雨や雪の量がわかります。' },
+            { id: 280, unit: 8, q: '冬に「かわいた冷たい風」がふき、晴れの日が多いのはどちらの側ですか。', choices: ['日本海側', 'オホーツク海側', '南西諸島', '<ruby>太平洋側<rt>たいへいようがわ</rt></ruby>'], answer: 3, exp: '日本海側と対照的な特徴です。' },
+            { id: 281, unit: 8, q: '「北海道」の気候がほかの地域とくらべて受けにくい影響はどれですか。', choices: ['<ruby>梅雨の影響<rt>ばいうのえいきょう</rt></ruby>', '冬の寒さ', '気温の低下', '季節風'], answer: 0, exp: '冬が長く寒さがきびしい地域です。' },
+            { id: 282, unit: 8, q: '「瀬戸内の気候」で、一年中雨が少ない理由は、何が季節風をさえぎるからですか。', choices: ['高いビル', '<ruby>中国山地と四国山地<rt>ちゅうごくさんち・しこくさんち</rt></ruby>', '日本アルプス', '奥羽山脈'], answer: 1, exp: '夏・冬ともに湿った空気が入りにくくなります。' },
+            { id: 283, unit: 8, q: '「早明浦ダム」がある県はどこですか。', choices: ['香川県', '愛媛県', '<ruby>高知県<rt>こうちけん</rt></ruby>', '徳島県'], answer: 2, exp: '香川用水へ水を送っています。' },
+            { id: 284, unit: 8, q: '「はくさいについた霜」の写真が示している自然災害はどれですか。', choices: ['冷害', '干害', '雪害', '<ruby>霜害<rt>そうがい</rt></ruby>'], answer: 3, exp: '朝の冷えこみで作物が傷むことがあります。' },
+            { id: 285, unit: 8, q: '「種まきじいさん」の雪形が田植えのめやすとされてきた平野はどこですか。', choices: ['<ruby>庄内平野<rt>しょうないへいや</rt></ruby>', '越後平野', '津軽平野', '関東平野'], answer: 0, exp: '山形県にある平野です。' },
+            { id: 286, unit: 8, q: 'ここ数十年の日本で、猛暑日となる日数はどうなっていますか。', choices: ['減ってきている', '<ruby>増えてきている<rt>ふえてきている</rt></ruby>', 'まったく変わらない', '0日になった'], answer: 1, exp: '熱中症への注意がより重要になっています。' },
+            { id: 287, unit: 8, q: '「高潮」と「津波」のうち、台風などが通過するときによく見られるのは？', choices: ['津波', 'どちらも地震', '<ruby>高潮<rt>たかしお</rt></ruby>', 'どちらも火山'], answer: 2, exp: '津波は海底の地震などで発生します。' },
+            { id: 288, unit: 8, q: '「温帯」の特色として正しいものはどれですか。', choices: ['一年中雪だけ', '一年中砂漠', '四季がない', '<ruby>わりあいに温和で四季がはっきりしている<rt>おんたい</rt></ruby>'], answer: 3, exp: '日本のほとんどが温帯です。' },
+            { id: 289, unit: 8, q: '「南西諸島の気候」で、降水量が多くなりやすい理由の1つは？', choices: ['<ruby>台風の影響を受けやすいから<rt>たいふう</rt></ruby>', '流氷が来るから', '山がないから', '梅雨がないから'], answer: 0, exp: '一年を通じて気温が高いことも特徴です。' },
+            { id: 290, unit: 8, q: '「日本海側の気候」の冬に、雪が多く降るのは特にどのような地域ですか。', choices: ['砂浜だけ', '<ruby>雲が山地にそって上昇する山ぞいの地域<rt>やまぞいのちいき</rt></ruby>', '海のまんなか', '島だけ'], answer: 1, exp: '季節風が山にぶつかり雪雲が発達します。' },
+            { id: 291, unit: 8, q: '「ヒートアイランド現象」で、熱を出しているものの例としてテキストにないのは？', choices: ['エアコン', '自動車', '<ruby>風車<rt>ふうしゃ</rt></ruby>', '工場'], answer: 2, exp: '都市のエネルギー消費と関係しています。' },
+            { id: 292, unit: 8, q: '「冷害」の多いところとして、地図に示されている地域は？', choices: ['沖縄・南西諸島', '瀬戸内・四国', '九州南部', '<ruby>東北地方の太平洋側・北海道南東部<rt>れいがい</rt></ruby>'], answer: 3, exp: 'やませや濃霧の影響です。' },
+            { id: 293, unit: 8, q: '「干害」の多いところとして、地図に示されている地域は？', choices: ['<ruby>瀬戸内地方など<rt>せとうちちほう</rt></ruby>', '北陸地方', '北海道北東部', '南西諸島'], answer: 0, exp: '雨の少ない地域で対策がとられてきました。' },
+            { id: 294, unit: 8, q: '「台風の被害」の多いところとして、特に影響を受けやすいのは？', choices: ['北海道だけ', '<ruby>南西諸島や九州・四国・本州の太平洋側など<rt>たいふう</rt></ruby>', '日本海だけ', '山の中だけ'], answer: 1, exp: '8〜9月を中心に接近・上陸します。' },
+            { id: 295, unit: 8, q: '「冬に雪が多い地域」で、道路に水をまいて雪をとかす設備は何ですか。', choices: ['ため池', '防風林', '<ruby>消雪パイプ<rt>しょうせつぱいぷ</rt></ruby>', '緑のカーテン'], answer: 2, exp: '北陸地方などで見られます。' },
+            { id: 296, unit: 8, q: '「熱中症」になりやすいのは、どんなときですか。', choices: ['気温が低く乾燥しているとき', '冬に散歩するとき', '涼しい部屋で休むとき', '<ruby>暑い中で体を動かしたときや高温・多湿のとき<rt>ねっちゅうしょう</rt></ruby>'], answer: 3, exp: '体温の調節がしにくくなります。' },
+            { id: 297, unit: 8, q: '「地球全体」の気温はどうなってきていますか（テキスト66ページ）。', choices: ['<ruby>あたたかくなってきている<rt>ちきゅうおんだんか</rt></ruby>', '急速に氷河期になっている', 'まったく変化していない', '半分になった'], answer: 0, exp: '都市部はヒートアイランド現象も重なりさらに上がりやすいです。' },
+            { id: 298, unit: 8, q: '「日本の気候」を6つに分けたとき、ふくまれないものはどれですか。', choices: ['太平洋側の気候', '<ruby>砂漠の気候<rt>さばく</rt></ruby>', '瀬戸内の気候', '中央高地の気候'], answer: 1, exp: '6つは太平洋側・日本海側・瀬戸内・北海道・南西諸島・中央高地です。' },
+            { id: 299, unit: 8, q: '「気候グラフ」で、気温の差が最も大きくなる傾向があるのは？', choices: ['那覇市', '高松市', '<ruby>松本市・札幌市<rt>ねんかくさ</rt></ruby>', '高知市'], answer: 2, exp: '内陸や北の地域ほど夏と冬の気温差が大きいです。' },
+            { id: 300, unit: 8, q: '第8回「日本の気候と各地のくらし」の総仕上げとして正しいものは？', choices: ['日本はすべて同じ降水量である', '台風は被害だけで恵みはない', 'やませは冬に西からふく', '<ruby>季節風・海流・地形により6つの気候区分が生まれ、災害や暑さへの対策が行われている<rt>まとめ</rt></ruby>'], answer: 3, exp: 'これで第8回の全100問が揃いました！' },
+            
+            // ================= 第9回：山と川がうみだす地形（id: 301〜400／全100問・前半） =================
+            { id: 301, unit: 9, q: '日本の川の特色として、大陸の川とくらべたときに当てはまらないものはどれですか。', choices: ['長さが短い', '流れが急である', '流域面積が小さい', '<ruby>流域面積が日本全体の20倍近くある<rt>りゅういきめんせき</rt></ruby>'], answer: 3, exp: '南アメリカ大陸のアマゾン川などの特色であり、日本の川は短くて急・流域面積が小さいです。' },
+            { id: 302, unit: 9, q: '日本の川で、川の規模のわりには水量が多い理由に関係しているものはどれですか。', choices: ['<ruby>降水量が多く、豊かな森林が広がっていること<rt>すいりょう</rt></ruby>', '砂漠が多いこと', '氷河が流れていること', '潮の満ち引きがないこと'], answer: 0, exp: '梅雨や台風の時期、雪どけの春先などに水量が増えます。' },
+            { id: 303, unit: 9, q: '中部地方や東北地方・北海道地方などの日本海側の川で、春先に水量が増えるおもな理由は？', choices: ['梅雨前線', '<ruby>雪どけ水<rt>ゆきどけみず</rt></ruby>', '高潮', '火山灰'], answer: 1, exp: '冬に山々へ積もった雪が春にとけて流れこみます。' },
+            { id: 304, unit: 9, q: '川が山地から平地に流れ出るところに、土砂が積もってつくられる地形を何といいますか。', choices: ['三角州', 'リアス海岸', '<ruby>扇状地<rt>せんじょうち</rt></ruby>', 'カルスト地形'], answer: 2, exp: '甲府盆地などの果樹栽培にも利用されます。' },
+            { id: 305, unit: 9, q: '河口の近くに土砂が積もってつくられる地形を何といいますか。', choices: ['扇状地', '砂丘', '段々畑', '<ruby>三角州<rt>さんかくす</rt></ruby>'], answer: 3, exp: '広島市などは太田川河口の三角州の上に発達しました。' },
+            { id: 306, unit: 9, q: '川の水の利用として、家庭や会社、店などで使う水を何といいますか。', choices: ['<ruby>生活用水<rt>せいかつようすい</rt></ruby>', '農業用水', '工業用水', '発電用水'], answer: 0, exp: '水力発電や農業・工業用水としても利用されます。' },
+            { id: 307, unit: 9, q: '昔、洪水をくり返した暴れ川という意味で、利根川につけられた別名はどれですか。', choices: ['筑紫次郎', '<ruby>坂東太郎<rt>ばんどうたろう</rt></ruby>', '四国三郎', '越後太郎'], answer: 1, exp: '筑後川は筑紫次郎、吉野川は四国三郎とよばれます。' },
+            { id: 308, unit: 9, q: '筑後川の別名として正しいものはどれですか。', choices: ['坂東太郎', '四国三郎', '<ruby>筑紫次郎<rt>つくしじろう</rt></ruby>', '信濃太郎'], answer: 2, exp: '福岡県と佐賀県に広がる筑紫平野を流れます。' },
+            { id: 309, unit: 9, q: '吉野川の別名として正しいものはどれですか。', choices: ['坂東太郎', '筑紫次郎', '阿波太郎', '<ruby>四国三郎<rt>しこくさぶろう</rt></ruby>'], answer: 3, exp: '香川用水の水源にもなっています。' },
+            { id: 310, unit: 9, q: '「信濃川」と結びつく平野はどこですか。', choices: ['<ruby>越後平野<rt>えちごへいや</rt></ruby>', '庄内平野', '濃尾平野', '筑紫平野'], answer: 0, exp: '日本一長い川で、下流に大河津分水路があります。' },
+            { id: 311, unit: 9, q: '「最上川」と結びつく平野はどこですか。', choices: ['関東平野', '<ruby>庄内平野<rt>しょうないへいや</rt></ruby>', '仙台平野', '八代平野'], answer: 1, exp: '山形県の米づくりがさかんです。' },
+            { id: 312, unit: 9, q: '「北上川」と結びつく平野はどこですか。', choices: ['十勝平野', '石狩平野', '<ruby>仙台平野<rt>せんだいへいや</rt></ruby>', '讃岐平野'], answer: 2, exp: '東北地方の代表的な平野の1つです。' },
+            { id: 313, unit: 9, q: '「木曽川」と結びつく平野はどこですか。', choices: ['関東平野', '越後平野', '筑紫平野', '<ruby>濃尾平野<rt>のうびへいや</rt></ruby>'], answer: 3, exp: '輪中が見られる地域もあります。' },
+            { id: 314, unit: 9, q: '「球磨川」と結びつく平野はどこですか。', choices: ['<ruby>八代平野<rt>やつしろへいや</rt></ruby>', '讃岐平野', '関東平野', '石狩平野'], answer: 0, exp: '熊本県南部を流れる三大急流です。' },
+            { id: 315, unit: 9, q: '日本の国土全体にしめる山地の割合は、およそどれくらいですか。', choices: ['約2分の1', '<ruby>約4分の3<rt>よんぶんのさん</rt></ruby>', '約10分の1', '約5分の1'], answer: 1, exp: '多くの山地が森林でおおわれています。' },
+            { id: 316, unit: 9, q: '中部地方にあり、3000mをこえる山々が連なる「日本の屋根」とよばれる地域は？', choices: ['奥羽山脈', '中国山地', '<ruby>中央高地<rt>ちゅうおうこうち</rt></ruby>', '四国山地'], answer: 2, exp: '飛騨山脈・木曽山脈・赤石山脈があります。' },
+            { id: 317, unit: 9, q: '東北地方の中央を、背骨のように南北につらぬいている山脈はどれですか。', choices: ['日高山脈', '関東山地', '紀伊山地', '<ruby>奥羽山脈<rt>おううさんみゃく</rt></ruby>'], answer: 3, exp: '太平洋側と日本海側の気候にも関わります。' },
+            { id: 318, unit: 9, q: '「活火山」とは、どのような火山のことをいいますか。', choices: ['<ruby>1万年ほど前から今までに噴火したことのある火山<rt>かっかざん</rt></ruby>', 'これから1回も噴火しない火山', '高さが5000m以上の火山', '海の中にだけある火山'], answer: 0, exp: '日本には世界の活火山の10分の1近くにあたる110以上があります。' },
+            { id: 319, unit: 9, q: '日本にある活火山の数は、およそいくつ以上ですか。', choices: ['約30以上', '<ruby>110以上<rt>ひゃくじゅういじょう</rt></ruby>', '約500以上', '約1000以上'], answer: 1, exp: '環太平洋造山帯の一部にあたります。' },
+            { id: 320, unit: 9, q: '火山活動によってつくられた湖として、火口にくぼみができて水がたまったものは？', choices: ['せきとめ湖', '汽水湖', '<ruby>カルデラ湖<rt>かるでらこ</rt></ruby>', '潟湖'], answer: 2, exp: 'マグマなどで川がせきとめられてできた湖をせきとめ湖といいます。' },
+            { id: 321, unit: 9, q: '火山のめぐみとして、地球内部の熱で熱せられた地下水がわき出るものは？', choices: ['氷河', '鍾乳洞', '砂丘', '<ruby>温泉<rt>おんせん</rt></ruby>'], answer: 3, exp: '観光地としても多くの人を集めます。' },
+            { id: 322, unit: 9, q: '火山の地中にある蒸気を使って電気をつくる、空気をよごさない発電方法は？', choices: ['<ruby>地熱発電<rt>ちねつはつでん</rt></ruby>', '火力発電', '原子力発電', '潮力発電'], answer: 0, exp: '大分県などで早くから行われています。' },
+            { id: 323, unit: 9, q: 'すばらしい自然を守り伝えるために、国が指定し管理している公園を何といいますか。', choices: ['児童公園', '<ruby>国立公園<rt>こくりつこうえん</rt></ruby>', '運動公園', 'テーマパーク'], answer: 1, exp: '火山やカルデラ湖を含む地域も多くあります。' },
+            { id: 324, unit: 9, q: '火山灰などが雨水をふくんで川のように流れる現象を何といいますか。', choices: ['火砕流', '液状化', '<ruby>泥流<rt>でいりゅう</rt></ruby>', '高潮'], answer: 2, exp: '建物や道路をこわすおそれがあります。' },
+            { id: 325, unit: 9, q: '高温の火山灰やガスなどがまとまって山の斜面をすべり落ちる現象を何といいますか。', choices: ['泥流', '雪崩', '地すべり', '<ruby>火砕流<rt>かさいりゅう</rt></ruby>'], answer: 3, exp: '雲仙岳の噴火でも大きな被害が出ました。' },
+            { id: 326, unit: 9, q: '「富士山」の標高はいくつですか（テキストより）。', choices: ['<ruby>3776m<rt>3776めーとる</rt></ruby>', '3193m', '2967m', '1936m'], answer: 0, exp: '最後に噴火したのは1707年です。' },
+            { id: 327, unit: 9, q: '富士山が最後に噴火したのは何年ですか。', choices: ['1603年', '<ruby>1707年<rt>1707ねん</rt></ruby>', '1868年', '1923年'], answer: 1, exp: '江戸（現在の東京）にも火山灰が降り積もりました。' },
+            { id: 328, unit: 9, q: '富士山の噴火により灰が積もる範囲や深さを予測した地図を何といいますか。', choices: ['地形図', '観光マップ', '<ruby>ハザードマップ<rt>はざーどまっぷ</rt></ruby>', '路線図'], answer: 2, exp: '日ごろからのそなえに役立ちます。' },
+            { id: 329, unit: 9, q: '群馬県と長野県の県境にある活火山はどれですか。', choices: ['桜島', '阿蘇山', '雲仙岳', '<ruby>浅間山<rt>あさまやま</rt></ruby>'], answer: 3, exp: 'かつて大きな噴火をしたことがあります。' },
+            { id: 330, unit: 9, q: '地震のゆれによって地下水が土砂とまざり、地盤が泥になって建物がかたむく現象は？', choices: ['<ruby>液状化現象<rt>えきじょうかげんしょう</rt></ruby>', 'フェーン現象', 'ヒートアイランド現象', '凝結現象'], answer: 0, exp: '埋め立て地などで起こりやすく、マンホールが浮き上がることもあります。' },
+            { id: 331, unit: 9, q: '地震のあと、こんろやストーブの火などが原因で広がりやすい住宅の地域は？', choices: ['鉄筋コンクリートだけ', '<ruby>木造の住宅が集まっている地域<rt>もくぞうじゅうたく</rt></ruby>', '地下街だけ', '砂漠地帯'], answer: 1, exp: '避難する車で道路が渋滞すると消防車が遅れるおそれがあります。' },
+            { id: 332, unit: 9, q: '1923年に起きた関東大震災で、多くの人が亡くなった炎の竜巻を何といいますか。', choices: ['泥流', '火砕流', '<ruby>火災旋風<rt>かさいせんぷう</rt></ruby>', '砂嵐'], answer: 2, exp: '地震後の火災対策が重要です。' },
+            { id: 333, unit: 9, q: 'リアス海岸で津波が起きると、湾に入った津波はどうなりやすいですか。', choices: ['消えてなくなる', '真っ白になる', '沖へもどる', '<ruby>奥に進むにつれて高くなる<rt>つなみ</rt></ruby>'], answer: 3, exp: '海岸の近くで大きな地震が起きたら、すぐに避難します。' },
+            { id: 334, unit: 9, q: '電気・ガス・水道など、生活に欠かせない設備をまとめて何といいますか。', choices: ['<ruby>ライフライン<rt>らいふらいん</rt></ruby>', 'ランドマーク', 'タイムライン', 'ガイドライン'], answer: 0, exp: '交通機関やインターネットなどの通信網もふくまれます。' },
+            { id: 335, unit: 9, q: '1995年1月17日に発生し、「ボランティア元年」ともよばれる地震は？', choices: ['東日本大震災', '<ruby>阪神大震災（阪神・淡路大震災）<rt>はんしんしんさい</rt></ruby>', '関東大震災', '新潟県中越地震'], answer: 1, exp: '神戸市の近くを震源とする直下型の地震にふくまれます。' },
+            { id: 336, unit: 9, q: '2011年3月11日に発生し、福島第一原子力発電所にも大きな影響をあたえた地震は？', choices: ['阪神大震災', '関東大震災', '<ruby>東日本大震災<rt>ひがしにほんだいしんさい</rt></ruby>', '熊本地震'], answer: 2, exp: '日本で観測されるようになってから最大規模の地震でした。' },
+            { id: 337, unit: 9, q: '大地震で交通機関が止まり、自宅に帰れなくなった人々を何といいますか。', choices: ['観光客', '移住者', '避難民', '<ruby>帰宅困難者<rt>きたくこんなんしゃ</rt></ruby>'], answer: 3, exp: '会社や学校などで食料・飲料水・非常用トイレなどを備えます。' },
+            { id: 338, unit: 9, q: '岩手県などで、ここまで津波が来たことを後の人へ伝えるために植えられた木は？', choices: ['<ruby>桜<rt>さくら</rt></ruby>', 'ヤシ', 'カエデ', '竹'], answer: 0, exp: '災害の記憶を伝える工夫の1つです。' },
+            { id: 339, unit: 9, q: '火山灰が太陽の光をさえぎることで、農業に起きることがある被害は？', choices: ['干害', '<ruby>冷害<rt>れいがい</rt></ruby>', '塩害', '潮害'], answer: 1, exp: '浄水場や発電所、健康などにも影響が出ます。' },
+            { id: 340, unit: 9, q: '「太田川」と結びつく平野はどこですか。', choices: ['関東平野', '越後平野', '<ruby>広島平野（三角州）<rt>ひろしま</rt></ruby>', '庄内平野'], answer: 2, exp: '広島市が発達しました。' },
+            { id: 341, unit: 9, q: '「利根川」と結びつく平野はどこですか。', choices: ['濃尾平野', '筑紫平野', '仙台平野', '<ruby>関東平野<rt>かんとうへいや</rt></ruby>'], answer: 3, exp: '流域面積が日本一の川です。' },
+            { id: 342, unit: 9, q: '「石狩川」と結びつく平野はどこですか。', choices: ['<ruby>石狩平野<rt>いしかりへいや</rt></ruby>', '庄内平野', '濃尾平野', '八代平野'], answer: 0, exp: '北海道の稲作がさかんな地域です。' },
+            { id: 343, unit: 9, q: '「十勝川」と結びつく平野はどこですか。', choices: ['越後平野', '<ruby>十勝平野<rt>とかちへいや</rt></ruby>', '関東平野', '仙台平野'], answer: 1, exp: '北海道の畑作がさかんな地域です。' },
+            { id: 344, unit: 9, q: '「富士川」は三大急流の1つですが、どこから南へ流れますか。', choices: ['長野盆地', '松本盆地', '<ruby>甲府盆地<rt>こうふぼんち</rt></ruby>', '福島盆地'], answer: 2, exp: '山梨県から静岡県方面へ流れます。' },
+            { id: 345, unit: 9, q: '「天竜川」は、川のはたらきによってつくられた地形の表でどの平野と結びつきますか。', choices: ['石狩平野', '筑紫平野', '越後平野', '<ruby>長野県・静岡県方面の地形（テキスト表の川一覧）<rt>てんりゅうがわ</rt></ruby>'], answer: 3, exp: 'おもな川・平野の対応を地図とあわせて確認しましょう。' },
+            { id: 346, unit: 9, q: '日本の山地の斜面が、少しでも作物を多くつくるために利用されてきた形は？', choices: ['<ruby>田畑（段々畑など）<rt>だんばた</rt></ruby>', '高速道路', '海底トンネル', '空港'], answer: 0, exp: '水資源や木材もつくり出してくれます。' },
+            { id: 347, unit: 9, q: '太平洋を取り囲むように連なっている大山脈で、日本列島がその一部であるものは？', choices: ['アルプス山脈', '<ruby>環太平洋造山帯<rt>かんたいへいようぞうざんたい</rt></ruby>', 'ヒマラヤ山脈', 'ロッキー山脈'], answer: 1, exp: '火山が多く見られます。' },
+            { id: 348, unit: 9, q: '「摩周湖」がある道県はどこですか。', choices: ['青森県', '秋田県', '<ruby>北海道<rt>ほっかいどう</rt></ruby>', '長野県'], answer: 2, exp: '火山活動でできたカルデラ湖の例です。' },
+            { id: 349, unit: 9, q: '地震のゆれによる室内での危険として、テキストに挙げられているものは？', choices: ['カーテンがゆれる', '電灯が消える', '畳が乾く', '<ruby>本棚やたんすなどが倒れること<rt>ぼうさい</rt></ruby>'], answer: 3, exp: '家具の固定などの対策が大切です。' },
+            { id: 350, unit: 9, q: '平野で津波が起きたとき、リアス海岸とくらべて注意すべき点は何ですか。', choices: ['<ruby>避難できる山が近くにないため、高いビルなどへ避難する必要がある<rt>ひなん</rt></ruby>', '津波は来ない', '海辺に走って逃げる', '地下室に入る'], answer: 0, exp: 'どのような海岸地域でも、大きな地震のあとはすぐ避難します。' },
+            // ================= 第9回：山と川がうみだす地形（id: 351〜400／全100問・後半） =================
+            { id: 351, unit: 9, q: '「日本の川」の特色として、河口近くに土砂が積もってできる地形はどれですか。', choices: ['<ruby>三角州<rt>さんかくす</rt></ruby>', '扇状地', 'カルデラ', '砂丘'], answer: 0, exp: '川が山地から平地に出るところには扇状地ができます。' },
+            { id: 352, unit: 9, q: '「日本の川」が土地をけずって土砂を運ぶ力が強い理由は何ですか。', choices: ['水温が低いから', '<ruby>流れが急だから<rt>ながれがきゅう</rt></ruby>', '塩分があるから', '幅が狭いから'], answer: 1, exp: '山脈から一気に流れ下るためです。' },
+            { id: 353, unit: 9, q: '「淀川」は琵琶湖から流れ出て、どの海に注ぎますか。', choices: ['日本海', '瀬戸内海', '<ruby>大阪湾<rt>おおさかわん</rt></ruby>', '伊勢湾'], answer: 2, exp: '瀬田川→宇治川→淀川と名前が変わります。' },
+            { id: 354, unit: 9, q: '「信濃川」が越後平野を流れて注ぐ海はどこですか。', choices: ['太平洋', 'オホーツク海', '瀬戸内海', '<ruby>日本海<rt>にほんかい</rt></ruby>'], answer: 3, exp: '川の長さは日本一です。' },
+            { id: 355, unit: 9, q: '「利根川」が関東平野を流れて注ぐ海はどこですか。', choices: ['<ruby>太平洋<rt>たいへいよう</rt></ruby>', '日本海', '東京湾のみ', '有明海'], answer: 0, exp: '流域面積は日本一です。' },
+            { id: 356, unit: 9, q: '「日本アルプス」のうち、最も北に位置する山脈はどれですか。', choices: ['木曽山脈', '<ruby>飛騨山脈（北アルプス）<rt>ひださんみゃく</rt></ruby>', '赤石山脈', '奥羽山脈'], answer: 1, exp: '黒部ダムなどがあります。' },
+            { id: 357, unit: 9, q: '「日本アルプス」のうち、最も南に位置する山脈はどれですか。', choices: ['飛騨山脈', '木曽山脈', '<ruby>赤石山脈（南アルプス）<rt>あかいしさんみゃく</rt></ruby>', '日高山脈'], answer: 2, exp: '3000mをこえる山々があります。' },
+            { id: 358, unit: 9, q: '「日本アルプス」のうち、中央に位置する山脈はどれですか。', choices: ['飛騨山脈', '赤石山脈', '中国山地', '<ruby>木曽山脈（中央アルプス）<rt>きそさんみゃく</rt></ruby>'], answer: 3, exp: '3つの山脈をまとめて日本アルプスとよびます。' },
+            { id: 359, unit: 9, q: '「火山」のエネルギーを利用した発電方法として正しいものはどれですか。', choices: ['<ruby>地熱発電<rt>ちねつはつでん</rt></ruby>', '水力発電', '風力発電', '原子力発電'], answer: 0, exp: '空気をよごさないエネルギーです。' },
+            { id: 360, unit: 9, q: '「熊本県」の北部にあり、広大なカルデラが見られる火山はどれですか。', choices: ['桜島', '<ruby>阿蘇山<rt>あそさん</rt></ruby>', '雲仙岳', '浅間山'], answer: 1, exp: 'カルデラの中に鉄道や市町村があります。' },
+            { id: 361, unit: 9, q: '「地震のゆれ」で地下水が土砂とまざり、地盤が泥になって建物がかたむく現象は？', choices: ['泥流', '火砕流', '<ruby>液状化現象<rt>えきじょうかげんしょう</rt></ruby>', '高潮'], answer: 2, exp: '埋め立て地などで起こりやすいです。' },
+            { id: 362, unit: 9, q: '「アマゾン川」の長さはおよそ何kmとテキストに書かれていますか。', choices: ['約367km', '約1000km', '約3000km', '<ruby>約6500km<rt>やく6500きろめーとる</rt></ruby>'], answer: 3, exp: '世界で2番目に長い川で、流れがゆるやかです。' },
+            { id: 363, unit: 9, q: '「日本」の国土の約4分の3をしめる地形はどれですか。', choices: ['<ruby>山地<rt>さんち</rt></ruby>', '平野', '砂漠', '湖'], answer: 0, exp: '森林が多く、水資源や木材を生み出します。' },
+            { id: 364, unit: 9, q: '「中央高地」の別名として正しいものはどれですか。', choices: ['世界の屋根', '<ruby>日本の屋根<rt>にほんのやね</rt></ruby>', 'アジアの屋根', '東洋の屋根'], answer: 1, exp: '3000m級の山々が連なっています。' },
+            { id: 365, unit: 9, q: '「火山灰」が降ったとき、被害が出やすいものとしてテキストにないのは？', choices: ['浄水場・火力発電所', '交通機関・農作物', '<ruby>流氷・海氷<rt>りゅうひょう</rt></ruby>', '人々の健康'], answer: 2, exp: '広い範囲に影響をおよぼします。' },
+            { id: 366, unit: 9, q: '「液状化現象」によって浮き上がることがある設備の写真例はどれですか。', choices: ['信号機', '電柱', '街路樹', '<ruby>マンホール<rt>まんほーる</rt></ruby>'], answer: 3, exp: '埋め立て地などで見られる被害の1つです。' },
+            { id: 367, unit: 9, q: '「災害」のあと、交通機関が止まり帰宅できなくなった人への備えとして不要なのは？', choices: ['<ruby>すぐに帰宅しようと車で一斉に走り出すこと<rt>じゅうたい</rt></ruby>', '食料や飲料水の備蓄', '非常用トイレの準備', '連絡手段の確認'], answer: 0, exp: '道路渋滞が消防車や救助の妨げになります。' },
+            { id: 368, unit: 9, q: '「東日本大震災」のとき、駅前の公衆電話に多くの人が列をつくった理由は？', choices: ['電話代が無料だったから', '<ruby>鉄道が止まり、携帯電話も通じなかったから<rt>つうしんしょうがい</rt></ruby>', '雨宿りをするため', '切符を買うため'], answer: 1, exp: '災害時の通信手段の確保が課題になります。' },
+            { id: 369, unit: 9, q: '「1995年」が「ボランティア元年」とよばれることがある理由は？', choices: ['オリンピックが開かれたから', '万博が開かれたから', '<ruby>阪神大震災の被災地を助けるために多くのボランティアが集まったから<rt>ぼらんてぃあ</rt></ruby>', '新幹線の開業年だから'], answer: 2, exp: '1995年1月17日に発生しました。' },
+            { id: 370, unit: 9, q: '「山地」の森林がもたらすめぐみとして、テキストにあるものはどれですか。', choices: ['石油と石炭', '金と銀', '塩と砂糖', '<ruby>水資源や木材、美しい景色<rt>しんりんのめぐみ</rt></ruby>'], answer: 3, exp: '観光やキャンプ地としても利用されます。' },
+            { id: 371, unit: 9, q: '「せきとめ湖」とは、どのようにしてできた湖ですか。', choices: ['<ruby>マグマなどによって川の水がせきとめられてできた湖<rt>せきとめこ</rt></ruby>', '火口がくぼんでできた湖', '海が干上がってできた湖', '井戸を掘ってできた湖'], answer: 0, exp: 'カルデラ湖とあわせて火山活動でつくられます。' },
+            { id: 372, unit: 9, q: '「富士山」のハザードマップで予測されていることは何ですか。', choices: ['地震の震度だけ', '<ruby>噴火により灰が積もる範囲と深さ<rt>はざーどまっぷ</rt></ruby>', '台風の進路だけ', '雪の量だけ'], answer: 1, exp: '1707年の噴火では江戸にも灰が積もりました。' },
+            { id: 373, unit: 9, q: '「浅間山」はどの県境にある活火山ですか。', choices: ['山梨県と静岡県', '青森県と秋田県', '<ruby>群馬県と長野県<rt>ぐんまけん・ながのけん</rt></ruby>', '熊本県と大分県'], answer: 2, exp: '大噴火の歴史があります。' },
+            { id: 374, unit: 9, q: '「地震」で木造住宅が集まっている地域に火事が広がりやすい理由の1つは？', choices: ['燃えない壁が多いから', '雨が多いから', '雪が積もるから', '<ruby>建物が近く、渋滞などで消防車の到着がおくれることがあるから<rt>かさい</rt></ruby>'], answer: 3, exp: '日ごろの火の始末と避難経路の確認が大切です。' },
+            { id: 375, unit: 9, q: '「津波」が海岸に到達するまでの時間として、テキストにある説明は？', choices: ['<ruby>わずか数分という場合もある<rt>つなみ</rt></ruby>', '必ず3日かかる', '1年かかる', '到達しない'], answer: 0, exp: '海岸近くではゆれを感じたらすぐ避難します。' },
+            { id: 376, unit: 9, q: '「北海道」の代表的な火山として、本文の地図に示されているものは？', choices: ['桜島', '<ruby>有珠山<rt>うすざん</rt></ruby>', '雲仙岳', '浅間山'], answer: 1, exp: '日本には110以上の活火山があります。' },
+            { id: 377, unit: 9, q: '「九州」の代表的な活火山として、地図に示されている組み合わせは？', choices: ['浅間山・富士山', '有珠山・御嶽山', '<ruby>雲仙岳・阿蘇山・桜島<rt>きゅうしゅうのかざん</rt></ruby>', '磐梯山・鳥海山'], answer: 2, exp: '活発な活動を続ける火山が集中しています。' },
+            { id: 378, unit: 9, q: '「川の水」を「工業用水」として使う例として正しいものは？', choices: ['家庭の風呂', '水田の稲作', '水力発電所', '<ruby>工場での製品づくりや冷却<rt>こうぎょうようすい</rt></ruby>'], answer: 3, exp: '生活・農業・工業・発電で広く使われます。' },
+            { id: 379, unit: 9, q: '「農業用水」として川の水が使われる主な場面は？', choices: ['<ruby>田畑の作物や水田をうるおすこと<rt>のうぎょうようすい</rt></ruby>', '自動車の洗車', 'ビルのエレベーター', '電車の運転'], answer: 0, exp: '平野の農業を支えます。' },
+            { id: 380, unit: 9, q: '「水力発電」は、どのような水のはたらきを利用しますか。', choices: ['海の波だけ', '<ruby>高いところから流れ落ちる水のはたらき<rt>すいりょくはつでん</rt></ruby>', '地下の油', '太陽の光'], answer: 1, exp: '山がちで水量のある日本にいかされています。' },
+            { id: 381, unit: 9, q: '「利根川」の別名「坂東太郎」の「太郎」にはどんな意味がこめられていますか。', choices: ['一番小さい川', '一番短い川', '<ruby>暴れ川や大河を親しみをこめてよぶ表現<rt>ばんどうたろう</rt></ruby>', '海とつながっていない川'], answer: 2, exp: '筑紫次郎・四国三郎とあわせて覚えましょう。' },
+            { id: 382, unit: 9, q: '「四国山地」はどの地方にある山地ですか。', choices: ['北海道地方', '東北地方', '九州地方', '<ruby>四国地方<rt>しこくちほう</rt></ruby>'], answer: 3, exp: '中国山地とともに南北の気候を分けます。' },
+            { id: 383, unit: 9, q: '「日高山脈」がある道県はどこですか。', choices: ['<ruby>北海道<rt>ほっかいどう</rt></ruby>', '青森県', '岩手県', '新潟県'], answer: 0, exp: '日本のおもな山地・山脈の1つです。' },
+            { id: 384, unit: 9, q: '「讃岐山脈」がある地方はどこですか。', choices: ['九州地方', '<ruby>四国地方<rt>しこくちほう</rt></ruby>', '東北地方', '北海道地方'], answer: 1, exp: '香川県と徳島県の境付近にあります。' },
+            { id: 385, unit: 9, q: '「関東山地」がある地方はどこですか。', choices: ['近畿地方', '中国地方', '<ruby>関東地方<rt>かんとうちほう</rt></ruby>', '九州地方'], answer: 2, exp: '山脈・山地が地形を形づくっています。' },
+            { id: 386, unit: 9, q: '「御嶽山」はどの地方にある火山ですか。', choices: ['北海道地方', '九州地方', '沖縄地方', '<ruby>中部地方<rt>ちゅうぶちほう</rt></ruby>'], answer: 3, exp: '地図に示される活火山の1つです。' },
+            { id: 387, unit: 9, q: '「泥流」と「火砕流」に共通する特徴はどれですか。', choices: ['<ruby>火山活動にともない、建物や道路をこわすおそれがあること<rt>かざんさいがい</rt></ruby>', '冬にしか起きないこと', '海の中でだけ起きること', '安全に発電できること'], answer: 0, exp: '噴火時の警戒が必要です。' },
+            { id: 388, unit: 9, q: '「東日本大震災」の津波でおそわれた空港の例として写真にあるのは？', choices: ['成田空港', '<ruby>仙台空港<rt>せんだいくうこう</rt></ruby>', '関西空港', '那覇空港'], answer: 1, exp: '沿岸部の大きな被害を伝えています。' },
+            { id: 389, unit: 9, q: '「ライフライン」にふくまれないものはどれですか。', choices: ['電気・ガス・水道', '交通機関・通信網', '<ruby>テーマパークの乗り物<rt>らいふらいん</rt></ruby>', 'インターネット'], answer: 2, exp: '生活に欠かせない基盤設備のことです。' },
+            { id: 390, unit: 9, q: '「山地」の斜面で農業が行われてきた理由として正しいものは？', choices: ['砂が多いから', '海が近いから', '雪が降らないから', '<ruby>少しでも作物を多くつくるため<rt>だんばた</rt></ruby>'], answer: 3, exp: '平地が少ない日本の地形と関係しています。' },
+            { id: 391, unit: 9, q: '「扇状地」ができる場所は、川のどのあたりですか。', choices: ['<ruby>山地から平地に流れ出るところ<rt>せんじょうち</rt></ruby>', '河口の海の中', '山頂の火口', '海底の谷'], answer: 0, exp: '土砂が扇のように広がります。' },
+            { id: 392, unit: 9, q: '「三角州」ができる場所は、川のどのあたりですか。', choices: ['源流の滝つぼ', '<ruby>河口の近く<rt>さんかくす</rt></ruby>', '山あいのダム湖', '高原の池'], answer: 1, exp: '細かい土砂がたまってつくられます。' },
+            { id: 393, unit: 9, q: '「日本の川」で、季節によって水量が変化する理由に含まれないものは？', choices: ['梅雨や台風', '春先の雪どけ水', '<ruby>毎日同じ量の人工放流だけだから<rt>すいりょう</rt></ruby>', '降水量の季節変化'], answer: 2, exp: '洪水や水不足にそなえる必要があります。' },
+            { id: 394, unit: 9, q: '「九州山地」がある地方はどこですか。', choices: ['四国地方', '中国地方', '近畿地方', '<ruby>九州地方<rt>きゅうしゅうちほう</rt></ruby>'], answer: 3, exp: '熊本県や宮崎県などに連なります。' },
+            { id: 395, unit: 9, q: '「紀伊山地」がある地方はどこですか。', choices: ['<ruby>近畿地方<rt>きんきちほう</rt></ruby>', '中部地方', '中国地方', '四国地方'], answer: 0, exp: '林業や世界遺産で知られます。' },
+            { id: 396, unit: 9, q: '「火山」による被害として、太陽の光をさえぎることで起きるものは？', choices: ['干害', '<ruby>冷害<rt>れいがい</rt></ruby>', '高潮', '液状化'], answer: 1, exp: '火山灰が広く降ることで起きます。' },
+            { id: 397, unit: 9, q: '「地震」のゆれによる被害として、建物の倒壊と並ぶものは？', choices: ['砂丘の移動', '氷河の拡大', '<ruby>液状化現象<rt>えきじょうかげんしょう</rt></ruby>', 'フェーン現象'], answer: 2, exp: '地盤のゆるい場所などで注意が必要です。' },
+            { id: 398, unit: 9, q: '「海岸の近く」で大きな地震が起きたときの基本行動は？', choices: ['様子を見るため海へ行く', '荷物をまとめてから歩く', 'エレベーターで降りる', '<ruby>どのような地域であってもすぐに避難を始める<rt>ひなん</rt></ruby>'], answer: 3, exp: '津波から命を守るために最優先で行います。' },
+            { id: 399, unit: 9, q: '「日本」の活火山が世界の活火山にしめる割合の目安は？', choices: ['<ruby>10分の1近く<rt>かっかざん</rt></ruby>', '2分の1以上', '100分の1以下', '0'], answer: 0, exp: '火山のめぐみと災害の両面を学びます。' },
+            { id: 400, unit: 9, q: '第9回「山と川がうみだす地形」の総仕上げとして正しいものは？', choices: ['日本の国土のほとんどは平野である', '日本の川は大陸より長く流れがゆるやか', '火山のめぐみは温泉だけである', '<ruby>山地と急な川が扇状地・三角州をつくり、火山や地震へのそなえが大切<rt>まとめ</rt></ruby>'], answer: 3, exp: 'これで小4社会（下巻）第6〜9回の全400問ストックが完成しました！' }
         ];
 
-        // アプリ状態管理
         let currentQuestions = [];
         let currentIndex = 0;
         let score = 0;
@@ -792,91 +867,73 @@
         function getWrongIds() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return [];
-                const arr = JSON.parse(raw);
+                const arr = raw ? JSON.parse(raw) : [];
                 return Array.isArray(arr) ? arr : [];
-            } catch (e) {
-                return [];
-            }
+            } catch (e) { return []; }
         }
-
         function saveWrongIds(ids) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
-            } catch (e) {
-                // ストレージ制限時は無視
-            }
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch (e) {}
         }
-
         function recordResult(questionId, isCorrect) {
             let wrongIds = getWrongIds();
-            if (isCorrect) {
-                wrongIds = wrongIds.filter(function (id) { return id !== questionId; });
-            } else {
-                if (!wrongIds.includes(questionId)) {
-                    wrongIds.push(questionId);
-                }
-            }
+            if (isCorrect) wrongIds = wrongIds.filter(id => id !== questionId);
+            else if (!wrongIds.includes(questionId)) wrongIds.push(questionId);
             saveWrongIds(wrongIds);
         }
-
         function shuffleArray(array) {
             const copy = array.slice();
             for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
-                const temp = copy[i];
-                copy[i] = copy[j];
-                copy[j] = temp;
+                [copy[i], copy[j]] = [copy[j], copy[i]];
             }
             return copy;
         }
-
-        function updateReviewButtons() {
+        function updateUI() {
             const count = getWrongIds().length;
             const startBtn = document.getElementById('btn-review-start');
             const resultBtn = document.getElementById('btn-result-review');
-
             if (startBtn) {
                 startBtn.disabled = (count === 0);
                 startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
             }
             if (resultBtn) {
                 resultBtn.style.display = (count > 0) ? 'flex' : 'none';
-                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>';
+                resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
             }
-        }
-
-        function showScreen(screenId) {
-            document.querySelectorAll('.screen').forEach(function (el) {
-                el.classList.remove('active');
+            UNIT_KEYS.forEach(k => {
+                const el = document.getElementById('pool-' + k);
+                const len = QUESTION_POOL.filter(q => q.unit === k).length;
+                if (el) el.textContent = len > 0 ? '(' + len + '問)' : '(準備中)';
             });
+        }
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
         }
 
-        // 全範囲80問チャレンジ（第6回〜第9回の各40問プールから20問ずつ均等抽出＋全体シャッフル）
-        function startAll80Mode() {
+        function startAllMode() {
             let selected = [];
-            for (let unitNum = 6; unitNum <= 9; unitNum++) {
-                const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
-                const picked20 = shuffleArray(unitPool).slice(0, 20);
-                selected = selected.concat(picked20);
-            }
+            UNIT_KEYS.forEach(uKey => {
+                const pool = QUESTION_POOL.filter(q => q.unit === uKey);
+                selected = selected.concat(shuffleArray(pool).slice(0, 10));
+            });
+            if (selected.length === 0) return;
             beginQuiz(shuffleArray(selected));
         }
 
-        // 単元別40問モード
-        function startUnitMode(unitNum) {
-            const unitPool = QUESTION_POOL.filter(function (q) { return q.unit === unitNum; });
-            beginQuiz(shuffleArray(unitPool));
+        function startUnitMode(unitKey) {
+            const pool = QUESTION_POOL.filter(q => q.unit === unitKey);
+            if (pool.length === 0) {
+                alert('この回の問題はまだ準備中です。');
+                return;
+            }
+            beginQuiz(shuffleArray(pool).slice(0, 40));
         }
 
-        // 間違えた問題の復習モード
         function startReviewMode() {
             const wrongIds = getWrongIds();
             if (wrongIds.length === 0) return;
-            const reviewPool = QUESTION_POOL.filter(function (q) {
-                return wrongIds.includes(q.id);
-            });
+            const reviewPool = QUESTION_POOL.filter(q => wrongIds.includes(q.id));
             beginQuiz(shuffleArray(reviewPool));
         }
 
@@ -884,12 +941,8 @@
             currentQuestions = questions;
             currentIndex = 0;
             score = 0;
-            unitStats = {
-                6: { total: 0, correct: 0 },
-                7: { total: 0, correct: 0 },
-                8: { total: 0, correct: 0 },
-                9: { total: 0, correct: 0 }
-            };
+            unitStats = {};
+            UNIT_KEYS.forEach(k => unitStats[k] = { total: 0, correct: 0 });
             showScreen('screen-quiz');
             renderQuestion();
         }
@@ -898,62 +951,45 @@
             answered = false;
             const item = currentQuestions[currentIndex];
             const total = currentQuestions.length;
-
             document.getElementById('quiz-progress-label').textContent = (currentIndex + 1) + ' / ' + total;
             document.getElementById('quiz-unit-label').innerHTML = UNIT_LABELS[item.unit] || '';
             document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
             document.getElementById('quiz-progress-bar').style.width = ((currentIndex / total) * 100) + '%';
-
             document.getElementById('question-text').innerHTML = item.q;
+            document.getElementById('feedback-panel').classList.remove('show');
 
-            const feedbackPanel = document.getElementById('feedback-panel');
-            feedbackPanel.classList.remove('show');
-
-            const choiceObjs = item.choices.map(function (text, idx) {
-                return { text: text, isCorrect: idx === item.answer };
-            });
-            const shuffledChoices = shuffleArray(choiceObjs);
+            const choiceObjs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
+            const shuffled = shuffleArray(choiceObjs);
             const marks = ['ア', 'イ', 'ウ', 'エ'];
-
-            const choicesContainer = document.getElementById('choices-list');
-            choicesContainer.innerHTML = '';
-
-            shuffledChoices.forEach(function (choice, i) {
+            const container = document.getElementById('choices-list');
+            container.innerHTML = '';
+            shuffled.forEach((choice, i) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'choice-btn r-btn';
                 btn.dataset.correct = choice.isCorrect ? '1' : '0';
                 btn.dataset.mark = marks[i];
                 btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
-                btn.addEventListener('click', function () {
-                    handleAnswer(btn, choice.isCorrect);
-                });
-                choicesContainer.appendChild(btn);
+                btn.addEventListener('click', () => handleAnswer(btn, choice.isCorrect));
+                container.appendChild(btn);
             });
         }
 
         function handleAnswer(selectedBtn, isCorrect) {
             if (answered) return;
             answered = true;
-
             const item = currentQuestions[currentIndex];
             recordResult(item.id, isCorrect);
-
             if (unitStats[item.unit]) {
                 unitStats[item.unit].total++;
-                if (isCorrect) {
-                    unitStats[item.unit].correct++;
-                }
+                if (isCorrect) unitStats[item.unit].correct++;
             }
-
             if (isCorrect) {
                 score++;
                 document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
             }
-
             let correctMark = '';
-            const allBtns = document.querySelectorAll('#choices-list .choice-btn');
-            allBtns.forEach(function (btn) {
+            document.querySelectorAll('#choices-list .choice-btn').forEach(btn => {
                 btn.disabled = true;
                 if (btn.dataset.correct === '1') {
                     btn.classList.add('correct');
@@ -964,80 +1000,50 @@
                     btn.classList.add('dimmed');
                 }
             });
-
             const judgeEl = document.getElementById('judge-badge');
-            if (isCorrect) {
-                judgeEl.className = 'judge-badge judge-ok r-sm';
-                judgeEl.innerHTML = '⭕ <ruby>正解<rt>せいかい</rt></ruby>！';
-            } else {
-                judgeEl.className = 'judge-badge judge-ng r-sm';
-                judgeEl.innerHTML = '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
-            }
-
+            judgeEl.className = isCorrect ? 'judge-badge judge-ok r-sm' : 'judge-badge judge-ng r-sm';
+            judgeEl.innerHTML = isCorrect
+                ? '⭕ <ruby>正解<rt>せいかい</rt></ruby>！'
+                : '❌ ざんねん…（<ruby>正解<rt>せいかい</rt></ruby>：' + correctMark + '）';
             document.getElementById('explanation-text').innerHTML = item.exp;
-
-            const nextBtn = document.getElementById('next-btn');
-            if (currentIndex + 1 >= currentQuestions.length) {
-                nextBtn.innerHTML = '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶';
-            } else {
-                nextBtn.innerHTML = 'つぎへ ▶';
-            }
-
+            document.getElementById('next-btn').innerHTML = (currentIndex + 1 >= currentQuestions.length)
+                ? '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶' : 'つぎへ ▶';
             document.getElementById('feedback-panel').classList.add('show');
         }
 
         function nextQuestion() {
             currentIndex++;
-            if (currentIndex < currentQuestions.length) {
-                renderQuestion();
-            } else {
-                showResultScreen();
-            }
+            if (currentIndex < currentQuestions.length) renderQuestion();
+            else showResultScreen();
         }
 
         function showResultScreen() {
             const total = currentQuestions.length;
             const rate = Math.round((score / total) * 100);
-
             document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
-
-            let msg = '';
-            if (rate === 100) {
-                msg = '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！<ruby>完璧<rt>かんぺき</rt></ruby>マスターだね！';
-            } else if (rate >= 80) {
-                msg = '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！';
-            } else if (rate >= 60) {
-                msg = '👍 よくがんばったね！<ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
-            } else {
-                msg = '💪 <ruby>解説<rt>かいせつ</rt></ruby>をよんで、<ruby>復習<rt>ふくしゅう</rt></ruby>ボタンからもういちどチャレンジしよう！';
-            }
-            document.getElementById('result-msg-text').innerHTML = msg;
-
+            document.getElementById('result-msg-text').innerHTML =
+                rate === 100 ? '🏆 すごい！<ruby>全問<rt>ぜんもん</rt></ruby><ruby>正解<rt>せいかい</rt></ruby>！'
+                : rate >= 80 ? '✨ すばらしい！あとすこしで<ruby>満点<rt>まんてん</rt></ruby>だよ！'
+                : '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
             const breakdownEl = document.getElementById('unit-breakdown');
             breakdownEl.innerHTML = '';
-            const activeUnits = [6, 7, 8, 9].filter(function (u) {
-                return unitStats[u] && unitStats[u].total > 0;
+            UNIT_KEYS.filter(k => unitStats[k].total > 0).forEach(k => {
+                const div = document.createElement('div');
+                div.className = 'unit-stat-item r-sm';
+                div.innerHTML = '<span>' + UNIT_SHORT_NAMES[k] + '</span><span>' + unitStats[k].correct + ' / ' + unitStats[k].total + '</span>';
+                breakdownEl.appendChild(div);
             });
-
-            activeUnits.forEach(function (u) {
-                const stat = unitStats[u];
-                const itemDiv = document.createElement('div');
-                itemDiv.className = 'unit-stat-item r-sm';
-                itemDiv.innerHTML = '<span>' + UNIT_SHORT_NAMES[u] + '</span><span>' + stat.correct + ' / ' + stat.total + '</span>';
-                breakdownEl.appendChild(itemDiv);
-            });
-
-            updateReviewButtons();
+            updateUI();
             showScreen('screen-result');
         }
 
         function returnToStart() {
-            updateReviewButtons();
+            updateUI();
             showScreen('screen-start');
         }
 
-        window.addEventListener('DOMContentLoaded', updateReviewButtons);
-        window.addEventListener('pageshow', updateReviewButtons);
+        window.addEventListener('DOMContentLoaded', updateUI);
+        window.addEventListener('pageshow', updateUI);
     </script>
 </body>
 </html>
