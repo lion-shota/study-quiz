@@ -251,6 +251,7 @@
             align-items: center;
             gap: 8px;
         }
+        .choice-btn:active:not(:disabled) { background-color: #fff7ed; border-color: #ea580c; }
         .choice-mark {
             width: 24px;
             height: 24px;
@@ -941,82 +942,82 @@
         let currentIndex = 0;
         let score = 0;
         let answered = false;
-        let unitStats = {{}};
+        let unitStats = {};
 
-        function getWrongIds() {{
-            try {{
+        function getWrongIds() {
+            try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 const arr = raw ? JSON.parse(raw) : [];
                 return Array.isArray(arr) ? arr : [];
-            }} catch (e) {{ return []; }}
-        }}
-        function saveWrongIds(ids) {{
-            try {{ localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); }} catch (e) {{}}
-        }}
-        function recordResult(questionId, isCorrect) {{
+            } catch (e) { return []; }
+        }
+        function saveWrongIds(ids) {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch (e) {}
+        }
+        function recordResult(questionId, isCorrect) {
             let wrongIds = getWrongIds();
             if (isCorrect) wrongIds = wrongIds.filter(id => id !== questionId);
             else if (!wrongIds.includes(questionId)) wrongIds.push(questionId);
             saveWrongIds(wrongIds);
-        }}
-        function shuffleArray(array) {{
+        }
+        function shuffleArray(array) {
             const copy = array.slice();
-            for (let i = copy.length - 1; i > 0; i--) {{
+            for (let i = copy.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [copy[i], copy[j]] = [copy[j], copy[i]];
-            }}
+            }
             return copy;
-        }}
-        function updateUI() {{
+        }
+        function updateUI() {
             const count = getWrongIds().length;
             const startBtn = document.getElementById('btn-review-start');
             const resultBtn = document.getElementById('btn-result-review');
-            if (startBtn) {{
+            if (startBtn) {
                 startBtn.disabled = (count === 0);
                 startBtn.innerHTML = '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
-            }}
-            if (resultBtn) {{
+            }
+            if (resultBtn) {
                 resultBtn.style.display = (count > 0) ? 'flex' : 'none';
                 resultBtn.innerHTML = '💪 <ruby>残<rt>のこ</rt></ruby>りの<ruby>復習<rt>ふくしゅう</rt></ruby>（' + count + '<ruby>問<rt>もん</rt></ruby>）';
-            }}
-            UNIT_KEYS.forEach(k => {{
+            }
+            UNIT_KEYS.forEach(k => {
                 const el = document.getElementById('pool-' + k);
                 const len = QUESTION_POOL.filter(q => q.unit === k).length;
                 if (el) el.textContent = '(' + len + '問)';
-            }});
-        }}
-        function showScreen(screenId) {{
+            });
+        }
+        function showScreen(screenId) {
             document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
             document.getElementById(screenId).classList.add('active');
-        }}
-        function startAllMode() {{
+        }
+        function startAllMode() {
             let selected = [];
-            UNIT_KEYS.forEach(uKey => {{
+            UNIT_KEYS.forEach(uKey => {
                 const pool = QUESTION_POOL.filter(q => q.unit === uKey);
                 selected = selected.concat(shuffleArray(pool).slice(0, 20));
-            }});
+            });
             beginQuiz(shuffleArray(selected));
-        }}
-        function startUnitMode(unitKey) {{
+        }
+        function startUnitMode(unitKey) {
             const pool = QUESTION_POOL.filter(q => q.unit === unitKey);
             beginQuiz(shuffleArray(pool).slice(0, 40));
-        }}
-        function startReviewMode() {{
+        }
+        function startReviewMode() {
             const wrongIds = getWrongIds();
             if (wrongIds.length === 0) return;
             const reviewPool = QUESTION_POOL.filter(q => wrongIds.includes(q.id));
             beginQuiz(shuffleArray(reviewPool));
-        }}
-        function beginQuiz(questions) {{
+        }
+        function beginQuiz(questions) {
             currentQuestions = questions;
             currentIndex = 0;
             score = 0;
-            unitStats = {{}};
-            UNIT_KEYS.forEach(k => unitStats[k] = {{ total: 0, correct: 0 }});
+            unitStats = {};
+            UNIT_KEYS.forEach(k => unitStats[k] = { total: 0, correct: 0 });
             showScreen('screen-quiz');
             renderQuestion();
-        }}
-        function renderQuestion() {{
+        }
+        function renderQuestion() {
             answered = false;
             const item = currentQuestions[currentIndex];
             const total = currentQuestions.length;
@@ -1027,12 +1028,12 @@
             document.getElementById('question-text').innerHTML = item.q;
             document.getElementById('feedback-panel').classList.remove('show');
 
-            const choiceObjs = item.choices.map((text, idx) => ({{ text, isCorrect: idx === item.answer }}));
+            const choiceObjs = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.answer }));
             const shuffled = shuffleArray(choiceObjs);
             const marks = ['ア', 'イ', 'ウ', 'エ'];
             const container = document.getElementById('choices-list');
             container.innerHTML = '';
-            shuffled.forEach((choice, i) => {{
+            shuffled.forEach((choice, i) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'choice-btn r-btn';
@@ -1041,33 +1042,33 @@
                 btn.innerHTML = '<span class="choice-mark">' + marks[i] + '</span><span class="choice-label">' + choice.text + '</span>';
                 btn.addEventListener('click', () => handleAnswer(btn, choice.isCorrect));
                 container.appendChild(btn);
-            }});
-        }}
-        function handleAnswer(selectedBtn, isCorrect) {{
+            });
+        }
+        function handleAnswer(selectedBtn, isCorrect) {
             if (answered) return;
             answered = true;
             const item = currentQuestions[currentIndex];
             recordResult(item.id, isCorrect);
-            if (unitStats[item.unit]) {{
+            if (unitStats[item.unit]) {
                 unitStats[item.unit].total++;
                 if (isCorrect) unitStats[item.unit].correct++;
-            }}
-            if (isCorrect) {{
+            }
+            if (isCorrect) {
                 score++;
                 document.getElementById('quiz-score-label').textContent = 'せいかい: ' + score;
-            }}
+            }
             let correctMark = '';
-            document.querySelectorAll('#choices-list .choice-btn').forEach(btn => {{
+            document.querySelectorAll('#choices-list .choice-btn').forEach(btn => {
                 btn.disabled = true;
-                if (btn.dataset.correct === '1') {{
+                if (btn.dataset.correct === '1') {
                     btn.classList.add('correct');
                     correctMark = btn.dataset.mark;
-                }} else if (btn === selectedBtn && !isCorrect) {{
+                } else if (btn === selectedBtn && !isCorrect) {
                     btn.classList.add('wrong');
-                }} else {{
+                } else {
                     btn.classList.add('dimmed');
-                }}
-            }});
+                }
+            });
             const judgeEl = document.getElementById('judge-badge');
             judgeEl.className = isCorrect ? 'judge-badge judge-ok r-sm' : 'judge-badge judge-ng r-sm';
             judgeEl.innerHTML = isCorrect
@@ -1077,13 +1078,13 @@
             document.getElementById('next-btn').innerHTML = (currentIndex + 1 >= currentQuestions.length)
                 ? '<ruby>結果<rt>けっか</rt></ruby>を<ruby>見<rt>み</rt></ruby>る ▶' : 'つぎへ ▶';
             document.getElementById('feedback-panel').classList.add('show');
-        }}
-        function nextQuestion() {{
+        }
+        function nextQuestion() {
             currentIndex++;
             if (currentIndex < currentQuestions.length) renderQuestion();
             else showResultScreen();
-        }}
-        function showResultScreen() {{
+        }
+        function showResultScreen() {
             const total = currentQuestions.length;
             const rate = Math.round((score / total) * 100);
             document.getElementById('result-score-text').textContent = score + ' / ' + total + ' 問せいかい（' + rate + '%）';
@@ -1093,19 +1094,19 @@
                 : '💪 <ruby>間違<rt>まちが</rt></ruby>えた<ruby>問題<rt>もんだい</rt></ruby>を<ruby>復習<rt>ふくしゅう</rt></ruby>しよう！';
             const breakdownEl = document.getElementById('unit-breakdown');
             breakdownEl.innerHTML = '';
-            UNIT_KEYS.filter(k => unitStats[k].total > 0).forEach(k => {{
+            UNIT_KEYS.filter(k => unitStats[k].total > 0).forEach(k => {
                 const div = document.createElement('div');
                 div.className = 'unit-stat-item r-sm';
                 div.innerHTML = '<span>' + UNIT_LABELS[k] + '</span><span>' + unitStats[k].correct + ' / ' + unitStats[k].total + '</span>';
                 breakdownEl.appendChild(div);
-            }});
+            });
             updateUI();
             showScreen('screen-result');
-        }}
-        function returnToStart() {{
+        }
+        function returnToStart() {
             updateUI();
             showScreen('screen-start');
-        }}
+        }
         window.addEventListener('DOMContentLoaded', updateUI);
         window.addEventListener('pageshow', updateUI);
     </script>
