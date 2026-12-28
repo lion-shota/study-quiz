@@ -364,7 +364,7 @@
                                 <ruby>小学<rt>しょうがく</rt></ruby>3<ruby>年生<rt>ねんせい</rt></ruby>
                             </div>
                             <div class="grade-desc r-sm">
-                                <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby>をしっかりマスター！
+                                <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>15<ruby>回<rt>かい</rt></ruby>（18<ruby>単元<rt>たんげん</rt></ruby>）をマスター！
                             </div>
                         </div>
                     </div>
@@ -395,7 +395,7 @@
                                 <ruby>小学<rt>しょうがく</rt></ruby>4<ruby>年生<rt>ねんせい</rt></ruby>
                             </div>
                             <div class="grade-desc r-sm">
-                                <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby>にぐんぐん<ruby>挑戦<rt>ちょうせん</rt></ruby>！
+                                <ruby>第<rt>だい</rt></ruby>1<ruby>回<rt>かい</rt></ruby>〜<ruby>第<rt>だい</rt></ruby>18<ruby>回<rt>かい</rt></ruby>（24<ruby>単元<rt>たんげん</rt></ruby>）に<ruby>挑戦<rt>ちょうせん</rt></ruby>！
                             </div>
                         </div>
                     </div>
@@ -420,7 +420,8 @@
 
     <script>
         /**
-         * 小3の localStorage キー一覧（上巻・下巻全18ファイル ＋ 旧命名4ファイル互換）
+         * 小3の localStorage キー一覧（上巻・下巻全18ファイル）
+         * ※二重カウント防止のため旧キー互換は削除済み
          */
         const S3_WRONG_KEYS = [
             // 小3 国語（上巻 1- / 下巻 2-）
@@ -443,12 +444,7 @@
             's3shakai_1_11_15_wrong',
             's3shakai_2_1_5_wrong',
             's3shakai_2_6_10_wrong',
-            's3shakai_2_11_15_wrong',
-            // 既存4ファイルの旧キー互換（リネーム前の履歴も引き継ぎ）
-            's3shakai_1_5_wrong',
-            's3shakai_6_10_wrong',
-            's3rika_1_5_wrong',
-            's3rika_6_10_wrong'
+            's3shakai_2_11_15_wrong'
         ];
 
         /**
@@ -484,9 +480,6 @@
             's4shakai_2_16_18_wrong'
         ];
 
-        /**
-         * 指定された localStorage キー配列の合計件数を集計する
-         */
         function countWrongItems(keys) {
             let total = 0;
             keys.forEach(function (key) {
@@ -498,16 +491,11 @@
                             total += parsed.length;
                         }
                     }
-                } catch (e) {
-                    // パースエラーやストレージ制限時は無視
-                }
+                } catch (e) {}
             });
             return total;
         }
 
-        /**
-         * 件数が1問以上ある場合のみ復習バッジを表示する
-         */
         function renderBadge(elementId, count) {
             const el = document.getElementById(elementId);
             if (!el) return;
@@ -521,15 +509,11 @@
             }
         }
 
-        /**
-         * 小3・小4それぞれの復習バッジ表示を更新する
-         */
         function updateGradeBadges() {
             renderBadge('badge-s3', countWrongItems(S3_WRONG_KEYS));
             renderBadge('badge-s4', countWrongItems(S4_WRONG_KEYS));
         }
 
-        // 初回読み込み時とブラウザバック（pageshow）時にバッジを再集計
         window.addEventListener('DOMContentLoaded', updateGradeBadges);
         window.addEventListener('pageshow', updateGradeBadges);
     </script>
